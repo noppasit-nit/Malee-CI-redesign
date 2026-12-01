@@ -1372,15 +1372,22 @@
       '<path d="M14 62 A46 46 0 0 1 106 62" fill="none" stroke="#E4E0D6" stroke-width="10" stroke-linecap="round"/>' +
       arc + "</svg>";
   }
-  function faceIcon(kind) {
-    var mouth = kind === "ok"
-      ? "M8.2 14.2c1.1 1.6 2.4 2.3 3.8 2.3s2.7-.7 3.8-2.3"
-      : kind === "risk"
-      ? "M8.2 16.4c1.1-1.6 2.4-2.3 3.8-2.3s2.7.7 3.8 2.3"
-      : "M8.5 15.2h7";
-    return '<svg class="face" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.5"/>' +
-      '<circle cx="9" cy="10" r="1" fill="currentColor"/><circle cx="15" cy="10" r="1" fill="currentColor"/>' +
-      '<path d="' + mouth + '" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>';
+  function bandIcon(kind) {
+    if (kind === "ok") {
+      return '<svg class="band-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.5"/>' +
+        '<circle cx="9" cy="10" r="1.15" fill="currentColor"/><circle cx="15" cy="10" r="1.15" fill="currentColor"/>' +
+        '<path d="M7.6 13.4c1.3 2.5 2.8 3.6 4.4 3.6s3.1-1.1 4.4-3.6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>';
+    }
+    if (kind === "risk") {
+      return '<svg class="band-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.5"/>' +
+        '<circle cx="9" cy="10" r="1.15" fill="currentColor"/><circle cx="15" cy="10" r="1.15" fill="currentColor"/>' +
+        '<path d="M7.6 17.2c1.3-2.5 2.8-3.6 4.4-3.6s3.1 1.1 4.4 3.6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>';
+    }
+    if (kind === "watch") {
+      return '<svg class="band-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6.2" fill="none" stroke="currentColor" stroke-width="1.5"/>' +
+        '<path d="M14.6 14.6L20.2 20.2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>';
+    }
+    return "";
   }
   function splitBar(rows) {
     const counts = { positive: 0, neutral: 0, mixed: 0, negative: 0 };
@@ -1756,13 +1763,13 @@
     });
   }
   function scoreFace(health, brand, kind, part, scoreLow, band) {
-    var faceKind = !band || band[0] === "na" ? "watch" : band[0] === "ok" ? "ok" : band[0] === "risk" ? "risk" : "watch";
+    var iconKind = !scoreLow && band && (band[0] === "ok" || band[0] === "watch" || band[0] === "risk") ? band[0] : "";
     var label = scoreLow ? t("indicative") : band[1];
     var mark = scoreLow ? ' <span class="star">*</span> <span class="unverified">' + esc(t("unverified")) + "</span>" : "";
     return '<div class="gauge">' + scoreArc(health.score, brand.color) +
       '<div class="gauge-num">' + scoreButton(health, brand.id, kind) + "</div></div>" +
-      '<p class="band-face">' + faceIcon(faceKind) + "<span>" + esc(label) + "</span>" + mark + "</p>" +
-      (part ? '<p class="chip-row">' + deltaChip(part) + "</p>" : "");
+      '<p class="band-face">' + bandIcon(iconKind) + "<span>" + esc(label) + "</span>" + mark + "</p>" +
+      '<p class="chip-row">' + (part ? deltaChip(part) : "") + "</p>";
   }
   function renderBoard() {
     const root = document.getElementById("scoreboard");
@@ -1795,7 +1802,8 @@
         ' data-brand-name="' + esc(brand.name) + '" data-delta="' + (part ? String(part.diff) : "") + '" data-low="' + (low ? "1" : "0") + '">' +
         '<div class="bhead">' + brandLogo(brand) + '<strong>' + esc(brand.name) + "</strong>" + (brand.us ? '<span class="us-tag">' + esc(t("us")) + "</span>" : "") + "</div>" +
         scoreFace(headline, brand, headlineKind, part, scoreLow, band) +
-        '<p class="meta">' + esc(t("based_on")) + " " + nButton(headline, brand.id, "items") + " " + esc(t("items_word")) + ". " + sourceBtn + "</p>" +
+        '<div class="card-foot"><p class="meta">' + esc(t("based_on")) + " " + nButton(headline, brand.id, "items") + " " + esc(t("items_word")) + ".</p>" +
+        "<p class=\"meta\">" + (sourceBtn || "&nbsp;") + "</p></div>" +
         "</article>";
     });
     html += "</div>";

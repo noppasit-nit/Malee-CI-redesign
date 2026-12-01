@@ -243,9 +243,24 @@ body[data-lang="th"] .verdict .reading .fixed-note { max-width: 38ch; }
   text-align: center;
   min-width: 0;
 }
+#scoreboard .bcard {
+  display: grid;
+  grid-template-rows: auto auto auto minmax(2em, 1fr) auto;
+  justify-items: center;
+  align-content: start;
+  height: 100%;
+}
 .bcard .bhead { justify-content: center; flex-wrap: wrap; }
 .bcard.us strong { font-weight: 700; }
-.bcard .meta { margin-top: auto; }
+.card-foot {
+  align-self: end;
+  width: 100%;
+  display: grid;
+  grid-template-rows: 1.7em 1.7em;
+  justify-items: center;
+  margin-top: var(--space-3);
+}
+.card-foot p { margin: 0; line-height: 1.7em; white-space: nowrap; }
 .gauge { position: relative; width: min(100%, 168px); margin: var(--space-2) auto 0; }
 .gauge svg { display: block; width: 100%; height: auto; }
 .gauge-num {
@@ -263,12 +278,14 @@ body[data-lang="th"] .verdict .reading .fixed-note { max-width: 38ch; }
   display: flex;
   align-items: center;
   justify-content: center;
-  flex-wrap: wrap;
-  gap: var(--space-2);
+  flex-wrap: nowrap;
+  gap: 6px;
   margin: var(--space-2) 0 0;
+  min-height: 1.7em;
+  color: var(--ink);
 }
-.face { width: 22px; height: 22px; flex: none; }
-.chip-row { margin: var(--space-2) 0 0; }
+.band-icon { width: 20px; height: 20px; flex: none; color: var(--ink); }
+.chip-row { align-self: start; margin: var(--space-2) 0 0; min-height: 2em; }
 .chip-row .delta {
   display: inline-block;
   white-space: nowrap;

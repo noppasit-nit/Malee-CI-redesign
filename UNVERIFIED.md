@@ -1,0 +1,25 @@
+# Unverified figures
+
+These stay on the page exactly as the source data produces them. Each one is marked `[Unverified]` in English and `[ยังไม่ยืนยัน]` in Thai, next to the figure or next to the band note.
+
+## Agree 1106/1195 (92.6%)
+
+The page counts labels whose `checky_status` is `agree` or `disagree`: 1106 agree and 89 disagree, 1195 in total, 92.6% when rounded to one decimal the same way as the source page (`Math.round(1000 * agree / rows) / 10`).
+
+`data.json` meta says `checky_results_all.csv` has 1192 rows, and 402 items have no Checky status. The agreement line is only the agree/disagree labels. It is flagged because those file counts do not describe one single denominator.
+
+## Unif +41 *
+
+With presenter posts included, Unif's score is 74 on 178 items in the current window and 33 on 3 items in the previous window. 74 − 33 = 41. The star is the source rule: a change is indicative when either window has fewer than 10 labelled items. The previous window has 3. The page keeps `+41` and the star, and adds `[Unverified]`.
+
+## Unif 100, indicative, n = 1
+
+The same score function can show 100 when a filter leaves one positive item. Any score with fewer than 10 items is marked indicative and `[Unverified]`. The number itself is still the formula result for that filter. It is not replaced.
+
+## Provisional bands
+
+Healthy is 60 or above, Watch is 40 to 59, and At risk is below 40. The source page calls these a reading aid, not an agreed target. The scoreboard repeats that, with `[Unverified]`.
+
+## Parked-channel sentence
+
+The collection notes still include the original sentence that says Pantip and news have not been collected. The same notes, and the coverage table, say both channels are active. The sentence is unchanged. The coverage rows are the status to use.

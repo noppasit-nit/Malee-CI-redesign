@@ -182,3 +182,14 @@ The idea lines are also in `IDEAS.md`.
 | Cell colour compares Malee with the average of the rival counts stored for that month and channel. Rivals with no stored count are left out of the average. A partial count is a lower bound and stays in the average, marked unverified. This average is derived. It is not a new collected figure. | สีช่องเทียบมาลีกับค่าเฉลี่ยของจำนวนคู่แข่งที่เก็บไว้ในเดือนและช่องทางนั้น คู่แข่งที่ไม่มีจำนวนที่เก็บไว้ไม่ถูกใส่ในค่าเฉลี่ย จำนวนบางส่วนเป็นขอบล่างและยังอยู่ในค่าเฉลี่ย พร้อมเครื่องหมายยังไม่ยืนยัน ค่าเฉลี่ยนี้คำนวณเพิ่ม ไม่ใช่ตัวเลขที่เก็บมาใหม่ |
 
 Product, campaign, and brand-or-corporate idea lines are in `IDEAS.md`.
+
+## Round 4 labels
+
+| English | Thai |
+|---|---|
+| All months | ทุกเดือน |
+| More actions ({n}) | การดำเนินการเพิ่มเติม ({n}) |
+| Chart. Arrow keys show the number for each bar or point. | กราฟ ปุ่มลูกศรแสดงตัวเลขของแต่ละแท่งหรือจุด |
+| All months adds those stored monthly counts. It does not recount posts. A partial month keeps the total as a lower bound. The small numbers under a total are the stored count for each month, oldest first. | ทุกเดือนบวกจำนวนรายเดือนที่เก็บไว้ ไม่ได้นับโพสต์ใหม่ เดือนที่เป็นบางส่วนทำให้ยอดรวมยังเป็นขอบล่าง ตัวเลขเล็กใต้ยอดรวมคือจำนวนที่เก็บไว้ของแต่ละเดือน จากเก่าไปใหม่ |
+
+Short dates on cards are `dd/mm/yy` in the Common Era for both languages. The full date, with ค.ศ. in Thai, stays in Data notes and in the source drawer.

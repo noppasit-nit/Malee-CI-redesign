@@ -1,0 +1,288 @@
+/**
+ * Click smoke for the static dashboard.
+ * Run from the repo root while the site is served, for example:
+ *   python3 -m http.server 8765 --bind 127.0.0.1
+ *   NODE_PATH=/tmp/node_modules node tests/smoke.mjs
+ * Chrome: CHROME (default /usr/local/bin/google-chrome)
+ * Base URL: BASE (default http://127.0.0.1:8765/)
+ */
+import { createRequire } from "node:module";
+import { mkdir } from "node:fs/promises";
+
+const require = createRequire(import.meta.url);
+const puppeteer = require(process.env.PUPPETEER || "puppeteer-core");
+
+const chrome = process.env.CHROME || "/usr/local/bin/google-chrome";
+const base = process.env.BASE || "http://127.0.0.1:8765/";
+const outDir = process.env.SHOTS || "/opt/cursor/artifacts";
+const results = [];
+
+function record(name, ok, detail) {
+  results.push({ name: name, ok: !!ok, detail: detail || "" });
+  console.log((ok ? "PASS" : "FAIL") + "  " + name + (detail ? "  " + detail : ""));
+}
+
+async function boot(browser, width, lang) {
+  const page = await browser.newPage();
+  const errors = [];
+  page.on("pageerror", function (error) { errors.push(String(error)); });
+  page.on("console", function (msg) {
+    if (msg.type() === "error") errors.push(msg.text());
+  });
+  await page.setViewport({ width: width, height: width === 390 ? 844 : 900 });
+  await page.goto(base + "?lang=" + lang, { waitUntil: "networkidle0" });
+  await page.waitForSelector("#scoreboard .bcard");
+  return { page: page, errors: errors };
+}
+
+async function popOpen(page) {
+  return page.$eval("#pop", function (el) { return !el.hidden && el.textContent.trim().length > 20; });
+}
+
+async function closeDrawer(page) {
+  const close = await page.$("#pop-close");
+  if (close) await close.click();
+  await page.waitForFunction(function () { return document.getElementById("pop").hidden; });
+}
+
+async function runSuite(browser, width, lang) {
+  const tag = width + " " + lang;
+  const session = await boot(browser, width, lang);
+  const page = session.page;
+  record(tag + " loads without console errors", session.errors.length === 0, session.errors.slice(0, 3).join(" | "));
+
+  const title = await page.$eval("h2.panel-title", function (el) { return el.textContent.trim(); });
+  record(tag + " overview heading", lang === "th" ? title === "ภาพรวม" : title === "Overview", title);
+
+  const tabs = ["scores", "posts", "notes", "overview"];
+  for (const id of tabs) {
+    await page.click("#tab-" + id);
+    await page.waitForSelector("#panel-" + id + " h2.panel-title");
+    const focused = await page.evaluate(function (panelId) {
+      const panel = document.getElementById(panelId);
+      const active = document.activeElement;
+      const head = panel.querySelector("h2.panel-title");
+      const top = head.getBoundingClientRect().top;
+      return { ok: active === head, top: Math.round(top), hidden: panel.hidden };
+    }, "panel-" + id);
+    record(tag + " tab " + id + " focuses heading", focused.ok && !focused.hidden && focused.top >= 0 && focused.top < 160, JSON.stringify(focused));
+  }
+
+  await page.click(lang === "en" ? "#lang-th" : "#lang-en");
+  await page.waitForFunction(function (next) { return document.documentElement.lang === next; }, {}, lang === "en" ? "th" : "en");
+  const flipped = await page.$eval("h2.panel-title", function (el) { return el.textContent.trim(); });
+  record(tag + " language toggle", lang === "en" ? flipped === "ภาพรวม" : flipped === "Overview", flipped);
+  await page.click(lang === "en" ? "#lang-en" : "#lang-th");
+  await page.waitForFunction(function (next) { return document.documentElement.lang === next; }, {}, lang);
+
+  await page.click("#tab-scores");
+  const month = await page.$eval("#score-month", function (el) { return el.value; });
+  const minis = await page.$$eval(".mini", function (nodes) { return nodes.length; });
+  record(tag + " all months is the default", month === "all" && minis > 0, "value=" + month + " minis=" + minis);
+  await page.select("#score-month", "2026-11");
+  await page.waitForFunction(function () { return document.querySelectorAll(".mini").length === 0 && document.getElementById("score-month").value === "2026-11"; });
+  record(tag + " single month hides the mini numbers", true, "");
+  await page.select("#score-month", "all");
+  await page.waitForSelector(".mini");
+
+  const heatCount = await page.$$eval("button.heat-num", function (nodes) { return nodes.length; });
+  let heatFail = "";
+  for (let i = 0; i < heatCount; i += 1) {
+    await page.evaluate(function (index) { document.querySelectorAll("button.heat-num")[index].click(); }, i);
+    const open = await popOpen(page);
+    if (!open) { heatFail = "cell " + i; break; }
+    await closeDrawer(page);
+  }
+  record(tag + " every month-table number opens the drawer", !heatFail && heatCount > 0, heatFail || String(heatCount) + " cells");
+
+  const dash = await page.$$eval(".heat-dash", function (nodes) { return nodes.length; });
+  if (dash) {
+    await page.click(".heat-dash");
+    const still = await page.$eval("#pop", function (el) { return el.hidden; });
+    record(tag + " dash cells are not clickable", still, "dashes=" + dash);
+  } else {
+    record(tag + " dash cells are not clickable", false, "no dash cell on this view");
+  }
+
+  await page.click("#tab-overview");
+  const sourceOpened = await page.evaluate(function () {
+    const panel = document.querySelector("[role='tabpanel']:not([hidden])");
+    const button = panel ? panel.querySelector("button.src-link") : null;
+    if (!button) return "missing";
+    button.scrollIntoView({ block: "center" });
+    button.click();
+    const pop = document.getElementById("pop");
+    return !pop.hidden && pop.textContent.trim().length > 20 ? "open" : "closed";
+  });
+  record(tag + " sources drawer", sourceOpened === "open", sourceOpened);
+  if (sourceOpened === "open") await closeDrawer(page);
+
+  await page.click("#filters-toggle");
+  const filtersOpen = await page.$eval("#filter-panel", function (el) { return !el.hidden; });
+  const before = await page.$$eval("#scoreboard .bcard", function (nodes) { return nodes.length; });
+  await page.click('#filters input[name="brand"][value="tipco"]');
+  await page.waitForFunction(function () { return document.querySelectorAll("#scoreboard .bcard").length < 5; });
+  const after = await page.$$eval("#scoreboard .bcard", function (nodes) { return nodes.length; });
+  record(tag + " filters hide a brand", filtersOpen && after === before - 1, before + " to " + after);
+  await page.click("#reset");
+  await page.waitForFunction(function () { return document.querySelectorAll("#scoreboard .bcard").length === 5; });
+
+  const rival = await page.$eval("#detail h2", function (el) { return el.textContent; });
+  await page.click('#scoreboard [data-brand-card="cocomax"] strong');
+  await page.waitForFunction(function () { return document.querySelector("#detail h2").textContent.indexOf("Cocomax") !== -1; });
+  record(tag + " scoreboard rival click", true, rival);
+
+  const evidence = await page.$("[data-goto]");
+  if (evidence) {
+    const id = await page.evaluate(function (el) { return el.getAttribute("data-goto-id"); }, evidence);
+    await evidence.click();
+    const landed = await page.evaluate(function (sectionId) {
+      const section = document.getElementById(sectionId);
+      const active = document.activeElement;
+      const head = section ? section.querySelector("h2, h3") : null;
+      return { active: active === head, top: head ? Math.round(head.getBoundingClientRect().top) : null };
+    }, id);
+    record(tag + " see-evidence lands on the section", landed.active && landed.top >= 0 && landed.top < 180, JSON.stringify(landed));
+  } else record(tag + " see-evidence lands on the section", false, "no link");
+
+  await page.click("#tab-overview");
+  const moreClosed = await page.$eval(".more-actions", function (el) { return !el.open; });
+  await page.click(".more-actions summary");
+  const moreOpen = await page.$eval(".more-actions", function (el) { return el.open && el.querySelectorAll(".action-box").length >= 1; });
+  record(tag + " more actions disclosure", moreClosed && moreOpen, "");
+  const laterClosed = await page.$eval(".action-box details", function (el) { return !el.open; });
+  await page.click(".action-box details summary");
+  const laterOpen = await page.$eval(".action-box details", function (el) { return el.open; });
+  record(tag + " later steps stays closed until opened", laterClosed && laterOpen, "");
+
+  const shortDate = await page.$eval(".action-box .meta", function (el) { return el.textContent; });
+  record(tag + " action date is dd/mm/yy", /\d{2}\/\d{2}\/\d{2}/.test(shortDate), shortDate);
+
+  await page.click("#tab-posts");
+  const chip = await page.$("[data-theme-id]");
+  const beforePressed = await page.evaluate(function (el) { return el.getAttribute("aria-pressed"); }, chip);
+  await chip.click();
+  const afterPressed = await page.evaluate(function () { return document.querySelector("[data-theme-id].on, [data-theme-id][aria-pressed='true']") ? "true" : "false"; });
+  record(tag + " theme chip toggles", beforePressed !== "true" && afterPressed === "true", beforePressed + " -> " + afterPressed);
+  await page.click("#theme-q");
+  await page.type("#theme-q", "coco");
+  await page.waitForFunction(function () { return document.getElementById("theme-q").value === "coco"; });
+  record(tag + " theme search keeps the query", true, "");
+
+  const thumb = await page.$eval(".fmedia img, .ex-post img", function (img) {
+    const box = img.getBoundingClientRect();
+    return { w: Math.round(box.width), h: Math.round(box.height) };
+  }).catch(function () { return null; });
+  record(tag + " post thumbnail is about 112px", !!thumb && thumb.w <= 120 && thumb.w >= 96, JSON.stringify(thumb));
+
+  const cardDate = await page.$eval(".fcard time, .ex-post time", function (el) { return el.textContent.trim(); });
+  record(tag + " post card date is dd/mm/yy", /^\d{2}\/\d{2}\/\d{2}$/.test(cardDate), cardDate);
+
+  await page.click("#tab-scores");
+  await page.waitForSelector("canvas");
+  const tip = await page.evaluate(function () {
+    const canvas = document.querySelector("#panel-scores canvas");
+    const chart = window.Chart && window.Chart.getChart(canvas);
+    if (!chart) return { ok: false, why: "no chart" };
+    const points = [];
+    chart.data.datasets.forEach(function (dataset, datasetIndex) {
+      (dataset.data || []).forEach(function (value, index) {
+        if (value != null) points.push({ datasetIndex: datasetIndex, index: index });
+      });
+    });
+    if (!points.length) return { ok: false, why: "no points" };
+    chart.setActiveElements([points[0]]);
+    chart.tooltip.setActiveElements([points[0]], { x: 10, y: 10 });
+    chart.update();
+    const body = chart.tooltip.body || [];
+    return { ok: chart.tooltip.opacity > 0 && body.length > 0, text: body.map(function (row) { return (row.lines || []).join(" "); }).join(" ") };
+  });
+  record(tag + " chart tooltip shows a number", tip.ok && /\d/.test(tip.text || ""), tip.text || tip.why || "");
+
+  const keyTip = await page.evaluate(function () {
+    const canvas = document.querySelector("#panel-scores canvas");
+    canvas.focus();
+    canvas.dispatchEvent(new KeyboardEvent("keydown", { key: "ArrowRight", bubbles: true }));
+    const chart = window.Chart.getChart(canvas);
+    return chart && chart.tooltip && chart.tooltip.opacity > 0;
+  });
+  record(tag + " chart tooltip on keyboard focus", keyTip, "");
+
+  const tapped = await page.evaluate(function () {
+    const canvases = document.querySelectorAll("#panel-scores canvas");
+    let chart = null;
+    canvases.forEach(function (canvas) {
+      const found = window.Chart.getChart(canvas);
+      if (found && !chart) chart = found;
+    });
+    if (!chart || !chart.options.onClick) return false;
+    chart.$tap = "";
+    const native = new MouseEvent("click", { bubbles: true });
+    Object.defineProperty(native, "sourceCapabilities", { value: { firesTouchEvents: true } });
+    const elements = chart.getActiveElements();
+    chart.options.onClick({ native: native, x: 10, y: 10 }, elements.length ? elements : [{ datasetIndex: 0, index: 0 }], chart);
+    return chart.$tap !== "";
+  });
+  record(tag + " first tap arms the chart tooltip instead of the drawer", tapped, "");
+  const drawerAfterTap = await page.$eval("#pop", function (el) { return el.hidden; });
+  record(tag + " chart tap does not open the drawer", drawerAfterTap, "");
+
+  await page.click("#tab-overview");
+  const see = await page.$("#attention [data-goto-id='all-alerts']");
+  if (see) {
+    await see.click();
+    const onAlerts = await page.evaluate(function () {
+      const head = document.querySelector("#all-alerts h2");
+      return document.activeElement === head && !document.getElementById("panel-scores").hidden;
+    });
+    record(tag + " see all alerts jumps to the section", onAlerts, "");
+  } else record(tag + " see all alerts jumps to the section", false, "link missing");
+
+  if (width === 1280 && lang === "en") {
+    await mkdir(outDir, { recursive: true });
+  }
+  await page.close();
+}
+
+async function shots(browser) {
+  await mkdir(outDir, { recursive: true });
+  const jobs = [
+    [1280, "en", "desktop"],
+    [390, "en", "mobile"],
+    [1280, "th", "desktop"],
+    [390, "th", "mobile"]
+  ];
+  const tabs = ["overview", "scores", "posts"];
+  for (const job of jobs) {
+    const page = await browser.newPage();
+    await page.setViewport({ width: job[0], height: job[0] === 390 ? 844 : 900 });
+    await page.goto(base + "?lang=" + job[1], { waitUntil: "networkidle0" });
+    await page.waitForSelector("#scoreboard .bcard");
+    for (const tab of tabs) {
+      await page.click("#tab-" + tab);
+      await page.waitForSelector("#panel-" + tab + " h2.panel-title");
+      if (tab === "scores") await page.waitForSelector("#score-month");
+      const file = outDir + "/r4-" + tab + "-" + job[1] + "-" + job[2] + ".png";
+      await page.screenshot({ path: file, fullPage: true });
+      console.log("SHOT " + file);
+    }
+    await page.close();
+  }
+}
+
+const browser = await puppeteer.launch({
+  executablePath: chrome,
+  headless: "new",
+  args: ["--no-sandbox", "--disable-dev-shm-usage"]
+});
+try {
+  for (const width of [1280, 390]) {
+    for (const lang of ["en", "th"]) await runSuite(browser, width, lang);
+  }
+  await shots(browser);
+} finally {
+  await browser.close();
+}
+const failed = results.filter(function (row) { return !row.ok; });
+console.log("TOTAL " + results.length + " FAIL " + failed.length);
+if (failed.length) process.exit(1);

@@ -275,7 +275,10 @@
       heat_aria_public: "Which brands are behind this number",
       heat_panel_public: "Which brands are behind this",
       heat_hint: "Click a number to see who is behind it.",
-      heat_rule: "Cell colour compares Malee with the average of the rival counts stored for that month and channel. Rivals with no stored count are left out of the average. A partial count is a lower bound and stays in the average, marked unverified. This average is derived. It is not a new collected figure.",
+      all_months: "All months",
+      chart_tip: "Chart. Arrow keys show the number for each bar or point.",
+      more_actions: "More actions ({n})",
+      heat_rule: "Cell colour compares Malee with the average of the rival counts stored for that month and channel. Rivals with no stored count are left out of the average. A partial count is a lower bound and stays in the average, marked unverified. All months adds those stored monthly counts. It does not recount posts. A partial month keeps the total as a lower bound. The small numbers under a total are the stored count for each month, oldest first. This average is derived. It is not a new collected figure.",
       month_pick: "Month",
       no_data_dash: "—",
       legend_malee_above: "Malee above the rival average",
@@ -710,7 +713,10 @@
       heat_aria_public: "แบรนด์ใดอยู่หลังตัวเลขนี้",
       heat_panel_public: "แบรนด์ใดอยู่เบื้องหลัง",
       heat_hint: "คลิกตัวเลขเพื่อดูว่าใครอยู่เบื้องหลัง",
-      heat_rule: "สีช่องเทียบมาลีกับค่าเฉลี่ยของจำนวนคู่แข่งที่เก็บไว้ในเดือนและช่องทางนั้น คู่แข่งที่ไม่มีจำนวนที่เก็บไว้ไม่ถูกใส่ในค่าเฉลี่ย จำนวนบางส่วนเป็นขอบล่างและยังอยู่ในค่าเฉลี่ย พร้อมเครื่องหมายยังไม่ยืนยัน ค่าเฉลี่ยนี้คำนวณเพิ่ม ไม่ใช่ตัวเลขที่เก็บมาใหม่",
+      all_months: "ทุกเดือน",
+      chart_tip: "กราฟ ปุ่มลูกศรแสดงตัวเลขของแต่ละแท่งหรือจุด",
+      more_actions: "การดำเนินการเพิ่มเติม ({n})",
+      heat_rule: "สีช่องเทียบมาลีกับค่าเฉลี่ยของจำนวนคู่แข่งที่เก็บไว้ในเดือนและช่องทางนั้น คู่แข่งที่ไม่มีจำนวนที่เก็บไว้ไม่ถูกใส่ในค่าเฉลี่ย จำนวนบางส่วนเป็นขอบล่างและยังอยู่ในค่าเฉลี่ย พร้อมเครื่องหมายยังไม่ยืนยัน ทุกเดือนบวกจำนวนรายเดือนที่เก็บไว้ ไม่ได้นับโพสต์ใหม่ เดือนที่เป็นบางส่วนทำให้ยอดรวมยังเป็นขอบล่าง ตัวเลขเล็กใต้ยอดรวมคือจำนวนที่เก็บไว้ของแต่ละเดือน จากเก่าไปใหม่ ค่าเฉลี่ยนี้คำนวณเพิ่ม ไม่ใช่ตัวเลขที่เก็บมาใหม่",
       month_pick: "เดือน",
       no_data_dash: "—",
       legend_malee_above: "มาลีสูงกว่าค่าเฉลี่ยคู่แข่ง",
@@ -917,7 +923,7 @@
     themeQuery: "",
     themeOn: [],
     presenterTag: false,
-    scoreMonth: "2026-11",
+    scoreMonth: "all",
     heatKey: ""
   };
 
@@ -1003,6 +1009,16 @@
     if (!month) return "";
     const era = state.lang === "th" ? " ค.ศ." : " CE";
     return Number(parts[2]) + " " + month + " " + parts[0] + era;
+  }
+  function fmtShort(iso) {
+    var parts = String(iso || "").slice(0, 10).split("-");
+    if (parts.length !== 3 || parts.some(function (part) { return !/^\d+$/.test(part); })) return "";
+    return parts[2].padStart(2, "0") + "/" + parts[1] + "/" + parts[0].slice(2);
+  }
+  function whenShort(iso) {
+    var label = fmtShort(iso);
+    if (!label) return nodata();
+    return '<time class="when" datetime="' + esc(String(iso).slice(0, 10)) + '">' + esc(label) + "</time>";
   }
   function localizeUnits(display) {
     const text = String(display ?? "").trim();
@@ -1480,6 +1496,20 @@
       drawTrendCharts();
     }
   }
+  function land(target) {
+    var node = target || null;
+    if (!node) {
+      var panel = document.getElementById("panel-" + state.tab);
+      node = panel ? (panel.querySelector("h2.panel-title") || panel.querySelector("h2") || panel) : null;
+    }
+    if (!node) return;
+    if (node.tagName === "DETAILS") node.open = true;
+    var head = node.matches && node.matches("h1, h2, h3") ? node : (node.querySelector ? node.querySelector("h2, h3") : null);
+    var focusNode = head || node;
+    focusNode.setAttribute("tabindex", "-1");
+    focusNode.scrollIntoView({ block: "start" });
+    focusNode.focus({ preventScroll: true });
+  }
   function windowRows(mode, windowName) {
     return state.data.items.filter(function (item) {
       if (!item.label) return false;
@@ -1559,7 +1589,9 @@
       const part = mergedPart(group.items);
       const note = part.low ? ", " + t("indicative_only") : "";
       const verb = index === 0 ? t(mostKey) : t(alsoKey);
-      return esc(joinNames(group.items)) + " " + esc(verb) + " (" + deltaChip(part) + esc(note) + ")";
+      var phrase = esc(joinNames(group.items)) + " " + esc(verb) + " (" + deltaChip(part) + esc(note) + ")";
+      var tone = part.diff < 0 ? "down" : part.diff > 0 ? "up" : "";
+      return tone ? '<span class="phrase ' + tone + '">' + phrase + "</span>" : phrase;
     }).join("; ") + ".";
   }
   function briefingHtml(models) {
@@ -1664,34 +1696,36 @@
     }
     const suggested = addDays(state.data.meta.collected_date, 14);
     html += '<p class="fixed-note">' + esc(t("actions_fixed")) + "</p>";
-    html += '<div class="actions">';
-    recs.forEach(function (rec) {
+    function actionCard(rec, index) {
       const sources = filePack(file, rec.evidence);
       const custom = ACTION_TITLES[rec.id];
       const title = custom ? (state.lang === "th" ? custom.th : custom.en) : (state.lang === "th" && rec.title_th ? rec.title_th : (rec.title_en || ""));
       const now = ((rec.actions || {}).now) || [];
       const owner = [rec.owner_team].concat(rec.support_teams || []).filter(Boolean).map(roleName).join(", ");
-      html += '<article class="action" id="action-' + esc(rec.id) + '"><h3>' + esc(title) + "</h3>";
+      let card = '<article class="action-box" id="action-' + esc(rec.id) + '"><span class="num-badge">' + String(index + 1) + "</span><h3>" + esc(title) + "</h3>";
       now.slice(0, 2).forEach(function (line) {
-        html += '<p class="do">' + sourcedText(lineFor(line), sources) + "</p>";
+        card += '<p class="do">' + sourcedText(lineFor(line), sources) + "</p>";
       });
-      html += '<p class="meta">' + esc(t("owner_label")) + ": " + esc(owner || t("no_data")) + ". " + esc(t("suggested")) + " " +
-        (sources.length ? metric({ display: fmtDate(suggested), sources: sources }) : when(suggested)) + "</p>";
-      html += sources.length
+      card += '<p class="meta">' + esc(t("owner_label")) + " – " + esc(owner || t("no_data")) + " – " + esc(fmtShort(suggested) || t("no_data")) + "</p>";
+      card += sources.length
         ? '<p><a class="ev evidence" data-evidence="' + enc(sources) + '" href="' + esc(sources[0].url) + '" target="_blank" rel="noopener">' + esc(t("evidence")) + "</a></p>"
         : "<p>" + nodata() + "</p>";
       const later = ((rec.actions || {}).d30 || []).concat((rec.actions || {}).d90 || []);
       if (later.length || rec.kpi) {
-        html += "<details><summary>" + esc(t("later")) + "</summary>";
+        card += "<details><summary>" + esc(t("later")) + "</summary>";
         later.forEach(function (line) {
-          html += "<p>" + sourcedText(lineFor(line), sources) + "</p>";
+          card += "<p>" + sourcedText(lineFor(line), sources) + "</p>";
         });
-        if (rec.kpi) html += "<p><span class=\"k\">" + esc(t("kpi")) + "</span> " + sourcedText(lineFor(rec.kpi), sources) + "</p>";
-        html += "</details>";
+        if (rec.kpi) card += "<p><span class=\"k\">" + esc(t("kpi")) + "</span> " + sourcedText(lineFor(rec.kpi), sources) + "</p>";
+        card += "</details>";
       }
-      html += "</article>";
-    });
-    html += "</div>";
+      return card + "</article>";
+    }
+    html += '<div class="actions">' + recs.slice(0, 3).map(actionCard).join("") + "</div>";
+    if (recs.length > 3) {
+      html += '<details class="more-actions"><summary>' + esc(t("more_actions").replace("{n}", String(recs.length - 3))) + "</summary>";
+      html += '<div class="actions">' + recs.slice(3).map(function (rec, index) { return actionCard(rec, index + 3); }).join("") + "</div></details>";
+    }
     root.innerHTML = html;
   }
   function brandModels() {
@@ -1746,10 +1780,13 @@
       html += '<article class="bcard' + (brand.us ? " us" : "") + (low ? " change-low" : "") + '" data-brand-card="' + esc(brand.id) + '"' +
         ' data-brand-name="' + esc(brand.name) + '" data-delta="' + (part ? String(part.diff) : "") + '" data-low="' + (low ? "1" : "0") + '">' +
         '<div class="bhead">' + brandLogo(brand) + '<strong>' + esc(brand.name) + "</strong>" + (brand.us ? '<span class="us-tag">' + esc(t("us")) + "</span>" : "") + "</div>" +
-        '<div class="num">' + scoreButton(headline, brand.id, headlineKind) + (scoreLow ? ' <span class="unverified">' + esc(t("unverified")) + "</span>" : "") + "</div>" +
+        '<p class="score-line">' + (function () {
+          var inner = scoreButton(headline, brand.id, headlineKind) + (scoreLow ? ' <span class="unverified">' + esc(t("unverified")) + "</span>" : "") + (part ? " " + deltaChip(part) : "");
+          var tone = part && part.diff < 0 ? "phrase down" : part && part.diff > 0 ? "phrase up" : "";
+          return tone ? '<span class="' + tone + '">' + inner + "</span>" : inner;
+        })() + "</p>" +
         '<div class="row">' +
         (scoreLow ? '<span class="hs">' + esc(t("indicative")) + "</span>" : '<span class="hs">' + esc(band[1]) + "</span>") +
-        (part ? deltaChip(part) : nodata()) +
         "</div>" +
         '<p class="meta">' + esc(t("based_on")) + " " + nButton(headline, brand.id, "items") + " " + esc(t("items_word")) + ". " + sourceBtn + "</p>" +
         "</article>";
@@ -1858,6 +1895,7 @@
 
   function drawCharts(posts) {
     clearCharts();
+    registerChartTips();
     const host = document.getElementById("charts");
     if (!host || typeof Chart === "undefined") return;
     host.innerHTML = "";
@@ -1896,7 +1934,7 @@
           responsive: true,
           maintainAspectRatio: false,
           animation: false,
-          plugins: { legend: { position: "bottom" } },
+          plugins: { legend: { position: "bottom" }, tooltip: { enabled: true, displayColors: false, padding: 6, caretSize: 4, cornerRadius: 0, backgroundColor: "#1A1814", titleColor: "#F6F4EF", bodyColor: "#F6F4EF" } },
           scales: {
             x: { ticks: { maxRotation: 0, autoSkip: true } },
             y: { beginAtZero: true, ticks: { precision: 0 } }
@@ -2090,11 +2128,14 @@
       const indicative = health.n > 0 && health.n < LOW_N;
       const band = bandOf(indicative ? null : health.score);
       const open = state.sentFocus === brand.id ? " open" : "";
+      const sentPart = deltaParts(health, prev);
+      const sentTone = sentPart && sentPart.diff < 0 ? "phrase down" : sentPart && sentPart.diff > 0 ? "phrase up" : "";
+      const sentInner = scoreButton(health, brand.id, mode === "without" ? "nofan" : "all") + (sentPart ? " " + deltaChip(sentPart) : "");
       html += '<article class="bcard' + (brand.us ? " us" : "") + (indicative ? " indicative" : "") + '" data-sent-brand="' + esc(brand.id) + '">' +
         '<div class="bhead"><strong>' + esc(brand.name) + "</strong>" + (brand.us ? '<span class="pill active">' + esc(t("us")) + "</span>" : "") + "</div>" +
-        '<div class="scoreline">' + scoreButton(health, brand.id, mode === "without" ? "nofan" : "all") +
-        (indicative ? '<span class="low">' + esc(t("indicative")) + "</span>" : '<span class="hs ' + band[0] + '">' + esc(band[1]) + "</span>") + "</div>" +
-        '<p class="pair"><span class="k">' + esc(t("vs_period")) + ' <span class="formula">' + esc(t("prev_window")) + "</span></span> " + deltaHtml(health, prev) + "</p>" +
+        '<p class="scoreline">' + (sentTone ? '<span class="' + sentTone + '">' + sentInner + "</span>" : sentInner) + " " +
+        (indicative ? '<span class="low">' + esc(t("indicative")) + "</span>" : '<span class="hs ' + band[0] + '">' + esc(band[1]) + "</span>") + "</p>" +
+        '<p class="pair"><span class="k">' + esc(t("vs_period")) + ' <span class="formula">' + esc(t("prev_window")) + "</span></span></p>" +
         '<p class="pair"><span class="k">n</span> ' + nButton(health, brand.id, "sent") + ' <span class="k">n</span> ' + nButton(prev, brand.id, "sent-prev") +
         (prev.n > 0 && prev.n < LOW_N ? ' <span class="low">' + esc(t("indicative")) + "</span>" : "") + "</p>" +
         "</article>";
@@ -2938,9 +2979,45 @@
     return monthSequence(shiftMonth(end, -5), end);
   }
   function activeScoreMonth() {
+    if (!state.scoreMonth || state.scoreMonth === "all") return "all";
     var months = scoreMonthList();
     if (months.indexOf(state.scoreMonth) !== -1) return state.scoreMonth;
-    return focusMonth();
+    return "all";
+  }
+  function monthSeries(table, channel, brandId) {
+    return scoreMonthList().map(function (ym) {
+      return { ym: ym, cell: buildCell(table, channel, brandId, ym) };
+    });
+  }
+  function rollup(series) {
+    var sum = 0;
+    var any = false;
+    var partial = false;
+    series.forEach(function (row) {
+      if (!row.cell || row.cell.count == null || row.cell.status === "nodata") return;
+      sum += row.cell.count;
+      any = true;
+      if (row.cell.status === "partial") partial = true;
+    });
+    return { count: any ? sum : null, status: any ? (partial ? "partial" : "complete") : "nodata", partial: partial };
+  }
+  function rivalTotals(table, channel) {
+    var rows = [];
+    state.data.brands.forEach(function (brand) {
+      if (brand.us) return;
+      var rolled = rollup(monthSeries(table, channel, brand.id));
+      if (rolled.count == null) return;
+      rows.push({ id: brand.id, name: brand.name, count: rolled.count, status: rolled.status });
+    });
+    if (!rows.length) return { avg: null, n: 0, partial: false, rows: [] };
+    var sum = 0;
+    var partial = false;
+    rows.forEach(function (row) {
+      sum += row.count;
+      if (row.status === "partial") partial = true;
+    });
+    rows.sort(function (a, b) { return b.count - a.count || a.name.localeCompare(b.name); });
+    return { avg: sum / rows.length, n: rows.length, partial: partial, rows: rows };
   }
   function rivalStats(table, channel, ym) {
     var rows = [];
@@ -2961,8 +3038,9 @@
     return { avg: sum / rows.length, n: rows.length, partial: partial, rows: rows };
   }
   function heatCell(table, channel, brand, ym) {
-    var cell = buildCell(table, channel, brand.id, ym);
-    var stats = rivalStats(table, channel, ym);
+    var series = monthSeries(table, channel, brand.id);
+    var cell = ym === "all" ? rollup(series) : buildCell(table, channel, brand.id, ym);
+    var stats = ym === "all" ? rivalTotals(table, channel) : rivalStats(table, channel, ym);
     var key = table + "|" + channel;
     var open = state.heatKey === key ? " aria-pressed=\"true\"" : "";
     if (!cell || cell.status === "nodata" || cell.count == null) {
@@ -2985,7 +3063,11 @@
     } else if (!brand.us && stats.avg != null && cell.count > stats.avg) {
       extra = ' <span class="heat-mark">▲</span>';
     }
-    return '<td class="' + cls + '">' + number + extra + "</td>";
+    var mini = ym === "all" ? '<span class="mini">' + series.map(function (row) {
+      if (!row.cell || row.cell.count == null || row.cell.status === "nodata") return esc(t("no_data_dash"));
+      return esc((row.cell.status === "partial" ? "≥" : "") + String(row.cell.count));
+    }).join(" · ") + "</span>" : "";
+    return '<td class="' + cls + '">' + number + extra + mini + "</td>";
   }
   function heatTable(table, channels, ym) {
     var brands = state.data.brands.slice().sort(function (a, b) { return (a.us ? 0 : 1) - (b.us ? 0 : 1); });
@@ -3022,7 +3104,7 @@
   function monthSection() {
     var ym = activeScoreMonth();
     var months = scoreMonthList();
-    var options = months.map(function (month) {
+    var options = '<option value="all"' + (ym === "all" ? " selected" : "") + ">" + esc(t("all_months")) + "</option>" + months.map(function (month) {
       return '<option value="' + esc(month) + '"' + (month === ym ? " selected" : "") + ">" + esc(monthLabel(month)) + "</option>";
     }).join("");
     var ownChannels = [
@@ -3043,8 +3125,33 @@
       "<h3>" + esc(t("month_public")) + "</h3>" + heatTable("public", publicChannels, ym) +
       '<p class="hint">' + esc(t("heat_hint")) + "</p>" +
       heatLegend() +
-      heatPanel(ym) +
       "</section>";
+  }
+  function openHeatDrawer(key) {
+    var parts = String(key || "").split("|");
+    var ym = activeScoreMonth();
+    var stats = ym === "all" ? rivalTotals(parts[0], parts[1]) : rivalStats(parts[0], parts[1], ym);
+    var heading = parts[0] === "public" ? t("heat_panel_public") : t("heat_title");
+    var channelLabelText = parts[0] === "own" && parts[1] === "x" ? t("x_official") : parts[0] === "public" && parts[1] === "x" ? t("x_public") : channelName(parts[1]);
+    var whenLabel = ym === "all" ? t("all_months") : monthLabel(ym);
+    var html = '<div class="pop-h"><strong>' + esc(heading) + '</strong><button type="button" class="ghost" id="pop-close">' + esc(t("close")) + "</button></div>";
+    html += "<p>" + esc(channelLabelText) + " · " + esc(whenLabel) + "</p>";
+    if (!stats.rows.length) html += "<p>" + esc(t("no_data_dash")) + "</p>";
+    else {
+      html += "<ol>";
+      stats.rows.forEach(function (row) {
+        html += "<li>" + esc(row.name) + " " + esc((row.status === "partial" ? "≥" : "") + String(row.count)) + "</li>";
+      });
+      html += "</ol>";
+    }
+    var back = document.getElementById("drawer-back");
+    pop.className = "src-pop";
+    pop.innerHTML = html;
+    pop.hidden = false;
+    if (back) back.hidden = false;
+    pinned = true;
+    var close = document.getElementById("pop-close");
+    if (close) close.focus();
   }
   function collectingLine() {
     const n = ((state.data.history || {}).snapshots || []).length;
@@ -3351,7 +3458,46 @@
     for (let i = 0; i < max; i += 1) picked.push(marks[Math.round(i * (marks.length - 1) / (max - 1))]);
     return picked.filter(function (index, at, all) { return all.indexOf(index) === at; });
   }
+  function isTouchClick(event) {
+    var native = event && event.native ? event.native : event;
+    if (!native) return false;
+    if (native.pointerType === "touch") return true;
+    return !!(native.sourceCapabilities && native.sourceCapabilities.firesTouchEvents);
+  }
+  function registerChartTips() {
+    if (typeof Chart === "undefined" || window.__tipKeys) return;
+    window.__tipKeys = true;
+    Chart.register({
+      id: "tipKeys",
+      afterInit: function (chart) {
+        var canvas = chart.canvas;
+        if (!canvas || canvas.dataset.tipKeys) return;
+        canvas.dataset.tipKeys = "1";
+        canvas.tabIndex = 0;
+        canvas.setAttribute("aria-label", t("chart_tip"));
+        canvas.addEventListener("keydown", function (event) {
+          var step = event.key === "ArrowRight" ? 1 : event.key === "ArrowLeft" ? -1 : 0;
+          if (!step && event.key !== "Home" && event.key !== "End") return;
+          var points = [];
+          chart.data.datasets.forEach(function (dataset, datasetIndex) {
+            (dataset.data || []).forEach(function (value, index) {
+              if (value == null) return;
+              points.push({ datasetIndex: datasetIndex, index: index });
+            });
+          });
+          if (!points.length) return;
+          event.preventDefault();
+          var at = event.key === "End" ? points.length - 1 : event.key === "Home" ? 0 : ((chart.$focus || 0) + step + points.length) % points.length;
+          chart.$focus = at;
+          chart.setActiveElements([points[at]]);
+          if (chart.tooltip) chart.tooltip.setActiveElements([points[at]], { x: 0, y: 0 });
+          chart.update();
+        });
+      }
+    });
+  }
   function trendOptions(labelFor, onClick, stacked, labels, kind) {
+    registerChartTips();
     const phone = window.matchMedia("(max-width: 900px)").matches;
     const shown = phone ? phoneTickIndexes(labels, kind) : null;
     return {
@@ -3360,7 +3506,17 @@
       animation: false,
       spanGaps: false,
       interaction: { mode: "nearest", intersect: false },
-      onClick: onClick,
+      onClick: function (event, elements, chart) {
+        if (isTouchClick(event) && elements && elements.length) {
+          var key = elements[0].datasetIndex + ":" + elements[0].index;
+          if (chart.$tap !== key) {
+            chart.$tap = key;
+            return;
+          }
+        }
+        chart.$tap = "";
+        if (typeof onClick === "function") onClick(event, elements, chart);
+      },
       plugins: {
         legend: {
           position: "bottom",
@@ -3368,7 +3524,19 @@
             filter: function (item, data) { return data.datasets[item.datasetIndex].showLine !== false; }
           }
         },
-        tooltip: { enabled: false, callbacks: { label: labelFor } }
+        tooltip: {
+          enabled: true,
+          displayColors: false,
+          padding: 6,
+          caretSize: 4,
+          cornerRadius: 0,
+          backgroundColor: "#1A1814",
+          titleColor: "#F6F4EF",
+          bodyColor: "#F6F4EF",
+          titleFont: { size: 14 },
+          bodyFont: { size: 14 },
+          callbacks: { label: labelFor }
+        }
       },
       scales: {
         x: {
@@ -3465,7 +3633,8 @@
     }));
   }
   function chartOpts(legend) {
-    return { responsive: true, maintainAspectRatio: false, animation: false, plugins: { legend: { display: legend, position: "bottom" }, tooltip: { enabled: false } }, scales: { x: { ticks: { maxRotation: 0, autoSkip: true } }, y: { beginAtZero: true, ticks: { precision: 0 } } } };
+    registerChartTips();
+    return { responsive: true, maintainAspectRatio: false, animation: false, plugins: { legend: { display: legend, position: "bottom" }, tooltip: { enabled: true, displayColors: false, padding: 6, caretSize: 4, cornerRadius: 0, backgroundColor: "#1A1814", titleColor: "#F6F4EF", bodyColor: "#F6F4EF", callbacks: { label: function (item) { return item.dataset.label + ": " + item.parsed.y; } } } }, scales: { x: { ticks: { maxRotation: 0, autoSkip: true } }, y: { beginAtZero: true, ticks: { precision: 0 } } } };
   }
   function renderFeed() {
     const root = document.getElementById("competitor-feed");
@@ -3527,7 +3696,7 @@
       : '<a class="fmedia text-card" href="' + esc(item.url) + '" target="_blank" rel="noopener">' + (cap ? quote(cap, itemSources(item)) : esc(t("no_data"))) + "</a>";
     return '<article class="fcard">' +
       media +
-      '<div class="fbody"><div class="post-top"><strong>' + esc(brandName(item.brand)) + "</strong>" + when(item.date) +
+      '<div class="fbody"><div class="post-top"><strong>' + esc(brandName(item.brand)) + "</strong>" + whenShort(item.date) +
       "<span>" + esc(channelName(item.channel)) + "</span>" + (fmt ? '<span class="pill">' + esc(fmt) + "</span>" : "") + "</div>" +
       (cap ? '<div class="cap' + (open || !long ? "" : " clamp") + '">' + quote(cap, itemSources(item)) + "</div>" : "") +
       (long ? '<button type="button" class="ghost" data-more="' + esc(item.id) + '">' + esc(open ? t("less") : t("more")) + "</button>" : "") +
@@ -3923,7 +4092,7 @@
       (isPresenterTag(item) ? ' <span class="hs">' + esc(t("tag_presenter")) + "</span>" : "") +
       (brand && brand.us ? ' <span class="us-tag">' + esc(t("us")) + "</span>" : "") +
       " " + platformIcon(item.channel, channelName(item.channel)) + esc(channelName(item.channel)) +
-      " <span>" + esc(fmt) + "</span> " + when(item.date) + "</div>" +
+      " <span>" + esc(fmt) + "</span> " + whenShort(item.date) + "</div>" +
       (caption ? '<p class="cap clamp">' + esc(caption) + "</p>" : "") +
       '<p class="pair"><span class="k">' + esc(t("eng_score")) + "</span> " + (figure ? metric(figure) : nodata()) + "</p>" +
       '<p><a href="' + esc(item.url) + '" target="_blank" rel="noopener">' + esc(t("open_post")) + "</a></p></article>";
@@ -4100,7 +4269,7 @@
     html += '<div class="bhead">' + (brand ? brandLogo(brand) : "") + "<strong>" + esc(brand ? brand.name : group.brand) + "</strong>";
     if (brand && brand.us) html += ' <span class="us-tag">' + esc(t("us")) + "</span>";
     if (group.severity) html += ' <span class="hs">' + esc(t(group.severity) || group.severity) + "</span>";
-    html += " " + (group.date ? when(group.date) : "") + "</div>";
+    html += " " + (group.date ? whenShort(group.date) : "") + "</div>";
     var bits = [];
     group.alerts.forEach(function (alert) {
       bits.push(alert.title_en);
@@ -4383,6 +4552,7 @@
   }
   function overviewChart(canvas, labels, datasets, yTitle, showLegend) {
     if (!canvas || typeof Chart === "undefined") return;
+    registerChartTips();
     const chart = new Chart(canvas, {
       type: "bar",
       data: { labels: labels, datasets: datasets },
@@ -4391,7 +4561,8 @@
         maintainAspectRatio: false,
         animation: false,
         plugins: {
-          legend: { display: !!showLegend, position: "bottom", labels: { color: "#1A1814", boxWidth: 12, font: { size: 14 } } }
+          legend: { display: !!showLegend, position: "bottom", labels: { color: "#1A1814", boxWidth: 12, font: { size: 14 } } },
+          tooltip: { enabled: true, displayColors: false, padding: 6, caretSize: 4, cornerRadius: 0, backgroundColor: "#1A1814", titleColor: "#F6F4EF", bodyColor: "#F6F4EF" }
         },
         scales: {
           x: { ticks: { color: "#1A1814", font: { size: 14 }, maxRotation: 0 } },
@@ -4503,7 +4674,7 @@
     const prevScore = maleeModel && maleeModel.prev && maleeModel.prev.score != null ? scoreButton(maleeModel.prev, "malee", "prev") : nodata();
     const highHtml = leader ? scoreButton(leader.headline, leader.brand.id, "high") : nodata();
     html += '<article class="verdict"><div class="reading"><h2>' + briefingHtml(models) + "</h2>" +
-      '<p class="keyline">' + scoreHtml + " " + deltaHtml + "</p>" +
+      '<p class="keyline">' + (maleeModel && maleeModel.part ? '<span class="phrase ' + (maleeModel.part.diff < 0 ? "down" : maleeModel.part.diff > 0 ? "up" : "") + '">' + scoreHtml + " " + deltaHtml + "</span>" : scoreHtml + " " + deltaHtml) + "</p>" +
       "<ul><li>" + fillHtml("v4_find", { score: scoreHtml, prev: prevScore }) + "</li>" +
       "<li>" + fillHtml("v4_why", { name: leader ? esc(leader.brand.name) : "", high: highHtml }) + "</li>" +
       "<li>" + esc(t("v4_act")) + "</li></ul>" +
@@ -4706,10 +4877,7 @@
       if (history.replaceState) history.replaceState(null, "", "#" + state.tab);
       applyTab();
       const target = document.getElementById(goto.getAttribute("data-goto-id") || "");
-      if (target) {
-        if (target.tagName === "DETAILS") target.open = true;
-        target.scrollIntoView({ block: "start" });
-      }
+      land(target);
       return;
     }
     if (event.target.id === "pop-close") { closePop(); return; }
@@ -4779,10 +4947,8 @@
     }
     const heatBtn = event.target.closest ? event.target.closest("[data-heat]") : null;
     if (heatBtn) {
-      var heat = heatBtn.getAttribute("data-heat");
-      state.heatKey = state.heatKey === heat ? "" : heat;
-      renderTrends();
-      if (state.tab === "scores") drawTrendCharts();
+      event.preventDefault();
+      openHeatDrawer(heatBtn.getAttribute("data-heat"));
       return;
     }
     const themeChip = event.target.closest ? event.target.closest("[data-theme-id]") : null;
@@ -4876,6 +5042,7 @@
     state.tab = button.dataset.tab;
     if (history.replaceState) history.replaceState(null, "", "#" + state.tab);
     applyTab();
+    land(null);
   });
   document.getElementById("tabs").addEventListener("keydown", function (event) {
     const order = ["ArrowRight", "ArrowLeft", "Home", "End"];

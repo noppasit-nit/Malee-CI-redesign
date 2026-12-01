@@ -421,7 +421,40 @@
       explorer_none_theme: "No theme rule is close to this search, so there is no idea to show.",
       explorer_unclass: "{n} posts matched no theme rule.",
       explorer_zero_theme: "Complaint-response rules matched 0 posts. No idea is grounded in a post.",
-      explorer_filters: "Brand, channel, and type filters apply. The date filter does not. Both collected windows stay in this list.",
+      explorer_filters: "Brand, channel, and type filters apply. The content range applies. Custom, or All dates in Filters, reaches both collected windows.",
+      range_7: "Last 7 days",
+      range_30: "Last 30 days",
+      range_window: "This collected window (31 Oct–30 Nov)",
+      range_custom: "Custom",
+      range_note: "Last 7 days and last 30 days are counted back from the collection date, 30 Nov 2026 CE.",
+      focus_title: "What each brand posted",
+      focus_zero: "0 posts in this range",
+      focus_partial: "0 is not a measured zero. The Facebook fetch can skip posts.",
+      focus_change_note: "A change in a rival's post count is not better or worse. Only Malee's own change is coloured.",
+      focus_vs: "vs the previous {n} days",
+      focus_themes: "Themes",
+      gap_title: "Themes, rivals and Malee",
+      gap_vs: "Rivals vs Malee",
+      gap_marker: "Gap: {n} of 4 rivals post this, Malee 0",
+      gap_only: "Malee only",
+      gap_banner: "Not enough data to call gaps (n={n} posts from rivals)",
+      gap_rule: "A gap is marked when at least 3 of 4 rivals have 2 or more posts in the theme and Malee has 0, and only when at least 3 rivals have 5 or more posts in the range. Otherwise the counts stay and the marker is left off. Themes are keyword buckets.",
+      format_table: "Formats",
+      thin: "Not enough data (n={n})",
+      praise_title: "Praise and complaints",
+      praise_window: "Collected window, 31 Oct–30 Nov 2026 CE. Not cut by the range above. A comment date is the parent post date, so this is the month, not a week.",
+      praise_pos: "Positive",
+      praise_neg: "Negative",
+      praise_presenter: "Presenter only",
+      praise_vs: "Malee's complaint topics vs {brand}",
+      topic_taste: "taste",
+      topic_availability: "availability",
+      topic_price: "price",
+      topic_packaging: "packaging",
+      topic_health: "health",
+      topic_promo: "promo",
+      caption_limit: "Facebook captions are stored to 200 characters, so a theme keyword after that is missed.",
+      showing_n: "Showing {n} of {all}",
       explorer_keyword: "Theme names are keyword buckets",
       theme_promo: "Promo",
       theme_new_product: "New product",
@@ -859,7 +892,40 @@
       explorer_none_theme: "ไม่มีกฎธีมที่ใกล้กับคำค้นนี้ จึงไม่มีแนวคิดให้แสดง",
       explorer_unclass: "โพสต์ {n} รายการไม่ตรงกฎธีมใด",
       explorer_zero_theme: "กฎการตอบเรื่องร้องเรียนตรงกับ 0 โพสต์ จึงไม่มีแนวคิดที่ยึดจากโพสต์",
-      explorer_filters: "ตัวกรองแบรนด์ ช่องทาง และประเภทมีผล ตัวกรองวันที่ไม่มีผล ทั้งสองช่วงที่เก็บไว้ยังอยู่ในรายการนี้",
+      explorer_filters: "ตัวกรองแบรนด์ ช่องทาง และประเภทมีผล ช่วงของเนื้อหามีผล กำหนดเอง หรือทุกวันที่ในตัวกรอง เข้าถึงทั้งสองช่วงที่เก็บไว้",
+      range_7: "7 วันล่าสุด",
+      range_30: "30 วันล่าสุด",
+      range_window: "ช่วงที่เก็บนี้ (31 ต.ค.–30 พ.ย.)",
+      range_custom: "กำหนดเอง",
+      range_note: "7 วันล่าสุดและ 30 วันล่าสุด นับถอยจากวันเก็บข้อมูล 30 พ.ย. 2026 ค.ศ.",
+      focus_title: "แต่ละแบรนด์โพสต์อะไร",
+      focus_zero: "0 โพสต์ในช่วงนี้",
+      focus_partial: "0 ไม่ใช่ศูนย์ที่วัดได้ การดึงเฟซบุ๊กอาจข้ามโพสต์",
+      focus_change_note: "จำนวนโพสต์ของคู่แข่งที่เปลี่ยนไปไม่ใช่ดีขึ้นหรือแย่ลง มีสีเฉพาะการเปลี่ยนของมาลี",
+      focus_vs: "เทียบ {n} วันก่อนหน้า",
+      focus_themes: "ธีม",
+      gap_title: "ธีมของคู่แข่งและมาลี",
+      gap_vs: "คู่แข่งเทียบมาลี",
+      gap_marker: "ช่องว่าง: คู่แข่ง {n} จาก 4 โพสต์ธีมนี้ มาลี 0",
+      gap_only: "มีเฉพาะมาลี",
+      gap_banner: "ข้อมูลไม่พอจะชี้ช่องว่าง (n={n} โพสต์จากคู่แข่ง)",
+      gap_rule: "จะชี้ช่องว่างเมื่อคู่แข่งอย่างน้อย 3 จาก 4 มีโพสต์ในธีมนั้นตั้งแต่ 2 โพสต์และมาลีมี 0 และเฉพาะเมื่อคู่แข่งอย่างน้อย 3 รายมีโพสต์ในช่วงนั้นตั้งแต่ 5 โพสต์ มิฉะนั้นตัวเลขยังอยู่ แต่ไม่ใส่เครื่องหมาย ธีมเป็นกลุ่มจากคำสำคัญ",
+      format_table: "รูปแบบ",
+      thin: "ข้อมูลไม่พอ (n={n})",
+      praise_title: "คำชมและเรื่องร้องเรียน",
+      praise_window: "ช่วงที่เก็บ 31 ต.ค.–30 พ.ย. 2026 ค.ศ. ไม่ถูกตัดตามช่วงด้านบน วันที่ของคอมเมนต์คือวันที่ของโพสต์ต้นทาง จึงเป็นของเดือน ไม่ใช่ของสัปดาห์",
+      praise_pos: "เชิงบวก",
+      praise_neg: "เชิงลบ",
+      praise_presenter: "เฉพาะพรีเซนเตอร์",
+      praise_vs: "หัวข้อร้องเรียนของมาลีเทียบ {brand}",
+      topic_taste: "รสชาติ",
+      topic_availability: "การมีสินค้า",
+      topic_price: "ราคา",
+      topic_packaging: "บรรจุภัณฑ์",
+      topic_health: "สุขภาพ",
+      topic_promo: "โปรโมชั่น",
+      caption_limit: "แคปชันเฟซบุ๊กถูกเก็บไว้ 200 ตัวอักษร ดังนั้นคำสำคัญของธีมที่อยู่หลังนั้นจะไม่ถูกจับ",
+      showing_n: "แสดง {n} จาก {all}",
       explorer_keyword: "ชื่อธีมเป็นกลุ่มจากคำสำคัญ",
       theme_promo: "โปรโมชั่น",
       theme_new_product: "สินค้าใหม่",
@@ -924,8 +990,23 @@
     themeOn: [],
     presenterTag: false,
     scoreMonth: "all",
-    heatKey: ""
+    heatKey: "",
+    contentRange: "30"
   };
+  /* Gap markers. Change the numbers here only.
+     samplePosts: a rival counts toward the sample at this many owned posts in the range.
+     sampleRivals: markers stay off until this many rivals clear samplePosts.
+     themePosts: a rival "posts this theme" at this many posts in it.
+     themeRivals: this many of the four rivals must clear themePosts, with Malee at 0. */
+  var GAP = { samplePosts: 5, sampleRivals: 3, themePosts: 2, themeRivals: 3 };
+  var PRAISE_TOPICS = [
+    ["taste", "topic_taste"],
+    ["availability", "topic_availability"],
+    ["price", "topic_price"],
+    ["packaging", "topic_packaging"],
+    ["health", "topic_health"],
+    ["promo/giveaway", "topic_promo"]
+  ];
 
   const BRAND_COLORS = {
     malee: "#0072B2",
@@ -1216,6 +1297,7 @@
     const dates = state.data.items.map(function (item) { return item.date; }).filter(Boolean).sort();
     state.from = dates[0] || "";
     state.to = (state.data.meta.collected_date || dates[dates.length - 1] || "").slice(0, 10);
+    state.contentRange = "custom";
   }
 
   function badge(item) {
@@ -3676,6 +3758,8 @@
       if (state.channel !== "all" && item.channel !== state.channel) return false;
       if (state.feedPlat !== "all" && item.channel !== state.feedPlat) return false;
       if (state.feedWindow !== "all" && (item.window || "") !== state.feedWindow) return false;
+      var bounds = contentBounds();
+      if (!dateIn(item.date, bounds.start, bounds.end)) return false;
       if (item.channel === "x" && !item.official) return state.feedPublic && !!item.mention_keep;
       return true;
     });
@@ -4063,11 +4147,13 @@
     return ids;
   }
   function explorerPosts() {
+    var bounds = contentBounds();
     return state.data.items.filter(function (item) {
       if (item.kind !== "post") return false;
       if (!state.brands.has(item.brand)) return false;
       if (state.channel !== "all" && item.channel !== state.channel) return false;
       if (!state.types.has(item.type)) return false;
+      if (!dateIn(item.date, bounds.start, bounds.end)) return false;
       return true;
     });
   }
@@ -4424,6 +4510,305 @@
     });
     return html;
   }
+  function collectedDay() {
+    return String((state.data.meta && state.data.meta.collected_date) || "2026-11-30").slice(0, 10);
+  }
+  function dateIn(date, start, end) {
+    if (!start && !end) return true;
+    var day = String(date || "").slice(0, 10);
+    if (!day) return false;
+    if (start && day < start) return false;
+    if (end && day > end) return false;
+    return true;
+  }
+  function daySpan(start, end) {
+    var a = String(start).split("-").map(Number);
+    var b = String(end).split("-").map(Number);
+    return Math.round((Date.UTC(b[0], b[1] - 1, b[2]) - Date.UTC(a[0], a[1] - 1, a[2])) / 86400000) + 1;
+  }
+  function contentBounds() {
+    var end = collectedDay();
+    if (state.contentRange === "7") return { start: addDays(end, -6), end: end };
+    if (state.contentRange === "30") return { start: addDays(end, -29), end: end };
+    if (state.contentRange === "window") {
+      var win = ((state.data.meta || {}).windows || {}).current || {};
+      return { start: win.start || "2026-10-31", end: win.end || end };
+    }
+    return { start: state.from || "", end: state.to || "" };
+  }
+  function previousBounds(bounds) {
+    if (!bounds.start || !bounds.end) return null;
+    var n = daySpan(bounds.start, bounds.end);
+    if (!n || n < 1) return null;
+    var end = addDays(bounds.start, -1);
+    return { start: addDays(end, -(n - 1)), end: end, n: n };
+  }
+  function rangePhrase(start, end) {
+    if (!start && !end) return t("all_dates");
+    if (!start || !end) return fmtDate(start || end);
+    var a = start.split("-");
+    var b = end.split("-");
+    var era = state.lang === "th" ? " ค.ศ." : " CE";
+    var ma = MONTHS[state.lang][Number(a[1]) - 1];
+    var mb = MONTHS[state.lang][Number(b[1]) - 1];
+    if (a[0] === b[0] && a[1] === b[1]) return Number(a[2]) + "–" + Number(b[2]) + " " + mb + " " + b[0] + era;
+    if (a[0] === b[0]) return Number(a[2]) + " " + ma + "–" + Number(b[2]) + " " + mb + " " + b[0] + era;
+    return fmtDate(start) + " – " + fmtDate(end);
+  }
+  function isOwnedPost(item) {
+    return item.kind === "post" && (item.channel === "facebook" || item.channel === "tiktok");
+  }
+  function passContentFilters(item) {
+    if (!state.brands.has(item.brand)) return false;
+    if (state.channel !== "all" && item.channel !== state.channel) return false;
+    if (!state.types.has(item.type)) return false;
+    return true;
+  }
+  function ownedIn(bounds) {
+    return state.data.items.filter(function (item) {
+      return isOwnedPost(item) && passContentFilters(item) && dateIn(item.date, bounds.start, bounds.end);
+    });
+  }
+  function fbPartial(brandId) {
+    return (state.data.coverage || []).some(function (row) {
+      return row.brand === brandId && row.channel === "facebook" && row.status === "partial";
+    });
+  }
+  function topThemes(posts) {
+    var counts = {};
+    posts.forEach(function (item) {
+      themeIdsOf(item).forEach(function (id) { counts[id] = (counts[id] || 0) + 1; });
+    });
+    return Object.keys(counts).sort(function (a, b) {
+      return counts[b] - counts[a] || a.localeCompare(b);
+    }).slice(0, 2).map(function (id) { return { id: id, n: counts[id] }; });
+  }
+  function topFormat(posts) {
+    var counts = {};
+    posts.forEach(function (item) {
+      var key = item.format || "missing";
+      counts[key] = (counts[key] || 0) + 1;
+    });
+    var best = "";
+    var bestN = 0;
+    Object.keys(counts).forEach(function (key) {
+      if (counts[key] > bestN) { best = key; bestN = counts[key]; }
+    });
+    if (!best) return "";
+    return (best === "missing" ? t("format_missing") : (formatLabel(best) || best)) + " " + String(bestN);
+  }
+  function signedCount(n) {
+    if (n > 0) return "+" + String(n);
+    if (n < 0) return "−" + String(Math.abs(n));
+    return "0";
+  }
+  function openContentDrawer(title, posts) {
+    var shown = posts.slice(0, 80);
+    var html = '<div class="pop-h"><strong>' + esc(title) + '</strong><button type="button" class="ghost" id="pop-close">' + esc(t("close")) + "</button></div>";
+    html += "<p>" + String(posts.length) + " " + esc(t("posts_word")) + (posts.length > shown.length ? " · " + esc(t("showing_n").replace("{n}", String(shown.length)).replace("{all}", String(posts.length))) : "") + "</p>";
+    if (!posts.length) html += "<p>" + esc(t("thin").replace("{n}", "0")) + "</p>";
+    shown.forEach(function (item) {
+      html += "<article><p>" + esc(brandName(item.brand)) + " · " + esc(channelName(item.channel)) + " · " + esc(fmtShort(item.date) || t("no_data")) + "</p>";
+      if (item.title) html += '<p class="pop-title">' + esc(String(item.title).slice(0, 140)) + "</p>";
+      if (item.url) html += '<p><a href="' + esc(item.url) + '" target="_blank" rel="noopener">' + esc(item.url) + "</a></p>";
+      html += "<p><span class=\"k\">" + esc(t("collected")) + "</span> " + esc(item.collected_at || "") + "</p></article>";
+    });
+    var back = document.getElementById("drawer-back");
+    pop.className = "src-pop";
+    pop.innerHTML = html;
+    pop.hidden = false;
+    if (back) back.hidden = false;
+    pinned = true;
+    var close = document.getElementById("pop-close");
+    if (close) close.focus();
+  }
+  function postsForCell(brandId, themeId) {
+    return ownedIn(contentBounds()).filter(function (item) {
+      if (brandId && item.brand !== brandId) return false;
+      if (!themeId) return true;
+      return themeIdsOf(item).indexOf(themeId) !== -1;
+    });
+  }
+  function rangeHtml() {
+    var bounds = contentBounds();
+    var modes = [["7", "range_7"], ["30", "range_30"], ["window", "range_window"], ["custom", "range_custom"]];
+    var html = '<div class="content-tools"><div class="chips" role="group">';
+    modes.forEach(function (pair) {
+      var on = state.contentRange === pair[0];
+      html += '<button type="button" class="chip' + (on ? " on" : "") + '" data-content-range="' + pair[0] + '" aria-pressed="' + (on ? "true" : "false") + '">' + esc(t(pair[1])) + "</button>";
+    });
+    html += '<span class="hint" id="content-dates">' + esc(rangePhrase(bounds.start, bounds.end)) + "</span></div>";
+    html += '<p class="hint">' + esc(t("range_note")) + "</p>";
+    if (state.contentRange === "custom") {
+      html += '<div class="chips"><label class="fblock"><span class="k">' + esc(t("from")) + '</span><input id="content-from" type="date" value="' + esc(state.from) + '"></label>';
+      html += '<label class="fblock"><span class="k">' + esc(t("to")) + '</span><input id="content-to" type="date" value="' + esc(state.to) + '"></label></div>';
+    }
+    html += '<div class="theme-box"><label for="theme-q">' + esc(t("explorer_box")) + "</label>";
+    html += '<input id="theme-q" type="text" value="' + esc(state.themeQuery || "") + '" placeholder="' + esc(t("explorer_placeholder")) + '"></div></div>';
+    return html;
+  }
+  function focusHtml() {
+    var bounds = contentBounds();
+    var prev = previousBounds(bounds);
+    var posts = ownedIn(bounds);
+    var prevPosts = prev ? ownedIn(prev) : [];
+    var prevKnown = !!(prev && state.data.items.some(function (item) { return isOwnedPost(item) && dateIn(item.date, prev.start, prev.end); }));
+    var html = '<section id="focus-strip"><h2>' + esc(t("focus_title")) + "</h2>";
+    html += '<p class="hint">' + esc(t("focus_change_note")) + "</p>";
+    html += '<div class="focus-row">';
+    state.data.brands.forEach(function (brand) {
+      var mine = posts.filter(function (item) { return item.brand === brand.id; });
+      var fb = mine.filter(function (item) { return item.channel === "facebook"; }).length;
+      var tt = mine.filter(function (item) { return item.channel === "tiktok"; }).length;
+      var themes = topThemes(mine);
+      html += '<article class="focus-card" data-brand="' + esc(brand.id) + '" data-total="' + String(mine.length) + '" style="border-top-color:' + esc(brand.color || "#1A1814") + '">';
+      html += '<div class="bhead">' + brandLogo(brand) + "<strong>" + esc(brand.name) + "</strong>" + (brand.us ? '<span class="us-tag">' + esc(t("us")) + "</span>" : "") + "</div>";
+      if (!mine.length) {
+        html += "<p>" + esc(t("focus_zero")) + "</p>";
+        if (fbPartial(brand.id)) html += '<p class="hint">' + esc(t("focus_partial")) + "</p>";
+      } else {
+        html += "<p><strong>" + String(mine.length) + "</strong> " + esc(t("posts_word")) + "</p>";
+      }
+      html += '<p class="hint"><span data-plat="facebook" data-n="' + String(fb) + '">' + esc(channelName("facebook")) + " " + String(fb) + '</span> · <span data-plat="tiktok" data-n="' + String(tt) + '">' + esc(channelName("tiktok")) + " " + String(tt) + "</span></p>";
+      if (mine.length && themes.length) {
+        html += "<p>" + themes.map(function (theme) {
+          return '<button type="button" class="gap-num" data-focus-theme="' + esc(brand.id + "|" + theme.id) + '">' + esc(themeName(theme.id)) + " " + String(theme.n) + "</button>";
+        }).join(" · ") + ' <span class="unverified">' + esc(t("unverified")) + "</span></p>";
+      } else if (mine.length) {
+        html += "<p>" + esc(t("thin").replace("{n}", String(mine.length))) + "</p>";
+      }
+      if (mine.length) {
+        var format = topFormat(mine);
+        if (format) html += "<p>" + esc(format) + "</p>";
+      }
+      if (prev && prevKnown) {
+        var before = prevPosts.filter(function (item) { return item.brand === brand.id; }).length;
+        var diff = mine.length - before;
+        var tone = brand.us ? (diff < 0 ? "down" : diff > 0 ? "up" : "flat") : "flat";
+        var arrow = diff < 0 ? "▼ " : diff > 0 ? "▲ " : "";
+        var word = diff < 0 ? t("word_down") : diff > 0 ? t("word_up") : t("word_flat");
+        html += '<p><span class="delta ' + tone + '">' + arrow + esc(signedCount(diff)) + " " + esc(word) + "</span> <span class=\"hint\">" + esc(t("focus_vs").replace("{n}", String(prev.n))) + "</span></p>";
+      } else if (prev) {
+        html += "<p>" + esc(t("thin").replace("{n}", "0")) + "</p>";
+      }
+      html += "</article>";
+    });
+    html += "</div></section>";
+    return html;
+  }
+  function gapMarker(maleeN, rivalHits, anyRival, allow) {
+    if (!allow) return "";
+    if (maleeN === 0 && rivalHits >= GAP.themeRivals) return t("gap_marker").replace("{n}", String(rivalHits));
+    if (maleeN > 0 && !anyRival) return t("gap_only");
+    return "";
+  }
+  function countTable(title, rows, posts, allow, rivalPostN) {
+    var brands = state.data.brands;
+    var max = 1;
+    rows.forEach(function (row) {
+      brands.forEach(function (brand) {
+        var n = posts.filter(function (item) { return item.brand === brand.id && row.pick(item); }).length;
+        if (n > max) max = n;
+      });
+    });
+    var html = '<h3>' + esc(title) + ' <span class="unverified">' + esc(t("unverified")) + "</span></h3>";
+    if (!allow) html += '<p class="gap-banner">' + esc(t("gap_banner").replace("{n}", String(rivalPostN))) + "</p>";
+    html += '<div class="table-scroll"><table class="month-table"><thead><tr><th>' + esc(t("brand")) + "</th>";
+    brands.forEach(function (brand) { html += "<th>" + esc(brand.name) + "</th>"; });
+    html += "<th>" + esc(t("gap_vs")) + "</th></tr></thead><tbody>";
+    rows.forEach(function (row) {
+      var counts = {};
+      var rowTotal = 0;
+      brands.forEach(function (brand) {
+        counts[brand.id] = posts.filter(function (item) { return item.brand === brand.id && row.pick(item); }).length;
+        rowTotal += counts[brand.id];
+      });
+      var rivals = brands.filter(function (brand) { return !brand.us; });
+      var maleeN = counts.malee || 0;
+      var rivalHits = rivals.filter(function (brand) { return counts[brand.id] >= GAP.themePosts; }).length;
+      var anyRival = rivals.some(function (brand) { return counts[brand.id] > 0; });
+      var marker = gapMarker(maleeN, rivalHits, anyRival, allow);
+      html += '<tr data-row-total="' + String(rowTotal) + '"><th>' + esc(row.label) + "</th>";
+      brands.forEach(function (brand) {
+        var n = counts[brand.id];
+        var alpha = n ? (0.08 + 0.32 * (n / max)) : 0;
+        html += '<td' + (alpha ? ' style="background:rgba(26,24,20,' + alpha.toFixed(3) + ')"' : "") + '><button type="button" class="gap-num" data-gap="' + esc(row.id + "|" + brand.id) + '" data-n="' + String(n) + '">' + String(n) + "</button></td>";
+      });
+      html += "<td>" + (marker ? '<span class="gap-marker">' + esc(marker) + "</span>" : "") + "</td></tr>";
+    });
+    html += "</tbody></table></div>";
+    return html;
+  }
+  function gapHtml() {
+    var posts = ownedIn(contentBounds());
+    var rivals = state.data.brands.filter(function (brand) { return !brand.us; });
+    var ready = rivals.filter(function (brand) {
+      return posts.filter(function (item) { return item.brand === brand.id; }).length >= GAP.samplePosts;
+    }).length;
+    var allow = ready >= GAP.sampleRivals;
+    var rivalPostN = posts.filter(function (item) { return !state.data.brands.some(function (brand) { return brand.us && brand.id === item.brand; }); }).length;
+    var themes = THEME_DEFS.map(function (theme) {
+      return { id: theme.id, label: themeName(theme.id), pick: function (item) { return themeIdsOf(item).indexOf(theme.id) !== -1; } };
+    });
+    var formats = ["photo", "video", "album", "carousel", "text"].map(function (id) {
+      return { id: "fmt-" + id, label: formatLabel(id), pick: function (item) { return item.format === id; } };
+    });
+    var missing = posts.filter(function (item) { return !item.format; }).length;
+    if (missing) formats.push({ id: "fmt-missing", label: t("format_missing"), pick: function (item) { return !item.format; } });
+    var html = '<section id="gap-table"><h2>' + esc(t("gap_title")) + "</h2>";
+    html += '<div id="gap-themes" data-gaps="' + (allow ? "on" : "off") + '">' + countTable(t("explorer_themes"), themes, posts, allow, rivalPostN) + "</div>";
+    html += '<div id="gap-formats">' + countTable(t("format_table"), formats, posts, allow, rivalPostN) + "</div>";
+    html += '<p class="hint">' + esc(t("gap_rule")) + ' <span class="unverified">' + esc(t("unverified")) + "</span></p></section>";
+    return html;
+  }
+  function praiseCounts(rows) {
+    var map = {};
+    PRAISE_TOPICS.forEach(function (pair) { map[pair[0]] = 0; });
+    rows.forEach(function (item) {
+      ((item.label && item.label.topics) || []).forEach(function (topic) {
+        if (map[topic] != null) map[topic] += 1;
+      });
+    });
+    return map;
+  }
+  function praiseLine(map) {
+    return PRAISE_TOPICS.map(function (pair) {
+      return esc(t(pair[1])) + " " + String(map[pair[0]] || 0);
+    }).join(" · ");
+  }
+  function praiseHtml() {
+    var win = ((state.data.meta || {}).windows || {}).current || {};
+    var rows = state.data.items.filter(function (item) {
+      return item.label && (item.label.window || item.window) === "current" && state.brands.has(item.brand);
+    });
+    var maleeNeg = rows.filter(function (item) { return item.brand === "malee" && item.label.sentiment === "negative"; });
+    var maleeMap = praiseCounts(maleeNeg);
+    var html = '<section id="praise-block"><h2>' + esc(t("praise_title")) + "</h2>";
+    html += '<p class="hint">' + esc(t("praise_window")) + "</p>";
+    html += '<div class="focus-row">';
+    state.data.brands.forEach(function (brand) {
+      var mine = rows.filter(function (item) { return item.brand === brand.id; });
+      var pos = mine.filter(function (item) { return item.label.sentiment === "positive" && !item.label.presenter_only; });
+      var neg = mine.filter(function (item) { return item.label.sentiment === "negative"; });
+      var presenter = mine.filter(function (item) { return item.label.sentiment === "positive" && item.label.presenter_only; });
+      html += '<article class="focus-card" style="border-top-color:' + esc(brand.color || "#1A1814") + '"><div class="bhead">' + brandLogo(brand) + "<strong>" + esc(brand.name) + "</strong></div>";
+      html += "<p>" + esc(t("praise_pos")) + " " + String(pos.length) + "</p>";
+      html += pos.length ? "<p>" + praiseLine(praiseCounts(pos)) + ' <button type="button" class="gap-num" data-praise="' + esc(brand.id + "|pos") + '">' + esc(t("evidence")) + "</button></p>" : "<p>" + esc(t("thin").replace("{n}", "0")) + "</p>";
+      html += "<p>" + esc(t("praise_neg")) + " " + String(neg.length) + "</p>";
+      html += neg.length ? "<p>" + praiseLine(praiseCounts(neg)) + ' <button type="button" class="gap-num" data-praise="' + esc(brand.id + "|neg") + '">' + esc(t("evidence")) + "</button></p>" : "<p>" + esc(t("thin").replace("{n}", "0")) + "</p>";
+      html += "<p>" + esc(t("praise_presenter")) + " " + String(presenter.length) + "</p>";
+      if (!brand.us) {
+        var other = praiseCounts(neg);
+        var bits = PRAISE_TOPICS.map(function (pair) {
+          return esc(t(pair[1])) + " " + String(maleeMap[pair[0]] || 0) + "/" + String(other[pair[0]] || 0);
+        }).join(" · ");
+        html += "<p>" + esc(t("praise_vs").replace("{brand}", brand.name)) + " " + bits + "</p>";
+      }
+      html += "</article>";
+    });
+    html += "</div></section>";
+    return html;
+  }
   function renderExplorer() {
     var root = document.getElementById("explorer");
     if (!root) return;
@@ -4470,10 +4855,9 @@
         return Number(right ? right.display : -1) - Number(left ? left.display : -1);
       });
     }
-    var html = "<h2>" + esc(t("explorer_title")) + "</h2>";
+    var html = rangeHtml() + focusHtml() + gapHtml() + praiseHtml();
+    html += "<h2>" + esc(t("explorer_title")) + "</h2>";
     html += '<p class="reading">' + esc(t("explorer_hint")) + "</p>";
-    html += '<div class="theme-box"><label for="theme-q">' + esc(t("explorer_box")) + "</label>";
-    html += '<input id="theme-q" type="text" value="' + esc(query) + '" placeholder="' + esc(t("explorer_placeholder")) + '"></div>';
     html += '<div class="chips" role="group">';
     html += '<button type="button" class="chip' + (state.presenterTag ? " on" : "") + '" data-presenter-tag="1" aria-pressed="' + (state.presenterTag ? "true" : "false") + '">' + esc(t("tag_presenter")) + " " + String(searched.filter(isPresenterTag).length) + "</button>";
     THEME_DEFS.forEach(function (def) {
@@ -4751,6 +5135,8 @@
       html += "<h3>" + esc(brand.name) + "</h3>" + addsLine(rows);
     });
     html += "<h3>" + esc(t("month_title")) + "</h3><p class=\"reading\">" + esc(t("heat_rule")) + ' <span class="unverified">' + esc(t("unverified")) + "</span></p>";
+    html += "<p class=\"reading\">" + esc(t("gap_rule")) + ' <span class="unverified">' + esc(t("unverified")) + "</span></p>";
+    html += "<p class=\"reading\">" + esc(t("caption_limit")) + "</p>";
     html += "<p class=\"reading\">" + esc(t("dedupe_note")) + "</p>";
     html += "<h3>" + esc(t("derived_title")) + '</h3><p class="prose reading">' + esc(t("derived_body")) + "</p>";
     html += "<h3>" + esc(t("partial_title")) + '</h3><p class="prose reading">' + esc(t("partial_intro")) + "</p>";
@@ -4901,6 +5287,44 @@
       return;
     }
     if (event.target.id === "pop-close") { closePop(); return; }
+    const rangeBtn = event.target.closest ? event.target.closest("[data-content-range]") : null;
+    if (rangeBtn) {
+      state.contentRange = rangeBtn.getAttribute("data-content-range") || "30";
+      renderExplorer();
+      renderFeed();
+      return;
+    }
+    const focusTheme = event.target.closest ? event.target.closest("[data-focus-theme]") : null;
+    if (focusTheme) {
+      var focusParts = focusTheme.getAttribute("data-focus-theme").split("|");
+      var focusPosts = postsForCell(focusParts[0], focusParts[1]);
+      openContentDrawer(themeName(focusParts[1]) + " · " + brandName(focusParts[0]), focusPosts);
+      return;
+    }
+    const gapCell = event.target.closest ? event.target.closest("[data-gap]") : null;
+    if (gapCell) {
+      var gapParts = gapCell.getAttribute("data-gap").split("|");
+      var gapPosts = gapParts[0].indexOf("fmt-") === 0
+        ? ownedIn(contentBounds()).filter(function (item) {
+          if (item.brand !== gapParts[1]) return false;
+          var fmt = gapParts[0].slice(4);
+          return fmt === "missing" ? !item.format : item.format === fmt;
+        })
+        : postsForCell(gapParts[1], gapParts[0]);
+      openContentDrawer((gapParts[0].indexOf("fmt-") === 0 ? (gapParts[0].slice(4) === "missing" ? t("format_missing") : formatLabel(gapParts[0].slice(4))) : themeName(gapParts[0])) + " · " + brandName(gapParts[1]), gapPosts);
+      return;
+    }
+    const praiseBtn = event.target.closest ? event.target.closest("[data-praise]") : null;
+    if (praiseBtn) {
+      var praiseParts = praiseBtn.getAttribute("data-praise").split("|");
+      var praisePosts = state.data.items.filter(function (item) {
+        if (!item.label || (item.label.window || item.window) !== "current" || item.brand !== praiseParts[0]) return false;
+        if (praiseParts[1] === "pos") return item.label.sentiment === "positive" && !item.label.presenter_only;
+        return item.label.sentiment === "negative";
+      });
+      openContentDrawer(brandName(praiseParts[0]) + " · " + t(praiseParts[1] === "pos" ? "praise_pos" : "praise_neg"), praisePosts);
+      return;
+    }
     const modeBtn = event.target.closest ? event.target.closest("[data-score-mode]") : null;
     if (modeBtn) { state.scoreMode = modeBtn.getAttribute("data-score-mode"); renderSections(); return; }
     const trendBtn = event.target.closest ? event.target.closest("[data-trend-channel]") : null;
@@ -5004,6 +5428,14 @@
 
   document.body.addEventListener("change", function (event) {
     if (event.target.id === "score-month") { state.scoreMonth = event.target.value; renderTrends(); if (state.tab === "scores") drawTrendCharts(); }
+    if (event.target.id === "content-from" || event.target.id === "content-to") {
+      if (event.target.id === "content-from") state.from = event.target.value;
+      if (event.target.id === "content-to") state.to = event.target.value;
+      state.contentRange = "custom";
+      buildFilters();
+      renderExplorer();
+      renderFeed();
+    }
     if (event.target.id === "feed-public") { state.feedPublic = event.target.checked; renderSections(); }
     if (event.target.id === "mention-sort") { state.mentionSort = event.target.value; renderSections(); }
   });

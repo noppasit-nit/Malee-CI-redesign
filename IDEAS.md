@@ -8,7 +8,7 @@ Presenter or celebrity is a tag, not a theme. 863 posts carry it (a fan type, a 
 
 | Theme | Posts |
 |---|---:|
-| Product | 780 |
+| Product | 441 |
 | Promo | 110 |
 | New product | 93 |
 | Campaign | 35 |
@@ -16,9 +16,9 @@ Presenter or celebrity is a tag, not a theme. 863 posts carry it (a fan type, a 
 | Seasonal | 19 |
 | Brand or corporate | 15 |
 | Complaint response | 0 |
-| No theme rule | 378 of 1,262 |
+| No theme rule | 707 of 1,262 |
 
-The 378 unclassified captions match none of the theme keyword lists. Many are fan posts that name a person and not a drink. They still show the presenter tag.
+The 707 unclassified captions match none of the theme keyword lists. Many are fan posts that name a person and not a drink. They still show the presenter tag. Counts are from `scripts/theme_counts.py` on `data/data.json`.
 
 Engagement is the original formula, scored inside one platform: views × 0.01, or impressions if views are absent, plus likes or reactions, plus comments or replies × 2, plus shares, or reposts and quotes. A post with no summable figure is counted and left out of the sum.
 

@@ -238,6 +238,50 @@ async function runSuite(browser, width, lang) {
     record(tag + " see all alerts jumps to the section", onAlerts, "");
   } else record(tag + " see all alerts jumps to the section", false, "link missing");
 
+  await page.click("#tab-posts");
+  await page.waitForSelector("[data-content-range='30']");
+  const defDates = await page.$eval("#content-dates", function (el) { return el.textContent; });
+  const defMalee = await page.$eval("#focus-strip [data-brand='malee']", function (el) { return el.getAttribute("data-total"); });
+  record(tag + " default range is last 30 days", defMalee === "5" && /1/.test(defDates) && /30/.test(defDates), defDates + " malee=" + defMalee);
+  await page.evaluate(function () { document.querySelector("[data-content-range='7']").click(); });
+  await page.waitForFunction(function () { return document.querySelector("#focus-strip [data-brand='tipco']").getAttribute("data-total") === "10"; });
+  const week = await page.evaluate(function () {
+    const dates = document.getElementById("content-dates").textContent;
+    const cards = {};
+    document.querySelectorAll("#focus-strip .focus-card").forEach(function (card) {
+      const parts = [].slice.call(card.querySelectorAll("[data-plat]")).reduce(function (sum, el) { return sum + Number(el.getAttribute("data-n")); }, 0);
+      cards[card.getAttribute("data-brand")] = { total: card.getAttribute("data-total"), parts: parts };
+    });
+    const themes = [].slice.call(document.querySelectorAll("#gap-themes tbody tr")).every(function (row) {
+      const sum = [].slice.call(row.querySelectorAll("[data-n]")).reduce(function (n, el) { return n + Number(el.getAttribute("data-n")); }, 0);
+      return sum === Number(row.getAttribute("data-row-total"));
+    });
+    const formats = [].slice.call(document.querySelectorAll("#gap-formats tbody tr")).every(function (row) {
+      const sum = [].slice.call(row.querySelectorAll("[data-n]")).reduce(function (n, el) { return n + Number(el.getAttribute("data-n")); }, 0);
+      return sum === Number(row.getAttribute("data-row-total"));
+    });
+    return {
+      dates: dates,
+      cards: cards,
+      themes: themes,
+      formats: formats,
+      gaps: document.getElementById("gap-themes").getAttribute("data-gaps"),
+      markers: document.querySelectorAll("#gap-themes .gap-marker, #gap-formats .gap-marker").length
+    };
+  });
+  const weekCards = week.cards;
+  const weekMatch = weekCards.malee.total === "1" && weekCards.cocomax.total === "6" && weekCards.if.total === "4" && weekCards.unif.total === "0" && weekCards.tipco.total === "10";
+  const weekSums = Object.keys(weekCards).every(function (id) { return String(weekCards[id].parts) === weekCards[id].total; });
+  record(tag + " last 7 days changes the counts and the date label", weekMatch && /24/.test(week.dates) && /30/.test(week.dates), week.dates + " " + JSON.stringify(weekCards));
+  record(tag + " focus strip platform counts add up", weekSums, "");
+  record(tag + " gap cells add up to the row total", week.themes && week.formats, "");
+  record(tag + " a small sample hides gap markers", week.gaps === "off" && week.markers === 0, week.gaps + " markers=" + week.markers);
+  await page.evaluate(function () { document.querySelector("[data-content-range='30']").click(); });
+  await page.waitForFunction(function () { return document.getElementById("gap-themes").getAttribute("data-gaps") === "on"; });
+  await page.evaluate(function () { document.querySelector("#gap-formats [data-gap]").click(); });
+  record(tag + " a gap cell opens the drawer", await popOpen(page), "");
+  await closeDrawer(page);
+
   if (width === 1280 && lang === "en") {
     await mkdir(outDir, { recursive: true });
   }

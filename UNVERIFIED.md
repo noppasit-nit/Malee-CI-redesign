@@ -20,6 +20,14 @@ The same score function can show 100 when a filter leaves one positive item. Any
 
 Healthy is 60 or above, Watch is 40 to 59, and At risk is below 40. The source page calls these a reading aid, not an agreed target. The scoreboard repeats that, with `[Unverified]`.
 
+## Facebook captions stop at 200 characters
+
+`fb_posts.csv` stores the caption in `caption_first_200`. A theme keyword after those 200 characters is missed. This limit is not fixed.
+
+## A zero on Facebook is not a measured zero
+
+Every brand's Facebook coverage row is `partial`: the public page fetch is one recent window and can skip posts. A 0 in a short range is not a measured zero. TikTok coverage for the collected list is `complete`.
+
 ## Parked-channel sentence
 
 The collection notes still include the original sentence that says Pantip and news have not been collected. The same notes, and the coverage table, say both channels are active. The sentence is unchanged. The coverage rows are the status to use.

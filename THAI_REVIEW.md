@@ -193,3 +193,41 @@ Product, campaign, and brand-or-corporate idea lines are in `IDEAS.md`.
 | All months adds those stored monthly counts. It does not recount posts. A partial month keeps the total as a lower bound. The small numbers under a total are the stored count for each month, oldest first. | ทุกเดือนบวกจำนวนรายเดือนที่เก็บไว้ ไม่ได้นับโพสต์ใหม่ เดือนที่เป็นบางส่วนทำให้ยอดรวมยังเป็นขอบล่าง ตัวเลขเล็กใต้ยอดรวมคือจำนวนที่เก็บไว้ของแต่ละเดือน จากเก่าไปใหม่ |
 
 Short dates on cards are `dd/mm/yy` in the Common Era for both languages. The full date, with ค.ศ. in Thai, stays in Data notes and in the source drawer.
+
+## Round 5 labels
+
+| English | Thai |
+|---|---|
+| Last 7 days | 7 วันล่าสุด |
+| Last 30 days | 30 วันล่าสุด |
+| This collected window (31 Oct–30 Nov) | ช่วงที่เก็บนี้ (31 ต.ค.–30 พ.ย.) |
+| Custom | กำหนดเอง |
+| Last 7 days and last 30 days are counted back from the collection date, 30 Nov 2026 CE. | 7 วันล่าสุดและ 30 วันล่าสุด นับถอยจากวันเก็บข้อมูล 30 พ.ย. 2026 ค.ศ. |
+| What each brand posted | แต่ละแบรนด์โพสต์อะไร |
+| 0 posts in this range | 0 โพสต์ในช่วงนี้ |
+| 0 is not a measured zero. The Facebook fetch can skip posts. | 0 ไม่ใช่ศูนย์ที่วัดได้ การดึงเฟซบุ๊กอาจข้ามโพสต์ |
+| A change in a rival's post count is not better or worse. Only Malee's own change is coloured. | จำนวนโพสต์ของคู่แข่งที่เปลี่ยนไปไม่ใช่ดีขึ้นหรือแย่ลง มีสีเฉพาะการเปลี่ยนของมาลี |
+| vs the previous {n} days | เทียบ {n} วันก่อนหน้า |
+| Themes | ธีม |
+| Themes, rivals and Malee | ธีมของคู่แข่งและมาลี |
+| Rivals vs Malee | คู่แข่งเทียบมาลี |
+| Gap: {n} of 4 rivals post this, Malee 0 | ช่องว่าง: คู่แข่ง {n} จาก 4 โพสต์ธีมนี้ มาลี 0 |
+| Malee only | มีเฉพาะมาลี |
+| Not enough data to call gaps (n={n} posts from rivals) | ข้อมูลไม่พอจะชี้ช่องว่าง (n={n} โพสต์จากคู่แข่ง) |
+| A gap is marked when at least 3 of 4 rivals have 2 or more posts in the theme and Malee has 0, and only when at least 3 rivals have 5 or more posts in the range. Otherwise the counts stay and the marker is left off. Themes are keyword buckets. | จะชี้ช่องว่างเมื่อคู่แข่งอย่างน้อย 3 จาก 4 มีโพสต์ในธีมนั้นตั้งแต่ 2 โพสต์และมาลีมี 0 และเฉพาะเมื่อคู่แข่งอย่างน้อย 3 รายมีโพสต์ในช่วงนั้นตั้งแต่ 5 โพสต์ มิฉะนั้นตัวเลขยังอยู่ แต่ไม่ใส่เครื่องหมาย ธีมเป็นกลุ่มจากคำสำคัญ |
+| Formats | รูปแบบ |
+| Not enough data (n={n}) | ข้อมูลไม่พอ (n={n}) |
+| Praise and complaints | คำชมและเรื่องร้องเรียน |
+| Collected window, 31 Oct–30 Nov 2026 CE. Not cut by the range above. A comment date is the parent post date, so this is the month, not a week. | ช่วงที่เก็บ 31 ต.ค.–30 พ.ย. 2026 ค.ศ. ไม่ถูกตัดตามช่วงด้านบน วันที่ของคอมเมนต์คือวันที่ของโพสต์ต้นทาง จึงเป็นของเดือน ไม่ใช่ของสัปดาห์ |
+| Positive | เชิงบวก |
+| Negative | เชิงลบ |
+| Presenter only | เฉพาะพรีเซนเตอร์ |
+| Malee's complaint topics vs {brand} | หัวข้อร้องเรียนของมาลีเทียบ {brand} |
+| taste | รสชาติ |
+| availability | การมีสินค้า |
+| price | ราคา |
+| packaging | บรรจุภัณฑ์ |
+| health | สุขภาพ |
+| promo | โปรโมชั่น |
+| Facebook captions are stored to 200 characters, so a theme keyword after that is missed. | แคปชันเฟซบุ๊กถูกเก็บไว้ 200 ตัวอักษร ดังนั้นคำสำคัญของธีมที่อยู่หลังนั้นจะไม่ถูกจับ |
+| Showing {n} of {all} | แสดง {n} จาก {all} |

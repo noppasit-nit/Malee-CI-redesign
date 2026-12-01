@@ -6,17 +6,18 @@ Window: **2026-10-31 to 2026-11-30 (Asia/Bangkok)**. Built 2026-11-30 with free 
 
 | File | Rows | What it is | Columns |
 |---|---|---|---|
-| `fb_posts.csv` | 125 (60 in window) | Official FB page posts: MaleeSociety, CocomaxThailand, ifofficialTH, ILoveUnif, Tipco.HealthSociety, TipcoWellnessHerb.Official (Tipco Herbs) | brand, page, post_url, post_id, datetime, type, caption_first_200, reactions, comments, shares, tags (auto keyword), source_url, collected_at, method, in_window |
-| `fb_comments.csv` | 157 | Preview comments (about 10 per post) on in-window posts with comments > 0 | brand, post_url, comment_id, comment_url, depth, author_is_page, comment_text, collected_at, method |
+| `fb_posts.csv` | 419 | Official FB page posts: MaleeSociety, CocomaxThailand, ifofficialTH, ILoveUnif, Tipco.HealthSociety, TipcoWellnessHerb.Official (Tipco Herbs). Captions are stored in `caption_first_200` | brand, page, post_url, post_id, datetime, type, caption_first_200, reactions, comments, shares, tags (auto keyword), source_url, collected_at, method, in_window |
+| `fb_comments.csv` | 396 | Preview comments (about 10 per post) on in-window posts with comments > 0 | brand, post_url, comment_id, comment_url, depth, author_is_page, comment_text, collected_at, method |
+| `tiktok_posts.csv` | 162 | Official TikTok posts collected with yt-dlp, no login | brand, handle, post_id, post_url, post_datetime_bkk, window, caption, format, views, likes, comments, shares_reposts, source_url, collected_at, method |
 | `meta_ads.csv` / `meta_ads_counts.csv` | 81 / 6 | Active Meta Ad Library ads per page; the counts file has the official count vs the IDs listed | see headers; `count_complete` flags partial lists |
-| `x_posts.csv` | 802 | X posts matching the equal query set (`query_set=equal_v2`) after the relevance filter. Every legacy row was also found by v2 | brand, post_type (brand/organic), post_id, post_url, datetime, lang, is_reply, text, likes, reposts, replies, quotes, impressions, matched_components, author_followers, query_set, query_used, raw_file, collected_at, method |
-| `x_posts_excluded.csv` | 39 (Cocomax 8, Tipco 29, Unif 2) | Off-topic matches removed, with `exclude_reason` | as x_posts + exclude_reason |
-| `x_accounts.csv` | 6 | Official X handles checked (Malee, MaleeGroup, Tipcoonline, iLoveUnif; none found for IF or Cocomax) | see header |
+| `x_posts.csv` | 3878 | X posts matching the equal query set (`query_set=equal_v2`) after the relevance filter. Every legacy row was also found by v2 | brand, post_type (brand/organic), post_id, post_url, datetime, lang, is_reply, text, likes, reposts, replies, quotes, impressions, matched_components, author_followers, query_set, query_used, raw_file, collected_at, method |
+| `x_posts_excluded.csv` | 629 | Off-topic matches removed, with `exclude_reason` | as x_posts + exclude_reason |
+| `x_accounts.csv` | 8 | Official X handles checked (Malee, MaleeGroup, Tipcoonline, iLoveUnif; none found for IF or Cocomax) | see header |
 | `pantip.csv` | 3 | Pantip items in the window (incidental mentions only) | brand, posted_at, url, topic_title, text, item_kind, query, collected_at, method |
 | `news.csv` | 13 | Thai news in the window | brand, published_at, source, title, url, url_type (direct / google_news_redirect), query, topic, collected_at, method, note |
-| `labels.csv` | 975 | One row per opinion item (FB comment, X post, Pantip item, news item). Current version is `v2` (Checky review + user rule, labeled 2026-11-30 15:03 Asia/Bangkok) | item_url, brand, channel, item_date, source_file, type, sentiment, topics, campaign, presenter_only, evidence_quote, label_version, labeled_at, override_note, checky_status, checky_note |
+| `labels.csv` | 1195 | One row per opinion item (FB comment, X post, Pantip item, news item). Current version is `v2` (Checky review + user rule, labeled 2026-11-30 15:03 Asia/Bangkok) | item_url, brand, channel, item_date, source_file, type, sentiment, topics, campaign, presenter_only, evidence_quote, label_version, labeled_at, override_note, checky_status, checky_note |
 | `labels_v1.csv` | 975 | Backup of `labels.csv` before the v2 Checky/user-rule pass (`label_version` was `rules-v1` / `rules-v1+manual`) | same as v1, without `presenter_only` or `checky_note`; `checky_status` was `pending` |
-| `label_overrides.csv` | 28 (19 items) | Manual corrections applied on top of the rules (already baked into v1, then carried into v2) | url, field, value, note |
+| `label_overrides.csv` | 28 | Manual corrections applied on top of the rules (already baked into v1, then carried into v2) | url, field, value, note |
 | `activities.csv` | 33 | One row per brand move (launch, promo, giveaway, presenter, event, award, financial) | brand, date, type, title, channel, evidence_urls, fb_metrics_as_shown (R/C/S per post), active_meta_ads_matching, labeled_items, collected_at, method |
 | `site-methods.md` | | What works and what is walled, per site | |
 | `fb_raw/`, `x_raw/`, `news_raw/` | | Raw HTML/JSON snapshots behind every row | |
@@ -47,7 +48,7 @@ Window: **2026-10-31 to 2026-11-30 (Asia/Bangkok)**. Built 2026-11-30 with free 
 | Unif | complete for feed (1 in window) | partial: 1 of 1 | complete (0 active) | complete (176; 160 on 6 Nov). No official posts in window | no data | partial (1) |
 | Tipco (Health Society + Herbs) | complete for feed (14 + 12) | partial: 1 of 3 (2 Herbs posts returned 0 previews) | partial: 30 of 48 (Health) and 30 of 103 (Herbs), first page only | complete (17 after filter) | partial (2 incidental comments) | partial (3) |
 
-"complete" means every result the free method returned for the window was collected. It does not mean every post on the platform. Instagram and TikTok are on hold, and Shopee is parked (login wall).
+"complete" means every result the free method returned for the window was collected. It does not mean every post on the platform. Instagram is on hold, and Shopee is parked (login wall). TikTok posts are in `tiktok_posts.csv`.
 
 ## Known gaps
 - **FB feed:** the Googlebot feed shows about 20 posts per page and skipped 3 IF posts. Engagement on those 3 is rounded "as shown" (1.3K, 2.2K).

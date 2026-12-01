@@ -13,7 +13,7 @@ Overview answers four questions without another tab:
 3. Which platform to boost
 4. What the sentiment is
 
-Each block states the finding, shows one number against the previous window or a rival, and one chart. **See evidence** opens Scores or Posts and campaigns. Under that are five drafted actions and a slim scoreboard. Malee is marked **Us**.
+The scoreboard is the first block under the header, with Malee marked **Us**. Needs attention now, directly under it, shows three alerts: highest severity, then the latest evidence date. See all alerts opens the full list on Scores. Each verdict then states the finding, one stored number against the previous window or a rival, and one chart. **See evidence** on the competitor verdict opens the content explorer. Theme rules, synonyms, and idea lines are in Data notes, `IDEAS.md`, and `THAI_REVIEW.md`. Five drafted actions sit under the verdicts.
 
 Scores, Posts and campaigns, and Data notes hold the rest: weekly charts, the month board, the feed, coverage, and the collection notes. Data notes also holds the Checky agreement line and the score method.
 

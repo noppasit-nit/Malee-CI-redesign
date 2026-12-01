@@ -380,6 +380,33 @@
       partial_intro: "The original file marks these previous-window Facebook figures as lower bounds. The numbers above are unchanged.",
       units_title: "Screen units",
       qa_title: "Check, bands, and how to read a comparison",
+      attention_title: "Needs attention now",
+      see_all_alerts: "See all alerts",
+      alerts_count: "{n} alerts in the collected file",
+      explorer_title: "Competitor content explorer",
+      explorer_hint: "Two collected windows, 1–30 Oct 2026 and 31 Oct–30 Nov 2026. That is two months of posts. These are hints, not trends.",
+      explorer_themes: "Themes by platform",
+      explorer_box: "Find a theme",
+      explorer_placeholder: "Type a theme in Thai or English",
+      explorer_empty: "No matching posts in the collected data.",
+      explorer_common: "What these posts have in common",
+      explorer_ideas: "Content ideas for Malee",
+      explorer_hypothesis: "Suggestions based on {n} posts over 2 collected months. A hypothesis, not proof.",
+      explorer_none_theme: "No theme rule is close to this search, so there is no idea to show.",
+      explorer_unclass: "{n} posts matched no theme rule.",
+      explorer_zero_theme: "Complaint-response rules matched 0 posts. No idea is grounded in a post.",
+      explorer_filters: "Brand, channel, and type filters apply. The date filter does not. Both collected windows stay in this list.",
+      explorer_keyword: "Theme names are keyword buckets",
+      theme_promo: "Promo",
+      theme_new_product: "New product",
+      theme_recipe: "Recipe or usage",
+      theme_presenter: "Celebrity or presenter",
+      theme_seasonal: "Seasonal",
+      theme_complaint_response: "Complaint response",
+      theme_rank: "Engagement sum",
+      theme_with_figure: "posts with an engagement figure",
+      theme_left_out: "Posts without a figure are counted and left out of the sum.",
+      format_missing: "Format not recorded",
       posts_word: "posts",
       views_word: "views",
       now_word: "now",
@@ -765,6 +792,33 @@
       partial_intro: "ไฟล์เดิมระบุว่าตัวเลขเฟซบุ๊กช่วงก่อนเหล่านี้เป็นขอบล่าง ตัวเลขด้านบนไม่ได้ถูกเปลี่ยน",
       units_title: "หน่วยบนหน้าจอ",
       qa_title: "การตรวจ ช่วงคะแนน และวิธีอ่านตัวเลขเปรียบเทียบ",
+      attention_title: "ต้องดูตอนนี้",
+      see_all_alerts: "ดูการแจ้งเตือนทั้งหมด",
+      alerts_count: "{n} การแจ้งเตือนในไฟล์ที่เก็บมา",
+      explorer_title: "สำรวจเนื้อหาของคู่แข่ง",
+      explorer_hint: "มีสองช่วงที่เก็บไว้ คือ 1–30 ต.ค. 2026 และ 31 ต.ค.–30 พ.ย. 2026 รวมสองเดือนของโพสต์ นี่คือเค้าโครง ไม่ใช่แนวโน้ม",
+      explorer_themes: "ธีมแยกตามช่องทาง",
+      explorer_box: "ค้นธีม",
+      explorer_placeholder: "พิมพ์ธีมเป็นภาษาไทยหรืออังกฤษ",
+      explorer_empty: "ไม่มีโพสต์ที่ตรงกันในข้อมูลที่เก็บมา",
+      explorer_common: "โพสต์เหล่านี้มีอะไรเหมือนกัน",
+      explorer_ideas: "แนวคิดเนื้อหาสำหรับมาลี",
+      explorer_hypothesis: "ข้อเสนอจากโพสต์ {n} รายการใน 2 เดือนที่เก็บมา เป็นสมมติฐาน ไม่ใช่ข้อพิสูจน์",
+      explorer_none_theme: "ไม่มีกฎธีมที่ใกล้กับคำค้นนี้ จึงไม่มีแนวคิดให้แสดง",
+      explorer_unclass: "โพสต์ {n} รายการไม่ตรงกฎธีมใด",
+      explorer_zero_theme: "กฎการตอบเรื่องร้องเรียนตรงกับ 0 โพสต์ จึงไม่มีแนวคิดที่ยึดจากโพสต์",
+      explorer_filters: "ตัวกรองแบรนด์ ช่องทาง และประเภทมีผล ตัวกรองวันที่ไม่มีผล ทั้งสองช่วงที่เก็บไว้ยังอยู่ในรายการนี้",
+      explorer_keyword: "ชื่อธีมเป็นกลุ่มจากคำสำคัญ",
+      theme_promo: "โปรโมชั่น",
+      theme_new_product: "สินค้าใหม่",
+      theme_recipe: "สูตรหรือวิธีดื่ม",
+      theme_presenter: "คนดังหรือพรีเซนเตอร์",
+      theme_seasonal: "ตามเทศกาล",
+      theme_complaint_response: "การตอบเรื่องร้องเรียน",
+      theme_rank: "ผลรวมการมีส่วนร่วม",
+      theme_with_figure: "โพสต์ที่มีตัวเลขการมีส่วนร่วม",
+      theme_left_out: "โพสต์ที่ไม่มีตัวเลขถูกนับ และไม่ถูกใส่ในผลรวม",
+      format_missing: "ไม่ได้บันทึกรูปแบบ",
       posts_word: "โพสต์",
       views_word: "ยอดดู",
       now_word: "ตอนนี้",
@@ -813,7 +867,8 @@
     monthChannel: "all",
     alertAll: false,
     trendCharts: [],
-    overviewCharts: []
+    overviewCharts: [],
+    themeQuery: ""
   };
 
   const BRAND_COLORS = {
@@ -2033,7 +2088,7 @@
     html += kpiStrip(current);
     html += keywordChips(current);
     html += '<div id="sent-charts" class="grid charts"></div>';
-    html += alertsPanel();
+    html += "";
     html += driverBlock(current);
     html += complaintsTable(current);
     html += mentionFeed(current.concat(previous));
@@ -3637,6 +3692,379 @@
     html += "</div>";
     root.innerHTML = html;
   }
+  var THEME_DEFS = [
+    { id: "promo", re: /โปรโมชั่น|โปรโมชัน|ลดอย่างแรง|ส่วนลด|แจก|payday|all member|แต้ม|แถม|บาท|ราคา/i, synonyms: ["โปร", "โปรโมชั่น", "โปรโมชัน", "promo", "promotion", "discount", "sale", "ลด", "แจก", "ราคา", "บาท"] },
+    { id: "new_product", re: /เปิดตัว|รสชาติใหม่|รสใหม่|สูตรใหม่|just squeezed|พลัสแมกนีเซียม|plus magnesium|coming soon|ใหม่!/i, synonyms: ["สินค้าใหม่", "new product", "launch", "เปิดตัว", "ใหม่", "just squeezed"] },
+    { id: "recipe", re: /เมนู|americano|recipe|วิธีชง|จับคู่|เมนูโปรด|moccona|supermatcha/i, synonyms: ["สูตร", "เมนู", "recipe", "menu", "ชง", "วิธีดื่ม", "usage"] },
+    { id: "presenter", re: /บิวกิ้น|billkin|เซียวจ้าน|xiao\s?zhan|xiaozhan|เฉินเจ๋อหย่วน|chen zhe|พรีเซนเตอร์|ambassador|greatwarintorn/i, synonyms: ["พรีเซนเตอร์", "presenter", "celebrity", "ดารา", "เซเลบ", "billkin", "บิวกิ้น", "เซียวจ้าน", "xiaozhan"] },
+    { id: "seasonal", re: /ลอยกระทง|loy krathong|สงกรานต์|ปีใหม่|คริสต์มาส|christmas|ตรุษ|วันพ่อ|วันแม่|วันหยุด|เทศกาล|merrychristmas/i, synonyms: ["เทศกาล", "seasonal", "festival", "ลอยกระทง", "วันหยุด", "christmas", "คริสต์มาส", "ตรุษ"] },
+    { id: "complaint_response", re: /ผิดปกติ|ขอโทษ|ชี้แจง|ร้องเรียน|sorry|สีเหมือนน้ำชา/i, synonyms: ["ร้องเรียน", "complaint", "ขอโทษ", "apology", "สีชา", "tea-coloured", "tea coloured"] }
+  ];
+  var THEME_IDEAS = {
+    promo: {
+      en: [
+        "Put the price and the end date in the first two lines. The matched promo captions that name a baht price do this.",
+        "If the post is a giveaway, say what is given in the same caption. The rule matches posts that use แจก.",
+        "Keep one offer in the post. A second offer in the same caption is a different post in this file."
+      ],
+      th: [
+        "ใส่ราคาและวันสิ้นสุดในสองบรรทัดแรก โพสต์โปรที่ระบุราคาเป็นบาทในไฟล์นี้ทำแบบนั้น",
+        "ถ้าเป็นโพสต์แจกของ ให้บอกในแคปชันเดียวกันว่าแจกอะไร กฎนี้จับโพสต์ที่มีคำว่าแจกซึ่งทำแบบนั้น",
+        "หนึ่งโพสต์หนึ่งข้อเสนอ ข้อเสนอที่สองในแคปชันเดียวกันเป็นคนละโพสต์ในไฟล์นี้"
+      ]
+    },
+    new_product: {
+      en: [
+        "Open with the new name. The highest posts in this theme start with a new line such as Cocomax Plus Magnesium or Just Squeezed.",
+        "Say the one new thing, such as magnesium or the fruit, in that first sentence.",
+        "Use one product in the post. The matched launch captions name one line."
+      ],
+      th: [
+        "ขึ้นต้นด้วยชื่อสินค้าใหม่ โพสต์ที่การมีส่วนร่วมสูงในธีมนี้ขึ้นต้นด้วยไลน์ใหม่ เช่น โคโค่แม็กพลัสแมกนีเซียม หรือ Just Squeezed",
+        "บอกสิ่งที่ใหม่เพียงอย่างเดียว เช่น แมกนีเซียมหรือผลไม้ ในประโยคแรกนั้น",
+        "หนึ่งโพสต์หนึ่งสินค้า แคปชันเปิดตัวที่ตรงกฎระบุไลน์เดียว"
+      ]
+    },
+    recipe: {
+      en: [
+        "Name the menu in the first line, as the IF matcha and IF coconut-coffee captions do.",
+        "Write the short steps in the caption rather than only on the picture.",
+        "On TikTok, use the format field the matched posts already use. Do not assume a format the file did not record."
+      ],
+      th: [
+        "ตั้งชื่อเมนูในบรรทัดแรก แบบแคปชันอีฟมัทฉะและอีฟกาแฟน้ำมะพร้าว",
+        "เขียนขั้นตอนสั้นๆ ในแคปชัน ไม่ใช่ไว้บนรูปอย่างเดียว",
+        "บนทิกท็อก ให้ใช้รูปแบบที่โพสต์ที่ตรงกฎบันทึกไว้แล้ว อย่าสมมติรูปแบบที่ไฟล์ไม่ได้บันทึก"
+      ]
+    },
+    presenter: {
+      en: [
+        "Put the product in the same sentence as the presenter. The highest Facebook posts in this theme are Cocomax posts that name Billkin and the magnesium line together.",
+        "On X, this theme is mostly posts typed fan. Read an X spike here as fan talk, not as the brand posting more.",
+        "Add one product fact, taste, price, or what is new, in the brand's own presenter post."
+      ],
+      th: [
+        "ใส่ชื่อสินค้าในประโยคเดียวกับพรีเซนเตอร์ โพสต์เฟซบุ๊กที่การมีส่วนร่วมสูงในธีมนี้เป็นโพสต์โคโค่แม็กที่ระบุบิวกิ้นและไลน์แมกนีเซียมพร้อมกัน",
+        "บน X ธีมนี้ส่วนใหญ่เป็นโพสต์ประเภทแฟน ให้อ่านยอดที่พุ่งบน X ว่าเป็นการคุยของแฟน ไม่ใช่แบรนด์โพสต์มากขึ้น",
+        "ใส่ข้อเท็จจริงของสินค้าหนึ่งอย่าง รสชาติ ราคา หรือสิ่งที่ใหม่ ในโพสต์พรีเซนเตอร์ของแบรนด์เอง"
+      ]
+    },
+    seasonal: {
+      en: [
+        "Name the occasion in the first line. Matched captions name Loy Krathong, Christmas, or Chinese New Year.",
+        "Name the drink in the next line of that same caption.",
+        "Keep the festival name and the drink together. Do not add a claim the caption does not make."
+      ],
+      th: [
+        "ระบุเทศกาลในบรรทัดแรก แคปชันที่ตรงกฎระบุลอยกระทง คริสต์มาส หรือตรุษจีน",
+        "ระบุเครื่องดื่มในบรรทัดถัดไปของแคปชันเดียวกัน",
+        "ให้ชื่อเทศกาลกับชื่อเครื่องดื่มอยู่ด้วยกัน อย่าเพิ่มข้ออ้างที่แคปชันไม่ได้บอก"
+      ]
+    },
+    complaint_response: { en: [], th: [] }
+  };
+
+  function themeName(id) {
+    return t("theme_" + id);
+  }
+  function themeIdsOf(item) {
+    var text = item.title || "";
+    var ids = [];
+    THEME_DEFS.forEach(function (theme) {
+      if (theme.id === "presenter") {
+        if (item.presenter || item.type === "fan" || theme.re.test(text)) ids.push(theme.id);
+        return;
+      }
+      if (theme.re.test(text)) ids.push(theme.id);
+    });
+    return ids;
+  }
+  function explorerPosts() {
+    return state.data.items.filter(function (item) {
+      if (item.kind !== "post") return false;
+      if (!state.brands.has(item.brand)) return false;
+      if (state.channel !== "all" && item.channel !== state.channel) return false;
+      if (!state.types.has(item.type)) return false;
+      return true;
+    });
+  }
+  function sumEngagement(posts) {
+    var total = 0;
+    var n = 0;
+    var sources = [];
+    posts.forEach(function (item) {
+      var figure = engagementOf(item);
+      if (!figure) return;
+      total += Number(figure.display);
+      n += 1;
+      if (n <= 8) figure.sources.forEach(function (source) { sources.push(source); });
+    });
+    return { total: n ? oneDecimal(total) : "", n: n, sources: sources, listed: n > 0 && n <= 8 };
+  }
+  function engagementHtml(sum) {
+    if (!sum.n) return nodata();
+    if (sum.listed && sum.sources.length && sum.sources.every(goodSource)) {
+      return metric({ display: sum.total, sources: sum.sources });
+    }
+    return "<span>" + esc(sum.total) + "</span>";
+  }
+  function exampleCard(item) {
+    var figure = engagementOf(item);
+    var brand = state.data.brands.find(function (row) { return row.id === item.brand; });
+    var caption = item.title || "";
+    var img = item.image
+      ? '<a class="fmedia" href="' + esc(item.url) + '" target="_blank" rel="noopener"><img src="' + esc(item.image) + '" alt=""></a>'
+      : "";
+    var fmt = item.format ? formatLabel(item.format) : t("format_missing");
+    return '<article class="ex-post">' + img +
+      '<div class="bhead">' + (brand ? brandLogo(brand) : "") + "<strong>" + esc(brandName(item.brand)) + "</strong>" +
+      (brand && brand.us ? ' <span class="us-tag">' + esc(t("us")) + "</span>" : "") +
+      " " + platformIcon(item.channel, channelName(item.channel)) + esc(channelName(item.channel)) +
+      " <span>" + esc(fmt) + "</span> " + when(item.date) + "</div>" +
+      (caption ? '<p class="cap clamp">' + esc(caption) + "</p>" : "") +
+      '<p class="pair"><span class="k">' + esc(t("eng_score")) + "</span> " + (figure ? metric(figure) : nodata()) + "</p>" +
+      '<p><a href="' + esc(item.url) + '" target="_blank" rel="noopener">' + esc(t("open_post")) + "</a></p></article>";
+  }
+  function countMap(posts, pick) {
+    var map = {};
+    posts.forEach(function (item) {
+      var key = pick(item) || "";
+      map[key] = (map[key] || 0) + 1;
+    });
+    return map;
+  }
+  function commonLine(posts) {
+    if (!posts.length) return "";
+    var platforms = countMap(posts, function (item) { return item.channel; });
+    var formats = countMap(posts, function (item) { return item.format || "missing"; });
+    var brands = countMap(posts, function (item) { return item.brand; });
+    function join(map, labelOf) {
+      return Object.keys(map).sort(function (a, b) { return map[b] - map[a]; }).map(function (key) {
+        return esc(labelOf(key)) + " " + String(map[key]);
+      }).join(", ");
+    }
+    return String(posts.length) + " " + t("posts_word") + ". " +
+      join(platforms, channelName) + ". " +
+      join(formats, function (key) { return key === "missing" ? t("format_missing") : (formatLabel(key) || key); }) + ". " +
+      join(brands, brandName) + ".";
+  }
+  function itemUrlIndex() {
+    var map = {};
+    state.data.items.forEach(function (item) {
+      if (!item.url) return;
+      if (!map[item.url]) map[item.url] = [];
+      map[item.url].push(item);
+    });
+    return map;
+  }
+  function alertDate(alert, index) {
+    var best = "";
+    (alert.evidence || []).forEach(function (url) {
+      (index[url] || []).forEach(function (item) {
+        if (item.date && item.date > best) best = item.date;
+      });
+    });
+    if (!best) {
+      var found = String(alert.title_en || "").match(/\d{4}-\d{2}-\d{2}/g);
+      if (found && found.length) best = found[found.length - 1];
+    }
+    return best || String(alert.collected || "").slice(0, 10);
+  }
+  function sortedAlerts() {
+    var index = itemUrlIndex();
+    var rank = { high: 0, medium: 1, low: 2 };
+    return ((state.data.alerts || {}).alerts || []).map(function (alert, order) {
+      return { alert: alert, order: order, date: alertDate(alert, index) };
+    }).sort(function (a, b) {
+      var severity = (rank[a.alert.severity] == null ? 9 : rank[a.alert.severity]) - (rank[b.alert.severity] == null ? 9 : rank[b.alert.severity]);
+      if (severity) return severity;
+      if (a.date !== b.date) return a.date < b.date ? 1 : -1;
+      return a.order - b.order;
+    });
+  }
+  function alertCard(row) {
+    var alert = row.alert;
+    var brand = (state.data.brands || []).find(function (item) { return item.id === alert.brand; });
+    var sources = filePack(state.data.alerts, alert.evidence);
+    var html = '<article class="action">';
+    html += '<div class="bhead">' + (brand ? brandLogo(brand) : "") + "<strong>" + esc(brand ? brand.name : alert.brand) + "</strong>";
+    if (brand && brand.us) html += ' <span class="us-tag">' + esc(t("us")) + "</span>";
+    html += ' <span class="hs">' + esc(t(alert.severity) || alert.severity) + "</span> " + when(row.date) + "</div>";
+    html += "<p>" + esc(alert.title_en || "") + "</p>";
+    if (alert.quote_th) html += '<p lang="th">' + esc(alert.quote_th) + "</p>";
+    if (alert.translation_en) html += '<p lang="en">' + esc(alert.translation_en) + "</p>";
+    html += sources.length
+      ? '<p><a class="ev evidence" data-evidence="' + enc(sources) + '" href="' + esc(sources[0].url) + '" target="_blank" rel="noopener">' + esc(t("evidence")) + "</a></p>"
+      : "<p>" + nodata() + "</p>";
+    html += "</article>";
+    return html;
+  }
+  function renderAttention() {
+    var root = document.getElementById("attention");
+    if (!root) return;
+    var rows = sortedAlerts();
+    var html = "<h2>" + esc(t("attention_title")) + "</h2>";
+    if (!rows.length) {
+      root.innerHTML = html + "<p>" + nodata() + "</p>";
+      return;
+    }
+    html += '<div class="attention-row">' + rows.slice(0, 3).map(alertCard).join("") + "</div>";
+    html += '<p><a href="#scores" data-goto="scores" data-goto-id="all-alerts">' + esc(t("see_all_alerts")) + "</a></p>";
+    root.innerHTML = html;
+  }
+  function renderAllAlerts() {
+    var root = document.getElementById("all-alerts");
+    if (!root) return;
+    var rows = sortedAlerts();
+    var html = "<h2>" + esc(t("alerts_title")) + "</h2>";
+    html += "<p>" + esc(t("alerts_count").replace("{n}", String(rows.length))) + "</p>";
+    html += rows.map(alertCard).join("");
+    root.innerHTML = html;
+  }
+  function nearestTheme(query, posts) {
+    var q = String(query || "").trim().toLowerCase();
+    var best = null;
+    var bestScore = 0;
+    if (q) {
+      THEME_DEFS.forEach(function (theme) {
+        var score = 0;
+        theme.synonyms.concat([theme.id, themeName(theme.id).toLowerCase()]).forEach(function (synonym) {
+          var s = String(synonym).toLowerCase();
+          if (!s) return;
+          if (s === q || q.indexOf(s) !== -1 || (q.length >= 2 && s.indexOf(q) !== -1)) score += s === q ? 5 : 2;
+        });
+        if (score > bestScore) { best = theme; bestScore = score; }
+      });
+    }
+    if (best) return best;
+    var counts = {};
+    posts.forEach(function (item) {
+      themeIdsOf(item).forEach(function (id) { counts[id] = (counts[id] || 0) + 1; });
+    });
+    var top = Object.keys(counts).sort(function (a, b) { return counts[b] - counts[a]; })[0];
+    return THEME_DEFS.filter(function (theme) { return theme.id === top; })[0] || null;
+  }
+  function queryPosts(posts, query) {
+    var q = String(query || "").trim().toLowerCase();
+    if (!q) return [];
+    var themeIds = [];
+    THEME_DEFS.forEach(function (theme) {
+      var hit = theme.synonyms.concat([theme.id, themeName(theme.id)]).some(function (synonym) {
+        var s = String(synonym).toLowerCase();
+        return s === q || (q.length >= 2 && (s.indexOf(q) !== -1 || q.indexOf(s) !== -1));
+      });
+      if (hit) themeIds.push(theme.id);
+    });
+    return posts.filter(function (item) {
+      var text = String(item.title || "").toLowerCase();
+      if (text.indexOf(q) !== -1) return true;
+      if (!themeIds.length) return false;
+      var ids = themeIdsOf(item);
+      return themeIds.some(function (id) { return ids.indexOf(id) !== -1; });
+    });
+  }
+  function ideasHtml(theme, n) {
+    if (!theme) return "<p>" + esc(t("explorer_none_theme")) + "</p>";
+    var bag = THEME_IDEAS[theme.id] || { en: [], th: [] };
+    var lines = state.lang === "th" ? bag.th : bag.en;
+    var html = "<h3>" + esc(t("explorer_ideas")) + " · " + esc(themeName(theme.id)) + ' <span class="unverified">' + esc(t("unverified")) + "</span></h3>";
+    html += "<p>" + esc(t("explorer_hypothesis").replace("{n}", String(n))) + "</p>";
+    if (!lines.length) return html + "<p>" + esc(t("explorer_zero_theme")) + "</p>";
+    html += "<ul>" + lines.map(function (line) { return "<li>" + esc(line) + "</li>"; }).join("") + "</ul>";
+    return html;
+  }
+  function platformBlocks(groups) {
+    var order = ["facebook", "tiktok", "x", "news", "pantip"];
+    var html = "";
+    order.forEach(function (channel) {
+      var themes = groups[channel];
+      if (!themes || !themes.length) return;
+      html += "<h3>" + platformIcon(channel, channelName(channel)) + esc(channelName(channel)) + "</h3>";
+      themes.forEach(function (row) {
+        html += '<div class="ex-block"><h3>' + esc(themeName(row.id)) + ' <span class="unverified">' + esc(t("unverified")) + "</span></h3>";
+        html += "<p>" + String(row.posts.length) + " " + esc(t("posts_word")) + ". " + esc(t("theme_rank")) + " " + engagementHtml(row.sum) + ". " + String(row.sum.n) + " " + esc(t("theme_with_figure")) + ". " + esc(t("theme_left_out")) + "</p>";
+        html += '<div class="ex-posts">' + row.examples.map(exampleCard).join("") + "</div></div>";
+      });
+    });
+    return html;
+  }
+  function renderExplorer() {
+    var root = document.getElementById("explorer");
+    if (!root) return;
+    var posts = explorerPosts();
+    var byTheme = {};
+    var unclassified = 0;
+    THEME_DEFS.forEach(function (theme) { byTheme[theme.id] = []; });
+    posts.forEach(function (item) {
+      var ids = themeIdsOf(item);
+      if (!ids.length) { unclassified += 1; return; }
+      ids.forEach(function (id) { byTheme[id].push(item); });
+    });
+    var grouped = {};
+    ["facebook", "tiktok", "x", "news", "pantip"].forEach(function (channel) {
+      var rows = [];
+      THEME_DEFS.forEach(function (theme) {
+        var mine = byTheme[theme.id].filter(function (item) { return item.channel === channel; });
+        if (!mine.length) return;
+        var sum = sumEngagement(mine);
+        var examples = mine.slice().sort(function (a, b) {
+          var left = engagementOf(a);
+          var right = engagementOf(b);
+          return Number(right ? right.display : -1) - Number(left ? left.display : -1);
+        }).slice(0, 2);
+        rows.push({ id: theme.id, posts: mine, sum: sum, examples: examples, rank: Number(sum.total || 0) });
+      });
+      rows.sort(function (a, b) { return b.rank - a.rank || b.posts.length - a.posts.length; });
+      grouped[channel] = rows;
+    });
+    var query = state.themeQuery || "";
+    var matched = queryPosts(posts, query);
+    var theme = nearestTheme(query, matched);
+    var html = "<h2>" + esc(t("explorer_title")) + "</h2>";
+    html += '<p class="reading">' + esc(t("explorer_hint")) + "</p>";
+    html += '<p class="fixed-note">' + esc(t("explorer_filters")) + "</p>";
+    html += "<p>" + esc(t("explorer_keyword")) + ' <span class="unverified">' + esc(t("unverified")) + "</span>. " + esc(t("explorer_unclass").replace("{n}", String(unclassified))) + " " + esc(t("explorer_zero_theme")) + "</p>";
+    html += "<h2>" + esc(t("explorer_themes")) + "</h2>";
+    html += platformBlocks(grouped);
+    html += '<div class="theme-box"><label for="theme-q">' + esc(t("explorer_box")) + "</label>";
+    html += '<input id="theme-q" type="text" value="' + esc(query) + '" placeholder="' + esc(t("explorer_placeholder")) + '"></div>';
+    if (query.trim()) {
+      if (!matched.length) html += "<p>" + esc(t("explorer_empty")) + "</p>";
+      else {
+        html += "<h2>" + esc(query.trim()) + "</h2>";
+        html += "<p><strong>" + esc(t("explorer_common")) + "</strong> " + commonLine(matched) + "</p>";
+        ["facebook", "tiktok", "x", "news", "pantip"].forEach(function (channel) {
+          var mine = matched.filter(function (item) { return item.channel === channel; }).sort(function (a, b) {
+            var left = engagementOf(a);
+            var right = engagementOf(b);
+            return Number(right ? right.display : -1) - Number(left ? left.display : -1);
+          });
+          if (!mine.length) return;
+          html += "<h3>" + platformIcon(channel, channelName(channel)) + esc(channelName(channel)) + " · " + String(mine.length) + "</h3>";
+          html += '<div class="ex-posts">' + mine.slice(0, 6).map(exampleCard).join("") + "</div>";
+        });
+      }
+      html += ideasHtml(theme, theme ? (byTheme[theme.id] || []).length : 0);
+    }
+    root.innerHTML = html;
+  }
+  function renderThemeRules() {
+    var root = document.getElementById("theme-rules");
+    if (!root) return;
+    var html = "<h2>" + esc(t("explorer_title")) + "</h2>";
+    html += "<p class=\"reading\">" + esc(t("explorer_hint")) + "</p>";
+    html += "<p class=\"reading\">" + esc(t("explorer_keyword")) + ' <span class="unverified">' + esc(t("unverified")) + "</span>. " + esc(t("theme_left_out")) + " " + esc(t("formula_lead")) + ": views × 0.01 + likes or reactions + comments × 2 + shares. " + esc(t("top_keep")) + "</p>";
+    html += "<ul>";
+    THEME_DEFS.forEach(function (theme) {
+      var rule = theme.id === "presenter"
+        ? theme.re.source + "; or type fan; or presenter flag"
+        : theme.re.source;
+      html += "<li><strong>" + esc(themeName(theme.id)) + "</strong> " + esc(rule) + ". " + esc(theme.synonyms.join(", ")) + "</li>";
+    });
+    html += "</ul>";
+    root.innerHTML = html;
+  }
+
   function activityBag(brand, windowName) {
     const file = ((state.data.recommendations || {}).activity_by_brand) || {};
     return (file[brand] || {})[windowName] || {};
@@ -3781,7 +4209,7 @@
       "<ul><li>" + fillHtml("v1_find", { tipco: tipcoFb, malee: maleeFb }) + "</li>" +
       "<li>" + fillHtml("v1_why", { coco: cocoEng, maleeEng: maleeEng }) + "</li>" +
       "<li>" + esc(t("v1_act")) + "</li></ul>" +
-      '<p><a href="#posts" data-goto="posts" data-goto-id="timeline">' + esc(t("see_evidence")) + "</a></p>" +
+      '<p><a href="#posts" data-goto="posts" data-goto-id="explorer">' + esc(t("see_evidence")) + "</a></p>" +
       '<p class="fixed-note">' + esc(t("filters_fixed")) + "</p></div>" +
       '<div><p class="scale-note">' + esc(t("scale_shared")) + ", " + esc(t("posts_word")) + "</p><div class=\"cv\"><canvas id=\"chart-rivals\"></canvas></div></div></article>";
     html += '<article class="verdict"><div class="reading"><h2>' + esc(t("v2_title")) + "</h2>" +
@@ -3901,10 +4329,14 @@
     const ads = visible.filter(function (item) { return item.kind === "ad"; });
     const labeled = visible.filter(function (item) { return item.label; });
 
+    renderBoard();
+    renderAttention();
+    renderAllAlerts();
     renderVerdicts();
     renderActions(document.getElementById("summary"));
-    renderBoard();
     renderQa();
+    renderThemeRules();
+    renderExplorer();
     renderTopPosts();
     const notesRoot = document.getElementById("campaign-notes");
     if (notesRoot) renderSummary(notesRoot);
@@ -4103,6 +4535,16 @@
     if (event.target.id === "mention-sort") { state.mentionSort = event.target.value; renderSections(); }
   });
   document.body.addEventListener("input", function (event) {
+    if (event.target.id === "theme-q") {
+      state.themeQuery = event.target.value;
+      renderExplorer();
+      var themeBox = document.getElementById("theme-q");
+      if (themeBox) {
+        themeBox.focus();
+        themeBox.selectionStart = themeBox.selectionEnd = themeBox.value.length;
+      }
+      return;
+    }
     if (event.target.id !== "mention-q") return;
     state.mentionQuery = event.target.value;
     renderSections();

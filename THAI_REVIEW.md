@@ -116,3 +116,39 @@ The source said to click a green figure. Figures on this page are underlined, no
 | English | Thai |
 |---|---|
 | Click or hover an underlined figure. | คลิกหรือชี้ที่ตัวเลขที่ขีดเส้นใต้ |
+
+## Scoreboard, alerts, and the content explorer
+
+Alert titles, Thai quotes, and English translations are copied from `alerts.json`. They are not in this list.
+
+| English | Thai |
+|---|---|
+| Needs attention now | ต้องดูตอนนี้ |
+| See all alerts | ดูการแจ้งเตือนทั้งหมด |
+| {n} alerts in the collected file | {n} การแจ้งเตือนในไฟล์ที่เก็บมา |
+| Competitor content explorer | สำรวจเนื้อหาของคู่แข่ง |
+| Two collected windows, 1–30 Oct 2026 and 31 Oct–30 Nov 2026. That is two months of posts. These are hints, not trends. | มีสองช่วงที่เก็บไว้ คือ 1–30 ต.ค. 2026 และ 31 ต.ค.–30 พ.ย. 2026 รวมสองเดือนของโพสต์ นี่คือเค้าโครง ไม่ใช่แนวโน้ม |
+| Themes by platform | ธีมแยกตามช่องทาง |
+| Find a theme | ค้นธีม |
+| Type a theme in Thai or English | พิมพ์ธีมเป็นภาษาไทยหรืออังกฤษ |
+| No matching posts in the collected data. | ไม่มีโพสต์ที่ตรงกันในข้อมูลที่เก็บมา |
+| What these posts have in common | โพสต์เหล่านี้มีอะไรเหมือนกัน |
+| Content ideas for Malee | แนวคิดเนื้อหาสำหรับมาลี |
+| Suggestions based on {n} posts over 2 collected months. A hypothesis, not proof. | ข้อเสนอจากโพสต์ {n} รายการใน 2 เดือนที่เก็บมา เป็นสมมติฐาน ไม่ใช่ข้อพิสูจน์ |
+| No theme rule is close to this search, so there is no idea to show. | ไม่มีกฎธีมที่ใกล้กับคำค้นนี้ จึงไม่มีแนวคิดให้แสดง |
+| {n} posts matched no theme rule. | โพสต์ {n} รายการไม่ตรงกฎธีมใด |
+| Complaint-response rules matched 0 posts. No idea is grounded in a post. | กฎการตอบเรื่องร้องเรียนตรงกับ 0 โพสต์ จึงไม่มีแนวคิดที่ยึดจากโพสต์ |
+| Brand, channel, and type filters apply. The date filter does not. Both collected windows stay in this list. | ตัวกรองแบรนด์ ช่องทาง และประเภทมีผล ตัวกรองวันที่ไม่มีผล ทั้งสองช่วงที่เก็บไว้ยังอยู่ในรายการนี้ |
+| Theme names are keyword buckets | ชื่อธีมเป็นกลุ่มจากคำสำคัญ |
+| Promo | โปรโมชั่น |
+| New product | สินค้าใหม่ |
+| Recipe or usage | สูตรหรือวิธีดื่ม |
+| Celebrity or presenter | คนดังหรือพรีเซนเตอร์ |
+| Seasonal | ตามเทศกาล |
+| Complaint response | การตอบเรื่องร้องเรียน |
+| Engagement sum | ผลรวมการมีส่วนร่วม |
+| posts with an engagement figure | โพสต์ที่มีตัวเลขการมีส่วนร่วม |
+| Posts without a figure are counted and left out of the sum. | โพสต์ที่ไม่มีตัวเลขถูกนับ และไม่ถูกใส่ในผลรวม |
+| Format not recorded | ไม่ได้บันทึกรูปแบบ |
+
+The idea lines are also in `IDEAS.md`.

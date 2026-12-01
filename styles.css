@@ -285,9 +285,14 @@ summary { cursor: pointer; font-size: 16px; font-weight: 600; min-height: 44px; 
 .sentbar .pos { background: var(--up-ink); }
 .sentbar .neg { background: var(--down-ink); }
 .sentbar .neu, .sentbar .mix { background: var(--muted); }
+.attention-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-4); }
+.ex-block { padding: var(--space-4) 0; border-top: 1px solid var(--line); }
+.ex-posts { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: var(--space-4); }
+.theme-box { display: flex; flex-direction: column; gap: var(--space-2); max-width: 40rem; }
+.theme-box input { width: 100%; }
 @media (max-width: 800px) {
   .wrap { width: min(1120px, calc(100% - 24px)); }
-  .verdict, .wcols, .board { grid-template-columns: 1fr; }
+  .verdict, .wcols, .board, .attention-row { grid-template-columns: 1fr; }
   .verdict { display: flex; flex-direction: column; }
   h1 { font-size: 24px; }
   .cv { height: 220px; }

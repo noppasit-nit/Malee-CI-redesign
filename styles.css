@@ -289,6 +289,16 @@ button.src-link {
 .heat-below { background: var(--down-bg); color: var(--down-ink); }
 .heat-mark { font-weight: 700; }
 .heat-dash { color: var(--muted); }
+button.heat-num {
+  background: transparent;
+  border: 0;
+  border-bottom: 1px dotted currentColor;
+  padding: 0;
+  font: inherit;
+  font-weight: 600;
+  color: inherit;
+  cursor: pointer;
+}
 #heat-panel { border-top: 1px solid var(--line); padding-top: var(--space-3); }
 .src-pop article { border-top: 1px solid var(--line); padding-top: var(--space-3); margin-top: var(--space-3); }
 .src-pop article:first-of-type { border-top: 0; margin-top: 0; padding-top: 0; }

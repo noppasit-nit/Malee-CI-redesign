@@ -163,6 +163,9 @@ The idea lines are also in `IDEAS.md`.
 | above | เหนือค่าเฉลี่ย |
 | below | ต่ำกว่าค่าเฉลี่ย |
 | Who posted most | ใครโพสต์มากสุด |
+| Which brands are behind this number | แบรนด์ใดอยู่หลังตัวเลขนี้ |
+| Which brands are behind this | แบรนด์ใดอยู่เบื้องหลัง |
+| Click a number to see who is behind it. | คลิกตัวเลขเพื่อดูว่าใครอยู่เบื้องหลัง |
 | Month | เดือน |
 | Malee above the rival average | มาลีสูงกว่าค่าเฉลี่ยคู่แข่ง |
 | Malee below the rival average | มาลีต่ำกว่าค่าเฉลี่ยคู่แข่ง |

@@ -272,6 +272,9 @@
       above_avg: "above",
       below_avg: "below",
       heat_title: "Who posted most",
+      heat_aria_public: "Which brands are behind this number",
+      heat_panel_public: "Which brands are behind this",
+      heat_hint: "Click a number to see who is behind it.",
       heat_rule: "Cell colour compares Malee with the average of the rival counts stored for that month and channel. Rivals with no stored count are left out of the average. A partial count is a lower bound and stays in the average, marked unverified. This average is derived. It is not a new collected figure.",
       month_pick: "Month",
       no_data_dash: "—",
@@ -704,6 +707,9 @@
       above_avg: "เหนือค่าเฉลี่ย",
       below_avg: "ต่ำกว่าค่าเฉลี่ย",
       heat_title: "ใครโพสต์มากสุด",
+      heat_aria_public: "แบรนด์ใดอยู่หลังตัวเลขนี้",
+      heat_panel_public: "แบรนด์ใดอยู่เบื้องหลัง",
+      heat_hint: "คลิกตัวเลขเพื่อดูว่าใครอยู่เบื้องหลัง",
       heat_rule: "สีช่องเทียบมาลีกับค่าเฉลี่ยของจำนวนคู่แข่งที่เก็บไว้ในเดือนและช่องทางนั้น คู่แข่งที่ไม่มีจำนวนที่เก็บไว้ไม่ถูกใส่ในค่าเฉลี่ย จำนวนบางส่วนเป็นขอบล่างและยังอยู่ในค่าเฉลี่ย พร้อมเครื่องหมายยังไม่ยืนยัน ค่าเฉลี่ยนี้คำนวณเพิ่ม ไม่ใช่ตัวเลขที่เก็บมาใหม่",
       month_pick: "เดือน",
       no_data_dash: "—",
@@ -2960,13 +2966,11 @@
     var key = table + "|" + channel;
     var open = state.heatKey === key ? " aria-pressed=\"true\"" : "";
     if (!cell || cell.status === "nodata" || cell.count == null) {
-      return '<td><button type="button" class="heat-dash" data-heat="' + esc(key) + '"' + open + ">" + esc(t("no_data_dash")) + "</button></td>";
+      return '<td><span class="heat-dash">' + esc(t("no_data_dash")) + "</span></td>";
     }
     var shown = (cell.status === "partial" ? "≥" : "") + String(cell.count);
-    var good = (cell.sources || []).filter(goodSource);
-    var number = good.length
-      ? '<button type="button" class="ev metric" data-evidence="' + enc(good) + '">' + esc(shown) + "</button>"
-      : esc(shown);
+    var label = table === "public" ? t("heat_aria_public") : t("heat_title");
+    var number = '<button type="button" class="heat-num" data-heat="' + esc(key) + '" aria-label="' + esc(label) + '"' + open + ">" + esc(shown) + "</button>";
     var cls = "";
     var extra = "";
     if (brand.us && stats.avg != null) {
@@ -2981,7 +2985,7 @@
     } else if (!brand.us && stats.avg != null && cell.count > stats.avg) {
       extra = ' <span class="heat-mark">▲</span>';
     }
-    return '<td class="' + cls + '">' + number + extra + ' <button type="button" class="src-link" data-heat="' + esc(key) + '"' + open + ">" + esc(t("heat_title")) + "</button></td>";
+    return '<td class="' + cls + '">' + number + extra + "</td>";
   }
   function heatTable(table, channels, ym) {
     var brands = state.data.brands.slice().sort(function (a, b) { return (a.us ? 0 : 1) - (b.us ? 0 : 1); });
@@ -3005,7 +3009,8 @@
     if (!state.heatKey) return "";
     var parts = state.heatKey.split("|");
     var stats = rivalStats(parts[0], parts[1], ym);
-    var html = '<div id="heat-panel"><h3>' + esc(t("heat_title")) + " · " + esc(parts[0] === "own" && parts[1] === "x" ? t("x_official") : parts[0] === "public" && parts[1] === "x" ? t("x_public") : channelName(parts[1])) + " · " + esc(monthLabel(ym)) + "</h3>";
+    var heading = parts[0] === "public" ? t("heat_panel_public") : t("heat_title");
+    var html = '<div id="heat-panel"><h3>' + esc(heading) + " · " + esc(parts[0] === "own" && parts[1] === "x" ? t("x_official") : parts[0] === "public" && parts[1] === "x" ? t("x_public") : channelName(parts[1])) + " · " + esc(monthLabel(ym)) + "</h3>";
     if (!stats.rows.length) return html + "<p>" + esc(t("no_data_dash")) + "</p></div>";
     html += "<ol>";
     stats.rows.forEach(function (row) {
@@ -3034,7 +3039,9 @@
     return '<section id="month-board"><h2>' + esc(t("month_title")) + "</h2>" +
       '<label class="fblock"><span class="k">' + esc(t("month_pick")) + '</span><select id="score-month">' + options + "</select></label>" +
       "<h3>" + esc(t("month_own")) + "</h3>" + heatTable("own", ownChannels, ym) +
+      '<p class="hint">' + esc(t("heat_hint")) + "</p>" +
       "<h3>" + esc(t("month_public")) + "</h3>" + heatTable("public", publicChannels, ym) +
+      '<p class="hint">' + esc(t("heat_hint")) + "</p>" +
       heatLegend() +
       heatPanel(ym) +
       "</section>";

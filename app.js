@@ -1365,18 +1365,22 @@
     if (score >= 40) return ["watch", t("watch")];
     return ["risk", t("risk")];
   }
-  function gauge(score, indicative) {
-    const turn = score == null ? 0 : (score - 50) * 1.8;
-    const colour = indicative || score == null ? "#8a96a3" : "#1f2a24";
-    return '<svg viewBox="0 0 200 118" role="img"><title>' + esc(t("why_score")) + '</title>' +
-      '<path d="M20 100 A80 80 0 0 1 180 100" fill="none" stroke="#eceeea" stroke-width="16"/>' +
-      '<path d="M20 100 A80 80 0 0 1 180 100" fill="none" stroke="#d64545" stroke-width="16" pathLength="100" stroke-dasharray="40 100"/>' +
-      '<path d="M20 100 A80 80 0 0 1 180 100" fill="none" stroke="#f59e0b" stroke-width="16" pathLength="100" stroke-dasharray="0 40 20 100"/>' +
-      '<path d="M20 100 A80 80 0 0 1 180 100" fill="none" stroke="#14a05a" stroke-width="16" pathLength="100" stroke-dasharray="0 60 40 100"/>' +
-      '<g transform="rotate(' + turn + ' 100 100)"><line x1="100" y1="100" x2="100" y2="36" stroke="' + colour + '" stroke-width="4" stroke-linecap="round"/></g>' +
-      '<circle cx="100" cy="100" r="6" fill="' + colour + '"/>' +
-      '<text class="formula" x="22" y="114" text-anchor="middle" font-size="11" fill="#6b7280">0</text>' +
-      '<text class="formula" x="178" y="114" text-anchor="middle" font-size="11" fill="#6b7280">100</text></svg>';
+  function scoreArc(score, color) {
+    var value = score == null ? 0 : Math.max(0, Math.min(100, Number(score)));
+    var arc = score == null ? "" : '<path d="M14 62 A46 46 0 0 1 106 62" fill="none" stroke="' + esc(color || "#1A1814") + '" stroke-width="10" stroke-linecap="round" pathLength="100" stroke-dasharray="' + value + ' 100"/>';
+    return '<svg viewBox="0 0 120 74" aria-hidden="true">' +
+      '<path d="M14 62 A46 46 0 0 1 106 62" fill="none" stroke="#E4E0D6" stroke-width="10" stroke-linecap="round"/>' +
+      arc + "</svg>";
+  }
+  function faceIcon(kind) {
+    var mouth = kind === "ok"
+      ? "M8.2 14.2c1.1 1.6 2.4 2.3 3.8 2.3s2.7-.7 3.8-2.3"
+      : kind === "risk"
+      ? "M8.2 16.4c1.1-1.6 2.4-2.3 3.8-2.3s2.7.7 3.8 2.3"
+      : "M8.5 15.2h7";
+    return '<svg class="face" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.5"/>' +
+      '<circle cx="9" cy="10" r="1" fill="currentColor"/><circle cx="15" cy="10" r="1" fill="currentColor"/>' +
+      '<path d="' + mouth + '" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>';
   }
   function splitBar(rows) {
     const counts = { positive: 0, neutral: 0, mixed: 0, negative: 0 };
@@ -1589,9 +1593,10 @@
       const part = mergedPart(group.items);
       const note = part.low ? ", " + t("indicative_only") : "";
       const verb = index === 0 ? t(mostKey) : t(alsoKey);
-      var phrase = esc(joinNames(group.items)) + " " + esc(verb) + " (" + deltaChip(part) + esc(note) + ")";
-      var tone = part.diff < 0 ? "down" : part.diff > 0 ? "up" : "";
-      return tone ? '<span class="phrase ' + tone + '">' + phrase + "</span>" : phrase;
+      var arrow = part.diff < 0 ? "▼ " : part.diff > 0 ? "▲ " : "";
+      var word = part.diff < 0 ? t("word_down") : part.diff > 0 ? t("word_up") : t("word_flat");
+      var bit = arrow + metric({ display: part.shown, sources: part.sources }) + " " + esc(word);
+      return esc(joinNames(group.items)) + " " + esc(verb) + " (" + bit + esc(note) + ")";
     }).join("; ") + ".";
   }
   function briefingHtml(models) {
@@ -1750,6 +1755,15 @@
       };
     });
   }
+  function scoreFace(health, brand, kind, part, scoreLow, band) {
+    var faceKind = !band || band[0] === "na" ? "watch" : band[0] === "ok" ? "ok" : band[0] === "risk" ? "risk" : "watch";
+    var label = scoreLow ? t("indicative") : band[1];
+    var mark = scoreLow ? ' <span class="star">*</span> <span class="unverified">' + esc(t("unverified")) + "</span>" : "";
+    return '<div class="gauge">' + scoreArc(health.score, brand.color) +
+      '<div class="gauge-num">' + scoreButton(health, brand.id, kind) + "</div></div>" +
+      '<p class="band-face">' + faceIcon(faceKind) + "<span>" + esc(label) + "</span>" + mark + "</p>" +
+      (part ? '<p class="chip-row">' + deltaChip(part) + "</p>" : "");
+  }
   function renderBoard() {
     const root = document.getElementById("scoreboard");
     const mode = activeMode();
@@ -1780,14 +1794,7 @@
       html += '<article class="bcard' + (brand.us ? " us" : "") + (low ? " change-low" : "") + '" data-brand-card="' + esc(brand.id) + '"' +
         ' data-brand-name="' + esc(brand.name) + '" data-delta="' + (part ? String(part.diff) : "") + '" data-low="' + (low ? "1" : "0") + '">' +
         '<div class="bhead">' + brandLogo(brand) + '<strong>' + esc(brand.name) + "</strong>" + (brand.us ? '<span class="us-tag">' + esc(t("us")) + "</span>" : "") + "</div>" +
-        '<p class="score-line">' + (function () {
-          var inner = scoreButton(headline, brand.id, headlineKind) + (scoreLow ? ' <span class="unverified">' + esc(t("unverified")) + "</span>" : "") + (part ? " " + deltaChip(part) : "");
-          var tone = part && part.diff < 0 ? "phrase down" : part && part.diff > 0 ? "phrase up" : "";
-          return tone ? '<span class="' + tone + '">' + inner + "</span>" : inner;
-        })() + "</p>" +
-        '<div class="row">' +
-        (scoreLow ? '<span class="hs">' + esc(t("indicative")) + "</span>" : '<span class="hs">' + esc(band[1]) + "</span>") +
-        "</div>" +
+        scoreFace(headline, brand, headlineKind, part, scoreLow, band) +
         '<p class="meta">' + esc(t("based_on")) + " " + nButton(headline, brand.id, "items") + " " + esc(t("items_word")) + ". " + sourceBtn + "</p>" +
         "</article>";
     });
@@ -2129,12 +2136,9 @@
       const band = bandOf(indicative ? null : health.score);
       const open = state.sentFocus === brand.id ? " open" : "";
       const sentPart = deltaParts(health, prev);
-      const sentTone = sentPart && sentPart.diff < 0 ? "phrase down" : sentPart && sentPart.diff > 0 ? "phrase up" : "";
-      const sentInner = scoreButton(health, brand.id, mode === "without" ? "nofan" : "all") + (sentPart ? " " + deltaChip(sentPart) : "");
       html += '<article class="bcard' + (brand.us ? " us" : "") + (indicative ? " indicative" : "") + '" data-sent-brand="' + esc(brand.id) + '">' +
-        '<div class="bhead"><strong>' + esc(brand.name) + "</strong>" + (brand.us ? '<span class="pill active">' + esc(t("us")) + "</span>" : "") + "</div>" +
-        '<p class="scoreline">' + (sentTone ? '<span class="' + sentTone + '">' + sentInner + "</span>" : sentInner) + " " +
-        (indicative ? '<span class="low">' + esc(t("indicative")) + "</span>" : '<span class="hs ' + band[0] + '">' + esc(band[1]) + "</span>") + "</p>" +
+        '<div class="bhead">' + brandLogo(brand) + '<strong>' + esc(brand.name) + "</strong>" + (brand.us ? '<span class="us-tag">' + esc(t("us")) + "</span>" : "") + "</div>" +
+        scoreFace(health, brand, mode === "without" ? "nofan" : "all", sentPart, indicative, band) +
         '<p class="pair"><span class="k">' + esc(t("vs_period")) + ' <span class="formula">' + esc(t("prev_window")) + "</span></span></p>" +
         '<p class="pair"><span class="k">n</span> ' + nButton(health, brand.id, "sent") + ' <span class="k">n</span> ' + nButton(prev, brand.id, "sent-prev") +
         (prev.n > 0 && prev.n < LOW_N ? ' <span class="low">' + esc(t("indicative")) + "</span>" : "") + "</p>" +
@@ -4645,24 +4649,24 @@
       .slice().sort(function (a, b) { return b.headline.score - a.headline.score; });
     const leader = ranked[0];
     let html = "";
-    html += '<article class="verdict"><div class="reading"><h2>' + esc(t("v1_title")) + "</h2>" +
-      '<p class="keyline">' + tipcoFb + " " + esc(t("posts_word")) + " · " + esc(brandName("tipco")) + " / " + maleeFb + " " + esc(t("posts_word")) + " · " + esc(brandName("malee")) + "</p>" +
+    html += '<article class="verdict"><div class="reading"><div class="verdict-box flat"><h2>' + esc(t("v1_title")) + "</h2>" +
+      '<p class="keyline">' + tipcoFb + " " + esc(t("posts_word")) + " · " + esc(brandName("tipco")) + " / " + maleeFb + " " + esc(t("posts_word")) + " · " + esc(brandName("malee")) + "</p></div>" +
       "<ul><li>" + fillHtml("v1_find", { tipco: tipcoFb, malee: maleeFb }) + "</li>" +
       "<li>" + fillHtml("v1_why", { coco: cocoEng, maleeEng: maleeEng }) + "</li>" +
       "<li>" + esc(t("v1_act")) + "</li></ul>" +
       '<p><a href="#posts" data-goto="posts" data-goto-id="explorer">' + esc(t("see_evidence")) + "</a></p>" +
       '<p class="fixed-note">' + esc(t("filters_fixed")) + "</p></div>" +
       '<div><p class="scale-note">' + esc(t("scale_shared")) + ", " + esc(t("posts_word")) + "</p><div class=\"cv\"><canvas id=\"chart-rivals\"></canvas></div></div></article>";
-    html += '<article class="verdict"><div class="reading"><h2>' + esc(t("v2_title")) + "</h2>" +
-      '<p class="keyline">' + maleeFb + " " + esc(t("now_word")) + " · " + maleePrev + " " + esc(t("in_october")) + "</p>" +
+    html += '<article class="verdict"><div class="reading"><div class="verdict-box flat"><h2>' + esc(t("v2_title")) + "</h2>" +
+      '<p class="keyline">' + maleeFb + " " + esc(t("now_word")) + " · " + maleePrev + " " + esc(t("in_october")) + "</p></div>" +
       "<ul><li>" + fillHtml("v2_find", { now: maleeFb, prev: maleePrev }) + "</li>" +
       "<li>" + fillHtml("v2_why", { tipco: tipcoFb, coco: cocoFb, ifn: ifFb }) + "</li>" +
       "<li>" + esc(t("v2_act")) + "</li></ul>" +
       '<p><a href="#scores" data-goto="scores" data-goto-id="weekly-posts">' + esc(t("see_evidence")) + "</a></p>" +
       '<p class="fixed-note">' + esc(t("filters_fixed")) + "</p></div>" +
       '<div><p class="scale-note">' + esc(t("scale_shared")) + ". " + esc(t("partial_intro")) + "</p><div class=\"cv\"><canvas id=\"chart-media\"></canvas></div></div></article>";
-    html += '<article class="verdict"><div class="reading"><h2>' + esc(t("v3_title")) + "</h2>" +
-      '<p class="keyline">' + maleeTt + " " + esc(t("posts_word")) + " · TikTok / " + tipcoTt + "</p>" +
+    html += '<article class="verdict"><div class="reading"><div class="verdict-box flat"><h2>' + esc(t("v3_title")) + "</h2>" +
+      '<p class="keyline">' + maleeTt + " " + esc(t("posts_word")) + " · TikTok / " + tipcoTt + "</p></div>" +
       "<ul><li>" + fillHtml("v3_find", { tt: maleeTt, tipcoTt: tipcoTt, tipcoFb: tipcoFb }) + "</li>" +
       "<li>" + fillHtml("v3_why", { views: tipcoViews }) + "</li>" +
       "<li>" + esc(t("v3_act")) + "</li></ul>" +
@@ -4670,11 +4674,19 @@
       '<p class="fixed-note">' + esc(t("filters_fixed")) + "</p></div>" +
       '<div><p class="scale-note">' + esc(t("scale_shared")) + ", " + esc(t("posts_word")) + "</p><div class=\"cv\"><canvas id=\"chart-platform\"></canvas></div></div></article>";
     const scoreHtml = maleeModel ? scoreButton(maleeModel.headline, "malee", activeMode() === "without" ? "nofan" : "all") : nodata();
-    const deltaHtml = maleeModel && maleeModel.part ? deltaChip(maleeModel.part) : nodata();
+    const deltaHtml = maleeModel && maleeModel.part ? (function () {
+      var part = maleeModel.part;
+      var arrow = part.diff < 0 ? "▼ " : part.diff > 0 ? "▲ " : "";
+      var word = part.diff < 0 ? t("word_down") : part.diff > 0 ? t("word_up") : t("word_flat");
+      var star = part.low ? ' <span class="star" title="' + esc(t("indicative")) + '">*</span>' : "";
+      var flag = part.low ? ' <span class="unverified">' + esc(t("unverified")) + "</span>" : "";
+      return arrow + metric({ display: part.shown, sources: part.sources }) + " " + esc(word) + star + flag;
+    })() : nodata();
     const prevScore = maleeModel && maleeModel.prev && maleeModel.prev.score != null ? scoreButton(maleeModel.prev, "malee", "prev") : nodata();
     const highHtml = leader ? scoreButton(leader.headline, leader.brand.id, "high") : nodata();
-    html += '<article class="verdict"><div class="reading"><h2>' + briefingHtml(models) + "</h2>" +
-      '<p class="keyline">' + (maleeModel && maleeModel.part ? '<span class="phrase ' + (maleeModel.part.diff < 0 ? "down" : maleeModel.part.diff > 0 ? "up" : "") + '">' + scoreHtml + " " + deltaHtml + "</span>" : scoreHtml + " " + deltaHtml) + "</p>" +
+    var verdictTone = maleeModel && maleeModel.part && maleeModel.part.diff < 0 ? "down" : maleeModel && maleeModel.part && maleeModel.part.diff > 0 ? "up" : "flat";
+    html += '<article class="verdict"><div class="reading"><div class="verdict-box ' + verdictTone + '"><h2>' + briefingHtml(models) + "</h2>" +
+      '<p class="keyline">' + scoreHtml + " " + deltaHtml + "</p></div>" +
       "<ul><li>" + fillHtml("v4_find", { score: scoreHtml, prev: prevScore }) + "</li>" +
       "<li>" + fillHtml("v4_why", { name: leader ? esc(leader.brand.name) : "", high: highHtml }) + "</li>" +
       "<li>" + esc(t("v4_act")) + "</li></ul>" +

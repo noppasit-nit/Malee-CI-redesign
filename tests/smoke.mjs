@@ -281,6 +281,24 @@ async function runSuite(browser, width, lang) {
   await page.evaluate(function () { document.querySelector("#gap-formats [data-gap]").click(); });
   record(tag + " a gap cell opens the drawer", await popOpen(page), "");
   await closeDrawer(page);
+  const praise = await page.evaluate(function () {
+    var nodes = [].slice.call(document.querySelectorAll("#praise-block [data-total]"));
+    var reconcile = nodes.length >= 10 && nodes.every(function (el) {
+      return Number(el.getAttribute("data-other")) + Number(el.getAttribute("data-listed")) === Number(el.getAttribute("data-total"));
+    });
+    var maleeNeg = [].slice.call(document.querySelectorAll("#praise-block h3")).filter(function (el) {
+      return el.textContent.indexOf("complain") !== -1 || el.textContent.indexOf("ร้องเรียน") !== -1;
+    })[0];
+    var negTable = maleeNeg ? maleeNeg.nextElementSibling.querySelector("table") : null;
+    var own = negTable ? [].slice.call(negTable.querySelectorAll("td.praise-own-neg")).length : 0;
+    var rivalTint = negTable ? [].slice.call(negTable.querySelectorAll("tbody tr")).some(function (row) {
+      var cells = [].slice.call(row.querySelectorAll("td"));
+      return cells.slice(1).some(function (cell) { return cell.classList.contains("praise-own-neg"); });
+    }) : true;
+    var vsGone = document.getElementById("praise-block").textContent.indexOf("Malee's complaint topics vs") === -1;
+    return { reconcile: reconcile, own: own, rivalTint: rivalTint, vsGone: vsGone, n: nodes.length };
+  });
+  record(tag + " praise totals reconcile", praise.reconcile && praise.vsGone && praise.own > 0 && !praise.rivalTint, JSON.stringify(praise));
 
   if (width === 1280 && lang === "en") {
     await mkdir(outDir, { recursive: true });

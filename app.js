@@ -446,7 +446,10 @@
       praise_pos: "Positive",
       praise_neg: "Negative",
       praise_presenter: "Presenter only",
-      praise_vs: "Malee's complaint topics vs {brand}",
+      praise_people: "People praise",
+      praise_complain: "People complain about",
+      praise_other: "Other / no listed topic",
+      praise_rule: "Topics can overlap, so the topic rows may add up to more than the total. Other is the items with none of the listed topics.",
       topic_taste: "taste",
       topic_availability: "availability",
       topic_price: "price",
@@ -917,7 +920,10 @@
       praise_pos: "เชิงบวก",
       praise_neg: "เชิงลบ",
       praise_presenter: "เฉพาะพรีเซนเตอร์",
-      praise_vs: "หัวข้อร้องเรียนของมาลีเทียบ {brand}",
+      praise_people: "คนชม",
+      praise_complain: "คนร้องเรียนเรื่อง",
+      praise_other: "อื่นๆ / ไม่มีหัวข้อในรายการ",
+      praise_rule: "หัวข้อซ้อนกันได้ ดังนั้นแถวหัวข้ออาจรวมกันมากกว่ายอดรวม อื่นๆ คือรายการที่ไม่มีหัวข้อในรายการ",
       topic_taste: "รสชาติ",
       topic_availability: "การมีสินค้า",
       topic_price: "ราคา",
@@ -4761,52 +4767,84 @@
     html += '<p class="hint">' + esc(t("gap_rule")) + ' <span class="unverified">' + esc(t("unverified")) + "</span></p></section>";
     return html;
   }
-  function praiseCounts(rows) {
-    var map = {};
-    PRAISE_TOPICS.forEach(function (pair) { map[pair[0]] = 0; });
+  function praiseBucket(rows) {
+    var topicCount = {};
+    PRAISE_TOPICS.forEach(function (pair) { topicCount[pair[0]] = 0; });
+    var listed = 0;
+    var other = 0;
     rows.forEach(function (item) {
-      ((item.label && item.label.topics) || []).forEach(function (topic) {
-        if (map[topic] != null) map[topic] += 1;
+      var topics = (item.label && item.label.topics) || [];
+      var any = false;
+      PRAISE_TOPICS.forEach(function (pair) {
+        if (topics.indexOf(pair[0]) !== -1) {
+          topicCount[pair[0]] += 1;
+          any = true;
+        }
       });
+      if (any) listed += 1;
+      else other += 1;
     });
-    return map;
+    return { total: rows.length, listed: listed, other: other, topics: topicCount };
   }
-  function praiseLine(map) {
-    return PRAISE_TOPICS.map(function (pair) {
-      return esc(t(pair[1])) + " " + String(map[pair[0]] || 0);
-    }).join(" · ");
+  function praiseTable(title, groups, kind) {
+    var html = "<h3>" + esc(title) + "</h3>";
+    html += '<div class="table-scroll"><table class="praise-table"><thead><tr><th></th>';
+    state.data.brands.forEach(function (brand) {
+      html += '<th style="box-shadow:inset 0 -3px 0 ' + esc(brand.color || "#1A1814") + '">' + brandLogo(brand) + " " + esc(brand.name) + "</th>";
+    });
+    html += "</tr></thead><tbody>";
+    function cells(read, tint) {
+      var row = "";
+      state.data.brands.forEach(function (brand) {
+        var bucket = groups[brand.id];
+        var n = read(bucket);
+        var mark = tint && brand.us && n > 0 ? " praise-own-neg" : "";
+        row += '<td class="' + mark + '">' + String(n) + "</td>";
+      });
+      return row;
+    }
+    html += "<tr><th>" + esc(kind === "pos" ? t("praise_pos") : t("praise_neg")) + "</th>";
+    state.data.brands.forEach(function (brand) {
+      var bucket = groups[brand.id];
+      var tint = kind === "neg" && brand.us && bucket.total > 0 ? " praise-own-neg" : "";
+      html += '<td class="' + tint + '"><span data-total="' + String(bucket.total) + '" data-listed="' + String(bucket.listed) + '" data-other="' + String(bucket.other) + '">' + String(bucket.total) + "</span>";
+      if (bucket.total) html += ' <button type="button" class="gap-num" data-praise="' + esc(brand.id + "|" + kind) + '">' + esc(t("evidence")) + "</button>";
+      html += "</td>";
+    });
+    html += "</tr>";
+    PRAISE_TOPICS.forEach(function (pair) {
+      html += "<tr><th>" + esc(t(pair[1])) + "</th>" + cells(function (bucket) { return bucket.topics[pair[0]]; }, kind === "neg") + "</tr>";
+    });
+    html += "<tr><th>" + esc(t("praise_other")) + "</th>" + cells(function (bucket) { return bucket.other; }, kind === "neg") + "</tr>";
+    html += "</tbody></table></div>";
+    return html;
   }
   function praiseHtml() {
-    var win = ((state.data.meta || {}).windows || {}).current || {};
     var rows = state.data.items.filter(function (item) {
       return item.label && (item.label.window || item.window) === "current" && state.brands.has(item.brand);
     });
-    var maleeNeg = rows.filter(function (item) { return item.brand === "malee" && item.label.sentiment === "negative"; });
-    var maleeMap = praiseCounts(maleeNeg);
-    var html = '<section id="praise-block"><h2>' + esc(t("praise_title")) + "</h2>";
-    html += '<p class="hint">' + esc(t("praise_window")) + "</p>";
-    html += '<div class="focus-row">';
+    var posGroups = {};
+    var negGroups = {};
+    var presenter = {};
     state.data.brands.forEach(function (brand) {
       var mine = rows.filter(function (item) { return item.brand === brand.id; });
-      var pos = mine.filter(function (item) { return item.label.sentiment === "positive" && !item.label.presenter_only; });
-      var neg = mine.filter(function (item) { return item.label.sentiment === "negative"; });
-      var presenter = mine.filter(function (item) { return item.label.sentiment === "positive" && item.label.presenter_only; });
-      html += '<article class="focus-card" style="border-top-color:' + esc(brand.color || "#1A1814") + '"><div class="bhead">' + brandLogo(brand) + "<strong>" + esc(brand.name) + "</strong></div>";
-      html += "<p>" + esc(t("praise_pos")) + " " + String(pos.length) + "</p>";
-      html += pos.length ? "<p>" + praiseLine(praiseCounts(pos)) + ' <button type="button" class="gap-num" data-praise="' + esc(brand.id + "|pos") + '">' + esc(t("evidence")) + "</button></p>" : "<p>" + esc(t("thin").replace("{n}", "0")) + "</p>";
-      html += "<p>" + esc(t("praise_neg")) + " " + String(neg.length) + "</p>";
-      html += neg.length ? "<p>" + praiseLine(praiseCounts(neg)) + ' <button type="button" class="gap-num" data-praise="' + esc(brand.id + "|neg") + '">' + esc(t("evidence")) + "</button></p>" : "<p>" + esc(t("thin").replace("{n}", "0")) + "</p>";
-      html += "<p>" + esc(t("praise_presenter")) + " " + String(presenter.length) + "</p>";
-      if (!brand.us) {
-        var other = praiseCounts(neg);
-        var bits = PRAISE_TOPICS.map(function (pair) {
-          return esc(t(pair[1])) + " " + String(maleeMap[pair[0]] || 0) + "/" + String(other[pair[0]] || 0);
-        }).join(" · ");
-        html += "<p>" + esc(t("praise_vs").replace("{brand}", brand.name)) + " " + bits + "</p>";
-      }
-      html += "</article>";
+      posGroups[brand.id] = praiseBucket(mine.filter(function (item) { return item.label.sentiment === "positive" && !item.label.presenter_only; }));
+      negGroups[brand.id] = praiseBucket(mine.filter(function (item) { return item.label.sentiment === "negative"; }));
+      presenter[brand.id] = mine.filter(function (item) { return item.label.sentiment === "positive" && item.label.presenter_only; }).length;
     });
-    html += "</div></section>";
+    var html = '<section id="praise-block"><h2>' + esc(t("praise_title")) + "</h2>";
+    html += '<p class="hint">' + esc(t("praise_window")) + "</p>";
+    html += '<p class="hint">' + esc(t("praise_rule")) + "</p>";
+    html += praiseTable(t("praise_people"), posGroups, "pos");
+    html += praiseTable(t("praise_complain"), negGroups, "neg");
+    html += "<h3>" + esc(t("praise_presenter")) + "</h3>";
+    html += '<div class="table-scroll"><table class="praise-table"><thead><tr><th></th>';
+    state.data.brands.forEach(function (brand) {
+      html += '<th style="box-shadow:inset 0 -3px 0 ' + esc(brand.color || "#1A1814") + '">' + brandLogo(brand) + " " + esc(brand.name) + "</th>";
+    });
+    html += "</tr></thead><tbody><tr><th>" + esc(t("praise_presenter")) + "</th>";
+    state.data.brands.forEach(function (brand) { html += "<td>" + String(presenter[brand.id]) + "</td>"; });
+    html += "</tr></tbody></table></div></section>";
     return html;
   }
   function renderExplorer() {

@@ -222,7 +222,10 @@ Short dates on cards are `dd/mm/yy` in the Common Era for both languages. The fu
 | Positive | เชิงบวก |
 | Negative | เชิงลบ |
 | Presenter only | เฉพาะพรีเซนเตอร์ |
-| Malee's complaint topics vs {brand} | หัวข้อร้องเรียนของมาลีเทียบ {brand} |
+| People praise | คนชม |
+| People complain about | คนร้องเรียนเรื่อง |
+| Other / no listed topic | อื่นๆ / ไม่มีหัวข้อในรายการ |
+| Topics can overlap, so the topic rows may add up to more than the total. Other is the items with none of the listed topics. | หัวข้อซ้อนกันได้ ดังนั้นแถวหัวข้ออาจรวมกันมากกว่ายอดรวม อื่นๆ คือรายการที่ไม่มีหัวข้อในรายการ |
 | taste | รสชาติ |
 | availability | การมีสินค้า |
 | price | ราคา |

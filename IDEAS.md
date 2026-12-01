@@ -4,15 +4,21 @@ These are hypotheses for a person to review. They are not findings. The page lab
 
 The rules and the synonym list are on Data notes. A post can match more than one theme. Counts below are every collected post (`kind = post`), with the default brand, channel, and type filters (all of them on).
 
-| Theme | Posts | Facebook | TikTok | X | Other |
-|---|---:|---:|---:|---:|---:|
-| Celebrity or presenter | 863 | 29 | 18 | 816 | 0 |
-| Promo | 110 | 36 | 24 | 48 | news 1, Pantip 1 |
-| New product | 93 | 32 | 23 | 36 | news 2 |
-| Recipe or usage | 32 | 8 | 20 | 4 | 0 |
-| Seasonal | 19 | 4 | 13 | 2 | 0 |
-| Complaint response | 0 | 0 | 0 | 0 | 0 |
-| No theme rule | 255 | | | | of 1,262 posts |
+Presenter or celebrity is a tag, not a theme. 863 posts carry it (a fan type, a presenter flag, or a name in the caption). A post can have the tag and a theme.
+
+| Theme | Posts |
+|---|---:|
+| Product | 780 |
+| Promo | 110 |
+| New product | 93 |
+| Campaign | 35 |
+| Recipe or usage | 32 |
+| Seasonal | 19 |
+| Brand or corporate | 15 |
+| Complaint response | 0 |
+| No theme rule | 378 of 1,262 |
+
+The 378 unclassified captions match none of the theme keyword lists. Many are fan posts that name a person and not a drink. They still show the presenter tag.
 
 Engagement is the original formula, scored inside one platform: views × 0.01, or impressions if views are absent, plus likes or reactions, plus comments or replies × 2, plus shares, or reposts and quotes. A post with no summable figure is counted and left out of the sum.
 
@@ -58,19 +64,49 @@ Thai
 - เขียนขั้นตอนสั้นๆ ในแคปชัน ไม่ใช่ไว้บนรูปอย่างเดียว
 - บนทิกท็อก ให้ใช้รูปแบบที่โพสต์ที่ตรงกฎบันทึกไว้แล้ว อย่าสมมติรูปแบบที่ไฟล์ไม่ได้บันทึก
 
-## Celebrity or presenter
+## Product
 
 English
 
-- Put the product in the same sentence as the presenter. The highest Facebook posts in this theme are Cocomax posts that name Billkin and the magnesium line together.
-- On X, this theme is mostly posts typed fan. Read an X spike here as fan talk, not as the brand posting more.
-- Add one product fact, taste, price, or what is new, in the brand's own presenter post.
+- Name the drink in the first line. The posts this rule matches do that with coconut water, juice, or tea.
+- If a presenter is also tagged, put the drink in the same sentence as the name.
+- One drink per post, matching the captions that name a single product.
 
 Thai
 
-- ใส่ชื่อสินค้าในประโยคเดียวกับพรีเซนเตอร์ โพสต์เฟซบุ๊กที่การมีส่วนร่วมสูงในธีมนี้เป็นโพสต์โคโค่แม็กที่ระบุบิวกิ้นและไลน์แมกนีเซียมพร้อมกัน
-- บน X ธีมนี้ส่วนใหญ่เป็นโพสต์ประเภทแฟน ให้อ่านยอดที่พุ่งบน X ว่าเป็นการคุยของแฟน ไม่ใช่แบรนด์โพสต์มากขึ้น
-- ใส่ข้อเท็จจริงของสินค้าหนึ่งอย่าง รสชาติ ราคา หรือสิ่งที่ใหม่ ในโพสต์พรีเซนเตอร์ของแบรนด์เอง
+- ระบุชื่อเครื่องดื่มในบรรทัดแรก โพสต์ที่ตรงกฎนี้ทำแบบนั้นกับน้ำมะพร้าว น้ำผลไม้ หรือชา
+- ถ้ามีป้ายพรีเซนเตอร์ด้วย ให้ใส่ชื่อเครื่องดื่มในประโยคเดียวกับชื่อคน
+- หนึ่งโพสต์หนึ่งเครื่องดื่ม ตามแคปชันที่ระบุสินค้าเดียว
+
+## Campaign
+
+English
+
+- Name the activity in the first line. Matched captions use words such as activity, invite, or giveaway.
+- Say what the reader does next, in that same caption.
+- Keep the activity to one post.
+
+Thai
+
+- ระบุชื่อกิจกรรมในบรรทัดแรก แคปชันที่ตรงกฎใช้คำว่ากิจกรรม ชวน หรือแจก
+- บอกในแคปชันเดียวกันว่าผู้อ่านต้องทำอะไรต่อ
+- หนึ่งกิจกรรมต่อหนึ่งโพสต์
+
+## Brand or corporate
+
+English
+
+- Lead with the award or company fact. Matched captions name Superbrands or an award.
+- Keep the drink name in the same post so it is not only a company announcement.
+- One company fact per post.
+
+Thai
+
+- ขึ้นต้นด้วยรางวัลหรือข้อเท็จจริงของบริษัท แคปชันที่ตรงกฎระบุ Superbrands หรือรางวัล
+- ใส่ชื่อเครื่องดื่มในโพสต์เดียวกัน เพื่อไม่ให้เหลือแค่ประกาศองค์กร
+- หนึ่งข้อเท็จจริงของบริษัทต่อหนึ่งโพสต์
+
+The old celebrity bucket is no longer a theme. Those suggestions now sit on Product, for posts that also have the presenter tag.
 
 ## Seasonal
 

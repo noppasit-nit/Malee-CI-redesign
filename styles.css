@@ -250,16 +250,46 @@ body[data-lang="th"] .reading { max-width: 38ch; }
   font-size: 16px;
 }
 .site-foot .wrap { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-4); }
+#drawer-back {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  background: transparent;
+}
 .src-pop {
   position: fixed;
-  z-index: 40;
-  width: min(420px, calc(100% - 16px));
-  max-height: min(70vh, 520px);
+  z-index: 50;
+  top: 0;
+  right: 0;
+  height: 100%;
+  width: min(420px, 100%);
   overflow: auto;
   background: var(--bg);
-  border: 1px solid var(--ink);
-  padding: var(--space-3);
+  border-left: 1px solid var(--ink);
+  padding: var(--space-4);
 }
+button.src-link {
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid var(--ink);
+  padding: 0;
+  font-size: 14px;
+  line-height: 1.4;
+  color: var(--ink);
+}
+.snap-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: var(--space-3); }
+.snap {
+  border: 1px solid var(--line);
+  padding: var(--space-3);
+  background: transparent;
+}
+.snap .big { font-size: 32px; line-height: 1.1; font-weight: 600; }
+.snap .lbl { font-size: 14px; color: var(--muted); }
+.heat-above { background: var(--up-bg); color: var(--up-ink); }
+.heat-below { background: var(--down-bg); color: var(--down-ink); }
+.heat-mark { font-weight: 700; }
+.heat-dash { color: var(--muted); }
+#heat-panel { border-top: 1px solid var(--line); padding-top: var(--space-3); }
 .src-pop article { border-top: 1px solid var(--line); padding-top: var(--space-3); margin-top: var(--space-3); }
 .src-pop article:first-of-type { border-top: 0; margin-top: 0; padding-top: 0; }
 .pop-h { display: flex; justify-content: space-between; gap: var(--space-3); align-items: center; }
@@ -293,6 +323,16 @@ summary { cursor: pointer; font-size: 16px; font-weight: 600; min-height: 44px; 
 @media (max-width: 800px) {
   .wrap { width: min(1120px, calc(100% - 24px)); }
   .verdict, .wcols, .board, .attention-row { grid-template-columns: 1fr; }
+  .src-pop {
+    top: auto;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: min(70vh, 560px);
+    width: 100%;
+    border-left: 0;
+    border-top: 1px solid var(--ink);
+  }
   .verdict { display: flex; flex-direction: column; }
   h1 { font-size: 24px; }
   .cv { height: 220px; }

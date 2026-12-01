@@ -152,3 +152,30 @@ Alert titles, Thai quotes, and English translations are copied from `alerts.json
 | Format not recorded | ไม่ได้บันทึกรูปแบบ |
 
 The idea lines are also in `IDEAS.md`.
+
+## Round 3 labels
+
+| English | Thai |
+|---|---|
+| {n} sources | {n} แหล่งที่มา |
+| What moved {brand}'s score | อะไรขยับคะแนนของ {brand} |
+| Same post as the attention card | โพสต์เดียวกับการ์ดที่ต้องดู |
+| above | เหนือค่าเฉลี่ย |
+| below | ต่ำกว่าค่าเฉลี่ย |
+| Who posted most | ใครโพสต์มากสุด |
+| Month | เดือน |
+| Malee above the rival average | มาลีสูงกว่าค่าเฉลี่ยคู่แข่ง |
+| Malee below the rival average | มาลีต่ำกว่าค่าเฉลี่ยคู่แข่ง |
+| Rival above the average | คู่แข่งสูงกว่าค่าเฉลี่ย |
+| No stored count | ไม่มีจำนวนที่เก็บไว้ |
+| Account snapshots | ภาพรวมบัญชี |
+| Presenter | พรีเซนเตอร์ |
+| Product | สินค้า |
+| Campaign | แคมเปญ |
+| Brand or corporate | แบรนด์หรือองค์กร |
+| Top content | เนื้อหาเด่น |
+| {n} alerts, shown as {c} cards | {n} การแจ้งเตือน แสดงเป็นการ์ด {c} ใบ |
+| Records that cite the same post URL, ignoring a comment id, are one card. Every original sentence stays on that card. A spike that cites several posts stays its own card. | รายการที่อ้างโพสต์เดียวกัน โดยไม่สนรหัสคอมเมนต์ รวมเป็นการ์ดเดียว ทุกประโยคเดิมอยู่บนการ์ดนั้น การแจ้งเตือนที่ยอดพุ่งและอ้างหลายโพสต์ยังเป็นการ์ดของตัวเอง |
+| Cell colour compares Malee with the average of the rival counts stored for that month and channel. Rivals with no stored count are left out of the average. A partial count is a lower bound and stays in the average, marked unverified. This average is derived. It is not a new collected figure. | สีช่องเทียบมาลีกับค่าเฉลี่ยของจำนวนคู่แข่งที่เก็บไว้ในเดือนและช่องทางนั้น คู่แข่งที่ไม่มีจำนวนที่เก็บไว้ไม่ถูกใส่ในค่าเฉลี่ย จำนวนบางส่วนเป็นขอบล่างและยังอยู่ในค่าเฉลี่ย พร้อมเครื่องหมายยังไม่ยืนยัน ค่าเฉลี่ยนี้คำนวณเพิ่ม ไม่ใช่ตัวเลขที่เก็บมาใหม่ |
+
+Product, campaign, and brand-or-corporate idea lines are in `IDEAS.md`.

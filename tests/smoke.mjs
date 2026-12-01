@@ -7,6 +7,7 @@
  * Base URL: BASE (default http://127.0.0.1:8765/)
  */
 import { createRequire } from "node:module";
+import { execFileSync } from "node:child_process";
 import { mkdir } from "node:fs/promises";
 
 const require = createRequire(import.meta.url);
@@ -242,9 +243,13 @@ async function runSuite(browser, width, lang) {
   await page.waitForSelector("[data-content-range='30']");
   const defDates = await page.$eval("#content-dates", function (el) { return el.textContent; });
   const defMalee = await page.$eval("#focus-strip [data-brand='malee']", function (el) { return el.getAttribute("data-total"); });
-  record(tag + " default range is last 30 days", defMalee === "5" && /1/.test(defDates) && /30/.test(defDates), defDates + " malee=" + defMalee);
+  const expectedNow = JSON.parse(execFileSync("python3", ["scripts/content_counts.py", "--json"], { encoding: "utf8" }));
+  record(tag + " default range is last 30 days", defMalee === String(expectedNow.last30.counts.malee) && defDates.indexOf(expectedNow.last30.start.slice(8).replace(/^0/, "")) !== -1, defDates + " malee=" + defMalee);
   await page.evaluate(function () { document.querySelector("[data-content-range='7']").click(); });
-  await page.waitForFunction(function () { return document.querySelector("#focus-strip [data-brand='tipco']").getAttribute("data-total") === "10"; });
+  await page.waitForFunction(function () {
+    var text = document.getElementById("content-dates").textContent;
+    return text.indexOf("Dec") !== -1 || text.indexOf("ธ.ค.") !== -1;
+  });
   const week = await page.evaluate(function () {
     const dates = document.getElementById("content-dates").textContent;
     const cards = {};
@@ -269,10 +274,14 @@ async function runSuite(browser, width, lang) {
       markers: document.querySelectorAll("#gap-themes .gap-marker, #gap-formats .gap-marker").length
     };
   });
+  const expected = JSON.parse(execFileSync("python3", ["scripts/content_counts.py", "--json"], { encoding: "utf8" }));
+  const themeCounts = JSON.parse(execFileSync("python3", ["scripts/theme_counts.py", "--json"], { encoding: "utf8" }));
   const weekCards = week.cards;
-  const weekMatch = weekCards.malee.total === "1" && weekCards.cocomax.total === "6" && weekCards.if.total === "4" && weekCards.unif.total === "0" && weekCards.tipco.total === "10";
+  const weekMatch = Object.keys(expected.last7.counts).every(function (id) {
+    return weekCards[id] && weekCards[id].total === String(expected.last7.counts[id]);
+  });
   const weekSums = Object.keys(weekCards).every(function (id) { return String(weekCards[id].parts) === weekCards[id].total; });
-  record(tag + " last 7 days changes the counts and the date label", weekMatch && /24/.test(week.dates) && /30/.test(week.dates), week.dates + " " + JSON.stringify(weekCards));
+  record(tag + " last 7 days changes the counts and the date label", weekMatch && (week.dates.indexOf("Dec") !== -1 || week.dates.indexOf("ธ.ค.") !== -1), week.dates + " " + JSON.stringify(weekCards));
   record(tag + " focus strip platform counts add up", weekSums, "");
   record(tag + " gap cells add up to the row total", week.themes && week.formats, "");
   record(tag + " a small sample hides gap markers", week.gaps === "off" && week.markers === 0, week.gaps + " markers=" + week.markers);
@@ -299,6 +308,7 @@ async function runSuite(browser, width, lang) {
     return { reconcile: reconcile, own: own, rivalTint: rivalTint, vsGone: vsGone, n: nodes.length };
   });
   record(tag + " praise totals reconcile", praise.reconcile && praise.vsGone && praise.own > 0 && !praise.rivalTint, JSON.stringify(praise));
+  record(tag + " theme script no-theme count is the owned full-caption figure", themeCounts.owned === 470 && themeCounts.owned_no_theme_old_full === 108 && themeCounts.owned_no_theme_old_first200 === 121 && themeCounts.owned_no_theme_new_full < 108, JSON.stringify(themeCounts));
 
   if (width === 1280 && lang === "en") {
     await mkdir(outDir, { recursive: true });

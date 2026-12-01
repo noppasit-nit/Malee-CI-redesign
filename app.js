@@ -369,7 +369,7 @@
       word_down: "down",
       word_flat: "flat",
       unverified: "[Unverified]",
-      filters_fixed: "These figures are for the collected window, 31 Oct–30 Nov 2026 CE versus 1–30 Oct 2026 CE. Filters do not change them.",
+      filters_fixed: "These overview figures are the stored counts for 31 Oct–30 Nov 2026 CE versus 1–30 Oct 2026 CE. They are not a recount through 1 Dec 2026. Filters do not change them.",
       scores_follow: "The score uses the filters. The change versus the previous window uses each item's labelled window, and it follows brand, channel, type, and the presenter switch.",
       actions_fixed: "These actions are drafted for the full collected window, 31 Oct–30 Nov 2026 CE. Filters do not change them.",
       scale_shared: "Shared scale",
@@ -410,7 +410,7 @@
       see_all_alerts: "See all alerts",
       alerts_count: "{n} alerts, shown as {c} cards",
       explorer_title: "Competitor content explorer",
-      explorer_hint: "Two collected windows, 1–30 Oct 2026 and 31 Oct–30 Nov 2026. That is two months of posts. These are hints, not trends.",
+      explorer_hint: "Posts run from the October window through 1 Dec 2026. These are hints, not trends.",
       explorer_themes: "Themes by platform",
       explorer_box: "Find a theme",
       explorer_placeholder: "Type a theme in Thai or English",
@@ -424,9 +424,12 @@
       explorer_filters: "Brand, channel, and type filters apply. The content range applies. Custom, or All dates in Filters, reaches both collected windows.",
       range_7: "Last 7 days",
       range_30: "Last 30 days",
-      range_window: "This collected window (31 Oct–30 Nov)",
+      range_window: "This collected window (31 Oct–1 Dec)",
       range_custom: "Custom",
-      range_note: "Last 7 days and last 30 days are counted back from the collection date, 30 Nov 2026 CE.",
+      range_note: "Last 7 days and last 30 days are counted back from the collection date, 1 Dec 2026 CE.",
+      unlabelled_note: "{n} Facebook comments are not yet labelled. They are not counted as neutral.",
+      labels_new_note: "137 Facebook comments were labelled on 1 Dec 2026: 91 by keyword rules and 46 by AI judgement. Unclear short comments were set to neutral, as before. Checky was not run. These labels are included in the counts when the comment's post date is in the view. [Unverified]",
+      window_truth: "The content range is counted from 1 Dec 2026. The score change is still the labelled current window versus 1–30 Oct 2026. Comments with no label are not in the score. The overview post counts are the stored activity figures for 31 Oct–30 Nov, not a recount through 1 Dec.",
       focus_title: "What each brand posted",
       focus_zero: "0 posts in this range",
       focus_partial: "0 is not a measured zero. The Facebook fetch can skip posts.",
@@ -442,7 +445,7 @@
       format_table: "Formats",
       thin: "Not enough data (n={n})",
       praise_title: "Praise and complaints",
-      praise_window: "Collected window, 31 Oct–30 Nov 2026 CE. Not cut by the range above. A comment date is the parent post date, so this is the month, not a week.",
+      praise_window: "Labelled items in the current window, not cut by the range above. A comment date is the parent post date. Comments that are not yet labelled are not in this table.",
       praise_pos: "Positive",
       praise_neg: "Negative",
       praise_presenter: "Presenter only",
@@ -463,6 +466,7 @@
       theme_new_product: "New product",
       theme_recipe: "Recipe or usage",
       theme_presenter: "Celebrity or presenter",
+      theme_where_to_buy: "Where to buy",
       theme_seasonal: "Seasonal",
       theme_complaint_response: "Complaint response",
       theme_rank: "Engagement sum",
@@ -843,7 +847,7 @@
       word_down: "ลง",
       word_flat: "เท่าเดิม",
       unverified: "[ยังไม่ยืนยัน]",
-      filters_fixed: "ตัวเลขชุดนี้เป็นของช่วงที่เก็บไว้ คือ 31 ต.ค.–30 พ.ย. 2026 ค.ศ. เทียบกับ 1–30 ต.ค. 2026 ค.ศ. ตัวกรองไม่เปลี่ยนตัวเลขนี้",
+      filters_fixed: "ตัวเลขบนภาพรวมเป็นจำนวนที่เก็บไว้ของ 31 ต.ค.–30 พ.ย. 2026 ค.ศ. เทียบกับ 1–30 ต.ค. 2026 ค.ศ. ไม่ใช่การนับใหม่ถึง 1 ธ.ค. 2026 ตัวกรองไม่เปลี่ยนตัวเลขนี้",
       scores_follow: "คะแนนนี้ตามตัวกรอง ส่วนต่างเทียบช่วงก่อนใช้หน้าต่างที่ติดป้ายของแต่ละรายการ และตามแบรนด์ ช่องทาง ประเภท และสวิตช์พรีเซนเตอร์",
       actions_fixed: "รายการนี้เขียนไว้สำหรับช่วงที่เก็บทั้งก้อน คือ 31 ต.ค.–30 พ.ย. 2026 ค.ศ. ตัวกรองไม่เปลี่ยนรายการนี้",
       scale_shared: "สเกลเดียวกัน",
@@ -884,7 +888,7 @@
       see_all_alerts: "ดูการแจ้งเตือนทั้งหมด",
       alerts_count: "{n} การแจ้งเตือน แสดงเป็นการ์ด {c} ใบ",
       explorer_title: "สำรวจเนื้อหาของคู่แข่ง",
-      explorer_hint: "มีสองช่วงที่เก็บไว้ คือ 1–30 ต.ค. 2026 และ 31 ต.ค.–30 พ.ย. 2026 รวมสองเดือนของโพสต์ นี่คือเค้าโครง ไม่ใช่แนวโน้ม",
+      explorer_hint: "โพสต์มีตั้งแต่ช่วงเดือนตุลาคมจนถึง 1 ธ.ค. 2026 นี่คือเค้าโครง ไม่ใช่แนวโน้ม",
       explorer_themes: "ธีมแยกตามช่องทาง",
       explorer_box: "ค้นธีม",
       explorer_placeholder: "พิมพ์ธีมเป็นภาษาไทยหรืออังกฤษ",
@@ -898,9 +902,12 @@
       explorer_filters: "ตัวกรองแบรนด์ ช่องทาง และประเภทมีผล ช่วงของเนื้อหามีผล กำหนดเอง หรือทุกวันที่ในตัวกรอง เข้าถึงทั้งสองช่วงที่เก็บไว้",
       range_7: "7 วันล่าสุด",
       range_30: "30 วันล่าสุด",
-      range_window: "ช่วงที่เก็บนี้ (31 ต.ค.–30 พ.ย.)",
+      range_window: "ช่วงที่เก็บนี้ (31 ต.ค.–1 ธ.ค.)",
       range_custom: "กำหนดเอง",
-      range_note: "7 วันล่าสุดและ 30 วันล่าสุด นับถอยจากวันเก็บข้อมูล 30 พ.ย. 2026 ค.ศ.",
+      range_note: "7 วันล่าสุดและ 30 วันล่าสุด นับถอยจากวันเก็บข้อมูล 1 ธ.ค. 2026 ค.ศ.",
+      unlabelled_note: "คอมเมนต์เฟซบุ๊ก {n} รายการยังไม่ได้ติดป้าย ไม่ถูกนับเป็นกลางๆ",
+      labels_new_note: "คอมเมนต์เฟซบุ๊ก 137 รายการถูกติดป้ายเมื่อ 1 ธ.ค. 2026 คือ 91 รายการตามกฎคำสำคัญ และ 46 รายการตามการตัดสินของ AI ความเห็นสั้นที่ยังไม่ชัดถูกตั้งเป็นกลางๆ เหมือนวิธีเดิม ยังไม่ได้ให้ Checky ตรวจ ป้ายเหล่านี้ถูกนับเมื่อวันที่ของโพสต์ต้นทางอยู่ในมุมมอง [ยังไม่ยืนยัน]",
+      window_truth: "ช่วงของเนื้อหานับจาก 1 ธ.ค. 2026 ส่วนต่างของคะแนนยังเป็นช่วงที่ติดป้ายแล้วเทียบกับ 1–30 ต.ค. 2026 คอมเมนต์ที่ยังไม่มีป้ายไม่อยู่ในคะแนน ยอดโพสต์บนภาพรวมเป็นตัวเลขที่เก็บไว้ของ 31 ต.ค.–30 พ.ย. ไม่ใช่การนับใหม่ถึง 1 ธ.ค.",
       focus_title: "แต่ละแบรนด์โพสต์อะไร",
       focus_zero: "0 โพสต์ในช่วงนี้",
       focus_partial: "0 ไม่ใช่ศูนย์ที่วัดได้ การดึงเฟซบุ๊กอาจข้ามโพสต์",
@@ -916,7 +923,7 @@
       format_table: "รูปแบบ",
       thin: "ข้อมูลไม่พอ (n={n})",
       praise_title: "คำชมและเรื่องร้องเรียน",
-      praise_window: "ช่วงที่เก็บ 31 ต.ค.–30 พ.ย. 2026 ค.ศ. ไม่ถูกตัดตามช่วงด้านบน วันที่ของคอมเมนต์คือวันที่ของโพสต์ต้นทาง จึงเป็นของเดือน ไม่ใช่ของสัปดาห์",
+      praise_window: "รายการที่ติดป้ายแล้วในช่วงปัจจุบัน ไม่ถูกตัดตามช่วงด้านบน วันที่ของคอมเมนต์คือวันที่ของโพสต์ต้นทาง คอมเมนต์ที่ยังไม่ได้ติดป้ายไม่อยู่ในตารางนี้",
       praise_pos: "เชิงบวก",
       praise_neg: "เชิงลบ",
       praise_presenter: "เฉพาะพรีเซนเตอร์",
@@ -937,6 +944,7 @@
       theme_new_product: "สินค้าใหม่",
       theme_recipe: "สูตรหรือวิธีดื่ม",
       theme_presenter: "คนดังหรือพรีเซนเตอร์",
+      theme_where_to_buy: "หาซื้อได้",
       theme_seasonal: "ตามเทศกาล",
       theme_complaint_response: "การตอบเรื่องร้องเรียน",
       theme_rank: "ผลรวมการมีส่วนร่วม",
@@ -2217,6 +2225,8 @@
     const current = windowRows(mode, "current");
     const previous = windowRows(mode, "previous");
     let html = "<h2>" + esc(t("sentiment_title")) + "</h2>";
+    var unlabelled = unlabelledCommentCount();
+    if (unlabelled) html += "<p class=\"hint\">" + esc(t("unlabelled_note").replace("{n}", String(unlabelled))) + "</p>";
     if (!state.data.sections.sentiment) {
       html += "<p>" + nodata() + " " + esc(t("no_labels")) + "</p>";
       root.innerHTML = html;
@@ -2616,7 +2626,7 @@
     return '<img class="brand-logo" src="media/logos/' + esc(brand.id) + '.webp" alt="' + esc(brand.name) + '" width="28" height="28" data-fallback="' + letter + '" data-color="' + esc(brand.color || "#0A6B38") + '">';
   }
   function focusMonth() {
-    const end = (((state.data.meta.windows || {}).current || {}).end) || "2026-11-30";
+    const end = (((state.data.meta.windows || {}).current || {}).end) || "2026-12-01";
     return String(end).slice(0, 7);
   }
   function shiftMonth(ym, delta) {
@@ -4030,10 +4040,11 @@
     { id: "promo", re: /โปรโมชั่น|โปรโมชัน|ลดอย่างแรง|ส่วนลด|แจก|payday|all member|แต้ม|แถม|บาท|ราคา/i, synonyms: ["โปร", "โปรโมชั่น", "โปรโมชัน", "promo", "promotion", "discount", "sale", "ลด", "แจก", "ราคา", "บาท"] },
     { id: "new_product", re: /เปิดตัว|รสชาติใหม่|รสใหม่|สูตรใหม่|just squeezed|พลัสแมกนีเซียม|plus magnesium|coming soon|ใหม่!/i, synonyms: ["สินค้าใหม่", "new product", "launch", "เปิดตัว", "ใหม่", "just squeezed"] },
     { id: "recipe", re: /เมนู|americano|recipe|วิธีชง|จับคู่|เมนูโปรด|moccona|supermatcha/i, synonyms: ["สูตร", "เมนู", "recipe", "menu", "ชง", "วิธีดื่ม", "usage"] },
-    { id: "product", re: /น้ำมะพร้าว|coconut|น้ำผลไม้|juice|ฟรุตที|fruit tea|ทับทิม|สับปะรด|magnesium|แมกนีเซียม|fibre|ไฟเบอร์|collagen|วิตามิน|turmeric|ขมิ้น|สมุนไพร|ชาดำ|\btea\b/i, synonyms: ["สินค้า", "product", "น้ำมะพร้าว", "coconut", "juice", "น้ำผลไม้"] },
+    { id: "product", re: /น้ำมะพร้าว|coconut|น้ำผลไม้|juice|ฟรุ๊ตที|ฟรุตที|fruit tea|ชาพีช|ชามะขาม|ชาผลไม้|น้ำส้ม|ทิปโก้น้ำส้ม|tipconfc|ทับทิม|สับปะรด|magnesium|แมกนีเซียม|fibre|ไฟเบอร์|collagen|วิตามิน|turmeric|ขมิ้น|สมุนไพร|ชาดำ|\btea\b|#?unif\b|#?ยูนิฟ|mon\s?passion|กาแฟ|เอสเพรสโซ่?|tipcoherbs|black\s*&\s*white|blackandwhite/i, synonyms: ["สินค้า", "product", "น้ำมะพร้าว", "coconut", "juice", "น้ำผลไม้", "ฟรุ๊ตที", "ชาพีช", "น้ำส้ม", "unif", "กาแฟ"] },
     { id: "campaign", re: /แคมเปญ|campaign|กิจกรรม|giveaway|ลุ้นรับ|ชวนมา|challenge/i, synonyms: ["แคมเปญ", "campaign", "กิจกรรม", "giveaway"] },
     { id: "corporate", re: /รางวัล|superbrands|ผู้ถือหุ้น|งบการเงิน|csr|ความยั่งยืน/i, synonyms: ["องค์กร", "corporate", "รางวัล", "superbrands", "csr"] },
-    { id: "seasonal", re: /ลอยกระทง|loy krathong|สงกรานต์|ปีใหม่|คริสต์มาส|christmas|ตรุษ|วันพ่อ|วันแม่|วันหยุด|เทศกาล|merrychristmas/i, synonyms: ["เทศกาล", "seasonal", "festival", "ลอยกระทง", "วันหยุด", "christmas", "คริสต์มาส", "ตรุษ"] },
+    { id: "seasonal", re: /ลอยกระทง|loy krathong|สงกรานต์|ปีใหม่|คริสต์มาส|christmas|ตรุษ|วันพ่อ|วันแม่|วันหยุด|เทศกาล|merrychristmas|ฮาโลวีน|halloween|วาเลนไทน์|valentine/i, synonyms: ["เทศกาล", "seasonal", "festival", "ลอยกระทง", "วันหยุด", "christmas", "คริสต์มาส", "ตรุษ", "ฮาโลวีน", "วาเลนไทน์"] },
+    { id: "where_to_buy", re: /7-?\s*eleven|เซเว่น|หรือช้อปออนไลน์ได้ที่|กูร์เมต์\s*มาร์เก็ต|gourmet\s*market/i, synonyms: ["หาซื้อ", "where to buy", "7-eleven", "เซเว่น", "กูร์เมต์ มาร์เก็ต"] },
     { id: "complaint_response", re: /ผิดปกติ|ขอโทษ|ชี้แจง|ร้องเรียน|sorry|สีเหมือนน้ำชา/i, synonyms: ["ร้องเรียน", "complaint", "ขอโทษ", "apology", "สีชา", "tea-coloured", "tea coloured"] }
   ];
   var PRESENTER_RE = /บิวกิ้น|billkin|เซียวจ้าน|xiao\s?zhan|xiaozhan|เฉินเจ๋อหย่วน|chen zhe|พรีเซนเตอร์|ambassador|greatwarintorn/i;
@@ -4517,7 +4528,7 @@
     return html;
   }
   function collectedDay() {
-    return String((state.data.meta && state.data.meta.collected_date) || "2026-11-30").slice(0, 10);
+    return String((state.data.meta && state.data.meta.collected_date) || "2026-12-01").slice(0, 10);
   }
   function dateIn(date, start, end) {
     if (!start && !end) return true;
@@ -5150,6 +5161,11 @@
       sentiment.update();
     }
   }
+  function unlabelledCommentCount() {
+    return (state.data.items || []).filter(function (item) {
+      return item.kind === "comment" && item.channel === "facebook" && !item.label;
+    }).length;
+  }
   function renderQa() {
     const root = document.getElementById("qa");
     if (!root) return;
@@ -5174,6 +5190,10 @@
     });
     html += "<h3>" + esc(t("month_title")) + "</h3><p class=\"reading\">" + esc(t("heat_rule")) + ' <span class="unverified">' + esc(t("unverified")) + "</span></p>";
     html += "<p class=\"reading\">" + esc(t("gap_rule")) + ' <span class="unverified">' + esc(t("unverified")) + "</span></p>";
+    html += "<p class=\"reading\">" + esc(t("window_truth")) + "</p>";
+    var unlabelled = unlabelledCommentCount();
+    if (unlabelled) html += "<p class=\"reading\">" + esc(t("unlabelled_note").replace("{n}", String(unlabelled))) + ' <span class="unverified">' + esc(t("unverified")) + "</span></p>";
+    html += "<p class=\"reading\">" + esc(t("labels_new_note")) + "</p>";
     html += "<p class=\"reading\">" + esc(t("caption_limit")) + "</p>";
     html += "<p class=\"reading\">" + esc(t("dedupe_note")) + "</p>";
     html += "<h3>" + esc(t("derived_title")) + '</h3><p class="prose reading">' + esc(t("derived_body")) + "</p>";

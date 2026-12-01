@@ -1,14 +1,16 @@
 # CI evidence dataset: Malee, Cocomax, IF, Unif, Tipco
 
-Window: **2026-10-31 to 2026-11-30 (Asia/Bangkok)**. Built 2026-11-30 with free methods only and no interaction with any account. Every number comes from a source URL plus `collected_at` and `method` in the same row. Missing values are "no data" or blank; nothing is estimated. No commenter names are stored (tagged names are replaced by `[user]`). Methods and walls are in `site-methods.md`.
+Window: **2026-10-31 to 2026-12-01 (Asia/Bangkok)** for the content range. Built with free methods only and no interaction with any account. Facebook and TikTok were collected again at **2026-12-01 15:52 Asia/Bangkok**. Every number comes from a source URL plus `collected_at` and `method` in the same row. Missing values are "no data" or blank; nothing is estimated. No commenter names are stored (tagged names are replaced by `[user]`). Methods and walls are in `site-methods.md`.
+
+The free Facebook feed shows about 20 posts plus about 10 reels per page. Cocomax and Tipco Health non-reel posts before late October are missing from that feed. Instagram was not collected. `fb_comments.csv` has 391 rows. All 391 now have a row in `labels.csv`. 254 are the earlier labels. 137 were added on 1 Dec 2026 (91 keyword rules, 46 AI judgement, unclear short comments neutral, Checky not run) and are [Unverified]. Facebook `caption_first_200` is unchanged. `full_caption` is the complete message when the public HTML had one.
 
 ## Files
 
 | File | Rows | What it is | Columns |
 |---|---|---|---|
-| `fb_posts.csv` | 419 | Official FB page posts: MaleeSociety, CocomaxThailand, ifofficialTH, ILoveUnif, Tipco.HealthSociety, TipcoWellnessHerb.Official (Tipco Herbs). Captions are stored in `caption_first_200` | brand, page, post_url, post_id, datetime, type, caption_first_200, reactions, comments, shares, tags (auto keyword), source_url, collected_at, method, in_window |
-| `fb_comments.csv` | 396 | Preview comments (about 10 per post) on in-window posts with comments > 0 | brand, post_url, comment_id, comment_url, depth, author_is_page, comment_text, collected_at, method |
-| `tiktok_posts.csv` | 162 | Official TikTok posts collected with yt-dlp, no login | brand, handle, post_id, post_url, post_datetime_bkk, window, caption, format, views, likes, comments, shares_reposts, source_url, collected_at, method |
+| `fb_posts.csv` | 167 | Official FB page posts, collected again 1 Dec 2026. `caption_first_200` is unchanged. `full_caption` is the complete message when the page had one | brand, page, post_url, post_id, datetime, type, caption_first_200, full_caption, reactions, comments, shares, source_url, collected_at, method, in_window, window, format |
+| `fb_comments.csv` | 391 | Preview comments. 254 match a label. 137 are not yet labelled | brand, post_url, comment_id, comment_url, depth, author_is_page, comment_text, collected_at, method |
+| `tiktok_posts.csv` | 303 | Official TikTok posts collected with yt-dlp, no login. New rows have no thumbnail file | brand, handle, post_id, post_url, post_datetime_bkk, window, caption, format, views, likes, comments, shares_reposts, source_url, collected_at, method |
 | `meta_ads.csv` / `meta_ads_counts.csv` | 81 / 6 | Active Meta Ad Library ads per page; the counts file has the official count vs the IDs listed | see headers; `count_complete` flags partial lists |
 | `x_posts.csv` | 3878 | X posts matching the equal query set (`query_set=equal_v2`) after the relevance filter. Every legacy row was also found by v2 | brand, post_type (brand/organic), post_id, post_url, datetime, lang, is_reply, text, likes, reposts, replies, quotes, impressions, matched_components, author_followers, query_set, query_used, raw_file, collected_at, method |
 | `x_posts_excluded.csv` | 629 | Off-topic matches removed, with `exclude_reason` | as x_posts + exclude_reason |

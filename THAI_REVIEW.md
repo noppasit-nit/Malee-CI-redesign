@@ -200,9 +200,9 @@ Short dates on cards are `dd/mm/yy` in the Common Era for both languages. The fu
 |---|---|
 | Last 7 days | 7 วันล่าสุด |
 | Last 30 days | 30 วันล่าสุด |
-| This collected window (31 Oct–30 Nov) | ช่วงที่เก็บนี้ (31 ต.ค.–30 พ.ย.) |
+| This collected window (31 Oct–1 Dec) | ช่วงที่เก็บนี้ (31 ต.ค.–1 ธ.ค.) |
 | Custom | กำหนดเอง |
-| Last 7 days and last 30 days are counted back from the collection date, 30 Nov 2026 CE. | 7 วันล่าสุดและ 30 วันล่าสุด นับถอยจากวันเก็บข้อมูล 30 พ.ย. 2026 ค.ศ. |
+| Last 7 days and last 30 days are counted back from the collection date, 1 Dec 2026 CE. | 7 วันล่าสุดและ 30 วันล่าสุด นับถอยจากวันเก็บข้อมูล 1 ธ.ค. 2026 ค.ศ. |
 | What each brand posted | แต่ละแบรนด์โพสต์อะไร |
 | 0 posts in this range | 0 โพสต์ในช่วงนี้ |
 | 0 is not a measured zero. The Facebook fetch can skip posts. | 0 ไม่ใช่ศูนย์ที่วัดได้ การดึงเฟซบุ๊กอาจข้ามโพสต์ |
@@ -234,3 +234,5 @@ Short dates on cards are `dd/mm/yy` in the Common Era for both languages. The fu
 | promo | โปรโมชั่น |
 | Facebook captions are stored to 200 characters, so a theme keyword after that is missed. | แคปชันเฟซบุ๊กถูกเก็บไว้ 200 ตัวอักษร ดังนั้นคำสำคัญของธีมที่อยู่หลังนั้นจะไม่ถูกจับ |
 | Showing {n} of {all} | แสดง {n} จาก {all} |
+| Where to buy | หาซื้อได้ |
+| 137 Facebook comments were labelled on 1 Dec 2026: 91 by keyword rules and 46 by AI judgement. Unclear short comments were set to neutral, as before. Checky was not run. These labels are included in the counts when the comment's post date is in the view. [Unverified] | คอมเมนต์เฟซบุ๊ก 137 รายการถูกติดป้ายเมื่อ 1 ธ.ค. 2026 คือ 91 รายการตามกฎคำสำคัญ และ 46 รายการตามการตัดสินของ AI ความเห็นสั้นที่ยังไม่ชัดถูกตั้งเป็นกลางๆ เหมือนวิธีเดิม ยังไม่ได้ให้ Checky ตรวจ ป้ายเหล่านี้ถูกนับเมื่อวันที่ของโพสต์ต้นทางอยู่ในมุมมอง [ยังไม่ยืนยัน] |

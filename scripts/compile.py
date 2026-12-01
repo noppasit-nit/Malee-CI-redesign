@@ -282,7 +282,7 @@ def build_items(config, tables, warnings) -> list:
                 "date": date_key(row.get("datetime")),
                 "datetime": (row.get("datetime") or "").strip(),
                 "week": week_start(row.get("datetime")),
-                "title": (row.get("caption_first_200") or "").strip(),
+                "title": ((row.get("full_caption") or "").strip() or (row.get("caption_first_200") or "").strip()),
                 "url": url,
                 "collected_at": collected,
                 "method": method,
@@ -1261,7 +1261,7 @@ def compile_data(data_dir: Path, out_path: Path) -> dict:
             "feedback_url": ((config.get("feedback") or {}).get("url") or "").strip(),
             "defaults": config.get("defaults") or {},
             "windows": {
-                "current": {"start": "2026-10-31", "end": "2026-11-30", "label_en": "31 Oct–30 Nov 2026", "label_th": "31 ต.ค.–30 พ.ย. 2026"},
+                "current": {"start": "2026-10-31", "end": "2026-12-01", "label_en": "31 Oct–1 Dec 2026", "label_th": "31 ต.ค.–1 ธ.ค. 2026"},
                 "previous": {"start": "2026-10-01", "end": "2026-10-30", "label_en": "1–30 Oct 2026", "label_th": "1–30 ต.ค. 2026"},
             },
             "checky_file": "checky_results_all.csv" if checky_all is not None else "checky_results.csv",

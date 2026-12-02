@@ -303,13 +303,42 @@ async function runSuite(browser, width, lang) {
   record(tag + " the feed count matches the cards", feed.cards > 0 && feed.label.indexOf(String(feed.cards)) !== -1, JSON.stringify(feed));
   record(tag + " a low volume note shows when Malee has few posts", feed.low, "");
   record(tag + " theme counts show each brand's own share", feed.share > 0, String(feed.share));
-  await page.focus("#content-feed .post-open");
-  await page.keyboard.press("Enter");
-  const panel = await page.evaluate(function () {
-    var button = document.querySelector("#content-feed .post-open");
-    return { open: button && button.getAttribute("aria-expanded"), panel: !!document.querySelector("#content-feed .post-panel"), later: document.querySelectorAll("#content-feed .later").length };
+  const filters = await page.evaluate(function () {
+    var summary = document.getElementById("filter-summary");
+    var ig = document.querySelector("[data-content-platform='instagram']");
+    var overflow = document.documentElement.scrollWidth <= window.innerWidth + 1;
+    return {
+      summary: summary ? summary.textContent : "",
+      ig: !!(ig && ig.disabled),
+      sort: !!document.getElementById("feed-sort"),
+      strip: document.querySelectorAll("#top-strip .cw-top-card").length,
+      panel: document.querySelectorAll("#content-feed .post-panel, #content-feed [data-analysis]").length,
+      cols: getComputedStyle(document.querySelector("#content-feed .cw-feed")).gridTemplateColumns.split(" ").filter(Boolean).length,
+      expectCols: window.innerWidth >= 1200 ? 5 : window.innerWidth > 700 ? 4 : 2,
+      overflow: overflow,
+      missing: document.querySelectorAll("#content-feed .cw-noimg").length
+    };
   });
-  record(tag + " a post card opens a panel from the keyboard", panel.open === "true" && panel.panel && panel.later === 1, JSON.stringify(panel));
+  record(tag + " the filter summary names Malee and All", filters.summary.indexOf("Malee") !== -1 && (filters.summary.indexOf("All") !== -1 || filters.summary.indexOf("ทั้งหมด") !== -1), filters.summary);
+  record(tag + " Instagram is shown and disabled", filters.ig, "");
+  record(tag + " the feed has a sort control and no analysis panel", filters.sort && filters.panel === 0 && filters.strip > 0 && filters.cols === filters.expectCols, JSON.stringify(filters));
+  record(tag + " the page does not scroll sideways", filters.overflow, "");
+  const topId = await page.$eval("#top-strip [data-post-id]", function (el) { return el.getAttribute("data-post-id"); });
+  await page.evaluate(function (id) {
+    window.applyInsights({
+      [id]: {
+        platform: "facebook",
+        brand: "malee",
+        ai_written: true,
+        fixture: true,
+        en: { why_short: "TEST FIXTURE", why: "TEST FIXTURE why", learning: "TEST FIXTURE learning", recommendation: "TEST FIXTURE recommendation" },
+        th: { why_short: "ชุดทดสอบ", why: "ชุดทดสอบ เหตุผล", learning: "ชุดทดสอบ บทเรียน", recommendation: "ชุดทดสอบ ข้อเสนอ" }
+      }
+    });
+  }, topId);
+  await page.evaluate(function (id) { document.querySelector("[data-analysis='" + id + "']").click(); }, topId);
+  const analysis = await page.$eval("#cw-top-detail", function (el) { return el.textContent; });
+  record(tag + " analysis opens from the top strip and is marked unverified", (analysis.indexOf("TEST FIXTURE") !== -1 || analysis.indexOf("ชุดทดสอบ") !== -1) && (analysis.indexOf("Unverified") !== -1 || analysis.indexOf("ยังไม่ยืนยัน") !== -1), analysis.slice(0, 80));
   await page.click("#tab-overview");
   const bxpN = await page.$eval("#bxp [data-bxp$='|postN']", function (el) { return el.textContent.trim(); });
   await page.evaluate(function () { document.querySelector("#bxp [data-bxp$='|postN']").click(); });
@@ -319,6 +348,11 @@ async function runSuite(browser, width, lang) {
     return { cards: cards, label: label };
   });
   record(tag + " a brand-platform number lists the same number of posts", bxpList.cards === Number(bxpN) && bxpList.label.indexOf(String(bxpList.cards)) !== -1, bxpN + " " + JSON.stringify(bxpList));
+  const totalViews = await page.$eval("[data-bxp='malee|total|views']", function (el) { return el.textContent.trim(); });
+  record(tag + " total views stay a dash when a platform has no view count", totalViews === "–", totalViews);
+  await page.evaluate(function () { document.querySelector("#bxp [data-bxp-sort]").click(); });
+  const sorted = await page.$eval("#bxp [aria-sort='ascending'], #bxp [aria-sort='descending']", function (el) { return el.getAttribute("aria-sort"); });
+  record(tag + " a brand-platform header shows the sort direction", sorted === "ascending" || sorted === "descending", sorted);
   await page.evaluate(function () { document.querySelector("[data-verdict='4']").click(); });
   const verdict = await page.evaluate(function () {
     var cards = document.querySelectorAll("#click-list .post-card").length;
@@ -397,7 +431,7 @@ const browser = await puppeteer.launch({
   args: ["--no-sandbox", "--disable-dev-shm-usage"]
 });
 try {
-  for (const width of [1280, 390]) {
+  for (const width of [1280, 768, 390]) {
     for (const lang of ["en", "th"]) await runSuite(browser, width, lang);
   }
   await shots(browser);

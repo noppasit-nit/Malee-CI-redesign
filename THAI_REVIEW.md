@@ -263,3 +263,25 @@ Short dates on cards are `dd/mm/yy` in the Common Era for both languages. The fu
 | Download CSV | ดาวน์โหลด CSV |
 | {n} posts | {n} โพสต์ |
 | Show the list | ดูรายการ |
+| Date | วันที่ |
+| Brand | แบรนด์ |
+| Platform | ช่องทาง |
+| 7 days | 7 วัน |
+| 30 days | 30 วัน |
+| All | ทั้งหมด |
+| not collected | ยังไม่ได้เก็บ |
+| Sort | เรียง |
+| Newest | ใหม่สุด |
+| Most views | ยอดดูมากสุด |
+| Most likes | ถูกใจมากสุด |
+| Engagement rank | อันดับการมีส่วนร่วม |
+| More · เพิ่ม | More · เพิ่ม |
+| Less · ย่อ | Less · ย่อ |
+| Image not collected · ไม่มีรูป | Image not collected · ไม่มีรูป |
+| Analysis · วิเคราะห์ | Analysis · วิเคราะห์ |
+| Why it worked | ทำไมถึงได้ผล |
+| Key learning | บทเรียนหลัก |
+| Recommendation for Malee | ข้อเสนอสำหรับมาลี |
+| [Unverified] written by AI | [ยังไม่ยืนยัน] เขียนโดย AI |
+| ours | ของเรา |
+| Top posts | โพสต์เด่น |

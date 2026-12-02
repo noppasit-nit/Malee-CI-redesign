@@ -260,6 +260,33 @@ async function runSuite(browser, width, lang) {
     return { n: document.querySelectorAll("#attention article, #attention .action").length, first: heads[0] || "", heads: heads.length };
   });
   record(tag + " alerts are grouped under brand headings", grouped.n >= 10 && grouped.heads >= 2 && (grouped.first.indexOf("Malee") !== -1 || grouped.first.indexOf("มาลี") !== -1), JSON.stringify(grouped));
+  const cards = await page.evaluate(function () {
+    var grid = document.querySelector("#attention .alert-grid");
+    if (!grid) return { ok: false };
+    var items = [].slice.call(grid.querySelectorAll(".alert-card"));
+    var border = items[0] ? getComputedStyle(items[0]).borderTopWidth : "0";
+    var heights = items.slice(0, 2).map(function (el) { return el.getBoundingClientRect().height; });
+    var cols = getComputedStyle(grid).gridTemplateColumns.split(" ").filter(Boolean).length;
+    var equal = cols < 2 || Math.abs(heights[0] - heights[1]) < 2;
+    var machine = items.some(function (el) { return /negative \(/.test(el.textContent); });
+    return { border: border, equal: equal, machine: machine, cols: cols };
+  });
+  var wantCols = width >= 900 ? 2 : 1;
+  record(tag + " alert cards are boxed and equal height", cards.border === "1px" && cards.equal && !cards.machine && cards.cols === wantCols, JSON.stringify(cards));
+  const actions = await page.evaluate(function () {
+    var list = document.querySelectorAll("#action-brief .action-lines li");
+    var link = document.querySelector("#action-brief [data-goto-id]");
+    return { n: list.length, link: !!(link && link.textContent.trim()) };
+  });
+  record(tag + " the weekly actions stay on Overview", actions.n >= 3 && actions.link, JSON.stringify(actions));
+  await page.evaluate(function () { document.querySelector("#detail .mover").click(); });
+  const mover = await page.evaluate(function () {
+    var pop = document.getElementById("pop");
+    var card = pop.querySelector(".item-card");
+    return { open: pop && !pop.hidden, card: !!card, post: card ? card.textContent.indexOf("Open post") !== -1 || card.textContent.indexOf("เปิดโพสต์") !== -1 : false, raw: pop.textContent.indexOf("Technical detail") !== -1 };
+  });
+  record(tag + " a mover click shows the posts", mover.open && mover.card && mover.post && !mover.raw, JSON.stringify(mover));
+  await page.evaluate(function () { var close = document.getElementById("pop-close"); if (close) close.click(); });
 
   await page.click("#tab-posts");
   await page.waitForSelector("[data-content-range='30']");

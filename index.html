@@ -45,15 +45,18 @@
     <div id="panel-overview" role="tabpanel" aria-labelledby="tab-overview">
       <h2 class="panel-title" data-i18n="tab_overview"></h2>
       <section id="scoreboard"></section>
-      <details id="score-read">
-        <summary id="score-read-summary"></summary>
-        <p class="view-note" id="presenter-note"></p>
-        <p class="hint" id="score-range-note"></p>
-        <p class="hint" id="verdict-4-line"></p>
-        <div id="footnotes"></div>
-      </details>
+      <div id="score-read">
+        <button type="button" id="score-read-summary" class="toggle" aria-expanded="false" aria-controls="score-read-panel"></button>
+        <div id="score-read-panel" hidden>
+          <p class="view-note" id="presenter-note"></p>
+          <p class="hint" id="score-range-note"></p>
+          <p class="hint" id="verdict-4-line"></p>
+          <div id="footnotes"></div>
+        </div>
+      </div>
       <p class="brief" id="briefing" hidden></p>
       <section id="detail"></section>
+      <section id="action-brief"></section>
       <section id="attention"></section>
       <section id="bxp-overview"></section>
     </div>

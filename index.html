@@ -38,22 +38,27 @@
         </div>
       </div>
     </header>
-    <div id="site-bar" class="site-bar"></div>
   </div>
+  <div id="site-bar" class="site-bar"></div>
   <p id="date-note" class="hint wrap" hidden></p>
   <main id="app" class="wrap">
     <div id="panel-overview" role="tabpanel" aria-labelledby="tab-overview">
       <h2 class="panel-title" data-i18n="tab_overview"></h2>
       <section id="scoreboard"></section>
-      <p class="view-note" id="presenter-note"></p>
-      <div id="footnotes"></div>
+      <div id="score-read">
+        <button type="button" id="score-read-summary" class="toggle" aria-expanded="false" aria-controls="score-read-panel"></button>
+        <div id="score-read-panel" hidden>
+          <p class="view-note" id="presenter-note"></p>
+          <p class="hint" id="score-range-note"></p>
+          <p class="hint" id="verdict-4-line"></p>
+          <div id="footnotes"></div>
+        </div>
+      </div>
       <p class="brief" id="briefing" hidden></p>
       <section id="detail"></section>
+      <section id="action-brief"></section>
       <section id="attention"></section>
-      <div id="legend"></div>
-      <div id="verdicts"></div>
-      <p><a href="#posts" data-goto="posts" data-goto-id="bxp" data-en="Brand and platform table" data-th="ตารางแบรนด์และช่องทาง"></a></p>
-      <section id="summary"></section>
+      <section id="bxp-overview"></section>
     </div>
     <div id="panel-scores" role="tabpanel" aria-labelledby="tab-scores" hidden>
       <h2 class="panel-title" data-i18n="tab_scores"></h2>
@@ -75,6 +80,8 @@
     </div>
     <div id="panel-notes" role="tabpanel" aria-labelledby="tab-notes" hidden>
       <h2 class="panel-title" data-i18n="tab_notes"></h2>
+      <div id="verdicts"></div>
+      <section id="summary"></section>
       <section id="qa"></section>
       <section id="theme-rules"></section>
       <p class="score-rule" id="score-rule"></p>

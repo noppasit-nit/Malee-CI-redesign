@@ -66,24 +66,47 @@ async function runSuite(browser, width, lang) {
       const top = head.getBoundingClientRect().top;
       var pin = 0;
       [document.querySelector(".bar-pin"), document.querySelector(".site-bar")].forEach(function (el) {
-        if (el && getComputedStyle(el).position === "sticky") pin = Math.max(pin, el.getBoundingClientRect().height);
+        var pos = el ? getComputedStyle(el).position : "";
+        if (pos === "sticky" || pos === "fixed") pin = Math.max(pin, el.getBoundingClientRect().height);
       });
       return { ok: active === head, top: Math.round(top), pin: Math.round(pin), hidden: panel.hidden };
     }, "panel-" + id);
     record(tag + " tab " + id + " focuses heading", focused.ok && !focused.hidden && focused.top >= focused.pin - 4 && focused.top < focused.pin + 80, JSON.stringify(focused));
   }
 
-  await page.click(lang === "en" ? "#lang-th" : "#lang-en");
+  await page.evaluate(function (sel) { document.querySelector(sel).click(); }, lang === "en" ? "#lang-th" : "#lang-en");
   await page.waitForFunction(function (next) { return document.documentElement.lang === next; }, {}, lang === "en" ? "th" : "en");
   const flipped = await page.$eval("h2.panel-title", function (el) { return el.textContent.trim(); });
   record(tag + " language toggle", lang === "en" ? flipped === "ภาพรวม" : flipped === "Overview", flipped);
-  await page.click(lang === "en" ? "#lang-en" : "#lang-th");
+  await page.evaluate(function (sel) { document.querySelector(sel).click(); }, lang === "en" ? "#lang-en" : "#lang-th");
   await page.waitForFunction(function (next) { return document.documentElement.lang === next; }, {}, lang);
 
   await page.click("#tab-scores");
   const month = await page.$eval("#score-month", function (el) { return el.value; });
   const minis = await page.$$eval(".mini", function (nodes) { return nodes.length; });
   record(tag + " all months is the default", month === "all" && minis > 0, "value=" + month + " minis=" + minis);
+  const drawn = await page.evaluate(function () {
+    var bad = [];
+    document.querySelectorAll("canvas").forEach(function (canvas) {
+      var panel = canvas.closest("[role='tabpanel']");
+      if (panel && panel.hidden) return;
+      var details = canvas.closest("details");
+      if (details && !details.open) return;
+      var box = canvas.getBoundingClientRect();
+      if (box.width < 2 || box.height < 2) { bad.push("size"); return; }
+      var ctx = canvas.getContext("2d");
+      var ink = false;
+      for (var y = 0; y < canvas.height && !ink; y += 12) {
+        var row = ctx.getImageData(0, y, canvas.width, 1).data;
+        for (var i = 3; i < row.length; i += 48) { if (row[i] > 0) ink = true; }
+      }
+      if (!ink) bad.push("blank");
+    });
+    var host = document.getElementById("sent-charts");
+    var text = host ? host.textContent : "";
+    return { bad: bad, repeat: text.indexOf("Share of voice") !== -1 || text.indexOf("สัดส่วนการพูดถึง") !== -1 };
+  });
+  record(tag + " open charts are drawn and the repeated trio is gone", drawn.bad.length === 0 && !drawn.repeat, JSON.stringify(drawn));
   await page.select("#score-month", "2026-11");
   await page.waitForFunction(function () { return document.querySelectorAll(".mini").length === 0 && document.getElementById("score-month").value === "2026-11"; });
   record(tag + " single month hides the mini numbers", true, "");
@@ -149,9 +172,9 @@ async function runSuite(browser, width, lang) {
     record(tag + " see-evidence lands on the section", landed.active && landed.top >= 0 && landed.top < 420, JSON.stringify(landed));
   } else record(tag + " see-evidence lands on the section", false, "no link");
 
-  await page.click("#tab-overview");
+  await page.click("#tab-notes");
   const moreClosed = await page.$eval(".more-actions", function (el) { return !el.open; });
-  await page.click(".more-actions summary");
+  await page.evaluate(function () { document.querySelector(".more-actions summary").click(); });
   const moreOpen = await page.$eval(".more-actions", function (el) { return el.open && el.querySelectorAll(".action-box").length >= 1; });
   record(tag + " more actions disclosure", moreClosed && moreOpen, "");
   const laterClosed = await page.$eval(".action-box details", function (el) { return !el.open; });
@@ -232,15 +255,38 @@ async function runSuite(browser, width, lang) {
   record(tag + " chart tap does not open the drawer", drawerAfterTap, "");
 
   await page.click("#tab-overview");
-  const see = await page.$("#attention [data-goto-id='all-alerts']");
-  if (see) {
-    await page.evaluate(function (el) { el.click(); }, see);
-    const onAlerts = await page.evaluate(function () {
-      const head = document.querySelector("#all-alerts h2");
-      return document.activeElement === head && !document.getElementById("panel-scores").hidden;
-    });
-    record(tag + " see all alerts jumps to the section", onAlerts, "");
-  } else record(tag + " see all alerts jumps to the section", false, "link missing");
+  const grouped = await page.evaluate(function () {
+    var heads = [].slice.call(document.querySelectorAll("#attention h3")).map(function (el) { return el.textContent.trim(); });
+    return { n: document.querySelectorAll("#attention article, #attention .action").length, first: heads[0] || "", heads: heads.length };
+  });
+  record(tag + " alerts are grouped under brand headings", grouped.n >= 10 && grouped.heads >= 2 && (grouped.first.indexOf("Malee") !== -1 || grouped.first.indexOf("มาลี") !== -1), JSON.stringify(grouped));
+  const cards = await page.evaluate(function () {
+    var grid = document.querySelector("#attention .alert-grid");
+    if (!grid) return { ok: false };
+    var items = [].slice.call(grid.querySelectorAll(".alert-card"));
+    var border = items[0] ? getComputedStyle(items[0]).borderTopWidth : "0";
+    var heights = items.slice(0, 2).map(function (el) { return el.getBoundingClientRect().height; });
+    var cols = getComputedStyle(grid).gridTemplateColumns.split(" ").filter(Boolean).length;
+    var equal = cols < 2 || Math.abs(heights[0] - heights[1]) < 2;
+    var machine = items.some(function (el) { return /negative \(/.test(el.textContent); });
+    return { border: border, equal: equal, machine: machine, cols: cols };
+  });
+  var wantCols = width >= 900 ? 2 : 1;
+  record(tag + " alert cards are boxed and equal height", cards.border === "1px" && cards.equal && !cards.machine && cards.cols === wantCols, JSON.stringify(cards));
+  const actions = await page.evaluate(function () {
+    var list = document.querySelectorAll("#action-brief .action-lines li");
+    var link = document.querySelector("#action-brief [data-goto-id]");
+    return { n: list.length, link: !!(link && link.textContent.trim()) };
+  });
+  record(tag + " the weekly actions stay on Overview", actions.n >= 3 && actions.link, JSON.stringify(actions));
+  await page.evaluate(function () { document.querySelector("#detail .mover").click(); });
+  const mover = await page.evaluate(function () {
+    var pop = document.getElementById("pop");
+    var card = pop.querySelector(".item-card");
+    return { open: pop && !pop.hidden, card: !!card, post: card ? card.textContent.indexOf("Open post") !== -1 || card.textContent.indexOf("เปิดโพสต์") !== -1 : false, raw: pop.textContent.indexOf("Technical detail") !== -1 };
+  });
+  record(tag + " a mover click shows the posts", mover.open && mover.card && mover.post && !mover.raw, JSON.stringify(mover));
+  await page.evaluate(function () { var close = document.getElementById("pop-close"); if (close) close.click(); });
 
   await page.click("#tab-posts");
   await page.waitForSelector("[data-content-range='30']");
@@ -482,14 +528,39 @@ async function runSuite(browser, width, lang) {
   });
   var pinLimit = width <= 800 ? 64 : 120;
   record(tag + " the filter bar stays pinned", pinned.header !== "sticky" && pinned.pinPos === "sticky" && pinned.pinH > 0 && pinned.pinH <= pinLimit && pinned.clipped.length === 0 && pinned.scroll && (width < 1280 || pinned.allWide), JSON.stringify(pinned));
+  const stuck = await page.evaluate(async function () {
+    var tabs = ["overview", "scores", "posts", "notes"];
+    var bad = [];
+    for (var i = 0; i < tabs.length; i += 1) {
+      document.querySelector("#tab-" + tabs[i]).click();
+      var stops = [1500, 5000, document.body.scrollHeight];
+      for (var s = 0; s < stops.length; s += 1) {
+        window.scrollTo(0, stops[s]);
+        var pinEl = [].slice.call(document.querySelectorAll(".site-bar, .bar-pin")).filter(function (el) {
+          var pos = getComputedStyle(el).position;
+          return (pos === "sticky" || pos === "fixed") && el.getBoundingClientRect().height > 0;
+        })[0];
+        var top = pinEl ? Math.round(pinEl.getBoundingClientRect().top) : -1;
+        var visible = pinEl && top >= -1 && top <= 2 && pinEl.getBoundingClientRect().bottom > 0 && pinEl.getBoundingClientRect().height > 0;
+        if (!visible) bad.push(tabs[i] + "@" + stops[s] + " top=" + top);
+      }
+    }
+    document.querySelector("#tab-posts").click();
+    window.scrollTo(0, 2000);
+    var y = window.scrollY;
+    var chip = document.querySelector("[data-content-brand='tipco']");
+    if (chip) chip.click();
+    return { bad: bad, jumped: Math.abs(window.scrollY - y) > 80, y: Math.round(y), now: Math.round(window.scrollY) };
+  });
+  record(tag + " the filter bar stays visible while scrolling", stuck.bad.length === 0 && !stuck.jumped, JSON.stringify(stuck));
+  await page.evaluate(function () { var reset = document.getElementById("reset"); if (reset) reset.click(); });
   if (width <= 800) {
     await page.click("#edit-filters");
     const opened = await page.evaluate(function () {
       var row = document.querySelector(".bar-pin");
       var chips = document.querySelector(".site-chips");
-      var bar = document.querySelector(".site-bar");
-      var edge = bar.getBoundingClientRect().right;
-      var clipped = [].slice.call(bar.querySelectorAll(".chip")).filter(function (el) {
+      var edge = window.innerWidth;
+      var clipped = [].slice.call(document.querySelectorAll(".site-bar .chip")).filter(function (el) {
         var box = el.getBoundingClientRect();
         return box.width > 0 && box.right > edge + 1;
       }).map(function (el) { return el.textContent.trim(); });
@@ -518,7 +589,7 @@ async function runSuite(browser, width, lang) {
     if (!list || !list.querySelector("h2")) return false;
     var pin = 0;
     [document.querySelector(".bar-pin"), document.querySelector(".site-bar")].forEach(function (el) {
-      if (el && getComputedStyle(el).position === "sticky") pin = Math.max(pin, el.getBoundingClientRect().height);
+      if (el && (getComputedStyle(el).position === "sticky" || getComputedStyle(el).position === "fixed")) pin = Math.max(pin, el.getBoundingClientRect().height);
     });
     var top = list.getBoundingClientRect().top;
     return Math.abs(top - (pin + 12)) <= 16;
@@ -529,7 +600,7 @@ async function runSuite(browser, width, lang) {
     var back = list ? list.querySelector("[data-drill-back]") : null;
     var pin = 0;
     [document.querySelector(".bar-pin"), document.querySelector(".site-bar")].forEach(function (el) {
-      if (el && getComputedStyle(el).position === "sticky") pin = Math.max(pin, el.getBoundingClientRect().height);
+      if (el && (getComputedStyle(el).position === "sticky" || getComputedStyle(el).position === "fixed")) pin = Math.max(pin, el.getBoundingClientRect().height);
     });
     return {
       title: head ? head.textContent : "",

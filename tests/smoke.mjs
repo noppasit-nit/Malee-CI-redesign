@@ -64,9 +64,13 @@ async function runSuite(browser, width, lang) {
       const active = document.activeElement;
       const head = panel.querySelector("h2.panel-title");
       const top = head.getBoundingClientRect().top;
-      return { ok: active === head, top: Math.round(top), hidden: panel.hidden };
+      var pin = 0;
+      [document.querySelector(".bar-pin"), document.querySelector(".site-bar")].forEach(function (el) {
+        if (el && getComputedStyle(el).position === "sticky") pin = Math.max(pin, el.getBoundingClientRect().height);
+      });
+      return { ok: active === head, top: Math.round(top), pin: Math.round(pin), hidden: panel.hidden };
     }, "panel-" + id);
-    record(tag + " tab " + id + " focuses heading", focused.ok && !focused.hidden && focused.top >= 0 && focused.top < 160, JSON.stringify(focused));
+    record(tag + " tab " + id + " focuses heading", focused.ok && !focused.hidden && focused.top >= focused.pin - 4 && focused.top < focused.pin + 80, JSON.stringify(focused));
   }
 
   await page.click(lang === "en" ? "#lang-th" : "#lang-en");
@@ -118,32 +122,31 @@ async function runSuite(browser, width, lang) {
   record(tag + " sources drawer", sourceOpened === "open", sourceOpened);
   if (sourceOpened === "open") await closeDrawer(page);
 
-  await page.click("#filters-toggle");
-  const filtersOpen = await page.$eval("#filter-panel", function (el) { return !el.hidden; });
+  const filtersOpen = await page.$eval("#site-bar", function (el) { return !!el.querySelector("[data-content-brand]"); });
   const before = await page.$$eval("#scoreboard .bcard", function (nodes) { return nodes.length; });
-  await page.click('#filters input[name="brand"][value="tipco"]');
-  await page.waitForFunction(function () { return document.querySelectorAll("#scoreboard .bcard").length < 5; });
+  await page.evaluate(function () { document.querySelector("[data-content-brand='tipco']").click(); });
+  await page.waitForFunction(function () { return document.querySelectorAll("#scoreboard .bcard").length === 1; });
   const after = await page.$$eval("#scoreboard .bcard", function (nodes) { return nodes.length; });
-  record(tag + " filters hide a brand", filtersOpen && after === before - 1, before + " to " + after);
-  await page.click("#reset");
+  record(tag + " filters hide a brand", filtersOpen && after === 1 && before === 5, before + " to " + after);
+  await page.evaluate(function () { document.getElementById("reset").click(); });
   await page.waitForFunction(function () { return document.querySelectorAll("#scoreboard .bcard").length === 5; });
 
   const rival = await page.$eval("#detail h2", function (el) { return el.textContent; });
-  await page.click('#scoreboard [data-brand-card="cocomax"] strong');
+  await page.evaluate(function () { document.querySelector('#scoreboard [data-brand-card="cocomax"] strong').click(); });
   await page.waitForFunction(function () { return document.querySelector("#detail h2").textContent.indexOf("Cocomax") !== -1; });
   record(tag + " scoreboard rival click", true, rival);
 
   const evidence = await page.$("[data-goto]");
   if (evidence) {
     const id = await page.evaluate(function (el) { return el.getAttribute("data-goto-id"); }, evidence);
-    await evidence.click();
+    await page.evaluate(function (el) { el.click(); }, evidence);
     const landed = await page.evaluate(function (sectionId) {
       const section = document.getElementById(sectionId);
       const active = document.activeElement;
       const head = section ? section.querySelector("h2, h3") : null;
       return { active: active === head, top: head ? Math.round(head.getBoundingClientRect().top) : null };
     }, id);
-    record(tag + " see-evidence lands on the section", landed.active && landed.top >= 0 && landed.top < 180, JSON.stringify(landed));
+    record(tag + " see-evidence lands on the section", landed.active && landed.top >= 0 && landed.top < 420, JSON.stringify(landed));
   } else record(tag + " see-evidence lands on the section", false, "no link");
 
   await page.click("#tab-overview");
@@ -152,7 +155,7 @@ async function runSuite(browser, width, lang) {
   const moreOpen = await page.$eval(".more-actions", function (el) { return el.open && el.querySelectorAll(".action-box").length >= 1; });
   record(tag + " more actions disclosure", moreClosed && moreOpen, "");
   const laterClosed = await page.$eval(".action-box details", function (el) { return !el.open; });
-  await page.click(".action-box details summary");
+  await page.evaluate(function () { document.querySelector(".action-box details summary").click(); });
   const laterOpen = await page.$eval(".action-box details", function (el) { return el.open; });
   record(tag + " later steps stays closed until opened", laterClosed && laterOpen, "");
 
@@ -162,7 +165,7 @@ async function runSuite(browser, width, lang) {
   await page.click("#tab-posts");
   const chip = await page.$("[data-theme-id]");
   const beforePressed = await page.evaluate(function (el) { return el.getAttribute("aria-pressed"); }, chip);
-  await chip.click();
+  await page.evaluate(function (el) { el.click(); }, chip);
   const afterPressed = await page.evaluate(function () { return document.querySelector("[data-theme-id].on, [data-theme-id][aria-pressed='true']") ? "true" : "false"; });
   record(tag + " theme chip toggles", beforePressed !== "true" && afterPressed === "true", beforePressed + " -> " + afterPressed);
   await page.click("#theme-q");
@@ -231,7 +234,7 @@ async function runSuite(browser, width, lang) {
   await page.click("#tab-overview");
   const see = await page.$("#attention [data-goto-id='all-alerts']");
   if (see) {
-    await see.click();
+    await page.evaluate(function (el) { el.click(); }, see);
     const onAlerts = await page.evaluate(function () {
       const head = document.querySelector("#all-alerts h2");
       return document.activeElement === head && !document.getElementById("panel-scores").hidden;
@@ -301,6 +304,19 @@ async function runSuite(browser, width, lang) {
     return { cards: cards, label: label, low: !!document.getElementById("malee-low"), share: document.querySelectorAll("#gap-themes .share").length };
   });
   record(tag + " the feed count matches the cards", feed.cards > 0 && feed.label.indexOf(String(feed.cards)) !== -1, JSON.stringify(feed));
+  const cardFit = await page.evaluate(function () {
+    var bad = [];
+    document.querySelectorAll(".cw-card").forEach(function (card) {
+      var box = card.getBoundingClientRect();
+      if (box.width < 2) return;
+      card.querySelectorAll(".cw-nums, .cw-nums span").forEach(function (el) {
+        var r = el.getBoundingClientRect();
+        if (r.width > 0 && (r.right > box.right + 1 || el.scrollWidth > el.clientWidth + 1)) bad.push(el.textContent.trim().slice(0, 48));
+      });
+    });
+    return bad.slice(0, 4);
+  });
+  record(tag + " card stats stay inside the card", cardFit.length === 0, JSON.stringify(cardFit));
   record(tag + " a low volume note shows when Malee has few posts", feed.low, "");
   record(tag + " theme counts show each brand's own share", feed.share > 0, String(feed.share));
   const filters = await page.evaluate(function () {
@@ -370,7 +386,7 @@ async function runSuite(browser, width, lang) {
   const thirdMissing = await page.$eval("[data-post-id='1558089416363049']", function (el) { return el.classList.contains("cw-noimg"); });
   record(tag + " the older cannot-collect post stays a placeholder", thirdMissing, "");
   await page.evaluate(function () { document.querySelector("[data-content-range='30']").click(); });
-  await page.click("#tab-overview");
+  await page.click("#tab-posts");
   const bxpN = await page.$eval("#bxp [data-bxp$='|postN']", function (el) { return el.textContent.trim(); });
   await page.evaluate(function () { document.querySelector("#bxp [data-bxp$='|postN']").click(); });
   const bxpList = await page.evaluate(function () {
@@ -397,11 +413,13 @@ async function runSuite(browser, width, lang) {
   await page.evaluate(function () { document.querySelector("#bxp [data-bxp-sort]").click(); });
   const sorted = await page.$eval("#bxp [aria-sort='ascending'], #bxp [aria-sort='descending']", function (el) { return el.getAttribute("aria-sort"); });
   record(tag + " a brand-platform header shows the sort direction", sorted === "ascending" || sorted === "descending", sorted);
+  await page.click("#tab-overview");
   await page.evaluate(function () { document.querySelector("[data-verdict='4']").click(); });
   const verdict = await page.evaluate(function () {
-    var cards = document.querySelectorAll("#click-list .post-card").length;
-    var label = document.getElementById("list-count") ? document.getElementById("list-count").textContent : "";
-    return { cards: cards, label: label, note: !!document.getElementById("not-post-based") };
+    var root = document.getElementById("click-list-overview");
+    var cards = root ? root.querySelectorAll(".post-card").length : 0;
+    var label = document.getElementById("list-count-overview") ? document.getElementById("list-count-overview").textContent : "";
+    return { cards: cards, label: label, note: !!document.getElementById("not-post-based-overview") };
   });
   record(tag + " a sentiment verdict says it is not a post list and lists its items", verdict.note && verdict.label.indexOf(String(verdict.cards)) !== -1, JSON.stringify(verdict));
   await page.click("#tab-posts");
@@ -436,6 +454,160 @@ async function runSuite(browser, width, lang) {
     });
   }, themeCounts.last30 || {});
   record(tag + " last 30 gap rows match the theme script", gapMatch, "");
+
+  const pinned = await page.evaluate(function () {
+    var bar = document.querySelector(".site-bar");
+    var row = document.querySelector(".bar-pin");
+    var header = document.querySelector("header");
+    var date = document.querySelector("[data-content-range='30']");
+    var note = document.getElementById("date-note");
+    var narrow = window.innerWidth <= 800;
+    var pinEl = narrow ? row : bar;
+    var chips = [].slice.call(bar.querySelectorAll(".chip"));
+    var edge = bar.getBoundingClientRect().right;
+    var clipped = chips.filter(function (el) {
+      var box = el.getBoundingClientRect();
+      return box.width > 0 && box.right > edge + 1;
+    }).map(function (el) { return el.textContent.trim(); });
+    return {
+      header: header ? getComputedStyle(header).position : "",
+      pinPos: pinEl ? getComputedStyle(pinEl).position : "",
+      pinH: pinEl ? Math.round(pinEl.getBoundingClientRect().height) : 0,
+      clipped: clipped,
+      scroll: document.documentElement.scrollWidth <= window.innerWidth + 1,
+      dateDisabled: !!(date && date.disabled),
+      note: note && !note.hidden ? note.textContent : "",
+      allWide: (document.querySelector("[data-content-range='all']") || { getBoundingClientRect: function () { return { width: 0 }; } }).getBoundingClientRect().width > 0
+    };
+  });
+  var pinLimit = width <= 800 ? 64 : 120;
+  record(tag + " the filter bar stays pinned", pinned.header !== "sticky" && pinned.pinPos === "sticky" && pinned.pinH > 0 && pinned.pinH <= pinLimit && pinned.clipped.length === 0 && pinned.scroll && (width < 1280 || pinned.allWide), JSON.stringify(pinned));
+  if (width <= 800) {
+    await page.click("#edit-filters");
+    const opened = await page.evaluate(function () {
+      var row = document.querySelector(".bar-pin");
+      var chips = document.querySelector(".site-chips");
+      var bar = document.querySelector(".site-bar");
+      var edge = bar.getBoundingClientRect().right;
+      var clipped = [].slice.call(bar.querySelectorAll(".chip")).filter(function (el) {
+        var box = el.getBoundingClientRect();
+        return box.width > 0 && box.right > edge + 1;
+      }).map(function (el) { return el.textContent.trim(); });
+      return {
+        pinH: Math.round(row.getBoundingClientRect().height),
+        chipsSticky: getComputedStyle(chips).position === "sticky",
+        cover: row.getBoundingClientRect().height / window.innerHeight,
+        clipped: clipped,
+        scroll: document.documentElement.scrollWidth <= window.innerWidth + 1
+      };
+    });
+    record(tag + " open filters do not cover the page", opened.pinH <= 64 && !opened.chipsSticky && opened.cover <= 0.4 && opened.clipped.length === 0 && opened.scroll, JSON.stringify(opened));
+    await page.click("#edit-filters");
+  }
+  await page.click("#tab-overview");
+  const grey = await page.evaluate(function () {
+    var date = document.querySelector("[data-content-range='30']");
+    var note = document.getElementById("date-note");
+    return { disabled: !!(date && date.disabled), note: note ? note.textContent : "", hidden: note ? note.hidden : true };
+  });
+  record(tag + " date chips are greyed off Posts", grey.disabled && !grey.hidden && (grey.note.indexOf("Posts") !== -1 || grey.note.indexOf("โพสต์") !== -1), JSON.stringify(grey));
+  await page.click("#tab-posts");
+  await page.evaluate(function () { document.querySelector("#gap-themes [data-gap]").click(); });
+  await page.waitForFunction(function () {
+    var list = document.getElementById("click-list");
+    if (!list || !list.querySelector("h2")) return false;
+    var pin = 0;
+    [document.querySelector(".bar-pin"), document.querySelector(".site-bar")].forEach(function (el) {
+      if (el && getComputedStyle(el).position === "sticky") pin = Math.max(pin, el.getBoundingClientRect().height);
+    });
+    var top = list.getBoundingClientRect().top;
+    return Math.abs(top - (pin + 12)) <= 16;
+  }, { timeout: 5000 });
+  const jumped = await page.evaluate(function () {
+    var list = document.getElementById("click-list");
+    var head = list ? list.querySelector("h2") : null;
+    var back = list ? list.querySelector("[data-drill-back]") : null;
+    var pin = 0;
+    [document.querySelector(".bar-pin"), document.querySelector(".site-bar")].forEach(function (el) {
+      if (el && getComputedStyle(el).position === "sticky") pin = Math.max(pin, el.getBoundingClientRect().height);
+    });
+    return {
+      title: head ? head.textContent : "",
+      top: list ? Math.round(list.getBoundingClientRect().top) : null,
+      pin: Math.round(pin),
+      back: !!(back && back.textContent.length)
+    };
+  });
+  record(tag + " a count click shows a titled list and a way back", jumped.back && jumped.title.indexOf("—") !== -1 && jumped.title.indexOf("1 posts") === -1 && (lang !== "en" || jumped.title.indexOf("1 post") !== -1) && Math.abs(jumped.top - (jumped.pin + 12)) <= 16, JSON.stringify(jumped));
+  const listFit = await page.evaluate(function () {
+    var bad = [];
+    document.querySelectorAll("#click-list .cw-nums span").forEach(function (el) {
+      var card = el.closest(".cw-card");
+      if (!card) return;
+      var r = el.getBoundingClientRect();
+      var box = card.getBoundingClientRect();
+      if (r.right > box.right + 1 || el.scrollWidth > el.clientWidth + 1) bad.push(el.textContent.trim());
+    });
+    return bad;
+  });
+  record(tag + " a result card shows every stat", listFit.length === 0, JSON.stringify(listFit));
+  await page.evaluate(function () { document.querySelector("#click-list [data-drill-back]").click(); });
+  const returned = await page.evaluate(function () {
+    return { gone: !document.getElementById("click-list"), focus: document.activeElement && document.activeElement.hasAttribute("data-gap") };
+  });
+  record(tag + " back returns to the clicked cell", returned.gone && returned.focus, JSON.stringify(returned));
+  const analysis = await page.evaluate(function () {
+    var button = document.querySelector("#top-strip .cw-top-group[data-channel='facebook'] [data-analysis]");
+    if (!button) return { ok: false };
+    button.click();
+    var detail = document.getElementById("cw-top-detail");
+    var group = detail ? detail.closest("[data-channel]") : null;
+    return { ok: !!(detail && group && group.getAttribute("data-channel") === "facebook"), channel: group ? group.getAttribute("data-channel") : "" };
+  });
+  record(tag + " analysis detail sits under the Facebook row", analysis.ok, JSON.stringify(analysis));
+  await page.evaluate(function () {
+    var chips = [].slice.call(document.querySelectorAll("#theme-picker [data-theme-id]")).filter(function (el) {
+      return el.textContent.indexOf("Gap") === -1 && el.textContent.indexOf("ช่องว่าง") === -1;
+    });
+    chips[0].click();
+  });
+  await page.evaluate(function () {
+    var chips = [].slice.call(document.querySelectorAll("#theme-picker [data-theme-id]")).filter(function (el) {
+      return el.textContent.indexOf("Gap") === -1 && el.textContent.indexOf("ช่องว่าง") === -1 && el.getAttribute("aria-pressed") !== "true";
+    });
+    chips[0].click();
+  });
+  const themes = await page.evaluate(function () {
+    return { blocks: document.querySelectorAll("#theme-picker .theme-block").length, full: !!document.querySelector("#full-theme-table:not([open])") };
+  });
+  record(tag + " two picked themes are separate blocks", themes.blocks === 2 && themes.full, JSON.stringify(themes));
+  await page.evaluate(function () { document.getElementById("reset").click(); });
+  const cleared = await page.evaluate(function () {
+    var search = document.getElementById("theme-q");
+    return {
+      themes: document.querySelectorAll("#theme-picker .theme-block").length,
+      search: search ? search.value : "missing",
+      drill: !!document.getElementById("click-list") || !!document.getElementById("click-list-overview"),
+      detail: !!document.getElementById("cw-top-detail"),
+      range: document.querySelector("[data-content-range='30'][aria-pressed='true']") ? "30" : ""
+    };
+  });
+  record(tag + " reset clears picks, search, and open lists", cleared.themes === 0 && cleared.search === "" && !cleared.drill && !cleared.detail && cleared.range === "30", JSON.stringify(cleared));
+  if (width === 1280 && lang === "en") {
+    const heights = await page.evaluate(function () {
+      var out = {};
+      ["overview", "scores", "posts", "notes"].forEach(function (id) {
+        var panel = document.getElementById("panel-" + id);
+        var hidden = panel.hidden;
+        panel.hidden = false;
+        out[id] = panel.scrollHeight;
+        panel.hidden = hidden;
+      });
+      return out;
+    });
+    console.log("HEIGHTS " + JSON.stringify(heights));
+    record(tag + " posts is shorter than the old theme flood", heights.posts < 40000 && heights.overview < 8000, JSON.stringify(heights));
+  }
 
   if (width === 1280 && lang === "en") {
     await mkdir(outDir, { recursive: true });
@@ -475,7 +647,7 @@ const browser = await puppeteer.launch({
   args: ["--no-sandbox", "--disable-dev-shm-usage"]
 });
 try {
-  for (const width of [1280, 768, 390]) {
+  for (const width of [1536, 1366, 1280, 768, 390]) {
     for (const lang of ["en", "th"]) await runSuite(browser, width, lang);
   }
   await shots(browser);

@@ -24,10 +24,6 @@
               <button type="button" data-score-mode="with" data-i18n="score_with" aria-pressed="true"></button>
               <button type="button" data-score-mode="without" data-i18n="score_without" aria-pressed="false"></button>
             </div>
-            <button type="button" class="ghost" id="filters-toggle" aria-expanded="false" aria-controls="filter-panel">
-              <span data-i18n="filters"></span>
-              <span id="filter-badge" class="count-badge" hidden>0</span>
-            </button>
             <div class="seg lang" role="group" aria-label="Language">
               <button type="button" id="lang-en" lang="en" aria-pressed="true">English</button>
               <button type="button" id="lang-th" lang="th" aria-pressed="false">ไทย</button>
@@ -42,13 +38,9 @@
         </div>
       </div>
     </header>
+    <div id="site-bar" class="site-bar"></div>
   </div>
-  <div id="filter-panel" class="filters" hidden>
-    <div class="wrap">
-      <div class="frow" id="filters"></div>
-      <p class="hint" id="range"></p>
-    </div>
-  </div>
+  <p id="date-note" class="hint wrap" hidden></p>
   <main id="app" class="wrap">
     <div id="panel-overview" role="tabpanel" aria-labelledby="tab-overview">
       <h2 class="panel-title" data-i18n="tab_overview"></h2>
@@ -60,7 +52,7 @@
       <section id="attention"></section>
       <div id="legend"></div>
       <div id="verdicts"></div>
-      <section id="bxp"></section>
+      <p><a href="#posts" data-goto="posts" data-goto-id="bxp" data-en="Brand and platform table" data-th="ตารางแบรนด์และช่องทาง"></a></p>
       <section id="summary"></section>
     </div>
     <div id="panel-scores" role="tabpanel" aria-labelledby="tab-scores" hidden>
@@ -73,6 +65,7 @@
     </div>
     <div id="panel-posts" role="tabpanel" aria-labelledby="tab-posts" hidden>
       <h2 class="panel-title" data-i18n="tab_posts"></h2>
+      <section id="bxp"></section>
       <section id="explorer"></section>
       <section id="timeline"></section>
       <section id="frequency"></section>

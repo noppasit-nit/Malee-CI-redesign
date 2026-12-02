@@ -235,4 +235,11 @@ Short dates on cards are `dd/mm/yy` in the Common Era for both languages. The fu
 | Facebook captions are stored to 200 characters, so a theme keyword after that is missed. | แคปชันเฟซบุ๊กถูกเก็บไว้ 200 ตัวอักษร ดังนั้นคำสำคัญของธีมที่อยู่หลังนั้นจะไม่ถูกจับ |
 | Showing {n} of {all} | แสดง {n} จาก {all} |
 | Where to buy | หาซื้อได้ |
+| Flavour showcase | โชว์รสชาติ |
+| Taste claim | คำอวดรส |
+| Health claim | คำอวดสุขภาพ |
+| When to drink | จังหวะดื่ม |
+| Pack or size | แพ็กหรือขนาด |
+| Product (general) | สินค้า (ทั่วไป) |
+| Only when the caption matches these broad product words and none of the flavour, taste, health, occasion, or pack rules. | ใช้เมื่อแคปชันตรงคำสินค้ากว้างๆ เหล่านี้ และไม่ตรงกฎรสชาติ สุขภาพ จังหวะดื่ม หรือแพ็ก |
 | 137 Facebook comments were labelled on 1 Dec 2026: 91 by keyword rules and 46 by AI judgement. Unclear short comments were set to neutral, as before. Checky was not run. These labels are included in the counts when the comment's post date is in the view. [Unverified] | คอมเมนต์เฟซบุ๊ก 137 รายการถูกติดป้ายเมื่อ 1 ธ.ค. 2026 คือ 91 รายการตามกฎคำสำคัญ และ 46 รายการตามการตัดสินของ AI ความเห็นสั้นที่ยังไม่ชัดถูกตั้งเป็นกลางๆ เหมือนวิธีเดิม ยังไม่ได้ให้ Checky ตรวจ ป้ายเหล่านี้ถูกนับเมื่อวันที่ของโพสต์ต้นทางอยู่ในมุมมอง [ยังไม่ยืนยัน] |

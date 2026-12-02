@@ -462,6 +462,13 @@
       caption_limit: "Facebook captions are stored to 200 characters, so a theme keyword after that is missed.",
       showing_n: "Showing {n} of {all}",
       explorer_keyword: "Theme names are keyword buckets",
+      theme_product_flavour: "Flavour showcase",
+      theme_product_taste: "Taste claim",
+      theme_product_health: "Health claim",
+      theme_product_occasion: "When to drink",
+      theme_product_pack: "Pack or size",
+      theme_product_general: "Product (general)",
+      product_general_rule: "Only when the caption matches these broad product words and none of the flavour, taste, health, occasion, or pack rules.",
       theme_promo: "Promo",
       theme_new_product: "New product",
       theme_recipe: "Recipe or usage",
@@ -940,6 +947,13 @@
       caption_limit: "แคปชันเฟซบุ๊กถูกเก็บไว้ 200 ตัวอักษร ดังนั้นคำสำคัญของธีมที่อยู่หลังนั้นจะไม่ถูกจับ",
       showing_n: "แสดง {n} จาก {all}",
       explorer_keyword: "ชื่อธีมเป็นกลุ่มจากคำสำคัญ",
+      theme_product_flavour: "โชว์รสชาติ",
+      theme_product_taste: "คำอวดรส",
+      theme_product_health: "คำอวดสุขภาพ",
+      theme_product_occasion: "จังหวะดื่ม",
+      theme_product_pack: "แพ็กหรือขนาด",
+      theme_product_general: "สินค้า (ทั่วไป)",
+      product_general_rule: "ใช้เมื่อแคปชันตรงคำสินค้ากว้างๆ เหล่านี้ และไม่ตรงกฎรสชาติ สุขภาพ จังหวะดื่ม หรือแพ็ก",
       theme_promo: "โปรโมชั่น",
       theme_new_product: "สินค้าใหม่",
       theme_recipe: "สูตรหรือวิธีดื่ม",
@@ -4040,7 +4054,12 @@
     { id: "promo", re: /โปรโมชั่น|โปรโมชัน|ลดอย่างแรง|ส่วนลด|แจก|payday|all member|แต้ม|แถม|บาท|ราคา/i, synonyms: ["โปร", "โปรโมชั่น", "โปรโมชัน", "promo", "promotion", "discount", "sale", "ลด", "แจก", "ราคา", "บาท"] },
     { id: "new_product", re: /เปิดตัว|รสชาติใหม่|รสใหม่|สูตรใหม่|just squeezed|พลัสแมกนีเซียม|plus magnesium|coming soon|ใหม่!/i, synonyms: ["สินค้าใหม่", "new product", "launch", "เปิดตัว", "ใหม่", "just squeezed"] },
     { id: "recipe", re: /เมนู|americano|recipe|วิธีชง|จับคู่|เมนูโปรด|moccona|supermatcha/i, synonyms: ["สูตร", "เมนู", "recipe", "menu", "ชง", "วิธีดื่ม", "usage"] },
-    { id: "product", re: /น้ำมะพร้าว|coconut|น้ำผลไม้|juice|ฟรุ๊ตที|ฟรุตที|fruit tea|ชาพีช|ชามะขาม|ชาผลไม้|น้ำส้ม|ทิปโก้น้ำส้ม|tipconfc|ทับทิม|สับปะรด|magnesium|แมกนีเซียม|fibre|ไฟเบอร์|collagen|วิตามิน|turmeric|ขมิ้น|สมุนไพร|ชาดำ|\btea\b|#?unif\b|#?ยูนิฟ|mon\s?passion|กาแฟ|เอสเพรสโซ่?|tipcoherbs|black\s*&\s*white|blackandwhite/i, synonyms: ["สินค้า", "product", "น้ำมะพร้าว", "coconut", "juice", "น้ำผลไม้", "ฟรุ๊ตที", "ชาพีช", "น้ำส้ม", "unif", "กาแฟ"] },
+    { id: "product_flavour", productSub: true, re: /ชาพีช|ชามะขาม|ชาผลไม้|ฟรุ๊ตที|ฟรุตที|fruit\s*tea|น้ำส้ม|ทิปโก้น้ำส้ม|tipconfc|ทับทิม|สับปะรด|เอสเพรสโซ่?|mon\s?passion|black\s*&\s*white|blackandwhite/i, synonyms: ["รส", "flavour", "ชาพีช", "น้ำส้ม", "เอสเพรสโซ"] },
+    { id: "product_taste", productSub: true, re: /เปรี้ยว|หวาน|กลมกล่อม|เข้มข้น|รสชาติแท้|หอมกรุ่น|สดใหม่|หอม/i, synonyms: ["รสชาติ", "taste", "เปรี้ยว", "หวาน", "หอม"] },
+    { id: "product_health", productSub: true, re: /แมกนีเซียม|magnesium|วิตามิน|vitamin|ไฟเบอร์|fibre|fiber|collagen|คอลลาเจน|สมุนไพร|ขมิ้น|turmeric|สุขภาพ|healthy|พลังงาน|ภูมิคุ้มกัน/i, synonyms: ["สุขภาพ", "health", "วิตามิน", "แมกนีเซียม"] },
+    { id: "product_occasion", productSub: true, re: /เบรก|break|มื้อเช้า|ตอนเช้า|ออฟฟิศ|เดดไลน์|ออกกำลัง|หลังวิ่ง|ปิกนิก/i, synonyms: ["จังหวะ", "occasion", "เบรก", "เช้า", "ออฟฟิศ"] },
+    { id: "product_pack", productSub: true, re: /\d+\s*มล\.?|\d+\s*ml\b|กล่องใหม่|ยกลัง|ขนาด\s*\d|แพ็ค|แพ็ก|ขวด/i, synonyms: ["ขนาด", "pack", "มล", "กล่อง", "ขวด"] },
+    { id: "product_general", residual: true, re: /น้ำมะพร้าว|coconut|น้ำผลไม้|juice|ฟรุ๊ตที|ฟรุตที|fruit tea|ชาพีช|ชามะขาม|ชาผลไม้|น้ำส้ม|ทิปโก้น้ำส้ม|tipconfc|ทับทิม|สับปะรด|magnesium|แมกนีเซียม|fibre|ไฟเบอร์|collagen|วิตามิน|turmeric|ขมิ้น|สมุนไพร|ชาดำ|\btea\b|#?unif\b|#?ยูนิฟ|mon\s?passion|กาแฟ|เอสเพรสโซ่?|tipcoherbs|black\s*&\s*white|blackandwhite/i, synonyms: ["สินค้า", "product", "น้ำมะพร้าว", "กาแฟ"] },
     { id: "campaign", re: /แคมเปญ|campaign|กิจกรรม|giveaway|ลุ้นรับ|ชวนมา|challenge/i, synonyms: ["แคมเปญ", "campaign", "กิจกรรม", "giveaway"] },
     { id: "corporate", re: /รางวัล|superbrands|ผู้ถือหุ้น|งบการเงิน|csr|ความยั่งยืน/i, synonyms: ["องค์กร", "corporate", "รางวัล", "superbrands", "csr"] },
     { id: "seasonal", re: /ลอยกระทง|loy krathong|สงกรานต์|ปีใหม่|คริสต์มาส|christmas|ตรุษ|วันพ่อ|วันแม่|วันหยุด|เทศกาล|merrychristmas|ฮาโลวีน|halloween|วาเลนไทน์|valentine/i, synonyms: ["เทศกาล", "seasonal", "festival", "ลอยกระทง", "วันหยุด", "christmas", "คริสต์มาส", "ตรุษ", "ฮาโลวีน", "วาเลนไทน์"] },
@@ -4158,9 +4177,16 @@
   function themeIdsOf(item) {
     var text = item.title || "";
     var ids = [];
+    var sub = false;
     THEME_DEFS.forEach(function (theme) {
-      if (theme.re.test(text)) ids.push(theme.id);
+      if (theme.residual) return;
+      if (theme.re.test(text)) {
+        ids.push(theme.id);
+        if (theme.productSub) sub = true;
+      }
     });
+    var general = THEME_DEFS.filter(function (theme) { return theme.residual; })[0];
+    if (!sub && general && general.re.test(text)) ids.push(general.id);
     return ids;
   }
   function explorerPosts() {
@@ -4941,7 +4967,7 @@
     html += "<ul>";
     html += "<li><strong>" + esc(t("tag_presenter")) + "</strong> " + esc(PRESENTER_RE.source) + "; type fan; presenter flag. " + esc(PRESENTER_SYNONYMS.join(", ")) + "</li>";
     THEME_DEFS.forEach(function (theme) {
-      html += "<li><strong>" + esc(themeName(theme.id)) + "</strong> " + esc(theme.re.source) + ". " + esc(theme.synonyms.join(", ")) + "</li>";
+      html += "<li><strong>" + esc(themeName(theme.id)) + "</strong> " + esc(theme.re.source) + ". " + esc(theme.synonyms.join(", ")) + (theme.residual ? " " + esc(t("product_general_rule")) : "") + "</li>";
     });
     html += "<li>" + esc(t("dedupe_note")) + "</li>";
     html += "<li>" + esc(t("heat_rule")) + ' <span class="unverified">' + esc(t("unverified")) + "</span></li>";

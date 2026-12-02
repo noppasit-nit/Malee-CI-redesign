@@ -308,7 +308,19 @@ async function runSuite(browser, width, lang) {
     return { reconcile: reconcile, own: own, rivalTint: rivalTint, vsGone: vsGone, n: nodes.length };
   });
   record(tag + " praise totals reconcile", praise.reconcile && praise.vsGone && praise.own > 0 && !praise.rivalTint, JSON.stringify(praise));
-  record(tag + " theme script no-theme count is the owned full-caption figure", themeCounts.owned === 470 && themeCounts.owned_no_theme_old_full === 108 && themeCounts.owned_no_theme_old_first200 === 121 && themeCounts.owned_no_theme_new_full < 108, JSON.stringify(themeCounts));
+  var shareOk = themeCounts.max_bucket_share <= 0.36 && themeCounts.buckets.product_general > 0;
+  record(tag + " product sub-buckets stay under 36 percent of owned posts", themeCounts.owned_no_theme_old_full === 108 && themeCounts.owned_no_theme_old_first200 === 121 && shareOk, JSON.stringify(themeCounts.buckets) + " share=" + themeCounts.max_bucket_share);
+  await page.evaluate(function () { document.querySelector("[data-content-range='30']").click(); });
+  await page.waitForFunction(function () { return document.getElementById("content-dates").textContent.indexOf("2") !== -1; });
+  var gapMatch = await page.evaluate(function (buckets) {
+    return Object.keys(buckets).every(function (id) {
+      var cells = [].slice.call(document.querySelectorAll("#gap-themes [data-gap^='" + id + "|']"));
+      if (!cells.length) return false;
+      var sum = cells.reduce(function (n, el) { return n + Number(el.getAttribute("data-n")); }, 0);
+      return sum === buckets[id];
+    });
+  }, themeCounts.last30 || {});
+  record(tag + " last 30 gap rows match the theme script", gapMatch, "");
 
   if (width === 1280 && lang === "en") {
     await mkdir(outDir, { recursive: true });

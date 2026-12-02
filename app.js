@@ -475,6 +475,7 @@
       top_strip: "Top posts",
       views_partial: "TikTok only · Facebook views not collected",
       score_chips_note: "Scores use 31 Oct–30 Nov 2026; the content date chips do not change them.",
+      score_read: "How to read these scores",
       thumbs_note: "Thumbnails are copies of public post pictures collected 2 Dec 2026 by CI. The written analyses are by AI and are [Unverified].",
       why_legal: "Why Legal? Thai FDA (อย.) rules limit health and nutrient claims on food and drink, so check wording with Legal before using it.",
       bxp_scroll_hint: "Scroll sideways to see the rest of the table.",
@@ -1027,6 +1028,7 @@
       top_strip: "โพสต์เด่น",
       views_partial: "เฉพาะติ๊กต็อก · ยอดดูเฟซบุ๊กไม่ได้เก็บ",
       score_chips_note: "คะแนนใช้ช่วง 31 ต.ค.–30 พ.ย. 2026 ส่วนชิปวันที่ของเนื้อหาไม่เปลี่ยนคะแนน",
+      score_read: "วิธีอ่านคะแนนเหล่านี้",
       thumbs_note: "รูปขนาดย่อคือสำเนาภาพโพสต์สาธารณะที่ CI เก็บเมื่อ 2 ธ.ค. 2026 บทวิเคราะห์เขียนโดย AI และ [ยังไม่ยืนยัน]",
       why_legal: "ทำไมต้องผ่านกฎหมาย? กฎของ อย. จำกัดคำกล่าวอ้างด้านสุขภาพและสารอาหารบนอาหารและเครื่องดื่ม ดังนั้นให้ฝ่ายกฎหมายตรวจถ้อยคำก่อนนำไปใช้",
       bxp_scroll_hint: "เลื่อนไปด้านข้างเพื่อดูส่วนที่เหลือของตาราง",
@@ -2067,8 +2069,13 @@
   function renderBoard() {
     const root = document.getElementById("scoreboard");
     if (root && state.channel === "tiktok") {
-      root.innerHTML = '<p class="hint" id="score-channel-note">' + esc(t("score_tiktok_only")) + "</p>" +
-        '<p class="hint" id="verdict-4-line">' + briefingHtml(fixedScoreModels()) + "</p>";
+      root.innerHTML = '<p class="hint" id="score-channel-note">' + esc(t("score_tiktok_only")) + "</p>";
+      var readTik = document.getElementById("score-read-summary");
+      if (readTik) readTik.textContent = t("score_read");
+      var fellTik = document.getElementById("verdict-4-line");
+      if (fellTik) fellTik.innerHTML = briefingHtml(fixedScoreModels());
+      var rangeTik = document.getElementById("score-range-note");
+      if (rangeTik) rangeTik.textContent = t("score_chips_note");
       return;
     }
     const mode = activeMode();
@@ -2105,9 +2112,13 @@
         "</article>";
     });
     html += "</div>";
-    html += '<p class="hint" id="score-range-note">' + esc(t("score_chips_note")) + "</p>";
-    html += '<p class="hint" id="verdict-4-line">' + briefingHtml(fixedScoreModels()) + "</p>";
     root.innerHTML = html;
+    var read = document.getElementById("score-read-summary");
+    if (read) read.textContent = t("score_read");
+    var rangeNote = document.getElementById("score-range-note");
+    if (rangeNote) rangeNote.textContent = t("score_chips_note");
+    var fell = document.getElementById("verdict-4-line");
+    if (fell) fell.innerHTML = briefingHtml(fixedScoreModels());
     const notes = document.getElementById("footnotes");
     if (notes) {
       notes.innerHTML = '<p class="note"><span class="star">*</span> <span class="caveat">' + esc(t("star_note")) + "</span></p>" +
@@ -2127,30 +2138,18 @@
       root.innerHTML = html + "<p>" + nodata() + "</p>";
       return;
     }
-    var points = topicPoints(pool, health.den).sort(function (a, b) { return Math.abs(b.pts) - Math.abs(a.pts); });
-    var used = issueKeySet();
-    html += "<ol>";
-    points.slice(0, 6).forEach(function (entry) {
-      var rows = entry.rows.slice().sort(function (a, b) { return String(b.date || "").localeCompare(String(a.date || "")); });
-      var example = rows.filter(function (item) { return !used[canonicalKey(item.url)]; })[0] || rows[0];
+    var points = topicPoints(pool, health.den).sort(function (a, b) { return a.pts - b.pts || a.tag.localeCompare(b.tag); });
+    html += '<div class="mover-list">';
+    points.forEach(function (entry) {
       var shown = (entry.pts >= 0 ? "+" : "−") + Math.abs(entry.pts).toFixed(1);
+      var arrow = entry.pts < 0 ? "▼" : entry.pts > 0 ? "▲" : "";
+      var word = entry.pts < 0 ? t("word_down") : entry.pts > 0 ? t("word_up") : t("word_flat");
+      var tone = entry.pts < 0 ? "down" : entry.pts > 0 ? "up" : "flat";
       var sources = scoreSources(entry.rows);
-      var chip = sources.length ? '<button type="button" class="ev metric" data-evidence="' + enc(sources) + '">' + esc(shown) + "</button>" : nodata();
-      html += "<li><strong>" + esc(topicName(entry.tag)) + "</strong> " + chip;
-      if (!example) { html += "</li>"; return; }
-      var key = canonicalKey(example.url);
-      if (used[key]) {
-        html += ' <a href="' + esc(example.url) + '" target="_blank" rel="noopener">' + esc(t("moved_link")) + "</a></li>";
-        return;
-      }
-      var quoteText = (example.label && (example.label.evidence_quote || example.title)) || example.title || "";
-      var src = labelSources(example);
-      html += "<div>" + quote(quoteText, src) + "</div>";
-      if (example.label && example.label.translation_en) html += '<p lang="en">' + sourcedText(example.label.translation_en, src) + "</p>";
-      if (example.url) html += '<p><a href="' + esc(example.url) + '" target="_blank" rel="noopener">' + esc(t("open_post")) + "</a></p>";
-      html += "</li>";
+      var open = sources.length ? ' class="mover ev" data-evidence="' + enc(sources) + '"' : ' class="mover"';
+      html += '<button type="button"' + open + '><span>' + esc(topicName(entry.tag)) + '</span><span class="delta ' + tone + '">' + arrow + " " + esc(shown) + " " + esc(word) + "</span></button>";
     });
-    html += "</ol>";
+    html += "</div>";
     root.innerHTML = html;
   }
   function renderSummary(root) {
@@ -3896,29 +3895,6 @@
       host.appendChild(el);
       return el.querySelector("canvas");
     }
-    const colours = brands.map(function (brand) { return brand.color || "#0c7a43"; });
-    state.charts.push(new Chart(card(t("chart_sov")), {
-      type: "bar",
-      data: { labels: brands.map(function (b) { return b.name; }), datasets: [{ data: brands.map(function (b) { return current.filter(function (item) { return item.brand === b.id; }).length; }), backgroundColor: colours, borderColor: "#1A1814", borderWidth: brands.map(function (b) { return b.us ? 2 : 1; }) }] },
-      options: chartOpts(false)
-    }));
-    state.charts.push(new Chart(card(t("chart_sent")), {
-      type: "bar",
-      data: {
-        labels: brands.map(function (b) { return b.name; }),
-        datasets: ["positive", "neutral", "mixed", "negative"].map(function (name) {
-          const palette = { positive: "#0E5C32", neutral: "#5C5854", mixed: "#8A847C", negative: "#6E1410" };
-          return { label: sentimentName(name), backgroundColor: palette[name], borderColor: "#1A1814", borderWidth: 1, data: brands.map(function (b) { return current.filter(function (item) { return item.brand === b.id && item.label.sentiment === name; }).length; }) };
-        })
-      },
-      options: chartOpts(true)
-    }));
-    const platforms = ["x", "facebook", "pantip", "news", "tiktok"];
-    state.charts.push(new Chart(card(t("chart_plat")), {
-      type: "bar",
-      data: { labels: platforms.map(channelName), datasets: [{ data: platforms.map(function (id) { return current.filter(function (item) { return item.channel === id; }).length; }), backgroundColor: "#1A1814", borderColor: "#1A1814", borderWidth: 1 }] },
-      options: chartOpts(false)
-    }));
     const weeks = [];
     current.concat(previous).forEach(function (item) { if (item.week && weeks.indexOf(item.week) === -1) weeks.push(item.week); });
     weeks.sort();
@@ -4887,23 +4863,23 @@
     html += " " + (group.date ? whenShort(group.date) : "") + "</div>";
     var bits = [];
     group.alerts.forEach(function (alert) {
-      bits.push(alert.title_en);
-      bits.push(alert.quote_th);
-      bits.push(alert.translation_en);
+      var title = state.lang === "th" && alert.title_th ? alert.title_th : (alert.title_en || "");
+      if (alert.translation_en && title.indexOf(alert.translation_en) !== -1 && alert.quote_th) title = "";
+      if (title) bits.push(title);
+      if (alert.quote_th) bits.push(alert.quote_th);
     });
     group.items.forEach(function (item) {
-      bits.push(item.label && item.label.evidence_quote);
-      bits.push(item.title);
-      bits.push(item.label && item.label.translation_en);
+      var quote = item.label && (item.label.evidence_quote || "");
+      if (quote) bits.push(quote);
     });
     uniqueLines(bits).forEach(function (line) {
+      if (!line) return;
       var thai = /[\u0E00-\u0E7F]/.test(line);
       html += '<p' + (thai ? ' lang="th"' : "") + ">" + esc(line) + "</p>";
     });
     group.replies.forEach(function (item) {
       var src = labelSources(item);
       html += "<p>" + quote(item.label && (item.label.evidence_quote || item.title) || item.title, src) + "</p>";
-      if (item.label && item.label.translation_en) html += '<p lang="en">' + esc(item.label.translation_en) + "</p>";
     });
     var href = group.link || urls[0] || "";
     if (href) html += '<p><a href="' + esc(href) + '" target="_blank" rel="noopener">' + esc(t("open_post")) + "</a></p>";
@@ -4929,17 +4905,32 @@
       return !group.alerts.length && group.items.length;
     });
   }
+  function alertsByBrand(rows) {
+    var order = (state.data.brands || []).map(function (brand) { return brand.id; });
+    var html = "";
+    order.forEach(function (id) {
+      var mine = rows.filter(function (row) { return row.brand === id; });
+      if (!mine.length) return;
+      var brand = (state.data.brands || []).find(function (item) { return item.id === id; });
+      html += "<h3>" + (brand ? brandLogo(brand) : "") + esc(brand ? brand.name : id) + (brand && brand.us ? ' <span class="us-tag">' + esc(t("us")) + "</span>" : "") + "</h3>";
+      html += mine.map(issueCard).join("");
+    });
+    rows.filter(function (row) { return order.indexOf(row.brand) === -1; }).forEach(function (row) {
+      html += issueCard(row);
+    });
+    return html;
+  }
   function renderAttention() {
     var root = document.getElementById("attention");
     if (!root) return;
     var rows = alertGroups();
-    var html = "<h2>" + esc(t("attention_top").replace("{n}", String(Math.min(3, rows.length))).replace("{all}", String(rows.length))) + "</h2>";
+    var html = "<h2>" + esc(t("alerts_title")) + "</h2>";
+    html += "<p class=\"hint\">" + esc(t("alerts_count").replace("{n}", String((((state.data.alerts || {}).alerts) || []).length)).replace("{c}", String(rows.length))) + "</p>";
     if (!rows.length) {
       root.innerHTML = html + "<p>" + nodata() + "</p>";
       return;
     }
-    html += '<div class="attention-row">' + rows.slice(0, 3).map(issueCard).join("") + "</div>";
-    html += '<p><a href="#scores" data-goto="scores" data-goto-id="all-alerts">' + esc(t("see_all_alerts")) + "</a></p>";
+    html += alertsByBrand(rows);
     root.innerHTML = html;
   }
   function renderAllAlerts() {
@@ -4950,7 +4941,7 @@
     var html = "<h2>" + esc(t("alerts_title")) + "</h2>";
     html += "<p>" + esc(t("alerts_count").replace("{n}", String(raw)).replace("{c}", String(rows.length))) + "</p>";
     html += "<p class=\"reading\">" + esc(t("dedupe_note")) + "</p>";
-    html += rows.map(issueCard).join("");
+    html += alertsByBrand(rows);
     html += "<h2>" + esc(t("complaints_title")) + "</h2>";
     html += complaintOnlyGroups().map(issueCard).join("") || "<p>" + nodata() + "</p>";
     root.innerHTML = html;
@@ -5714,8 +5705,7 @@
       "<li>" + fillHtml("v1_why", { coco: cocoEng, maleeEng: maleeEng }) + "</li>" +
       "<li>" + esc(t("v1_act")) + "</li></ul>" +
       '<p><a href="#posts" data-goto="posts" data-goto-id="explorer">' + esc(t("see_evidence")) + "</a></p>" +
-      '<p class="fixed-note">' + esc(t("filters_fixed")) + "</p></div>" +
-      '<div><p class="scale-note">' + esc(t("scale_shared")) + ", " + esc(t("posts_word")) + "</p><div class=\"cv\"><canvas id=\"chart-rivals\"></canvas></div></div></article>";
+      '<p class="fixed-note">' + esc(t("filters_fixed")) + "</p></div></article>";
     html += '<article class="verdict"><div class="reading"><div class="verdict-box flat"><h2>' + esc(t("v2_title")) + "</h2>" +
       '<p><button type="button" data-verdict="2">' + esc(t("show_list")) + "</button></p>" +
       '<p class="keyline">' + maleeFb + " " + esc(t("now_word")) + " · " + maleePrev + " " + esc(t("in_october")) + "</p></div>" +
@@ -5723,8 +5713,7 @@
       "<li>" + fillHtml("v2_why", { tipco: tipcoFb, coco: cocoFb, ifn: ifFb }) + "</li>" +
       "<li>" + esc(t("v2_act")) + "</li></ul>" +
       '<p><a href="#scores" data-goto="scores" data-goto-id="weekly-posts">' + esc(t("see_evidence")) + "</a></p>" +
-      '<p class="fixed-note">' + esc(t("filters_fixed")) + "</p></div>" +
-      '<div><p class="scale-note">' + esc(t("scale_shared")) + ". " + esc(t("partial_intro")) + "</p><div class=\"cv\"><canvas id=\"chart-media\"></canvas></div></div></article>";
+      '<p class="fixed-note">' + esc(t("filters_fixed")) + "</p></div></article>";
     html += '<article class="verdict"><div class="reading"><div class="verdict-box flat"><h2>' + esc(t("v3_title")) + "</h2>" +
       '<p><button type="button" data-verdict="3">' + esc(t("show_list")) + "</button></p>" +
       '<p class="keyline">' + maleeTt + " " + esc(postsWord(maleeTt)) + " · TikTok / " + tipcoTt + "</p></div>" +
@@ -5732,8 +5721,7 @@
       "<li>" + fillHtml("v3_why", { views: tipcoViews }) + "</li>" +
       "<li>" + esc(t("v3_act")) + "</li></ul>" +
       '<p><a href="#scores" data-goto="scores" data-goto-id="month-board">' + esc(t("see_evidence")) + "</a></p>" +
-      '<p class="fixed-note">' + esc(t("filters_fixed")) + "</p></div>" +
-      '<div><p class="scale-note">' + esc(t("scale_shared")) + ", " + esc(t("posts_word")) + "</p><div class=\"cv\"><canvas id=\"chart-platform\"></canvas></div></div></article>";
+      '<p class="fixed-note">' + esc(t("filters_fixed")) + "</p></div></article>";
     const scoreHtml = maleeModel ? scoreButton(maleeModel.headline, "malee", activeMode() === "without" ? "nofan" : "all") : nodata();
     const deltaHtml = maleeModel && maleeModel.part ? (function () {
       var part = maleeModel.part;
@@ -5754,35 +5742,9 @@
       "<li>" + fillHtml("v4_why", { name: leader ? esc(leader.brand.name) : "", high: highHtml }) + "</li>" +
       "<li>" + esc(t("v4_act")) + "</li></ul>" +
       '<p><a href="#scores" data-goto="scores" data-goto-id="score-sentiment">' + esc(t("see_evidence")) + "</a></p>" +
-      '<p class="fixed-note">' + esc(t("filters_fixed")) + "</p></div>" +
-      '<div><p class="scale-note">' + esc(t("scale_shared")) + ", 0–100</p><div class=\"cv\"><canvas id=\"chart-sentiment\"></canvas></div></div></article></details>";
+      '<p class="fixed-note">' + esc(t("filters_fixed")) + "</p></div></article></details>";
     html += drillHtml("overview");
     root.innerHTML = html;
-    overviewChart(document.getElementById("chart-rivals"), names, [{
-      data: fbNow,
-      backgroundColor: state.data.brands.map(function (brand) { return brand.color; }),
-      borderColor: "#1A1814",
-      borderWidth: state.data.brands.map(function (brand) { return brand.us ? 2 : 1; }),
-      maxBarThickness: 56
-    }], t("posts_word"), false);
-    overviewChart(document.getElementById("chart-media"), [t("window_previous"), t("window_current")], brandSeries(function (brand) {
-      return [activityBag(brand.id, "previous").fb_posts, activityBag(brand.id, "current").fb_posts];
-    }), t("posts_word"), true);
-    overviewChart(document.getElementById("chart-platform"), [channelName("facebook"), channelName("tiktok")], brandSeries(function (brand) {
-      return [activityBag(brand.id, "current").fb_posts, activityBag(brand.id, "current").tiktok_posts];
-    }), t("posts_word"), true);
-    overviewChart(document.getElementById("chart-sentiment"), models.map(function (row) { return row.brand.name; }), [{
-      data: models.map(function (row) { return row.headline && row.headline.score != null ? row.headline.score : null; }),
-      backgroundColor: models.map(function (row) { return row.brand.color; }),
-      borderColor: "#1A1814",
-      borderWidth: models.map(function (row) { return row.brand.us ? 2 : 1; }),
-      maxBarThickness: 56
-    }], t("score_axis") + " 0–100", false);
-    const sentiment = state.overviewCharts[state.overviewCharts.length - 1];
-    if (sentiment) {
-      sentiment.options.scales.y.max = 100;
-      sentiment.update();
-    }
   }
   function unlabelledCommentCount() {
     return (state.data.items || []).filter(function (item) {
@@ -5908,8 +5870,8 @@
     return value == null ? "–" : String(value);
   }
   function renderBxp() {
-    var root = document.getElementById("bxp");
-    if (!root) return;
+    var roots = [document.getElementById("bxp"), document.getElementById("bxp-overview")].filter(Boolean);
+    if (!roots.length) return;
     var rows = bxpRows();
     var key = state.bxpSort || "";
     if (key) {
@@ -5927,8 +5889,8 @@
     var phone = window.matchMedia("(max-width: 800px)").matches;
     var groups = phone ? allGroups.filter(function (group) { return group[0] === (state.bxpGroup || "facebook"); }) : allGroups;
     var html = "<h2>" + esc(t("bxp_title")) + "</h2>";
-    html += '<p><button type="button" id="bxp-csv">' + esc(t("download")) + "</button></p>";
-    html += '<div class="bxp-switch" id="bxp-switch" role="group" aria-label="' + esc(t("filter_platform")) + '">';
+    html += '<p><button type="button" class="bxp-csv">' + esc(t("download")) + "</button></p>";
+    html += '<div class="bxp-switch" role="group" aria-label="' + esc(t("filter_platform")) + '">';
     allGroups.forEach(function (group) {
       var on = (state.bxpGroup || "facebook") === group[0];
       html += '<button type="button" data-bxp-group="' + esc(group[0]) + '" aria-pressed="' + (on ? "true" : "false") + '">' + esc(group[1]) + "</button>";
@@ -5969,7 +5931,21 @@
     html += "</tbody></table></div>";
     html += '<p class="hint">' + esc(t("window_caption").replace("{w}", rangePhrase(contentBounds().start, contentBounds().end))) + "</p>";
     html += '<p class="hint">' + esc(t("avg_note")) + " " + esc(t("followers_note")) + "</p>";
-    root.innerHTML = html;
+    html += accountStatusHtml();
+    roots.forEach(function (root) { root.innerHTML = html; });
+  }
+  function accountStatusHtml() {
+    var rows = (state.data.coverage || []).filter(function (row) {
+      if (row.brand && !state.brands.has(row.brand)) return false;
+      if (state.channel !== "all" && row.channel !== state.channel) return false;
+      return true;
+    });
+    if (!rows.length) return "";
+    var html = '<details class="account-status"><summary>' + esc(t("snap_title")) + "</summary><table class=\"resp\"><thead><tr><th>" + esc(t("brand")) + "</th><th>" + esc(t("channel")) + "</th><th>" + esc(t("status")) + "</th></tr></thead><tbody>";
+    rows.forEach(function (row) {
+      html += "<tr><td>" + esc(brandName(row.brand)) + "</td><td>" + esc(channelName(row.channel)) + "</td><td>" + esc(statusLabel(row.status)) + "</td></tr>";
+    });
+    return html + "</tbody></table><p class=\"hint\">" + esc(t("followers_note")) + "</p></details>";
   }
   function renderSiteBar() {
     var root = document.getElementById("site-bar");
@@ -5977,14 +5953,13 @@
     var bounds = contentBounds();
     var datesOn = state.tab === "posts";
     var brandOn = selectedBrandChip();
-    var html = '<div class="wrap">';
-    html += '<div class="bar-pin">';
+    var html = '<div class="bar-pin"><div class="wrap">';
     html += '<p class="filter-summary" id="filter-summary">' + esc(summarySide(brandName("malee"), ownedScoped(bounds, "malee"))) + " | " + esc(summarySide(t("all"), ownedScoped(bounds, ""))) + "</p>";
     html += '<button type="button" class="edit-filters" id="edit-filters" aria-expanded="' + (state.filtersOpen ? "true" : "false") + '">' + esc(t("edit_filters")) + "</button>";
     html += '<button type="button" id="reset">' + esc(t("reset")) + "</button>";
     if (state.backNav) html += '<button type="button" id="back-chip">' + esc(t("back")) + "</button>";
-    html += "</div>";
-    html += '<div class="site-chips">';
+    html += "</div></div>";
+    html += '<div class="site-chips"><div class="wrap">';
     html += '<div class="fg" role="group" aria-label="' + esc(t("filter_brand")) + '"><span class="fg-k">' + esc(t("filter_brand")) + "</span>";
     html += '<button type="button" class="chip' + (brandOn === "all" ? " on" : "") + '" data-content-brand="all" aria-pressed="' + (brandOn === "all" ? "true" : "false") + '">' + esc(t("all")) + "</button>";
     (state.data.brands || []).forEach(function (brand) {
@@ -6233,7 +6208,7 @@
       state.tab = back.tab;
       if (history.replaceState) history.replaceState(null, "", "#" + state.tab);
       applyTab();
-      window.scrollTo({ top: back.y || 0, behavior: listMotion() });
+      window.scrollTo({ top: back.y || 0, behavior: "auto" });
       return;
     }
     const drillBack = event.target.closest ? event.target.closest("[data-drill-back]") : null;
@@ -6363,7 +6338,7 @@
       renderBxp();
       return;
     }
-    if (event.target.id === "bxp-csv") { exportBxp(); return; }
+    if (event.target.closest && event.target.closest(".bxp-csv")) { exportBxp(); return; }
     const praiseBtn = event.target.closest ? event.target.closest("[data-praise]") : null;
     if (praiseBtn) {
       var praiseParts = praiseBtn.getAttribute("data-praise").split("|");
@@ -6530,9 +6505,7 @@
   });
   document.getElementById("tabs").addEventListener("click", function (event) {
     const button = event.target.closest("[data-tab]");
-    if (!button) return;
-    clearTransient();
-    renderExplorer();
+    if (!button || button.dataset.tab === state.tab) return;
     state.tab = button.dataset.tab;
     if (history.replaceState) history.replaceState(null, "", "#" + state.tab);
     applyTab();

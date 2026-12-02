@@ -27,7 +27,6 @@ body {
   font-size: 16px;
   line-height: 1.5;
   font-variant-numeric: tabular-nums;
-  overflow-x: clip;
 }
 body[data-lang="th"] { line-height: 1.75; word-break: keep-all; overflow-wrap: anywhere; }
 img, canvas, svg { max-width: 100%; }
@@ -451,16 +450,20 @@ summary { cursor: pointer; font-size: 16px; font-weight: 600; min-height: 44px; 
 .ex-post .bhead { flex-wrap: wrap; min-width: 0; }
 h2, h3, [role="tabpanel"], .click-list, #cw-top-detail, button.gap-num, button.bxp-num, button.gap-marker { scroll-margin-top: var(--pin, 16rem); }
 .site-bar { background: var(--bg); border-bottom: 1px solid var(--line); padding: 2px 0; position: sticky; top: 0; z-index: 30; }
-.bar-pin { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.pin-spacer { display: none; height: 0; }
+.bar-pin .wrap { display: flex; align-items: center; gap: 8px; min-width: 0; }
 .site-bar .filter-summary { margin: 0; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; flex: 1 1 auto; min-width: 0; }
 .site-bar #reset, .site-bar #back-chip, .site-bar .edit-filters { flex: 0 0 auto; border: 1px solid var(--line); background: transparent; min-height: 32px; padding: 2px 8px; }
-.site-chips { display: flex; flex-wrap: wrap; gap: 4px 8px; align-items: center; overflow: visible; }
+.site-chips { overflow: visible; }
+.site-chips .wrap { display: flex; flex-wrap: wrap; gap: 4px 8px; align-items: center; }
 .site-bar .fg { display: flex; flex-wrap: nowrap; gap: 4px; align-items: center; width: auto; flex: 0 0 auto; overflow: visible; }
 .site-bar .fg.dates { flex: 1 0 100%; }
 .site-bar .chip { min-height: 36px; padding: 2px 8px; }
 .site-bar .is-grey .chip { color: #5C5852; background: #EEEBE3; }
 .edit-filters { display: none; }
-.click-bar { position: sticky; top: var(--pin, 16rem); z-index: 4; display: flex; gap: 8px; background: var(--bg); padding: 8px 0; }
+.click-bar { position: sticky; top: var(--pin, 8rem); z-index: 4; display: flex; gap: 8px; background: var(--bg); padding: 8px 0; }
+.mover-list { display: flex; flex-direction: column; }
+.mover { display: flex; justify-content: space-between; align-items: center; gap: 12px; width: 100%; text-align: start; background: transparent; border: 0; border-bottom: 1px solid var(--line); min-height: 44px; padding: 8px 0; }
 @media (max-width: 800px) {
   .what { display: none; }
   .top { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 6px; }
@@ -471,8 +474,8 @@ h2, h3, [role="tabpanel"], .click-list, #cw-top-detail, button.gap-num, button.b
   #score-switch button { flex: 1; padding: 8px 6px; font-size: 14px; min-height: 44px; }
   .tabs { margin-top: 6px; flex-wrap: wrap; max-width: 100%; }
   .tabs button { min-height: 44px; padding: 8px 10px; }
-  .site-bar { position: static; border-bottom: 0; padding: 0; }
-  .bar-pin { position: sticky; top: 0; z-index: 30; background: var(--bg); border-bottom: 1px solid var(--line); padding: 6px 0; }
+  .site-bar { display: contents; }
+  .bar-pin { position: sticky; top: 0; z-index: 40; background: var(--bg); border-bottom: 1px solid var(--line); padding: 4px 0; }
   .edit-filters { display: inline-flex; min-height: 40px; margin: 0; padding: 4px 8px; }
   .site-bar #reset, .site-bar #back-chip { min-height: 40px; padding: 4px 8px; }
   .site-bar:not(.open) .site-chips { display: none; }

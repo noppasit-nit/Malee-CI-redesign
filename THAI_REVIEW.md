@@ -287,6 +287,7 @@ Short dates on cards are `dd/mm/yy` in the Common Era for both languages. The fu
 | Top posts | โพสต์เด่น |
 | TikTok only · Facebook views not collected | เฉพาะติ๊กต็อก · ยอดดูเฟซบุ๊กไม่ได้เก็บ |
 | Scores use 31 Oct–30 Nov 2026; the content date chips do not change them. | คะแนนใช้ช่วง 31 ต.ค.–30 พ.ย. 2026 ส่วนชิปวันที่ของเนื้อหาไม่เปลี่ยนคะแนน |
+| How to read these scores | วิธีอ่านคะแนนเหล่านี้ |
 | Thumbnails are copies of public post pictures collected 2 Dec 2026 by CI. The written analyses are by AI and are [Unverified]. | รูปขนาดย่อคือสำเนาภาพโพสต์สาธารณะที่ CI เก็บเมื่อ 2 ธ.ค. 2026 บทวิเคราะห์เขียนโดย AI และ [ยังไม่ยืนยัน] |
 | Why Legal? Thai FDA (อย.) rules limit health and nutrient claims on food and drink, so check wording with Legal before using it. | ทำไมต้องผ่านกฎหมาย? กฎของ อย. จำกัดคำกล่าวอ้างด้านสุขภาพและสารอาหารบนอาหารและเครื่องดื่ม ดังนั้นให้ฝ่ายกฎหมายตรวจถ้อยคำก่อนนำไปใช้ |
 | Scroll sideways to see the rest of the table. | เลื่อนไปด้านข้างเพื่อดูส่วนที่เหลือของตาราง |

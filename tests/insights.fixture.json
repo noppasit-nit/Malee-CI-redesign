@@ -1,0 +1,21 @@
+{
+  "_note": "TEST FIXTURE only. Not a real analysis. Do not copy into data/insights.json.",
+  "fixture-post": {
+    "platform": "facebook",
+    "brand": "malee",
+    "ai_written": true,
+    "fixture": true,
+    "en": {
+      "why_short": "TEST FIXTURE",
+      "why": "TEST FIXTURE why it worked",
+      "learning": "TEST FIXTURE learning",
+      "recommendation": "TEST FIXTURE recommendation"
+    },
+    "th": {
+      "why_short": "ชุดทดสอบ",
+      "why": "ชุดทดสอบ เหตุผล",
+      "learning": "ชุดทดสอบ บทเรียน",
+      "recommendation": "ชุดทดสอบ ข้อเสนอ"
+    }
+  }
+}

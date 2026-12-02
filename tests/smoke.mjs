@@ -7,6 +7,7 @@
  * Base URL: BASE (default http://127.0.0.1:8765/)
  */
 import { createRequire } from "node:module";
+import { execFileSync } from "node:child_process";
 import { mkdir } from "node:fs/promises";
 
 const require = createRequire(import.meta.url);
@@ -169,13 +170,13 @@ async function runSuite(browser, width, lang) {
   await page.waitForFunction(function () { return document.getElementById("theme-q").value === "coco"; });
   record(tag + " theme search keeps the query", true, "");
 
-  const thumb = await page.$eval(".fmedia img, .ex-post img", function (img) {
+  const thumb = await page.$eval(".cw-card:not(.cw-noimg) .cw-media img", function (img) {
     const box = img.getBoundingClientRect();
     return { w: Math.round(box.width), h: Math.round(box.height) };
   }).catch(function () { return null; });
-  record(tag + " post thumbnail is about 112px", !!thumb && thumb.w <= 120 && thumb.w >= 96, JSON.stringify(thumb));
+  record(tag + " post thumbnail fills its card", !!thumb && thumb.w >= 60 && thumb.h >= 60, JSON.stringify(thumb));
 
-  const cardDate = await page.$eval(".fcard time, .ex-post time", function (el) { return el.textContent.trim(); });
+  const cardDate = await page.$eval(".cw-card time", function (el) { return el.textContent.trim(); });
   record(tag + " post card date is dd/mm/yy", /^\d{2}\/\d{2}\/\d{2}$/.test(cardDate), cardDate);
 
   await page.click("#tab-scores");
@@ -242,9 +243,13 @@ async function runSuite(browser, width, lang) {
   await page.waitForSelector("[data-content-range='30']");
   const defDates = await page.$eval("#content-dates", function (el) { return el.textContent; });
   const defMalee = await page.$eval("#focus-strip [data-brand='malee']", function (el) { return el.getAttribute("data-total"); });
-  record(tag + " default range is last 30 days", defMalee === "5" && /1/.test(defDates) && /30/.test(defDates), defDates + " malee=" + defMalee);
+  const expectedNow = JSON.parse(execFileSync("python3", ["scripts/content_counts.py", "--json"], { encoding: "utf8" }));
+  record(tag + " default range is last 30 days", defMalee === String(expectedNow.last30.counts.malee) && defDates.indexOf(expectedNow.last30.start.slice(8).replace(/^0/, "")) !== -1, defDates + " malee=" + defMalee);
   await page.evaluate(function () { document.querySelector("[data-content-range='7']").click(); });
-  await page.waitForFunction(function () { return document.querySelector("#focus-strip [data-brand='tipco']").getAttribute("data-total") === "10"; });
+  await page.waitForFunction(function () {
+    var text = document.getElementById("content-dates").textContent;
+    return text.indexOf("Dec") !== -1 || text.indexOf("ธ.ค.") !== -1;
+  });
   const week = await page.evaluate(function () {
     const dates = document.getElementById("content-dates").textContent;
     const cards = {};
@@ -269,18 +274,137 @@ async function runSuite(browser, width, lang) {
       markers: document.querySelectorAll("#gap-themes .gap-marker, #gap-formats .gap-marker").length
     };
   });
+  const expected = JSON.parse(execFileSync("python3", ["scripts/content_counts.py", "--json"], { encoding: "utf8" }));
+  const themeCounts = JSON.parse(execFileSync("python3", ["scripts/theme_counts.py", "--json"], { encoding: "utf8" }));
   const weekCards = week.cards;
-  const weekMatch = weekCards.malee.total === "1" && weekCards.cocomax.total === "6" && weekCards.if.total === "4" && weekCards.unif.total === "0" && weekCards.tipco.total === "10";
+  const weekMatch = Object.keys(expected.last7.counts).every(function (id) {
+    return weekCards[id] && weekCards[id].total === String(expected.last7.counts[id]);
+  });
   const weekSums = Object.keys(weekCards).every(function (id) { return String(weekCards[id].parts) === weekCards[id].total; });
-  record(tag + " last 7 days changes the counts and the date label", weekMatch && /24/.test(week.dates) && /30/.test(week.dates), week.dates + " " + JSON.stringify(weekCards));
+  record(tag + " last 7 days changes the counts and the date label", weekMatch && (week.dates.indexOf("Dec") !== -1 || week.dates.indexOf("ธ.ค.") !== -1), week.dates + " " + JSON.stringify(weekCards));
   record(tag + " focus strip platform counts add up", weekSums, "");
   record(tag + " gap cells add up to the row total", week.themes && week.formats, "");
   record(tag + " a small sample hides gap markers", week.gaps === "off" && week.markers === 0, week.gaps + " markers=" + week.markers);
   await page.evaluate(function () { document.querySelector("[data-content-range='30']").click(); });
   await page.waitForFunction(function () { return document.getElementById("gap-themes").getAttribute("data-gaps") === "on"; });
-  await page.evaluate(function () { document.querySelector("#gap-formats [data-gap]").click(); });
-  record(tag + " a gap cell opens the drawer", await popOpen(page), "");
-  await closeDrawer(page);
+  const gapN = await page.$eval("#gap-themes [data-gap]", function (el) { return el.getAttribute("data-n"); });
+  await page.evaluate(function () { document.querySelector("#gap-themes [data-gap]").click(); });
+  const gapList = await page.evaluate(function () {
+    var cards = document.querySelectorAll("#click-list .post-card").length;
+    var label = document.getElementById("list-count") ? document.getElementById("list-count").textContent : "";
+    return { cards: cards, label: label };
+  });
+  record(tag + " a gap count lists the same number of posts", gapList.cards === Number(gapN) && gapList.label.indexOf(String(gapList.cards)) !== -1, gapN + " " + JSON.stringify(gapList));
+  const feed = await page.evaluate(function () {
+    var cards = document.querySelectorAll("#content-feed .post-card").length;
+    var label = document.getElementById("feed-count") ? document.getElementById("feed-count").textContent : "";
+    return { cards: cards, label: label, low: !!document.getElementById("malee-low"), share: document.querySelectorAll("#gap-themes .share").length };
+  });
+  record(tag + " the feed count matches the cards", feed.cards > 0 && feed.label.indexOf(String(feed.cards)) !== -1, JSON.stringify(feed));
+  record(tag + " a low volume note shows when Malee has few posts", feed.low, "");
+  record(tag + " theme counts show each brand's own share", feed.share > 0, String(feed.share));
+  const filters = await page.evaluate(function () {
+    var summary = document.getElementById("filter-summary");
+    var ig = document.querySelector("[data-content-platform='instagram']");
+    var overflow = document.documentElement.scrollWidth <= window.innerWidth + 1;
+    return {
+      summary: summary ? summary.textContent : "",
+      ig: !!(ig && ig.disabled),
+      sort: !!document.getElementById("feed-sort"),
+      strip: document.querySelectorAll("#top-strip .cw-top-card").length,
+      panel: document.querySelectorAll("#content-feed .post-panel, #content-feed [data-analysis]").length,
+      cols: getComputedStyle(document.querySelector("#content-feed .cw-feed")).gridTemplateColumns.split(" ").filter(Boolean).length,
+      expectCols: window.innerWidth >= 1200 ? 5 : window.innerWidth > 700 ? 4 : 2,
+      overflow: overflow,
+      missing: document.querySelectorAll("#content-feed .cw-noimg").length
+    };
+  });
+  record(tag + " the filter summary names Malee and All", filters.summary.indexOf("Malee") !== -1 && (filters.summary.indexOf("All") !== -1 || filters.summary.indexOf("ทั้งหมด") !== -1), filters.summary);
+  record(tag + " a partial view total is labelled TikTok only", filters.summary.indexOf("TikTok only") !== -1 || filters.summary.indexOf("เฉพาะติ๊กต็อก") !== -1 || filters.summary.indexOf("–") !== -1, filters.summary);
+  record(tag + " Instagram is shown and disabled", filters.ig, "");
+  record(tag + " the feed has a sort control and no analysis panel", filters.sort && filters.panel === 0 && filters.strip > 0 && filters.cols === filters.expectCols, JSON.stringify(filters));
+  record(tag + " the page does not scroll sideways", filters.overflow, "");
+  await page.evaluate(function () {
+    [].slice.call(document.querySelectorAll("[data-theme-id][aria-pressed='true']")).forEach(function (el) { el.click(); });
+    var box = document.getElementById("theme-q");
+    box.value = "";
+    box.dispatchEvent(new Event("input", { bubbles: true }));
+  });
+  await page.waitForFunction(function () { return document.querySelectorAll("#top-strip .cw-an").length >= 10; });
+  const insights = await page.evaluate(function () {
+    var known = ["1624297989738534", "1621973326637667", "1619575846877415", "1517478747150292", "1626454062856260", "7708623887772224774", "7707227296565824775", "7704242210035731720", "7711587266124205320", "7709415276839800065"];
+    var ids = [].slice.call(document.querySelectorAll("#top-strip [data-analysis]")).map(function (el) { return el.getAttribute("data-analysis").split(":").pop(); });
+    var onlyKnown = ids.length === 10 && ids.every(function (id) { return known.indexOf(id) !== -1; });
+    var feedBoxes = document.querySelectorAll("#content-feed [data-analysis]").length;
+    return { onlyKnown: onlyKnown, feedBoxes: feedBoxes, n: ids.length };
+  });
+  record(tag + " analysis boxes appear only for the ten insight posts", insights.onlyKnown && insights.feedBoxes === 0, JSON.stringify(insights));
+  const first = await page.evaluate(function () {
+    var buttons = [].slice.call(document.querySelectorAll("#top-strip [data-analysis]"));
+    buttons[0].click();
+    return document.getElementById("cw-top-detail") ? document.getElementById("cw-top-detail").textContent : "";
+  });
+  const second = await page.evaluate(function () {
+    var buttons = [].slice.call(document.querySelectorAll("#top-strip [data-analysis]"));
+    buttons[1].click();
+    return document.getElementById("cw-top-detail") ? document.getElementById("cw-top-detail").textContent : "";
+  });
+  record(tag + " More opens the analysis and switches posts", first.length > 40 && second.length > 40 && first !== second && (second.indexOf("Unverified") !== -1 || second.indexOf("ยังไม่ยืนยัน") !== -1), "");
+  const thumbs = await page.evaluate(function () {
+    var ids = ["1526173379614162", "1172895178578651"];
+    var placeholders = ids.every(function (id) {
+      var card = document.querySelector("#content-feed [data-post-id='" + id + "']");
+      if (!card || !card.classList.contains("cw-noimg")) return false;
+      var box = card.querySelector(".cw-media");
+      var ratio = box.getBoundingClientRect().width / box.getBoundingClientRect().height;
+      return ratio > 1.4;
+    });
+    var fallback = [].slice.call(document.querySelectorAll("#content-feed img")).some(function (img) { return img.getAttribute("src").indexOf("data/media/") === 0; });
+    var summary = document.getElementById("filter-summary").textContent;
+    return { placeholders: placeholders, fallback: fallback, summary: summary };
+  });
+  record(tag + " collected thumbs fill empty pictures and the three missing stays short", thumbs.placeholders && thumbs.fallback, JSON.stringify(thumbs));
+  record(tag + " the full filter labels views as TikTok only", thumbs.summary.indexOf("TikTok only") !== -1 || thumbs.summary.indexOf("เฉพาะติ๊กต็อก") !== -1, thumbs.summary);
+  await page.evaluate(function () { document.querySelector("[data-content-range='all']").click(); });
+  await page.waitForSelector("[data-post-id='1558089416363049']");
+  const thirdMissing = await page.$eval("[data-post-id='1558089416363049']", function (el) { return el.classList.contains("cw-noimg"); });
+  record(tag + " the older cannot-collect post stays a placeholder", thirdMissing, "");
+  await page.evaluate(function () { document.querySelector("[data-content-range='30']").click(); });
+  await page.click("#tab-overview");
+  const bxpN = await page.$eval("#bxp [data-bxp$='|postN']", function (el) { return el.textContent.trim(); });
+  await page.evaluate(function () { document.querySelector("#bxp [data-bxp$='|postN']").click(); });
+  const bxpList = await page.evaluate(function () {
+    var cards = document.querySelectorAll("#click-list .post-card").length;
+    var label = document.getElementById("list-count") ? document.getElementById("list-count").textContent : "";
+    return { cards: cards, label: label };
+  });
+  record(tag + " a brand-platform number lists the same number of posts", bxpList.cards === Number(bxpN) && bxpList.label.indexOf(String(bxpList.cards)) !== -1, bxpN + " " + JSON.stringify(bxpList));
+  if (width <= 800) {
+    const switched = await page.evaluate(function () {
+      var button = document.querySelector("[data-bxp-group='tiktok']");
+      if (!button) return { ok: false };
+      button.click();
+      var table = document.querySelector("#bxp table");
+      var facebook = document.querySelectorAll("[data-bxp*='|facebook|']").length;
+      var tiktok = document.querySelectorAll("[data-bxp*='|tiktok|']").length;
+      return { ok: !!button, group: table ? table.getAttribute("data-group") : "", facebook: facebook, tiktok: tiktok };
+    });
+    record(tag + " the phone table switcher shows one platform", switched.group === "tiktok" && switched.facebook === 0 && switched.tiktok > 0, JSON.stringify(switched));
+    await page.evaluate(function () { document.querySelector("[data-bxp-group='total']").click(); });
+  }
+  const totalViews = await page.$eval("[data-bxp='malee|total|views']", function (el) { return el.textContent.trim(); });
+  record(tag + " total views stay a dash when a platform has no view count", totalViews === "–", totalViews);
+  await page.evaluate(function () { document.querySelector("#bxp [data-bxp-sort]").click(); });
+  const sorted = await page.$eval("#bxp [aria-sort='ascending'], #bxp [aria-sort='descending']", function (el) { return el.getAttribute("aria-sort"); });
+  record(tag + " a brand-platform header shows the sort direction", sorted === "ascending" || sorted === "descending", sorted);
+  await page.evaluate(function () { document.querySelector("[data-verdict='4']").click(); });
+  const verdict = await page.evaluate(function () {
+    var cards = document.querySelectorAll("#click-list .post-card").length;
+    var label = document.getElementById("list-count") ? document.getElementById("list-count").textContent : "";
+    return { cards: cards, label: label, note: !!document.getElementById("not-post-based") };
+  });
+  record(tag + " a sentiment verdict says it is not a post list and lists its items", verdict.note && verdict.label.indexOf(String(verdict.cards)) !== -1, JSON.stringify(verdict));
+  await page.click("#tab-posts");
   const praise = await page.evaluate(function () {
     var nodes = [].slice.call(document.querySelectorAll("#praise-block [data-total]"));
     var reconcile = nodes.length >= 10 && nodes.every(function (el) {
@@ -299,6 +423,19 @@ async function runSuite(browser, width, lang) {
     return { reconcile: reconcile, own: own, rivalTint: rivalTint, vsGone: vsGone, n: nodes.length };
   });
   record(tag + " praise totals reconcile", praise.reconcile && praise.vsGone && praise.own > 0 && !praise.rivalTint, JSON.stringify(praise));
+  var shareOk = themeCounts.max_bucket_share <= 0.36 && themeCounts.buckets.product_general > 0;
+  record(tag + " product sub-buckets stay under 36 percent of owned posts", themeCounts.owned_no_theme_old_full === 108 && themeCounts.owned_no_theme_old_first200 === 121 && shareOk, JSON.stringify(themeCounts.buckets) + " share=" + themeCounts.max_bucket_share);
+  await page.evaluate(function () { document.querySelector("[data-content-range='30']").click(); });
+  await page.waitForFunction(function () { return document.getElementById("content-dates").textContent.indexOf("2") !== -1; });
+  var gapMatch = await page.evaluate(function (buckets) {
+    return Object.keys(buckets).every(function (id) {
+      var cells = [].slice.call(document.querySelectorAll("#gap-themes [data-gap^='" + id + "|']"));
+      if (!cells.length) return false;
+      var sum = cells.reduce(function (n, el) { return n + Number(el.getAttribute("data-n")); }, 0);
+      return sum === buckets[id];
+    });
+  }, themeCounts.last30 || {});
+  record(tag + " last 30 gap rows match the theme script", gapMatch, "");
 
   if (width === 1280 && lang === "en") {
     await mkdir(outDir, { recursive: true });
@@ -338,7 +475,7 @@ const browser = await puppeteer.launch({
   args: ["--no-sandbox", "--disable-dev-shm-usage"]
 });
 try {
-  for (const width of [1280, 390]) {
+  for (const width of [1280, 768, 390]) {
     for (const lang of ["en", "th"]) await runSuite(browser, width, lang);
   }
   await shots(browser);

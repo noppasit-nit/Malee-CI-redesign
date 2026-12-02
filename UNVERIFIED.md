@@ -20,6 +20,12 @@ The same score function can show 100 when a filter leaves one positive item. Any
 
 Healthy is 60 or above, Watch is 40 to 59, and At risk is below 40. The source page calls these a reading aid, not an agreed target. The scoreboard repeats that, with `[Unverified]`.
 
+## Deeper Facebook and TikTok pull, 1 Dec 2026
+
+Collected at 2026-12-01 15:52 Asia/Bangkok. `caption_first_200` was not rewritten. `full_caption` is new and empty on three cover-photo rows. Engagement on some existing posts was refreshed from the public page. Those refreshed counts are the figures CI stored, and they have not been re-checked one by one. [Unverified]
+
+The free Facebook feed still shows about 20 posts and about 10 reels per page. Cocomax and Tipco Health non-reel posts before late October are missing. Instagram was not collected. 137 Facebook comments were labelled on 1 Dec 2026 by CI: 91 by keyword rules, then 46 by AI judgement. Unclear short comments were set to neutral, the same way the earlier method did. Checky was not run, so `checky_status` and `checky_note` are blank. All 391 Facebook comments now have a label. The 137 are included in sentiment counts when the parent post date is inside the view. They are not a second Checky pass. [Unverified]
+
 ## Facebook captions stop at 200 characters
 
 `fb_posts.csv` stores the caption in `caption_first_200`. A theme keyword after those 200 characters is missed. This limit is not fixed.
@@ -27,6 +33,10 @@ Healthy is 60 or above, Watch is 40 to 59, and At risk is below 40. The source p
 ## A zero on Facebook is not a measured zero
 
 Every brand's Facebook coverage row is `partial`: the public page fetch is one recent window and can skip posts. A 0 in a short range is not a measured zero. TikTok coverage for the collected list is `complete`.
+
+## Theme spot-check sample
+
+`scripts/spotcheck_themes.py` writes `scripts/spotcheck_last30.tsv`. It draws up to 10 captions per theme for 2–1 Dec 2026 (the last 30 days ending on the collected date), with a fixed seed, plus a focus block of Cocomax posts in When to drink, Health claim, and Pack or size. The theme rules are unchanged. The sample is for a person to read. It is not a corrected count. [Unverified]
 
 ## Parked-channel sentence
 

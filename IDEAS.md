@@ -18,7 +18,9 @@ Presenter or celebrity is a tag, not a theme. 863 posts carry it (a fan type, a 
 | Complaint response | 0 |
 | No theme rule | 707 of 1,262 |
 
-The 707 unclassified captions match none of the theme keyword lists. Many are fan posts that name a person and not a drink. They still show the presenter tag. Counts are from `scripts/theme_counts.py` on `data/data.json`.
+The 707 unclassified captions match none of the theme keyword lists on the previous file. Many are fan posts that name a person and not a drink. They still show the presenter tag.
+
+After the 1 Dec pull, owned Facebook and TikTok captions are classified from the full caption. `scripts/theme_counts.py` reports 108 of 470 unmatched on the old rules, 121 when Facebook uses only the first 200 characters, and 33 of 470 on the new rules. Terms added are listed in `scripts/THEME_TERMS.md`.
 
 Engagement is the original formula, scored inside one platform: views × 0.01, or impressions if views are absent, plus likes or reactions, plus comments or replies × 2, plus shares, or reposts and quotes. A post with no summable figure is counted and left out of the sum.
 

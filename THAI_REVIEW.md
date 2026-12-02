@@ -200,9 +200,9 @@ Short dates on cards are `dd/mm/yy` in the Common Era for both languages. The fu
 |---|---|
 | Last 7 days | 7 วันล่าสุด |
 | Last 30 days | 30 วันล่าสุด |
-| This collected window (31 Oct–30 Nov) | ช่วงที่เก็บนี้ (31 ต.ค.–30 พ.ย.) |
+| This collected window (31 Oct–1 Dec) | ช่วงที่เก็บนี้ (31 ต.ค.–1 ธ.ค.) |
 | Custom | กำหนดเอง |
-| Last 7 days and last 30 days are counted back from the collection date, 30 Nov 2026 CE. | 7 วันล่าสุดและ 30 วันล่าสุด นับถอยจากวันเก็บข้อมูล 30 พ.ย. 2026 ค.ศ. |
+| Last 7 days and last 30 days are counted back from the collection date, 1 Dec 2026 CE. | 7 วันล่าสุดและ 30 วันล่าสุด นับถอยจากวันเก็บข้อมูล 1 ธ.ค. 2026 ค.ศ. |
 | What each brand posted | แต่ละแบรนด์โพสต์อะไร |
 | 0 posts in this range | 0 โพสต์ในช่วงนี้ |
 | 0 is not a measured zero. The Facebook fetch can skip posts. | 0 ไม่ใช่ศูนย์ที่วัดได้ การดึงเฟซบุ๊กอาจข้ามโพสต์ |
@@ -234,3 +234,59 @@ Short dates on cards are `dd/mm/yy` in the Common Era for both languages. The fu
 | promo | โปรโมชั่น |
 | Facebook captions are stored to 200 characters, so a theme keyword after that is missed. | แคปชันเฟซบุ๊กถูกเก็บไว้ 200 ตัวอักษร ดังนั้นคำสำคัญของธีมที่อยู่หลังนั้นจะไม่ถูกจับ |
 | Showing {n} of {all} | แสดง {n} จาก {all} |
+| Where to buy | หาซื้อได้ |
+| Flavour showcase | โชว์รสชาติ |
+| Taste claim | คำอวดรส |
+| Health claim | คำอวดสุขภาพ |
+| When to drink | จังหวะดื่ม |
+| Pack or size | แพ็กหรือขนาด |
+| Product (general) | สินค้า (ทั่วไป) |
+| Only when the caption matches these broad product words and none of the flavour, taste, health, occasion, or pack rules. | ใช้เมื่อแคปชันตรงคำสินค้ากว้างๆ เหล่านี้ และไม่ตรงกฎรสชาติ สุขภาพ จังหวะดื่ม หรือแพ็ก |
+| 137 Facebook comments were labelled on 1 Dec 2026: 91 by keyword rules and 46 by AI judgement. Unclear short comments were set to neutral, as before. Checky was not run. These labels are included in the counts when the comment's post date is in the view. [Unverified] | คอมเมนต์เฟซบุ๊ก 137 รายการถูกติดป้ายเมื่อ 1 ธ.ค. 2026 คือ 91 รายการตามกฎคำสำคัญ และ 46 รายการตามการตัดสินของ AI ความเห็นสั้นที่ยังไม่ชัดถูกตั้งเป็นกลางๆ เหมือนวิธีเดิม ยังไม่ได้ให้ Checky ตรวจ ป้ายเหล่านี้ถูกนับเมื่อวันที่ของโพสต์ต้นทางอยู่ในมุมมอง [ยังไม่ยืนยัน] |
+| Posts in this range | โพสต์ในช่วงนี้ |
+| Details | รายละเอียด |
+| not enough posts for a median (n={n}) | โพสต์ไม่พอสำหรับค่ามัธยฐาน (n={n}) |
+| {x} times this brand's median {metric} on {platform} in the current filter (n={n}) | {x} เท่าของค่ามัธยฐาน{metric}ของแบรนด์นี้บน{platform}ในช่วงที่เลือก (n={n}) |
+| Rank {n} of {all} on {platform} by the engagement formula | อันดับ {n} จาก {all} บน{platform}ตามสูตรการมีส่วนร่วม |
+| Comment sentiment | ความรู้สึกของคอมเมนต์ |
+| Neutral | กลางๆ |
+| This figure is not a list of posts. | ตัวเลขนี้ไม่ใช่รายการโพสต์ |
+| Malee posted {n} posts in this range, so zeros mostly reflect low volume. | มาลีโพสต์ {n} โพสต์ในช่วงนี้ ดังนั้นเลขศูนย์ส่วนใหญ่สะท้อนว่าโพสต์น้อย |
+| Brand and platform | แบรนด์และช่องทาง |
+| Fol. | ผู้ติดตาม |
+| Likes/reactions | ถูกใจ/ปฏิกิริยา |
+| Views | ยอดดู |
+| Avg. | เฉลี่ย |
+| Total | รวม |
+| Average is (likes + reactions + comments + shares) divided by posts. A missing figure is left out, not treated as zero. This is not the ranking formula. | ค่าเฉลี่ยคือ (ถูกใจ + ปฏิกิริยา + คอมเมนต์ + แชร์) หารด้วยจำนวนโพสต์ ตัวเลขที่ไม่มีไม่ถูกนับเป็นศูนย์ นี่ไม่ใช่สูตรจัดอันดับ |
+| Followers are a snapshot. They do not change with the date range. | ผู้ติดตามเป็นภาพ ณ วันที่เก็บ ไม่เปลี่ยนตามช่วงวันที่ |
+| Download CSV | ดาวน์โหลด CSV |
+| {n} posts | {n} โพสต์ |
+| Show the list | ดูรายการ |
+| Date | วันที่ |
+| Brand | แบรนด์ |
+| Platform | ช่องทาง |
+| 7 days | 7 วัน |
+| 30 days | 30 วัน |
+| All | ทั้งหมด |
+| not collected | ยังไม่ได้เก็บ |
+| Sort | เรียง |
+| Newest | ใหม่สุด |
+| Most views | ยอดดูมากสุด |
+| Most likes | ถูกใจมากสุด |
+| Engagement rank | อันดับการมีส่วนร่วม |
+| More · เพิ่ม | More · เพิ่ม |
+| Less · ย่อ | Less · ย่อ |
+| Image not collected · ไม่มีรูป | Image not collected · ไม่มีรูป |
+| Analysis · วิเคราะห์ | Analysis · วิเคราะห์ |
+| Why it worked | ทำไมถึงได้ผล |
+| Key learning | บทเรียนหลัก |
+| Recommendation for Malee | ข้อเสนอสำหรับมาลี |
+| [Unverified] written by AI | [ยังไม่ยืนยัน] เขียนโดย AI |
+| ours | ของเรา |
+| Top posts | โพสต์เด่น |
+| TikTok only · Facebook views not collected | เฉพาะติ๊กต็อก · ยอดดูเฟซบุ๊กไม่ได้เก็บ |
+| Scores use 31 Oct–30 Nov 2026; the content date chips do not change them. | คะแนนใช้ช่วง 31 ต.ค.–30 พ.ย. 2026 ส่วนชิปวันที่ของเนื้อหาไม่เปลี่ยนคะแนน |
+| Thumbnails are copies of public post pictures collected 2 Dec 2026 by CI. The written analyses are by AI and are [Unverified]. | รูปขนาดย่อคือสำเนาภาพโพสต์สาธารณะที่ CI เก็บเมื่อ 2 ธ.ค. 2026 บทวิเคราะห์เขียนโดย AI และ [ยังไม่ยืนยัน] |
+| Why Legal? Thai FDA (อย.) rules limit health and nutrient claims on food and drink, so check wording with Legal before using it. | ทำไมต้องผ่านกฎหมาย? กฎของ อย. จำกัดคำกล่าวอ้างด้านสุขภาพและสารอาหารบนอาหารและเครื่องดื่ม ดังนั้นให้ฝ่ายกฎหมายตรวจถ้อยคำก่อนนำไปใช้ |
+| Scroll sideways to see the rest of the table. | เลื่อนไปด้านข้างเพื่อดูส่วนที่เหลือของตาราง |

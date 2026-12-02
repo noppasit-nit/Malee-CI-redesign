@@ -1239,6 +1239,29 @@
   function t(key) {
     return (I18N[state.lang] && I18N[state.lang][key]) || I18N.en[key] || key;
   }
+  function postsWord(n) {
+    if (state.lang === "en" && Number(n) === 1) return "post";
+    return t("posts_word");
+  }
+  function itemsWord(n) {
+    if (state.lang === "en" && Number(n) === 1) return "item";
+    return t("items_word");
+  }
+  function listedPhrase(n) {
+    if (state.lang === "en" && Number(n) === 1) return "1 post";
+    return t("listed_n").replace("{n}", String(n));
+  }
+  function showAllPhrase(n) {
+    if (state.lang === "en" && Number(n) === 1) return "Show all 1 post";
+    return t("show_all_n").replace("{n}", String(n));
+  }
+  function pinOffset() {
+    var narrow = window.matchMedia && window.matchMedia("(max-width: 800px)").matches;
+    var el = document.querySelector(narrow ? ".bar-pin" : ".site-bar");
+    var h = el ? el.offsetHeight : 0;
+    document.documentElement.style.setProperty("--pin", (h + 12) + "px");
+    return h;
+  }
   function esc(value) {
     return String(value ?? "").replace(/[&<>"']/g, function (ch) {
       return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch];
@@ -1776,8 +1799,7 @@
     var head = node.matches && node.matches("h1, h2, h3") ? node : (node.querySelector ? node.querySelector("h2, h3") : null);
     var focusNode = head || node;
     focusNode.setAttribute("tabindex", "-1");
-    var pin = document.querySelector(".sticky");
-    var offset = (pin ? pin.offsetHeight : 0) + 12;
+    var offset = pinOffset() + 12;
     var top = focusNode.getBoundingClientRect().top + window.scrollY - offset;
     window.scrollTo({ top: Math.max(0, top), behavior: "auto" });
     focusNode.focus({ preventScroll: true });
@@ -2078,7 +2100,7 @@
         ' data-brand-name="' + esc(brand.name) + '" data-delta="' + (part ? String(part.diff) : "") + '" data-low="' + (low ? "1" : "0") + '">' +
         '<div class="bhead">' + brandLogo(brand) + '<strong>' + esc(brand.name) + "</strong>" + (brand.us ? '<span class="us-tag">' + esc(t("us")) + "</span>" : "") + "</div>" +
         scoreFace(headline, brand, headlineKind, part, scoreLow, band) +
-        '<div class="card-foot"><p class="meta">' + esc(t("based_on")) + " " + nButton(headline, brand.id, "items") + " " + esc(t("items_word")) + ".</p>" +
+        '<div class="card-foot"><p class="meta">' + esc(t("based_on")) + " " + nButton(headline, brand.id, "items") + " " + esc(itemsWord(headline.n)) + ".</p>" +
         "<p class=\"meta\">" + (sourceBtn || "&nbsp;") + "</p></div>" +
         "</article>";
     });
@@ -4223,7 +4245,7 @@
       html += '<option value="' + pair[0] + '"' + (state.feedSort === pair[0] ? " selected" : "") + ">" + esc(t(pair[1])) + "</option>";
     });
     html += "</select></label></div>";
-    html += '<p class="hint" id="feed-count">' + esc(t("listed_n").replace("{n}", String(posts.length))) + "</p>";
+    html += '<p class="hint" id="feed-count">' + esc(listedPhrase(posts.length)) + "</p>";
     html += '<div class="cw-feed">';
     if (!posts.length) html += "<p>–</p>";
     html += posts.map(gridCard).join("");
@@ -4241,7 +4263,7 @@
     html += '<div class="click-bar"><button type="button" data-drill-back="' + where + '">' + esc(t("back_table")) + '</button><button type="button" data-drill-close="' + where + '">' + esc(t("close")) + "</button></div>";
     html += "<h2>" + esc(pack.title) + "</h2>";
     if (pack.note) html += '<p class="hint" id="' + (where === "overview" ? "not-post-based-overview" : "not-post-based") + '">' + esc(pack.note) + "</p>";
-    html += '<p class="hint" id="' + (where === "overview" ? "list-count-overview" : "list-count") + '">' + esc(t("listed_n").replace("{n}", String(posts.length))) + "</p>";
+    html += '<p class="hint" id="' + (where === "overview" ? "list-count-overview" : "list-count") + '">' + esc(listedPhrase(posts.length)) + "</p>";
     html += '<div class="cw-feed">' + posts.map(gridCard).join("") + "</div></section>";
     return html;
   }
@@ -4267,8 +4289,7 @@
     var head = el.querySelector("h2, h3") || el;
     head.setAttribute("tabindex", "-1");
     var scrollTarget = el.classList && el.classList.contains("click-list") ? el : head;
-    var pin = document.querySelector(".sticky");
-    var offset = (pin ? pin.offsetHeight : 0) + 12;
+    var offset = pinOffset() + 12;
     var top = scrollTarget.getBoundingClientRect().top + window.scrollY - offset;
     window.scrollTo({ top: Math.max(0, top), behavior: listMotion() });
     head.focus({ preventScroll: true });
@@ -4709,7 +4730,7 @@
         return esc(labelOf(key)) + " " + String(map[key]);
       }).join(", ");
     }
-    return String(posts.length) + " " + t("posts_word") + ". " +
+    return String(posts.length) + " " + postsWord(posts.length) + ". " +
       join(platforms, channelName) + ". " +
       join(formats, function (key) { return key === "missing" ? t("format_missing") : (formatLabel(key) || key); }) + ". " +
       join(brands, brandName) + ".";
@@ -5000,7 +5021,7 @@
       html += "<h3>" + platformIcon(channel, channelName(channel)) + esc(channelName(channel)) + "</h3>";
       themes.forEach(function (row) {
         html += '<div class="ex-block"><h3>' + esc(themeName(row.id)) + ' <span class="unverified">' + esc(t("unverified")) + "</span></h3>";
-        html += "<p>" + String(row.posts.length) + " " + esc(t("posts_word")) + ". " + esc(t("theme_rank")) + " " + engagementHtml(row.sum) + ". " + String(row.sum.n) + " " + esc(t("theme_with_figure")) + ". " + esc(t("theme_left_out")) + "</p>";
+        html += "<p>" + String(row.posts.length) + " " + esc(postsWord(row.posts.length)) + ". " + esc(t("theme_rank")) + " " + engagementHtml(row.sum) + ". " + String(row.sum.n) + " " + esc(t("theme_with_figure")) + ". " + esc(t("theme_left_out")) + "</p>";
         html += '<div class="cw-feed">' + row.examples.map(gridCard).join("") + "</div></div>";
       });
     });
@@ -5098,7 +5119,7 @@
   function openContentDrawer(title, posts) {
     var shown = posts.slice(0, 80);
     var html = '<div class="pop-h"><strong>' + esc(title) + '</strong><button type="button" class="ghost" id="pop-close">' + esc(t("close")) + "</button></div>";
-    html += "<p>" + String(posts.length) + " " + esc(t("posts_word")) + (posts.length > shown.length ? " · " + esc(t("showing_n").replace("{n}", String(shown.length)).replace("{all}", String(posts.length))) : "") + "</p>";
+    html += "<p>" + String(posts.length) + " " + esc(postsWord(posts.length)) + (posts.length > shown.length ? " · " + esc(t("showing_n").replace("{n}", String(shown.length)).replace("{all}", String(posts.length))) : "") + "</p>";
     if (!posts.length) html += "<p>" + esc(t("thin").replace("{n}", "0")) + "</p>";
     shown.forEach(function (item) {
       html += "<article><p>" + esc(brandName(item.brand)) + " · " + esc(channelName(item.channel)) + " · " + esc(fmtShort(item.date) || t("no_data")) + "</p>";
@@ -5168,7 +5189,7 @@
       anyLikes = true;
     });
     var likeText = anyLikes ? compactCount(likes) : "–";
-    return label + " " + String(posts.length) + " " + t("posts_word") + " · " + likeText + " " + t("likes") + " · " + viewsPhrase(posts);
+    return label + " " + String(posts.length) + " " + postsWord(posts.length) + " · " + likeText + " " + t("likes") + " · " + viewsPhrase(posts);
   }
   function selectedBrandChip() {
     var ids = (state.data.brands || []).map(function (brand) { return brand.id; });
@@ -5228,7 +5249,7 @@
         html += "<p>" + esc(t("focus_zero")) + "</p>";
         if (fbPartial(brand.id)) html += '<p class="hint">' + esc(t("focus_partial")) + "</p>";
       } else {
-        html += "<p><strong>" + String(mine.length) + "</strong> " + esc(t("posts_word")) + "</p>";
+        html += "<p><strong>" + String(mine.length) + "</strong> " + esc(postsWord(mine.length)) + "</p>";
       }
       html += '<p class="hint"><span data-plat="facebook" data-n="' + String(fb) + '">' + esc(channelName("facebook")) + " " + String(fb) + '</span> · <span data-plat="tiktok" data-n="' + String(tt) + '">' + esc(channelName("tiktok")) + " " + String(tt) + "</span></p>";
       if (mine.length && themes.length) {
@@ -5324,7 +5345,11 @@
     var html = '<section id="gap-table"><h2>' + esc(t("gap_title")) + "</h2>";
     html += '<div id="gap-themes" data-gaps="' + (allow ? "on" : "off") + '">' + countTable(t("explorer_themes"), themes, posts, allow, rivalPostN, true) + "</div>";
     var maleePosts = posts.filter(function (item) { return item.brand === "malee"; }).length;
-    if (maleePosts < 10) html += '<p class="hint" id="malee-low">' + esc(t("malee_low").replace("{n}", String(maleePosts))) + "</p>";
+    if (maleePosts < 10) {
+      var lowLine = t("malee_low").replace("{n}", String(maleePosts));
+      if (state.lang === "en" && maleePosts === 1) lowLine = lowLine.replace("1 posts", "1 post");
+      html += '<p class="hint" id="malee-low">' + esc(lowLine) + "</p>";
+    }
     html += '<div id="gap-formats">' + countTable(t("format_table"), formats, posts, allow, rivalPostN) + "</div>";
     html += '<p class="hint">' + esc(t("window_caption").replace("{w}", rangePhrase(contentBounds().start, contentBounds().end))) + "</p>";
     html += '<p class="hint">' + esc(t("gap_rule")) + ' <span class="unverified">' + esc(t("unverified")) + "</span></p></section>";
@@ -5449,7 +5474,7 @@
       html += '<section class="theme-block" id="theme-block-' + esc(id) + '"><h3>' + esc(themeName(id)) + "</h3>";
       html += countTable(themeName(id), [{ id: id, label: themeName(id), pick: function (item) { return themeIdsOf(item).indexOf(id) !== -1; } }], ownedPosts, true, ownedPosts.length, true);
       if (mine.length) html += '<div class="cw-feed">' + mine.slice(0, 3).map(gridCard).join("") + "</div>";
-      html += '<button type="button" data-show-theme="' + esc(id) + '">' + esc(t("show_all_n").replace("{n}", String(mine.length))) + "</button></section>";
+      html += '<button type="button" data-show-theme="' + esc(id) + '">' + esc(showAllPhrase(mine.length)) + "</button></section>";
     });
     html += '<details id="full-theme-table"><summary>' + esc(t("show_full_table")) + "</summary>" + platformBlocks(grouped) + "</details></section>";
     return html;
@@ -5684,7 +5709,7 @@
     let html = "";
     html += '<article class="verdict"><div class="reading"><div class="verdict-box flat"><h2>' + esc(t("v1_title")) + "</h2>" +
       '<p><button type="button" data-verdict="1">' + esc(t("show_list")) + "</button></p>" +
-      '<p class="keyline">' + tipcoFb + " " + esc(t("posts_word")) + " · " + esc(brandName("tipco")) + " / " + maleeFb + " " + esc(t("posts_word")) + " · " + esc(brandName("malee")) + "</p></div>" +
+      '<p class="keyline">' + tipcoFb + " " + esc(postsWord(tipcoFb)) + " · " + esc(brandName("tipco")) + " / " + maleeFb + " " + esc(postsWord(maleeFb)) + " · " + esc(brandName("malee")) + "</p></div>" +
       "<ul><li>" + fillHtml("v1_find", { tipco: tipcoFb, malee: maleeFb }) + "</li>" +
       "<li>" + fillHtml("v1_why", { coco: cocoEng, maleeEng: maleeEng }) + "</li>" +
       "<li>" + esc(t("v1_act")) + "</li></ul>" +
@@ -5702,7 +5727,7 @@
       '<div><p class="scale-note">' + esc(t("scale_shared")) + ". " + esc(t("partial_intro")) + "</p><div class=\"cv\"><canvas id=\"chart-media\"></canvas></div></div></article>";
     html += '<article class="verdict"><div class="reading"><div class="verdict-box flat"><h2>' + esc(t("v3_title")) + "</h2>" +
       '<p><button type="button" data-verdict="3">' + esc(t("show_list")) + "</button></p>" +
-      '<p class="keyline">' + maleeTt + " " + esc(t("posts_word")) + " · TikTok / " + tipcoTt + "</p></div>" +
+      '<p class="keyline">' + maleeTt + " " + esc(postsWord(maleeTt)) + " · TikTok / " + tipcoTt + "</p></div>" +
       "<ul><li>" + fillHtml("v3_find", { tt: maleeTt, tipcoTt: tipcoTt, tipcoFb: tipcoFb }) + "</li>" +
       "<li>" + fillHtml("v3_why", { views: tipcoViews }) + "</li>" +
       "<li>" + esc(t("v3_act")) + "</li></ul>" +
@@ -5953,10 +5978,12 @@
     var datesOn = state.tab === "posts";
     var brandOn = selectedBrandChip();
     var html = '<div class="wrap">';
+    html += '<div class="bar-pin">';
     html += '<p class="filter-summary" id="filter-summary">' + esc(summarySide(brandName("malee"), ownedScoped(bounds, "malee"))) + " | " + esc(summarySide(t("all"), ownedScoped(bounds, ""))) + "</p>";
     html += '<button type="button" class="edit-filters" id="edit-filters" aria-expanded="' + (state.filtersOpen ? "true" : "false") + '">' + esc(t("edit_filters")) + "</button>";
     html += '<button type="button" id="reset">' + esc(t("reset")) + "</button>";
     if (state.backNav) html += '<button type="button" id="back-chip">' + esc(t("back")) + "</button>";
+    html += "</div>";
     html += '<div class="site-chips">';
     html += '<div class="fg" role="group" aria-label="' + esc(t("filter_brand")) + '"><span class="fg-k">' + esc(t("filter_brand")) + "</span>";
     html += '<button type="button" class="chip' + (brandOn === "all" ? " on" : "") + '" data-content-brand="all" aria-pressed="' + (brandOn === "all" ? "true" : "false") + '">' + esc(t("all")) + "</button>";
@@ -5972,7 +5999,7 @@
     });
     html += '<button type="button" class="chip" data-content-platform="instagram" disabled aria-disabled="true">' + esc(channelName("instagram")) + " · " + esc(t("not_collected")) + "</button>";
     html += '<button type="button" class="chip' + (state.channel === "x" ? " on" : "") + '" data-content-platform="x" aria-pressed="' + (state.channel === "x" ? "true" : "false") + '">' + esc(channelName("x")) + "</button></div>";
-    html += '<div class="fg' + (datesOn ? "" : " is-grey") + '" role="group" aria-label="' + esc(t("filter_date")) + '"><span class="fg-k">' + esc(t("filter_date")) + "</span>";
+    html += '<div class="fg dates' + (datesOn ? "" : " is-grey") + '" role="group" aria-label="' + esc(t("filter_date")) + '"><span class="fg-k">' + esc(t("filter_date")) + "</span>";
     [["7", "filter_7"], ["30", "filter_30"], ["all", "filter_all"]].forEach(function (pair) {
       var on = state.contentRange === pair[0];
       html += '<button type="button" class="chip' + (on ? " on" : "") + '" data-content-range="' + pair[0] + '" aria-pressed="' + (on ? "true" : "false") + '"' + (datesOn ? "" : " disabled") + ">" + esc(t(pair[1])) + "</button>";
@@ -5986,8 +6013,10 @@
     }
     root.className = "site-bar" + (state.filtersOpen ? " open" : "");
     root.innerHTML = html;
-    var pin = document.querySelector(".sticky");
-    if (pin) document.documentElement.style.setProperty("--pin", (pin.offsetHeight + 12) + "px");
+    pinOffset();
+  }
+  function closePhoneFilters() {
+    if (window.matchMedia && window.matchMedia("(max-width: 800px)").matches) state.filtersOpen = false;
   }
   function clearTransient() {
     state.drillPosts = null;
@@ -6215,12 +6244,13 @@
     if (showTheme) {
       var showId = showTheme.getAttribute("data-show-theme");
       var showPosts = ownedIn(contentBounds()).filter(function (item) { return themeIdsOf(item).indexOf(showId) !== -1; });
-      openList("posts", themeName(showId) + " — " + showPosts.length + " " + t("posts_word") + " · " + rangePhrase(contentBounds().start, contentBounds().end), showPosts, "", showTheme);
+      openList("posts", themeName(showId) + " — " + showPosts.length + " " + postsWord(showPosts.length) + " · " + rangePhrase(contentBounds().start, contentBounds().end), showPosts, "", showTheme);
       return;
     }
     const rangeBtn = event.target.closest ? event.target.closest("[data-content-range]") : null;
     if (rangeBtn && !rangeBtn.disabled) {
       state.contentRange = rangeBtn.getAttribute("data-content-range") || "30";
+      closePhoneFilters();
       clearTransient();
       keepScroll(function () { renderExplorer(); renderBxp(); renderSiteBar(); });
       return;
@@ -6230,6 +6260,7 @@
       var brandId = brandChip.getAttribute("data-content-brand");
       var ids = (state.data.brands || []).map(function (brand) { return brand.id; });
       state.brands = new Set(brandId === "all" ? ids : [brandId]);
+      closePhoneFilters();
       clearTransient();
       keepScroll(function () { renderSections(); });
       return;
@@ -6237,6 +6268,7 @@
     const platChip = event.target.closest ? event.target.closest("[data-content-platform]") : null;
     if (platChip && !platChip.disabled) {
       state.channel = platChip.getAttribute("data-content-platform") || "all";
+      closePhoneFilters();
       clearTransient();
       keepScroll(function () { renderSections(); });
       return;
@@ -6266,7 +6298,7 @@
           return fmt === "missing" ? !item.format : item.format === fmt;
         })
         : postsForCell(gapParts[1], gapParts[0]);
-      openList("posts", (gapParts[0].indexOf("fmt-") === 0 ? (gapParts[0].slice(4) === "missing" ? t("format_missing") : formatLabel(gapParts[0].slice(4))) : themeName(gapParts[0])) + " · " + brandName(gapParts[1]) + " — " + gapPosts.length + " " + t("posts_word") + " · " + rangePhrase(contentBounds().start, contentBounds().end), gapPosts, "", gapCell);
+      openList("posts", (gapParts[0].indexOf("fmt-") === 0 ? (gapParts[0].slice(4) === "missing" ? t("format_missing") : formatLabel(gapParts[0].slice(4))) : themeName(gapParts[0])) + " · " + brandName(gapParts[1]) + " — " + gapPosts.length + " " + postsWord(gapPosts.length) + " · " + rangePhrase(contentBounds().start, contentBounds().end), gapPosts, "", gapCell);
       return;
     }
     const gapMark = event.target.closest ? event.target.closest("[data-gap-marker]") : null;
@@ -6280,7 +6312,7 @@
       var marked = owned.filter(function (item) {
         return hit.some(function (brand) { return brand.id === item.brand; }) && themeIdsOf(item).indexOf(themeId) !== -1;
       });
-      openList("posts", themeName(themeId) + " — " + marked.length + " " + t("posts_word") + " · " + rangePhrase(contentBounds().start, contentBounds().end), marked, "", gapMark);
+      openList("posts", themeName(themeId) + " — " + marked.length + " " + postsWord(marked.length) + " · " + rangePhrase(contentBounds().start, contentBounds().end), marked, "", gapMark);
       return;
     }
     const openPost = event.target.closest ? event.target.closest("[data-open-post]") : null;
@@ -6305,7 +6337,7 @@
         note = t("not_post_based");
         listed = state.data.items.filter(function (item) { return item.label && item.brand === "malee" && (item.label.window || item.window) === "current"; });
       }
-      openList("overview", t("show_list") + " — " + listed.length + " " + t("posts_word"), listed, note, verdictBtn);
+      openList("overview", t("show_list") + " — " + listed.length + " " + postsWord(listed.length), listed, note, verdictBtn);
       return;
     }
     const bxpNum = event.target.closest ? event.target.closest("[data-bxp]") : null;
@@ -6315,7 +6347,7 @@
       var cell = row && row.cells[bits[1]];
       var posts = bits[2] === "fol" || !cell ? [] : cell.posts;
       var note = bits[2] === "fol" ? t("not_post_based") + " " + t("followers_note") : "";
-      openList("posts", brandName(bits[0]) + " · " + bits[1] + " — " + posts.length + " " + t("posts_word") + " · " + rangePhrase(contentBounds().start, contentBounds().end), posts, note, bxpNum);
+      openList("posts", brandName(bits[0]) + " · " + bits[1] + " — " + posts.length + " " + postsWord(posts.length) + " · " + rangePhrase(contentBounds().start, contentBounds().end), posts, note, bxpNum);
       return;
     }
     const bxpGroup = event.target.closest ? event.target.closest("[data-bxp-group]") : null;
@@ -6616,10 +6648,7 @@
     root.innerHTML = html;
   }
 
-  window.addEventListener("resize", function () {
-    var pin = document.querySelector(".sticky");
-    if (pin) document.documentElement.style.setProperty("--pin", (pin.offsetHeight + 12) + "px");
-  });
+  window.addEventListener("resize", function () { pinOffset(); });
 
   init().catch(function () {
     document.getElementById("summary").innerHTML = "<p>" + nodata() + "</p>";

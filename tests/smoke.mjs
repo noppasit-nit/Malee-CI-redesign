@@ -64,7 +64,10 @@ async function runSuite(browser, width, lang) {
       const active = document.activeElement;
       const head = panel.querySelector("h2.panel-title");
       const top = head.getBoundingClientRect().top;
-      const pin = document.querySelector(".sticky").getBoundingClientRect().height;
+      var pin = 0;
+      [document.querySelector(".bar-pin"), document.querySelector(".site-bar")].forEach(function (el) {
+        if (el && getComputedStyle(el).position === "sticky") pin = Math.max(pin, el.getBoundingClientRect().height);
+      });
       return { ok: active === head, top: Math.round(top), pin: Math.round(pin), hidden: panel.hidden };
     }, "panel-" + id);
     record(tag + " tab " + id + " focuses heading", focused.ok && !focused.hidden && focused.top >= focused.pin - 4 && focused.top < focused.pin + 80, JSON.stringify(focused));
@@ -301,6 +304,19 @@ async function runSuite(browser, width, lang) {
     return { cards: cards, label: label, low: !!document.getElementById("malee-low"), share: document.querySelectorAll("#gap-themes .share").length };
   });
   record(tag + " the feed count matches the cards", feed.cards > 0 && feed.label.indexOf(String(feed.cards)) !== -1, JSON.stringify(feed));
+  const cardFit = await page.evaluate(function () {
+    var bad = [];
+    document.querySelectorAll(".cw-card").forEach(function (card) {
+      var box = card.getBoundingClientRect();
+      if (box.width < 2) return;
+      card.querySelectorAll(".cw-nums, .cw-nums span").forEach(function (el) {
+        var r = el.getBoundingClientRect();
+        if (r.width > 0 && (r.right > box.right + 1 || el.scrollWidth > el.clientWidth + 1)) bad.push(el.textContent.trim().slice(0, 48));
+      });
+    });
+    return bad.slice(0, 4);
+  });
+  record(tag + " card stats stay inside the card", cardFit.length === 0, JSON.stringify(cardFit));
   record(tag + " a low volume note shows when Malee has few posts", feed.low, "");
   record(tag + " theme counts show each brand's own share", feed.share > 0, String(feed.share));
   const filters = await page.evaluate(function () {
@@ -441,18 +457,53 @@ async function runSuite(browser, width, lang) {
 
   const pinned = await page.evaluate(function () {
     var bar = document.querySelector(".site-bar");
-    var sticky = document.querySelector(".sticky");
+    var row = document.querySelector(".bar-pin");
+    var header = document.querySelector("header");
     var date = document.querySelector("[data-content-range='30']");
     var note = document.getElementById("date-note");
+    var narrow = window.innerWidth <= 800;
+    var pinEl = narrow ? row : bar;
+    var chips = [].slice.call(bar.querySelectorAll(".chip"));
+    var edge = bar.getBoundingClientRect().right;
+    var clipped = chips.filter(function (el) {
+      var box = el.getBoundingClientRect();
+      return box.width > 0 && box.right > edge + 1;
+    }).map(function (el) { return el.textContent.trim(); });
     return {
-      sticky: sticky ? getComputedStyle(sticky).position : "",
-      bar: bar ? bar.offsetHeight : 0,
-      pin: sticky ? sticky.offsetHeight : 0,
+      header: header ? getComputedStyle(header).position : "",
+      pinPos: pinEl ? getComputedStyle(pinEl).position : "",
+      pinH: pinEl ? Math.round(pinEl.getBoundingClientRect().height) : 0,
+      clipped: clipped,
+      scroll: document.documentElement.scrollWidth <= window.innerWidth + 1,
       dateDisabled: !!(date && date.disabled),
-      note: note && !note.hidden ? note.textContent : ""
+      note: note && !note.hidden ? note.textContent : "",
+      allWide: (document.querySelector("[data-content-range='all']") || { getBoundingClientRect: function () { return { width: 0 }; } }).getBoundingClientRect().width > 0
     };
   });
-  record(tag + " the filter bar stays pinned", pinned.sticky === "sticky" && pinned.bar > 0 && pinned.bar <= (width <= 700 ? 160 : 130), JSON.stringify(pinned));
+  var pinLimit = width <= 800 ? 64 : 120;
+  record(tag + " the filter bar stays pinned", pinned.header !== "sticky" && pinned.pinPos === "sticky" && pinned.pinH > 0 && pinned.pinH <= pinLimit && pinned.clipped.length === 0 && pinned.scroll && (width < 1280 || pinned.allWide), JSON.stringify(pinned));
+  if (width <= 800) {
+    await page.click("#edit-filters");
+    const opened = await page.evaluate(function () {
+      var row = document.querySelector(".bar-pin");
+      var chips = document.querySelector(".site-chips");
+      var bar = document.querySelector(".site-bar");
+      var edge = bar.getBoundingClientRect().right;
+      var clipped = [].slice.call(bar.querySelectorAll(".chip")).filter(function (el) {
+        var box = el.getBoundingClientRect();
+        return box.width > 0 && box.right > edge + 1;
+      }).map(function (el) { return el.textContent.trim(); });
+      return {
+        pinH: Math.round(row.getBoundingClientRect().height),
+        chipsSticky: getComputedStyle(chips).position === "sticky",
+        cover: row.getBoundingClientRect().height / window.innerHeight,
+        clipped: clipped,
+        scroll: document.documentElement.scrollWidth <= window.innerWidth + 1
+      };
+    });
+    record(tag + " open filters do not cover the page", opened.pinH <= 64 && !opened.chipsSticky && opened.cover <= 0.4 && opened.clipped.length === 0 && opened.scroll, JSON.stringify(opened));
+    await page.click("#edit-filters");
+  }
   await page.click("#tab-overview");
   const grey = await page.evaluate(function () {
     var date = document.querySelector("[data-content-range='30']");
@@ -465,7 +516,10 @@ async function runSuite(browser, width, lang) {
   await page.waitForFunction(function () {
     var list = document.getElementById("click-list");
     if (!list || !list.querySelector("h2")) return false;
-    var pin = document.querySelector(".sticky").getBoundingClientRect().height;
+    var pin = 0;
+    [document.querySelector(".bar-pin"), document.querySelector(".site-bar")].forEach(function (el) {
+      if (el && getComputedStyle(el).position === "sticky") pin = Math.max(pin, el.getBoundingClientRect().height);
+    });
     var top = list.getBoundingClientRect().top;
     return Math.abs(top - (pin + 12)) <= 16;
   }, { timeout: 5000 });
@@ -473,7 +527,10 @@ async function runSuite(browser, width, lang) {
     var list = document.getElementById("click-list");
     var head = list ? list.querySelector("h2") : null;
     var back = list ? list.querySelector("[data-drill-back]") : null;
-    var pin = document.querySelector(".sticky").getBoundingClientRect().height;
+    var pin = 0;
+    [document.querySelector(".bar-pin"), document.querySelector(".site-bar")].forEach(function (el) {
+      if (el && getComputedStyle(el).position === "sticky") pin = Math.max(pin, el.getBoundingClientRect().height);
+    });
     return {
       title: head ? head.textContent : "",
       top: list ? Math.round(list.getBoundingClientRect().top) : null,
@@ -481,7 +538,19 @@ async function runSuite(browser, width, lang) {
       back: !!(back && back.textContent.length)
     };
   });
-  record(tag + " a count click shows a titled list and a way back", jumped.back && jumped.title.indexOf("—") !== -1 && Math.abs(jumped.top - (jumped.pin + 12)) <= 16, JSON.stringify(jumped));
+  record(tag + " a count click shows a titled list and a way back", jumped.back && jumped.title.indexOf("—") !== -1 && jumped.title.indexOf("1 posts") === -1 && (lang !== "en" || jumped.title.indexOf("1 post") !== -1) && Math.abs(jumped.top - (jumped.pin + 12)) <= 16, JSON.stringify(jumped));
+  const listFit = await page.evaluate(function () {
+    var bad = [];
+    document.querySelectorAll("#click-list .cw-nums span").forEach(function (el) {
+      var card = el.closest(".cw-card");
+      if (!card) return;
+      var r = el.getBoundingClientRect();
+      var box = card.getBoundingClientRect();
+      if (r.right > box.right + 1 || el.scrollWidth > el.clientWidth + 1) bad.push(el.textContent.trim());
+    });
+    return bad;
+  });
+  record(tag + " a result card shows every stat", listFit.length === 0, JSON.stringify(listFit));
   await page.evaluate(function () { document.querySelector("#click-list [data-drill-back]").click(); });
   const returned = await page.evaluate(function () {
     return { gone: !document.getElementById("click-list"), focus: document.activeElement && document.activeElement.hasAttribute("data-gap") };
@@ -578,7 +647,7 @@ const browser = await puppeteer.launch({
   args: ["--no-sandbox", "--disable-dev-shm-usage"]
 });
 try {
-  for (const width of [1280, 768, 390]) {
+  for (const width of [1536, 1366, 1280, 768, 390]) {
     for (const lang of ["en", "th"]) await runSuite(browser, width, lang);
   }
   await shots(browser);

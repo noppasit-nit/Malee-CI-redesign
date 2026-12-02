@@ -170,13 +170,13 @@ async function runSuite(browser, width, lang) {
   await page.waitForFunction(function () { return document.getElementById("theme-q").value === "coco"; });
   record(tag + " theme search keeps the query", true, "");
 
-  const thumb = await page.$eval(".fmedia img, .ex-post img", function (img) {
+  const thumb = await page.$eval(".cw-card:not(.cw-noimg) .cw-media img", function (img) {
     const box = img.getBoundingClientRect();
     return { w: Math.round(box.width), h: Math.round(box.height) };
   }).catch(function () { return null; });
-  record(tag + " post thumbnail is about 112px", !!thumb && thumb.w <= 120 && thumb.w >= 96, JSON.stringify(thumb));
+  record(tag + " post thumbnail fills its card", !!thumb && thumb.w >= 60 && thumb.h >= 60, JSON.stringify(thumb));
 
-  const cardDate = await page.$eval(".fcard time, .ex-post time", function (el) { return el.textContent.trim(); });
+  const cardDate = await page.$eval(".cw-card time", function (el) { return el.textContent.trim(); });
   record(tag + " post card date is dd/mm/yy", /^\d{2}\/\d{2}\/\d{2}$/.test(cardDate), cardDate);
 
   await page.click("#tab-scores");
@@ -320,25 +320,56 @@ async function runSuite(browser, width, lang) {
     };
   });
   record(tag + " the filter summary names Malee and All", filters.summary.indexOf("Malee") !== -1 && (filters.summary.indexOf("All") !== -1 || filters.summary.indexOf("ทั้งหมด") !== -1), filters.summary);
+  record(tag + " a partial view total is labelled TikTok only", filters.summary.indexOf("TikTok only") !== -1 || filters.summary.indexOf("เฉพาะติ๊กต็อก") !== -1 || filters.summary.indexOf("–") !== -1, filters.summary);
   record(tag + " Instagram is shown and disabled", filters.ig, "");
   record(tag + " the feed has a sort control and no analysis panel", filters.sort && filters.panel === 0 && filters.strip > 0 && filters.cols === filters.expectCols, JSON.stringify(filters));
   record(tag + " the page does not scroll sideways", filters.overflow, "");
-  const topId = await page.$eval("#top-strip [data-post-id]", function (el) { return el.getAttribute("data-post-id"); });
-  await page.evaluate(function (id) {
-    window.applyInsights({
-      [id]: {
-        platform: "facebook",
-        brand: "malee",
-        ai_written: true,
-        fixture: true,
-        en: { why_short: "TEST FIXTURE", why: "TEST FIXTURE why", learning: "TEST FIXTURE learning", recommendation: "TEST FIXTURE recommendation" },
-        th: { why_short: "ชุดทดสอบ", why: "ชุดทดสอบ เหตุผล", learning: "ชุดทดสอบ บทเรียน", recommendation: "ชุดทดสอบ ข้อเสนอ" }
-      }
+  await page.evaluate(function () {
+    [].slice.call(document.querySelectorAll("[data-theme-id][aria-pressed='true']")).forEach(function (el) { el.click(); });
+    var box = document.getElementById("theme-q");
+    box.value = "";
+    box.dispatchEvent(new Event("input", { bubbles: true }));
+  });
+  await page.waitForFunction(function () { return document.querySelectorAll("#top-strip .cw-an").length >= 10; });
+  const insights = await page.evaluate(function () {
+    var known = ["1624297989738534", "1621973326637667", "1619575846877415", "1517478747150292", "1626454062856260", "7708623887772224774", "7707227296565824775", "7704242210035731720", "7711587266124205320", "7709415276839800065"];
+    var ids = [].slice.call(document.querySelectorAll("#top-strip [data-analysis]")).map(function (el) { return el.getAttribute("data-analysis").split(":").pop(); });
+    var onlyKnown = ids.length === 10 && ids.every(function (id) { return known.indexOf(id) !== -1; });
+    var feedBoxes = document.querySelectorAll("#content-feed [data-analysis]").length;
+    return { onlyKnown: onlyKnown, feedBoxes: feedBoxes, n: ids.length };
+  });
+  record(tag + " analysis boxes appear only for the ten insight posts", insights.onlyKnown && insights.feedBoxes === 0, JSON.stringify(insights));
+  const first = await page.evaluate(function () {
+    var buttons = [].slice.call(document.querySelectorAll("#top-strip [data-analysis]"));
+    buttons[0].click();
+    return document.getElementById("cw-top-detail") ? document.getElementById("cw-top-detail").textContent : "";
+  });
+  const second = await page.evaluate(function () {
+    var buttons = [].slice.call(document.querySelectorAll("#top-strip [data-analysis]"));
+    buttons[1].click();
+    return document.getElementById("cw-top-detail") ? document.getElementById("cw-top-detail").textContent : "";
+  });
+  record(tag + " More opens the analysis and switches posts", first.length > 40 && second.length > 40 && first !== second && (second.indexOf("Unverified") !== -1 || second.indexOf("ยังไม่ยืนยัน") !== -1), "");
+  const thumbs = await page.evaluate(function () {
+    var ids = ["1526173379614162", "1172895178578651"];
+    var placeholders = ids.every(function (id) {
+      var card = document.querySelector("#content-feed [data-post-id='" + id + "']");
+      if (!card || !card.classList.contains("cw-noimg")) return false;
+      var box = card.querySelector(".cw-media");
+      var ratio = box.getBoundingClientRect().width / box.getBoundingClientRect().height;
+      return ratio > 1.4;
     });
-  }, topId);
-  await page.evaluate(function (id) { document.querySelector("[data-analysis='" + id + "']").click(); }, topId);
-  const analysis = await page.$eval("#cw-top-detail", function (el) { return el.textContent; });
-  record(tag + " analysis opens from the top strip and is marked unverified", (analysis.indexOf("TEST FIXTURE") !== -1 || analysis.indexOf("ชุดทดสอบ") !== -1) && (analysis.indexOf("Unverified") !== -1 || analysis.indexOf("ยังไม่ยืนยัน") !== -1), analysis.slice(0, 80));
+    var fallback = [].slice.call(document.querySelectorAll("#content-feed img")).some(function (img) { return img.getAttribute("src").indexOf("data/media/") === 0; });
+    var summary = document.getElementById("filter-summary").textContent;
+    return { placeholders: placeholders, fallback: fallback, summary: summary };
+  });
+  record(tag + " collected thumbs fill empty pictures and the three missing stays short", thumbs.placeholders && thumbs.fallback, JSON.stringify(thumbs));
+  record(tag + " the full filter labels views as TikTok only", thumbs.summary.indexOf("TikTok only") !== -1 || thumbs.summary.indexOf("เฉพาะติ๊กต็อก") !== -1, thumbs.summary);
+  await page.evaluate(function () { document.querySelector("[data-content-range='all']").click(); });
+  await page.waitForSelector("[data-post-id='1558089416363049']");
+  const thirdMissing = await page.$eval("[data-post-id='1558089416363049']", function (el) { return el.classList.contains("cw-noimg"); });
+  record(tag + " the older cannot-collect post stays a placeholder", thirdMissing, "");
+  await page.evaluate(function () { document.querySelector("[data-content-range='30']").click(); });
   await page.click("#tab-overview");
   const bxpN = await page.$eval("#bxp [data-bxp$='|postN']", function (el) { return el.textContent.trim(); });
   await page.evaluate(function () { document.querySelector("#bxp [data-bxp$='|postN']").click(); });
@@ -348,6 +379,19 @@ async function runSuite(browser, width, lang) {
     return { cards: cards, label: label };
   });
   record(tag + " a brand-platform number lists the same number of posts", bxpList.cards === Number(bxpN) && bxpList.label.indexOf(String(bxpList.cards)) !== -1, bxpN + " " + JSON.stringify(bxpList));
+  if (width <= 800) {
+    const switched = await page.evaluate(function () {
+      var button = document.querySelector("[data-bxp-group='tiktok']");
+      if (!button) return { ok: false };
+      button.click();
+      var table = document.querySelector("#bxp table");
+      var facebook = document.querySelectorAll("[data-bxp*='|facebook|']").length;
+      var tiktok = document.querySelectorAll("[data-bxp*='|tiktok|']").length;
+      return { ok: !!button, group: table ? table.getAttribute("data-group") : "", facebook: facebook, tiktok: tiktok };
+    });
+    record(tag + " the phone table switcher shows one platform", switched.group === "tiktok" && switched.facebook === 0 && switched.tiktok > 0, JSON.stringify(switched));
+    await page.evaluate(function () { document.querySelector("[data-bxp-group='total']").click(); });
+  }
   const totalViews = await page.$eval("[data-bxp='malee|total|views']", function (el) { return el.textContent.trim(); });
   record(tag + " total views stay a dash when a platform has no view count", totalViews === "–", totalViews);
   await page.evaluate(function () { document.querySelector("#bxp [data-bxp-sort]").click(); });

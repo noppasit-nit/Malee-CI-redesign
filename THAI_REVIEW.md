@@ -290,3 +290,23 @@ Short dates on cards are `dd/mm/yy` in the Common Era for both languages. The fu
 | Thumbnails are copies of public post pictures collected 2 Dec 2026 by CI. The written analyses are by AI and are [Unverified]. | รูปขนาดย่อคือสำเนาภาพโพสต์สาธารณะที่ CI เก็บเมื่อ 2 ธ.ค. 2026 บทวิเคราะห์เขียนโดย AI และ [ยังไม่ยืนยัน] |
 | Why Legal? Thai FDA (อย.) rules limit health and nutrient claims on food and drink, so check wording with Legal before using it. | ทำไมต้องผ่านกฎหมาย? กฎของ อย. จำกัดคำกล่าวอ้างด้านสุขภาพและสารอาหารบนอาหารและเครื่องดื่ม ดังนั้นให้ฝ่ายกฎหมายตรวจถ้อยคำก่อนนำไปใช้ |
 | Scroll sideways to see the rest of the table. | เลื่อนไปด้านข้างเพื่อดูส่วนที่เหลือของตาราง |
+| Edit filters | แก้ตัวกรอง |
+| Scores and alerts use 31 Oct–30 Nov 2026; the date chips change Posts only. | คะแนนและการแจ้งเตือนใช้ช่วง 31 ต.ค.–30 พ.ย. 2026 ชิปวันที่เปลี่ยนเฉพาะโพสต์ |
+| Back | กลับ |
+| Back to table | กลับไปที่ตาราง |
+| Show full table | ดูตารางทั้งหมด |
+| Themes | ธีม |
+| Pick one or more themes. Nothing is selected yet. | เลือกธีมได้มากกว่าหนึ่ง ตอนนี้ยังไม่ได้เลือก |
+| Pick a theme to see its counts and examples. | เลือกธีมเพื่อดูจำนวนและตัวอย่าง |
+| Show all {n} posts | ดูโพสต์ทั้งหมด {n} รายการ |
+| Gap themes | ธีมที่ยังว่าง |
+| Scores are labelled on Facebook posts only; no TikTok score yet. | คะแนนติดป้ายไว้บนโพสต์เฟซบุ๊กเท่านั้น ยังไม่มีคะแนนติ๊กต็อก |
+| Window: {w} | ช่วง: {w} |
+| Counts differ slightly between sections because each uses its own date window. | จำนวนต่างกันเล็กน้อยระหว่างส่วน เพราะแต่ละส่วนใช้ช่วงวันที่ของตัวเอง |
+| More detail | รายละเอียดเพิ่ม |
+| How the theme words are matched | คำในธีมถูกจับคู่อย่างไร |
+| Top {n} of {all} alerts | {n} อันดับแรกจาก {all} รายการ |
+| Posting activity | กิจกรรมการโพสต์ |
+| Period | ช่วง |
+| Status | สถานะ |
+| Note | หมายเหตุ |

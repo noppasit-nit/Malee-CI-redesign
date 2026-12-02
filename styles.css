@@ -466,6 +466,18 @@ button.gap-num { background: transparent; border: 0; border-bottom: 1px dotted c
 }
 .praise-own-neg { background: var(--down-bg); color: var(--down-ink); }
 .delta.flat { background: #EEEBE3; color: var(--ink); }
+.post-card { margin: 0 0 var(--space-2); }
+.post-open { display: flex; flex-direction: column; gap: var(--space-1); width: 100%; text-align: start; background: transparent; border: 1px solid var(--line); padding: var(--space-3); font: inherit; color: inherit; cursor: pointer; }
+.post-panel { border: 1px solid var(--line); border-top: 0; padding: var(--space-3); }
+.later { border-top: 1px solid var(--line); margin-top: var(--space-3); }
+.share { color: #5C5852; }
+button.gap-marker { background: transparent; border: 0; border-bottom: 1px dotted currentColor; padding: 0; font: inherit; font-weight: 600; cursor: pointer; }
+.bxp { border-collapse: collapse; width: max-content; min-width: 100%; }
+.bxp th, .bxp td { border-bottom: 1px solid var(--line); padding: var(--space-2); text-align: end; white-space: nowrap; }
+.bxp th.plat { background: #EEEBE3; color: var(--ink); text-align: center; font-weight: 600; }
+.bxp .sticky { position: sticky; left: 0; background: var(--bg); z-index: 1; text-align: start; }
+.bxp-us .sticky { font-weight: 700; box-shadow: inset 3px 0 0 #0072B2; }
+button.bxp-num { background: transparent; border: 0; border-bottom: 1px dotted currentColor; padding: 0; font: inherit; color: inherit; cursor: pointer; }
 @media (max-width: 800px) {
   .wrap { width: min(1120px, calc(100% - 24px)); }
   .verdict, .wcols, .board, .attention-row, .actions, .focus-row { grid-template-columns: 1fr; }

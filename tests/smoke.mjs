@@ -287,9 +287,46 @@ async function runSuite(browser, width, lang) {
   record(tag + " a small sample hides gap markers", week.gaps === "off" && week.markers === 0, week.gaps + " markers=" + week.markers);
   await page.evaluate(function () { document.querySelector("[data-content-range='30']").click(); });
   await page.waitForFunction(function () { return document.getElementById("gap-themes").getAttribute("data-gaps") === "on"; });
-  await page.evaluate(function () { document.querySelector("#gap-formats [data-gap]").click(); });
-  record(tag + " a gap cell opens the drawer", await popOpen(page), "");
-  await closeDrawer(page);
+  const gapN = await page.$eval("#gap-themes [data-gap]", function (el) { return el.getAttribute("data-n"); });
+  await page.evaluate(function () { document.querySelector("#gap-themes [data-gap]").click(); });
+  const gapList = await page.evaluate(function () {
+    var cards = document.querySelectorAll("#click-list .post-card").length;
+    var label = document.getElementById("list-count") ? document.getElementById("list-count").textContent : "";
+    return { cards: cards, label: label };
+  });
+  record(tag + " a gap count lists the same number of posts", gapList.cards === Number(gapN) && gapList.label.indexOf(String(gapList.cards)) !== -1, gapN + " " + JSON.stringify(gapList));
+  const feed = await page.evaluate(function () {
+    var cards = document.querySelectorAll("#content-feed .post-card").length;
+    var label = document.getElementById("feed-count") ? document.getElementById("feed-count").textContent : "";
+    return { cards: cards, label: label, low: !!document.getElementById("malee-low"), share: document.querySelectorAll("#gap-themes .share").length };
+  });
+  record(tag + " the feed count matches the cards", feed.cards > 0 && feed.label.indexOf(String(feed.cards)) !== -1, JSON.stringify(feed));
+  record(tag + " a low volume note shows when Malee has few posts", feed.low, "");
+  record(tag + " theme counts show each brand's own share", feed.share > 0, String(feed.share));
+  await page.focus("#content-feed .post-open");
+  await page.keyboard.press("Enter");
+  const panel = await page.evaluate(function () {
+    var button = document.querySelector("#content-feed .post-open");
+    return { open: button && button.getAttribute("aria-expanded"), panel: !!document.querySelector("#content-feed .post-panel"), later: document.querySelectorAll("#content-feed .later").length };
+  });
+  record(tag + " a post card opens a panel from the keyboard", panel.open === "true" && panel.panel && panel.later === 1, JSON.stringify(panel));
+  await page.click("#tab-overview");
+  const bxpN = await page.$eval("#bxp [data-bxp$='|postN']", function (el) { return el.textContent.trim(); });
+  await page.evaluate(function () { document.querySelector("#bxp [data-bxp$='|postN']").click(); });
+  const bxpList = await page.evaluate(function () {
+    var cards = document.querySelectorAll("#click-list .post-card").length;
+    var label = document.getElementById("list-count") ? document.getElementById("list-count").textContent : "";
+    return { cards: cards, label: label };
+  });
+  record(tag + " a brand-platform number lists the same number of posts", bxpList.cards === Number(bxpN) && bxpList.label.indexOf(String(bxpList.cards)) !== -1, bxpN + " " + JSON.stringify(bxpList));
+  await page.evaluate(function () { document.querySelector("[data-verdict='4']").click(); });
+  const verdict = await page.evaluate(function () {
+    var cards = document.querySelectorAll("#click-list .post-card").length;
+    var label = document.getElementById("list-count") ? document.getElementById("list-count").textContent : "";
+    return { cards: cards, label: label, note: !!document.getElementById("not-post-based") };
+  });
+  record(tag + " a sentiment verdict says it is not a post list and lists its items", verdict.note && verdict.label.indexOf(String(verdict.cards)) !== -1, JSON.stringify(verdict));
+  await page.click("#tab-posts");
   const praise = await page.evaluate(function () {
     var nodes = [].slice.call(document.querySelectorAll("#praise-block [data-total]"));
     var reconcile = nodes.length >= 10 && nodes.every(function (el) {

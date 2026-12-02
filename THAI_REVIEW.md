@@ -243,3 +243,23 @@ Short dates on cards are `dd/mm/yy` in the Common Era for both languages. The fu
 | Product (general) | สินค้า (ทั่วไป) |
 | Only when the caption matches these broad product words and none of the flavour, taste, health, occasion, or pack rules. | ใช้เมื่อแคปชันตรงคำสินค้ากว้างๆ เหล่านี้ และไม่ตรงกฎรสชาติ สุขภาพ จังหวะดื่ม หรือแพ็ก |
 | 137 Facebook comments were labelled on 1 Dec 2026: 91 by keyword rules and 46 by AI judgement. Unclear short comments were set to neutral, as before. Checky was not run. These labels are included in the counts when the comment's post date is in the view. [Unverified] | คอมเมนต์เฟซบุ๊ก 137 รายการถูกติดป้ายเมื่อ 1 ธ.ค. 2026 คือ 91 รายการตามกฎคำสำคัญ และ 46 รายการตามการตัดสินของ AI ความเห็นสั้นที่ยังไม่ชัดถูกตั้งเป็นกลางๆ เหมือนวิธีเดิม ยังไม่ได้ให้ Checky ตรวจ ป้ายเหล่านี้ถูกนับเมื่อวันที่ของโพสต์ต้นทางอยู่ในมุมมอง [ยังไม่ยืนยัน] |
+| Posts in this range | โพสต์ในช่วงนี้ |
+| Details | รายละเอียด |
+| not enough posts for a median (n={n}) | โพสต์ไม่พอสำหรับค่ามัธยฐาน (n={n}) |
+| {x} times this brand's median {metric} on {platform} in the current filter (n={n}) | {x} เท่าของค่ามัธยฐาน{metric}ของแบรนด์นี้บน{platform}ในช่วงที่เลือก (n={n}) |
+| Rank {n} of {all} on {platform} by the engagement formula | อันดับ {n} จาก {all} บน{platform}ตามสูตรการมีส่วนร่วม |
+| Comment sentiment | ความรู้สึกของคอมเมนต์ |
+| Neutral | กลางๆ |
+| This figure is not a list of posts. | ตัวเลขนี้ไม่ใช่รายการโพสต์ |
+| Malee posted {n} posts in this range, so zeros mostly reflect low volume. | มาลีโพสต์ {n} โพสต์ในช่วงนี้ ดังนั้นเลขศูนย์ส่วนใหญ่สะท้อนว่าโพสต์น้อย |
+| Brand and platform | แบรนด์และช่องทาง |
+| Fol. | ผู้ติดตาม |
+| Likes/reactions | ถูกใจ/ปฏิกิริยา |
+| Views | ยอดดู |
+| Avg. | เฉลี่ย |
+| Total | รวม |
+| Average is (likes + reactions + comments + shares) divided by posts. A missing figure is left out, not treated as zero. This is not the ranking formula. | ค่าเฉลี่ยคือ (ถูกใจ + ปฏิกิริยา + คอมเมนต์ + แชร์) หารด้วยจำนวนโพสต์ ตัวเลขที่ไม่มีไม่ถูกนับเป็นศูนย์ นี่ไม่ใช่สูตรจัดอันดับ |
+| Followers are a snapshot. They do not change with the date range. | ผู้ติดตามเป็นภาพ ณ วันที่เก็บ ไม่เปลี่ยนตามช่วงวันที่ |
+| Download CSV | ดาวน์โหลด CSV |
+| {n} posts | {n} โพสต์ |
+| Show the list | ดูรายการ |

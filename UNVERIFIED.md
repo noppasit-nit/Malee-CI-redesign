@@ -34,6 +34,10 @@ The free Facebook feed still shows about 20 posts and about 10 reels per page. C
 
 Every brand's Facebook coverage row is `partial`: the public page fetch is one recent window and can skip posts. A 0 in a short range is not a measured zero. TikTok coverage for the collected list is `complete`.
 
+## Theme spot-check sample
+
+`scripts/spotcheck_themes.py` writes `scripts/spotcheck_last30.tsv`. It draws up to 10 captions per theme for 2–1 Dec 2026 (the last 30 days ending on the collected date), with a fixed seed, plus a focus block of Cocomax posts in When to drink, Health claim, and Pack or size. The theme rules are unchanged. The sample is for a person to read. It is not a corrected count. [Unverified]
+
 ## Parked-channel sentence
 
 The collection notes still include the original sentence that says Pantip and news have not been collected. The same notes, and the coverage table, say both channels are active. The sentence is unchanged. The coverage rows are the status to use.

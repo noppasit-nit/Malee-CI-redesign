@@ -1,0 +1,77 @@
+{
+ "_about": "Plain \"what counts here\" notes. A post has one primary theme, and a second theme (theme2) only when it clearly does a second, separate job (max 2). Tie-break Sales > Engagement > Trends > Branding. Each example URL is a real post in post_labels.csv.",
+ "themes": {
+  "trends_culture": {
+   "en": "Posts that ride something people already care about: festivals and holidays, trending sounds or memes, news moments, or a celebrity or fan moment.",
+   "th": "โพสต์ที่ร่วมกับสิ่งที่คนกำลังสนใจอยู่แล้ว เช่น เทศกาลและวันสำคัญ เสียงหรือมีมที่กำลังฮิต ข่าวที่เป็นกระแส หรือโมเมนต์ของคนดังและแฟนคลับ",
+   "example_url": "https://www.facebook.com/CocomaxThailand/posts/1632345345600465",
+   "example_post_id": "p023",
+   "example_why": "Cocomax Loy Krathong festival greeting."
+  },
+  "consumer_engagement": {
+   "en": "Posts that ask the audience to answer, play or join in without buying anything: questions, polls, quizzes, comment or tag contests, drink or recipe ideas, and invitations to come to a booth, event or activity.",
+   "th": "โพสต์ที่ชวนผู้ชมตอบ เล่น หรือร่วมสนุกโดยไม่ต้องซื้อสินค้า เช่น คำถาม โพล ควิซ กิจกรรมคอมเมนต์หรือแท็กเพื่อน ไอเดียเมนูเครื่องดื่ม และการชวนมาที่บูธ งานอีเวนต์ หรือกิจกรรม",
+   "example_url": "https://www.facebook.com/ifofficialTH/posts/1492677806297053",
+   "example_post_id": "p041",
+   "example_why": "IF comment-to-win contest, no purchase needed."
+  },
+  "branding_storytelling": {
+   "en": "Posts that build what the brand stands for: brand films, presenter campaigns, product stories (taste, health, fruit, pack) and company or CSR news.",
+   "th": "โพสต์ที่สร้างภาพลักษณ์และเรื่องราวของแบรนด์ เช่น ภาพยนตร์โฆษณา แคมเปญพรีเซนเตอร์ เรื่องราวสินค้า (รสชาติ สุขภาพ ผลไม้ แพ็กเกจ) และข่าวบริษัทหรือกิจกรรมเพื่อสังคม",
+   "example_url": "https://www.facebook.com/MaleeSociety/posts/1390733429756674",
+   "example_post_id": "p059",
+   "example_why": "Malee presenter campaign film."
+  },
+  "sales_promotion": {
+   "en": "Posts whose main message is a deal or a sale-event signal: a discount, a promo price, buy-X-get-Y, แลกซื้อ, a bundle/set-cheaper deal, a sale event such as 11.11 or 12.12, or a contest that needs a purchase. A sale-event signal counts even without a stated price. A normal shelf price, \"now available\" or a shop link alone does not count.",
+   "th": "โพสต์ที่ข้อความหลักคือดีลหรือสัญญาณวันเซล เช่น ส่วนลด ราคาพิเศษ ซื้อ 1 แถม 1 แลกซื้อ ดีลซื้อเป็นเซ็ตถูกกว่า วันเซลอย่าง 11.11 หรือ 12.12 และกิจกรรมที่ต้องซื้อสินค้า สัญญาณวันเซลนับแม้ไม่บอกราคา ส่วนราคาปกติ คำว่า \"วางจำหน่ายแล้ว\" หรือลิงก์ร้านค้าอย่างเดียวไม่นับ",
+   "example_url": "https://www.facebook.com/CocomaxThailand/posts/1597944289040571",
+   "example_post_id": "p011",
+   "example_why": "Cocomax 7-day discount, 59 baht vs 75."
+  }
+ },
+ "formats": {
+  "video": {
+   "en": "A video or reel post, on Facebook or TikTok.",
+   "th": "โพสต์วิดีโอหรือรีล บน Facebook หรือ TikTok",
+   "example_url": "https://www.facebook.com/MaleeSociety/posts/1390733429756674",
+   "example_post_id": "p059",
+   "example_why": "Malee Facebook video."
+  },
+  "single_photo": {
+   "en": "A post with one still photo.",
+   "th": "โพสต์ที่มีรูปภาพนิ่งรูปเดียว",
+   "example_url": "https://www.facebook.com/CocomaxThailand/posts/1597944289040571",
+   "example_post_id": "p011",
+   "example_why": "Cocomax single photo."
+  },
+  "multi_photo": {
+   "en": "A post with several photos in one swipe or album: a Facebook album or a TikTok photo carousel.",
+   "th": "โพสต์ที่มีหลายรูปในโพสต์เดียว คือ อัลบั้มบน Facebook หรือรูปสไลด์บน TikTok",
+   "example_url": "https://www.facebook.com/ifofficialTH/posts/1510110014553832",
+   "example_post_id": "p045",
+   "example_why": "IF Facebook album (free-sampling activation). also_example_url is a TikTok photo carousel.",
+   "also_example_url": "https://www.tiktok.com/@tipco.online/video/7645452001362611476"
+  },
+  "text": {
+   "en": "A post made of words only, with no photo or video.",
+   "th": "โพสต์ที่เป็นข้อความล้วน ไม่มีรูปหรือวิดีโอ",
+   "example_url": "https://www.facebook.com/ifofficialTH/posts/1526173379614162",
+   "example_post_id": "p049",
+   "example_why": "IF text-only Facebook post (event booth)."
+  }
+ },
+ "no_caption": {
+  "en": "A post with no readable caption that could not be labelled from its image; the 3 Facebook cover-photo updates are excluded from all counts.",
+  "th": "โพสต์ที่ไม่มีแคปชันที่อ่านได้และติดป้ายจากรูปไม่ได้; การเปลี่ยนรูปปก Facebook 3 โพสต์ถูกตัดออกจากการนับทั้งหมด"
+ },
+ "page_columns": {
+  "tipco_hs": "Tipco Health Society (Facebook Tipco.HealthSociety)",
+  "tipco_wh": "Tipco Wellness Herb (Facebook TipcoWellnessHerb.Official)",
+  "tipco_other": "Tipco (other account): TikTok @tipco.online, which does not name either page, so it is kept apart"
+ },
+ "second_theme": {
+  "en": "A post can have a second theme (theme2) only when it clearly does a second, separate job, for example a new-product story that also announces a special price. A shop footer never counts. At most 2 themes.",
+  "th": "โพสต์จะมีธีมที่สอง (theme2) ได้ก็ต่อเมื่อทำหน้าที่ที่สองแยกจากกันอย่างชัดเจน เช่น เล่าเรื่องสินค้าใหม่และประกาศราคาพิเศษไปด้วย ลิงก์ร้านค้าท้ายโพสต์ไม่นับ รวมได้ไม่เกิน 2 ธีม"
+ }
+}

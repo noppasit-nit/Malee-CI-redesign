@@ -1,8 +1,8 @@
 {
- "generated_at": "2026-11-30T16:47:14+07:00",
+ "generated_at": "2026-12-03T11:17:02+07:00",
  "timezone": "Asia/Bangkok",
  "windows": {
-  "current": "2026-10-31..2026-11-30",
+  "current": "2026-10-31..2026-12-01",
   "previous": "2026-10-01..2026-10-30"
  },
  "rules": [
@@ -25,8 +25,8 @@
    "quote_th": "พอดีไปกดซื้อจากเซเว่น แล้วน้ำเป็นสีเหมือนน้ำชาแบบนี้ ผิดปกติไหมหรอคะ",
    "translation_en": "I bought it at 7-Eleven and the drink is tea-coloured like this; is that abnormal?",
    "source_file": "labels.csv",
-   "method": "label sentiment negative/mixed (rules-v1 + v2 + manual review)",
-   "collected": "2026-11-30"
+   "method": "label sentiment negative/mixed (rules-v1 + v2 + manual review); includes 2026-12-01 new comment labels",
+   "collected": "2026-11-30T15:03:44+07:00"
   },
   {
    "id": "quality_keyword-malee-1552934950203187?comment",
@@ -40,41 +40,41 @@
     "https://www.facebook.com/MaleeSociety/posts/1552934950203187"
    ],
    "source_file": "x_posts.csv / fb_posts.csv / fb_comments.csv / tiktok_posts.csv",
-   "method": "regex keyword scan over all collected text (both windows), then manual check to drop false hits (e.g. พิเศษ matching เศษ)",
+   "method": "regex keyword scan over all collected text (both windows), then manual check to drop false hits (e.g. พิเศษ matching เศษ); set kept from 2026-11-30 insights_build.py, evidence URLs still present",
    "collected": "2026-11-30"
   },
   {
-   "id": "mention_spike-if-2026-11-17",
+   "id": "mention_spike-if-2026-11-18",
    "type": "mention_spike",
    "brand": "if",
    "severity": "medium",
-   "title_en": "IF X mentions 2026-11-17..2026-11-23: 288 vs 9-week average 57.3 (5.0x)",
+   "title_en": "IF X mentions 2026-11-18..2026-11-24: 287 vs 9-week average 57.3 (5.0x)",
    "metric": {
-    "week": "2026-11-17..2026-11-23",
-    "count": 288,
+    "week": "2026-11-18..2026-11-24",
+    "count": 287,
     "avg_9_weeks": 57.33,
-    "ratio": 5.02,
+    "ratio": 5.01,
     "weekly_series": [
-     12,
-     10,
+     14,
+     9,
+     6,
      7,
-     5,
-     26,
-     19,
-     131,
-     288,
-     18
+     25,
+     42,
+     120,
+     287,
+     6
     ],
     "week_bins": [
-     "2026-10-01..2026-10-05",
-     "2026-10-06..2026-10-12",
-     "2026-10-13..2026-10-19",
-     "2026-10-20..2026-10-26",
-     "2026-10-27..2026-11-02",
-     "2026-11-03..2026-11-09",
-     "2026-11-10..2026-11-16",
-     "2026-11-17..2026-11-23",
-     "2026-11-24..2026-11-30"
+     "2026-10-01..2026-10-06",
+     "2026-10-07..2026-10-13",
+     "2026-10-14..2026-10-20",
+     "2026-10-21..2026-10-27",
+     "2026-10-28..2026-11-03",
+     "2026-11-04..2026-11-10",
+     "2026-11-11..2026-11-17",
+     "2026-11-18..2026-11-24",
+     "2026-11-25..2026-12-01"
     ]
    },
    "evidence": [
@@ -85,60 +85,17 @@
     "https://x.com/BounPrem_TH_OFC/status/2123448238133092435"
    ],
    "source_file": "x_posts.csv",
-   "method": "7-day bins ending 30 Nov 2026 (first bin 1-5 Oct is 5 days); average over all 9 bins incl. the spike week; rule count>=3 and >=3x average",
-   "collected": "2026-11-30"
+   "method": "7-day bins ending 1 Dec 2026 (first bin starts 1 Oct 2026); average over all 9 bins incl. the spike week; rule count>=3 and >=3x average. Owned posts are rows with window in {current, previous} in the 1 Dec deep files.",
+   "collected": "2026-12-01"
   },
   {
-   "id": "owned_post_spike-unif-2026-10-06",
-   "type": "owned_post_spike",
-   "brand": "unif",
-   "severity": "medium",
-   "title_en": "Unif owned posts 2026-10-06..2026-10-12: 3 vs 9-week average 0.4 (6.8x)",
-   "metric": {
-    "week": "2026-10-06..2026-10-12",
-    "count": 3,
-    "avg_9_weeks": 0.44,
-    "ratio": 6.75,
-    "weekly_series": [
-     0,
-     3,
-     0,
-     0,
-     0,
-     0,
-     0,
-     1,
-     0
-    ],
-    "week_bins": [
-     "2026-10-01..2026-10-05",
-     "2026-10-06..2026-10-12",
-     "2026-10-13..2026-10-19",
-     "2026-10-20..2026-10-26",
-     "2026-10-27..2026-11-02",
-     "2026-11-03..2026-11-09",
-     "2026-11-10..2026-11-16",
-     "2026-11-17..2026-11-23",
-     "2026-11-24..2026-11-30"
-    ]
-   },
-   "evidence": [
-    "https://www.facebook.com/ILoveUnif/posts/1604434405061883",
-    "https://www.facebook.com/ILoveUnif/posts/1603214155183908",
-    "https://www.facebook.com/ILoveUnif/posts/1600277885477535"
-   ],
-   "source_file": "fb_posts.csv + tiktok_posts.csv",
-   "method": "7-day bins ending 30 Nov 2026 (first bin 1-5 Oct is 5 days); average over all 9 bins incl. the spike week; rule count>=3 and >=3x average",
-   "collected": "2026-11-30"
-  },
-  {
-   "id": "mention_spike-unif-2026-11-03",
+   "id": "mention_spike-unif-2026-11-04",
    "type": "mention_spike",
    "brand": "unif",
    "severity": "medium",
-   "title_en": "Unif X mentions 2026-11-03..2026-11-09: 166 vs 9-week average 19.9 (8.3x)",
+   "title_en": "Unif X mentions 2026-11-04..2026-11-10: 166 vs 9-week average 19.9 (8.3x)",
    "metric": {
-    "week": "2026-11-03..2026-11-09",
+    "week": "2026-11-04..2026-11-10",
     "count": 166,
     "avg_9_weeks": 19.89,
     "ratio": 8.35,
@@ -154,15 +111,15 @@
      0
     ],
     "week_bins": [
-     "2026-10-01..2026-10-05",
-     "2026-10-06..2026-10-12",
-     "2026-10-13..2026-10-19",
-     "2026-10-20..2026-10-26",
-     "2026-10-27..2026-11-02",
-     "2026-11-03..2026-11-09",
-     "2026-11-10..2026-11-16",
-     "2026-11-17..2026-11-23",
-     "2026-11-24..2026-11-30"
+     "2026-10-01..2026-10-06",
+     "2026-10-07..2026-10-13",
+     "2026-10-14..2026-10-20",
+     "2026-10-21..2026-10-27",
+     "2026-10-28..2026-11-03",
+     "2026-11-04..2026-11-10",
+     "2026-11-11..2026-11-17",
+     "2026-11-18..2026-11-24",
+     "2026-11-25..2026-12-01"
     ]
    },
    "evidence": [
@@ -173,8 +130,8 @@
     "https://x.com/appch__/status/2118645906585108530"
    ],
    "source_file": "x_posts.csv",
-   "method": "7-day bins ending 30 Nov 2026 (first bin 1-5 Oct is 5 days); average over all 9 bins incl. the spike week; rule count>=3 and >=3x average",
-   "collected": "2026-11-30"
+   "method": "7-day bins ending 1 Dec 2026 (first bin starts 1 Oct 2026); average over all 9 bins incl. the spike week; rule count>=3 and >=3x average. Owned posts are rows with window in {current, previous} in the 1 Dec deep files.",
+   "collected": "2026-12-01"
   },
   {
    "id": "malee-neg-2116757947217048046",
@@ -190,8 +147,8 @@
    "quote_th": "in this economy gw beli kelapa asli drpd malee coco",
    "translation_en": "",
    "source_file": "labels.csv",
-   "method": "label sentiment negative/mixed (rules-v1 + v2 + manual review)",
-   "collected": "2026-11-30"
+   "method": "label sentiment negative/mixed (rules-v1 + v2 + manual review); includes 2026-12-01 new comment labels",
+   "collected": "2026-11-30T15:03:44+07:00"
   },
   {
    "id": "malee-neg-1532079368758555",
@@ -207,8 +164,8 @@
    "quote_th": "กดไม่ทันเลยค่าาา ขออีกได้ไหมคะ ฮืออออออ",
    "translation_en": "I couldn't order in time; can you add more? Sob.",
    "source_file": "labels.csv",
-   "method": "label sentiment negative/mixed (rules-v1 + v2 + manual review)",
-   "collected": "2026-11-30"
+   "method": "label sentiment negative/mixed (rules-v1 + v2 + manual review); includes 2026-12-01 new comment labels",
+   "collected": "2026-11-30T17:30:00+07:00"
   },
   {
    "id": "malee-neg-2159751854888859",
@@ -224,8 +181,25 @@
    "quote_th": "จะได้น้ำมะพร้าวไหมค่ะ รอบที่สั่งพวงกุญแจ ไม่ได้น้ำมะพร้าว",
    "translation_en": "Will I get the coconut water? When I ordered the keychain I didn't get any coconut water.",
    "source_file": "labels.csv",
-   "method": "label sentiment negative/mixed (rules-v1 + v2 + manual review)",
-   "collected": "2026-11-30"
+   "method": "label sentiment negative/mixed (rules-v1 + v2 + manual review); includes 2026-12-01 new comment labels",
+   "collected": "2026-11-30T17:30:00+07:00"
+  },
+  {
+   "id": "malee-neg-2463327394135881",
+   "type": "malee_negative",
+   "brand": "malee",
+   "severity": "medium",
+   "title_en": "Malee negative (outside, facebook_comment): It's very diluted, maybe even bland; honestly I'm disappointed.",
+   "topics": "taste",
+   "window": "outside",
+   "evidence": [
+    "https://www.facebook.com/MaleeSociety/posts/1411180551045295?comment_id=2463327394135881"
+   ],
+   "quote_th": "เจือจางมากครับ เผลอๆคือจืดเลยแหละครับ เอาจริงผิดหวังเลยแหละ",
+   "translation_en": "It's very diluted, maybe even bland; honestly I'm disappointed.",
+   "source_file": "labels.csv",
+   "method": "label sentiment negative/mixed (rules-v1 + v2 + manual review); includes 2026-12-01 new comment labels",
+   "collected": "2026-12-01T16:40:00+07:00"
   },
   {
    "id": "health_claim-cocomax-1621973326637667",
@@ -241,62 +215,62 @@
     "https://x.com/toddxsn/status/2121255487186567212"
    ],
    "source_file": "x_posts.csv / fb_posts.csv / fb_comments.csv / tiktok_posts.csv",
-   "method": "regex keyword scan over all collected text (both windows), then manual check to drop false hits (e.g. พิเศษ matching เศษ)",
+   "method": "regex keyword scan over all collected text (both windows), then manual check to drop false hits (e.g. พิเศษ matching เศษ); set kept from 2026-11-30 insights_build.py, evidence URLs still present",
    "collected": "2026-11-30"
   },
   {
-   "id": "mention_spike-cocomax-2026-11-10",
+   "id": "mention_spike-cocomax-2026-11-11",
    "type": "mention_spike",
    "brand": "cocomax",
    "severity": "low",
-   "title_en": "Cocomax X mentions 2026-11-10..2026-11-16: 75 vs 9-week average 16.8 (4.5x)",
+   "title_en": "Cocomax X mentions 2026-11-11..2026-11-17: 83 vs 9-week average 16.8 (4.9x)",
    "metric": {
-    "week": "2026-11-10..2026-11-16",
-    "count": 75,
+    "week": "2026-11-11..2026-11-17",
+    "count": 83,
     "avg_9_weeks": 16.78,
-    "ratio": 4.47,
+    "ratio": 4.95,
     "weekly_series": [
      1,
      11,
      0,
      2,
-     4,
-     5,
-     75,
-     27,
+     8,
+     1,
+     83,
+     19,
      26
     ],
     "week_bins": [
-     "2026-10-01..2026-10-05",
-     "2026-10-06..2026-10-12",
-     "2026-10-13..2026-10-19",
-     "2026-10-20..2026-10-26",
-     "2026-10-27..2026-11-02",
-     "2026-11-03..2026-11-09",
-     "2026-11-10..2026-11-16",
-     "2026-11-17..2026-11-23",
-     "2026-11-24..2026-11-30"
+     "2026-10-01..2026-10-06",
+     "2026-10-07..2026-10-13",
+     "2026-10-14..2026-10-20",
+     "2026-10-21..2026-10-27",
+     "2026-10-28..2026-11-03",
+     "2026-11-04..2026-11-10",
+     "2026-11-11..2026-11-17",
+     "2026-11-18..2026-11-24",
+     "2026-11-25..2026-12-01"
     ]
    },
    "evidence": [
     "https://x.com/BesideBillkin/status/2122323750809166107",
     "https://x.com/kkhunlu/status/2120700534256816536",
-    "https://x.com/kkhunlu/status/2121438157778596014",
-    "https://x.com/bewkeen/status/2122187778368901418",
-    "https://x.com/BiG_bLuEE/status/2120802758551077291"
+    "https://x.com/BesideBillkin/status/2122586970409074753",
+    "https://x.com/BesideBillkin/status/2122587355190264007",
+    "https://x.com/BesideBillkin/status/2122587160427794731"
    ],
    "source_file": "x_posts.csv",
-   "method": "7-day bins ending 30 Nov 2026 (first bin 1-5 Oct is 5 days); average over all 9 bins incl. the spike week; rule count>=3 and >=3x average",
-   "collected": "2026-11-30"
+   "method": "7-day bins ending 1 Dec 2026 (first bin starts 1 Oct 2026); average over all 9 bins incl. the spike week; rule count>=3 and >=3x average. Owned posts are rows with window in {current, previous} in the 1 Dec deep files.",
+   "collected": "2026-12-01"
   },
   {
-   "id": "mention_spike-tipco-2026-11-24",
+   "id": "mention_spike-tipco-2026-11-25",
    "type": "mention_spike",
    "brand": "tipco",
    "severity": "low",
-   "title_en": "Tipco X mentions 2026-11-24..2026-11-30: 11 vs 9-week average 3.4 (3.2x)",
+   "title_en": "Tipco X mentions 2026-11-25..2026-12-01: 11 vs 9-week average 3.4 (3.2x)",
    "metric": {
-    "week": "2026-11-24..2026-11-30",
+    "week": "2026-11-25..2026-12-01",
     "count": 11,
     "avg_9_weeks": 3.44,
     "ratio": 3.19,
@@ -307,20 +281,20 @@
      5,
      4,
      2,
-     1,
-     3,
+     2,
+     2,
      11
     ],
     "week_bins": [
-     "2026-10-01..2026-10-05",
-     "2026-10-06..2026-10-12",
-     "2026-10-13..2026-10-19",
-     "2026-10-20..2026-10-26",
-     "2026-10-27..2026-11-02",
-     "2026-11-03..2026-11-09",
-     "2026-11-10..2026-11-16",
-     "2026-11-17..2026-11-23",
-     "2026-11-24..2026-11-30"
+     "2026-10-01..2026-10-06",
+     "2026-10-07..2026-10-13",
+     "2026-10-14..2026-10-20",
+     "2026-10-21..2026-10-27",
+     "2026-10-28..2026-11-03",
+     "2026-11-04..2026-11-10",
+     "2026-11-11..2026-11-17",
+     "2026-11-18..2026-11-24",
+     "2026-11-25..2026-12-01"
     ]
    },
    "evidence": [
@@ -331,8 +305,8 @@
     "https://x.com/BestKumaGG/status/2126607503748366459"
    ],
    "source_file": "x_posts.csv",
-   "method": "7-day bins ending 30 Nov 2026 (first bin 1-5 Oct is 5 days); average over all 9 bins incl. the spike week; rule count>=3 and >=3x average",
-   "collected": "2026-11-30"
+   "method": "7-day bins ending 1 Dec 2026 (first bin starts 1 Oct 2026); average over all 9 bins incl. the spike week; rule count>=3 and >=3x average. Owned posts are rows with window in {current, previous} in the 1 Dec deep files.",
+   "collected": "2026-12-01"
   },
   {
    "id": "malee-neg-2113721543251681480",
@@ -348,8 +322,8 @@
    "quote_th": "โฆษณา malee coco ฉันเห็นภาพโฆษณาแล้วความชอบลดลงเลยล่ะ เรามันตัวแม่มองคนที่หน้าตาอยู่ละ ขนาดป้ายโฆษณาโดนรีทัชขนาดนั้นยังไ",
    "translation_en": "Seeing the behind-the-scenes of the Malee Coco ad lowered my liking; even the retouched billboard only got that far.",
    "source_file": "labels.csv",
-   "method": "label sentiment negative/mixed (rules-v1 + v2 + manual review)",
-   "collected": "2026-11-30"
+   "method": "label sentiment negative/mixed (rules-v1 + v2 + manual review); includes 2026-12-01 new comment labels",
+   "collected": "2026-11-30T17:30:00+07:00"
   },
   {
    "id": "health_claim-unif-2118645629505401298",
@@ -363,7 +337,7 @@
     "https://x.com/JKRIDER8/status/2112810187463721248"
    ],
    "source_file": "x_posts.csv / fb_posts.csv / fb_comments.csv / tiktok_posts.csv",
-   "method": "regex keyword scan over all collected text (both windows), then manual check to drop false hits (e.g. พิเศษ matching เศษ)",
+   "method": "regex keyword scan over all collected text (both windows), then manual check to drop false hits (e.g. พิเศษ matching เศษ); set kept from 2026-11-30 insights_build.py, evidence URLs still present",
    "collected": "2026-11-30"
   },
   {
@@ -377,7 +351,7 @@
     "https://x.com/Arkoiiz/status/2115823914152866087"
    ],
    "source_file": "x_posts.csv / fb_posts.csv / fb_comments.csv / tiktok_posts.csv",
-   "method": "regex keyword scan over all collected text (both windows), then manual check to drop false hits (e.g. พิเศษ matching เศษ)",
+   "method": "regex keyword scan over all collected text (both windows), then manual check to drop false hits (e.g. พิเศษ matching เศษ); set kept from 2026-11-30 insights_build.py, evidence URLs still present",
    "collected": "2026-11-30"
   }
  ]

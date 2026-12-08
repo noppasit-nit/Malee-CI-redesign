@@ -1579,15 +1579,61 @@
       "</article>";
   }
 
-  const SCORE_AS_OF = "2026-11-30";
   const SCORE_WEIGHT = { new: 1, recent: 0.75, year: 0.4, old: 0.1, unk: 0.1 };
   const LOW_N = 10;
 
+  function dayKey(value) {
+    const day = String(value || "").slice(0, 10);
+    return /^\d{4}-\d{2}-\d{2}$/.test(day) ? day : "";
+  }
+  // Age is measured from the latest collection day on the loaded evidence.
+  // generated_at is when a file was written, not when the posts were collected.
+  function latestCollectedDay() {
+    let latest = "";
+    function consider(value) {
+      const day = dayKey(value);
+      if (day > latest) latest = day;
+    }
+    const data = state.data || {};
+    consider((data.meta || {}).collected_date);
+    (data.items || []).forEach(function (item) {
+      consider(item.collected_at);
+      consider((item.label || {}).labeled_at);
+    });
+    (data.social_accounts || []).forEach(function (row) {
+      consider(row.collected_at);
+      consider(row.counts_collected);
+      consider(row.followers_collected);
+    });
+    (data.accounts || []).forEach(function (row) { consider(row.collected_at); });
+    (data.coverage || []).forEach(function (row) { consider(row.collected_at); });
+    (data.coverage_previous || []).forEach(function (row) { consider(row.collected_at); });
+    (data.hold_snapshots || []).forEach(function (row) { consider(row.collected_at); });
+    (data.ad_counts || []).forEach(function (row) { consider(row.collected_at); });
+    const history = data.history || {};
+    consider(history.collected_at);
+    (history.snapshots || []).forEach(function (row) { consider(row.collected_at); });
+    (((data.alerts || {}).alerts) || []).forEach(function (row) { consider(row.collected); });
+    return latest;
+  }
+  let scoreAsOfCache = { data: null, ms: null };
+  function scoreAsOfUtc() {
+    const data = state.data;
+    if (!data) return null;
+    if (scoreAsOfCache.data === data && scoreAsOfCache.ms != null) return scoreAsOfCache.ms;
+    const day = latestCollectedDay();
+    if (!day) return null;
+    const parts = day.split("-");
+    const ms = Date.UTC(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
+    scoreAsOfCache = { data: data, ms: Number.isFinite(ms) ? ms : null };
+    return scoreAsOfCache.ms;
+  }
   function ageDays(iso) {
     if (!iso || String(iso).length < 10) return null;
     const parts = String(iso).slice(0, 10).split("-");
     if (parts.length !== 3) return null;
-    const asOf = Date.UTC(2026, 10, 30);
+    const asOf = scoreAsOfUtc();
+    if (asOf == null) return null;
     const day = Date.UTC(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
     if (!Number.isFinite(day)) return null;
     return Math.round((asOf - day) / 86400000);

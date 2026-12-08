@@ -1,5 +1,5 @@
 {
-  "collected_date": "2026-11-30",
+  "collected_date": "2026-12-01",
   "timezone": "Asia/Bangkok (UTC+7)",
   "scope": "Public web only, zero cost, no sign-ups, no interaction. User-provided official Facebook, Instagram, and TikTok links only. Shopee/Lazada/LINE/YouTube parked.",
   "constraints_honored": [
@@ -54,48 +54,70 @@
     "recent_posts_proof": {
       "Malee": {
         "post_id": "1552934950203187",
-        "created": "2026-11-26 09:00 Asia/Bangkok",
-        "reactions": 58,
+        "created": "2026-11-26 09:00:07 +07:00",
+        "url": "https://www.facebook.com/MaleeSociety/posts/1552934950203187",
+        "collected_at": "2026-12-01T15:52:19+07:00",
+        "source_file": "data/fb_posts.csv (1 Dec 2026 deep merge)",
+        "reactions": 71,
         "comments": 1,
         "shares": 0,
-        "url": "https://www.facebook.com/MaleeSociety/posts/1552934950203187",
-        "window_size": 20
+        "type": "photo"
       },
       "Tipco": {
-        "post_id": "1563372352490778",
-        "created": "2026-11-30 09:00 Asia/Bangkok",
-        "reactions": 7,
+        "post_id": "1173921258476043",
+        "created": "2026-12-01 11:00:05 +07:00",
+        "url": "https://www.facebook.com/TipcoWellnessHerb.Official/posts/1173921258476043",
+        "collected_at": "2026-12-01T15:52:19+07:00",
+        "source_file": "data/fb_posts.csv (1 Dec 2026 deep merge)",
+        "reactions": 1,
         "comments": 0,
         "shares": 0,
-        "url": "https://www.facebook.com/Tipco.HealthSociety/posts/1563372352490778",
-        "window_size": 23
+        "type": "photo",
+        "page": "TipcoWellnessHerb.Official",
+        "also_Tipco_HealthSociety_latest": {
+          "post_id": "1563372352490778",
+          "created": "2026-11-30 09:00:29 +07:00",
+          "url": "https://www.facebook.com/Tipco.HealthSociety/posts/1563372352490778",
+          "collected_at": "2026-12-01T15:52:19+07:00",
+          "source_file": "data/fb_posts.csv (1 Dec 2026 deep merge)",
+          "reactions": 17,
+          "comments": 0,
+          "shares": 2,
+          "type": "photo album"
+        }
       },
       "Unif": {
         "post_id": "1653883550116968",
-        "created": "2026-11-22 08:00 Asia/Bangkok",
+        "created": "2026-11-22 08:00:05 +07:00",
+        "url": "https://www.facebook.com/ILoveUnif/posts/1653883550116968",
+        "collected_at": "2026-11-30T16:30:00+07:00",
+        "source_file": "data/fb_posts.csv (1 Dec 2026 deep merge)",
         "reactions": 5,
         "comments": 1,
         "shares": 4,
-        "url": "https://www.facebook.com/ILoveUnif/posts/1653883550116968",
-        "window_size": 20
+        "type": "photo"
       },
       "IF": {
-        "post_id": "1545056411059192",
-        "created": "2026-11-29 10:30 Asia/Bangkok",
-        "reactions": 383,
-        "comments": 357,
-        "shares": 355,
-        "url": "https://www.facebook.com/ifofficialTH/posts/1545056411059192",
-        "window_size": 20
+        "post_id": "1547301377501362",
+        "created": "2026-12-01 11:00:03 +07:00",
+        "url": "https://www.facebook.com/ifofficialTH/posts/1547301377501362",
+        "collected_at": "2026-12-01T15:52:19+07:00",
+        "source_file": "data/fb_posts.csv (1 Dec 2026 deep merge)",
+        "comments": 1,
+        "views_display": "256",
+        "views_note": "display string as collected; not converted to an integer",
+        "type": "video"
       },
       "Cocomax": {
-        "post_id": "1636586655176334",
-        "created": "2026-11-27 09:00 Asia/Bangkok",
-        "reactions": 354,
-        "comments": 43,
-        "shares": 29,
-        "url": "https://www.facebook.com/CocomaxThailand/posts/1636586655176334",
-        "window_size": 21
+        "post_id": "1640134008154932",
+        "created": "2026-11-30 13:02:17 +07:00",
+        "url": "https://www.facebook.com/CocomaxThailand/posts/1640134008154932",
+        "collected_at": "2026-12-01T15:52:19+07:00",
+        "source_file": "data/fb_posts.csv (1 Dec 2026 deep merge)",
+        "reactions": 3,
+        "comments": 0,
+        "shares": 0,
+        "type": "photo"
       }
     },
     "ads": {
@@ -142,7 +164,7 @@
       }
     },
     "lifetime_post_count": "blocked",
-    "comments_readable": "partial — preview body.text snippets in Googlebot HTML; not full threads"
+    "comments_readable": "partial — preview body.text snippets in Googlebot HTML; not full threads. A 2026-12-01 refresh added 137 new comment rows (still previews)."
   },
   "instagram": {
     "followers_and_post_totals": {
@@ -381,6 +403,71 @@
         }
       },
       "note": "Socialblade video totals were 0 for Malee, IF, and Cocomax despite videos in the official embed, so those video totals were discarded as unreliable."
+    },
+    "deep_pull_2026-12-01": {
+      "note": "yt-dlp public playlists collected 2026-12-01. This does not replace the 30 Nov embed follower figures in official_embed_proof (follower snapshots are on hold). video_dates / official_video_count were 'blocked' on the embed; the file counts below are from yt-dlp, not the embed.",
+      "by_brand": {
+        "Malee": {
+          "handle": "malee_onlinestore",
+          "video_count_in_file": 33,
+          "earliest_post_date": "2024-09-26",
+          "latest_post_date": "2026-07-15",
+          "current_window_posts": 0,
+          "previous_window_posts": 0,
+          "source_file": "data/tiktok_posts.csv (1 Dec 2026 deep merge)",
+          "collected_at": "2026-12-01T15:52:19+07:00",
+          "method": "yt-dlp --flat-playlist (curl_cffi), impersonate chrome; playlist-end 100 or full list; tiktokuser:{channel_id} used when the @handle URL failed (Unif, Cocomax)",
+          "url": "https://www.tiktok.com/@malee_onlinestore"
+        },
+        "Tipco": {
+          "handle": "tipco.online",
+          "video_count_in_file": 101,
+          "earliest_post_date": "2026-02-20",
+          "latest_post_date": "2026-11-28",
+          "current_window_posts": 11,
+          "previous_window_posts": 16,
+          "source_file": "data/tiktok_posts.csv (1 Dec 2026 deep merge)",
+          "collected_at": "2026-12-01T15:52:19+07:00",
+          "method": "yt-dlp --flat-playlist (curl_cffi), impersonate chrome; playlist-end 100 or full list; tiktokuser:{channel_id} used when the @handle URL failed (Unif, Cocomax)",
+          "url": "https://www.tiktok.com/@tipco.online"
+        },
+        "Unif": {
+          "handle": "iloveunif",
+          "video_count_in_file": 100,
+          "earliest_post_date": "2024-08-08",
+          "latest_post_date": "2026-09-11",
+          "current_window_posts": 0,
+          "previous_window_posts": 0,
+          "source_file": "data/tiktok_posts.csv (1 Dec 2026 deep merge)",
+          "collected_at": "2026-12-01T15:52:19+07:00",
+          "method": "yt-dlp --flat-playlist (curl_cffi), impersonate chrome; playlist-end 100 or full list; tiktokuser:{channel_id} used when the @handle URL failed (Unif, Cocomax)",
+          "url": "https://www.tiktok.com/@iloveunif"
+        },
+        "IF": {
+          "handle": "if_thailand_official",
+          "video_count_in_file": 64,
+          "earliest_post_date": "2024-08-13",
+          "latest_post_date": "2026-11-05",
+          "current_window_posts": 1,
+          "previous_window_posts": 0,
+          "source_file": "data/tiktok_posts.csv (1 Dec 2026 deep merge)",
+          "collected_at": "2026-12-01T15:52:19+07:00",
+          "method": "yt-dlp --flat-playlist (curl_cffi), impersonate chrome; playlist-end 100 or full list; tiktokuser:{channel_id} used when the @handle URL failed (Unif, Cocomax)",
+          "url": "https://www.tiktok.com/@if_thailand_official"
+        },
+        "Cocomax": {
+          "handle": "cocomaxofficial",
+          "video_count_in_file": 5,
+          "earliest_post_date": "2026-11-16",
+          "latest_post_date": "2026-11-20",
+          "current_window_posts": 5,
+          "previous_window_posts": 0,
+          "source_file": "data/tiktok_posts.csv (1 Dec 2026 deep merge)",
+          "collected_at": "2026-12-01T15:52:19+07:00",
+          "method": "yt-dlp --flat-playlist (curl_cffi), impersonate chrome; playlist-end 100 or full list; tiktokuser:{channel_id} used when the @handle URL failed (Unif, Cocomax)",
+          "url": "https://www.tiktok.com/@cocomaxofficial"
+        }
+      }
     }
   },
   "shopee": {
@@ -393,5 +480,6 @@
     "Lazada",
     "LINE",
     "YouTube"
-  ]
+  ],
+  "follower_snapshots": "Facebook, TikTok embed, Instagram, and X follower figures in this file and in accounts.csv remain the 2026-11-30 snapshots. A 2026-12-03 test pull was not written into these fields (snapshots on hold)."
 }

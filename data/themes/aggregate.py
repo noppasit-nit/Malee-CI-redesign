@@ -83,27 +83,83 @@ def build(rows, s, e, platform='all', theme_col='theme'):
     th = table(rin, 'theme', THEMES + ['no_caption'], platform)
     fm = table(rin, 'format', FORMATS, platform)
     return {'start':s,'end':e,'platform':platform,'posts':len(rin),'no_caption_posts':len(nocap),'formats':fm,'themes':th}
-def gap_check(rows, s, e, theme_col='theme'):
-    """Existing app rule, unchanged: needs >=3 of 4 rivals (Tipco's pages summed) with >=5 posts in range;
-    marker when Malee has 0 in the row and >=3 of 4 rivals have >=2 posts in the row."""
-    rin = [r for r in rows if in_range(r, s, e)]
-    brands = ['malee','cocomax','if','unif','tipco']
-    cnt = lambda b, pick: sum(1 for r in rin if BRAND_OF[r['page_column']]==b and pick(r))
-    ready = sum(1 for b in brands[1:] if cnt(b, lambda r: True) >= 5)
-    allow = ready >= 3
-    res = {'rule':'allow if >=3 of 4 rivals have >=5 posts in range; marker if Malee=0 and >=3 of 4 rivals have >=2 posts in the row',
-           'rivals_with_5_posts': ready, 'allowed': allow, 'markers': []}
-    keys = [('theme',t) for t in THEMES] + [('format',f) for f in FORMATS]
-    for col,k in keys:
-        pick = (lambda r, k=k: k in themes_of(r)) if col=='theme' else (lambda r, k=k: r['format']==k)
-        counts = {b: cnt(b, pick) for b in brands}
-        hits = sum(1 for b in brands[1:] if counts[b] >= 2)
-        fire = allow and counts['malee']==0 and hits >= 3
-        only = allow and counts['malee']>0 and not any(counts[b]>0 for b in brands[1:])
-        res.setdefault('counts',{})[f'{col}:{k}'] = counts
-        if fire: res['markers'].append({'row':f'{col}:{k}','marker':f'gap: {hits} of 4 rivals post this, Malee 0','rival_counts':counts})
-        if only: res['markers'].append({'row':f'{col}:{k}','marker':'Malee only','rival_counts':counts})
+# ---- Gap / strong signal rule (user rule 8 Dec 2026 15:20). Replaces the old gap marker entirely. ----
+GAP_RATIO_MAX = 0.5        # GAP: Malee <= 0.5 x rivals' average
+GAP_DIFF_MIN = 3           # GAP: rivals' average - Malee >= 3
+GAP_RIVALS_POSTING_MIN = 3 # GAP: at least 3 of the 5 rival page columns have >= 1 post in the row
+STRONG_RATIO_MIN = 2.0     # STRONG: Malee >= 2 x rivals' average
+STRONG_DIFF_MIN = 3        # STRONG: Malee - rivals' average >= 3
+SIGNAL_RIVALS = ['cocomax','if','unif','tipco_hs','tipco_wh']  # Tipco pages are NOT summed
+
+def signal_for_row(malee, rivals, malee_status='ok', rival_status=None):
+    """Signal for ONE table row (a format row or a theme row), in one window and one platform view.
+
+    malee:  Malee's post count in the row (int) or None when the cell is "no data" / "n/a".
+    rivals: dict {column: count or None} for the 5 rival page columns (SIGNAL_RIVALS).
+            None = the cell is "no data" / "n/a". A missing cell is never treated as 0.
+    malee_status / rival_status: 'ok' | 'no_data' | 'not_applicable' | 'partial'.
+            'partial' = the count is a lower bound (Facebook coverage partial).
+
+    Returns dict: signal ('gap'|'strong'|'none'|'no_data'), malee, rivals_avg, ratio, diff,
+                  rivals_posting, reason.
+      rivals_avg      = mean of the rival columns that have data (rounded to 1 decimal)
+      ratio           = Malee / rivals_avg (None if rivals_avg is 0)
+      diff            = rivals_avg - Malee (positive = rivals ahead)
+      rivals_posting  = number of rival columns with >= 1 post in the row
+    Rules:
+      no_data : Malee missing, or any rival column "no data" (partial-coverage zero), or Malee 'partial'.
+      GAP     : Malee <= GAP_RATIO_MAX * avg AND avg - Malee >= GAP_DIFF_MIN
+                AND rivals_posting >= GAP_RIVALS_POSTING_MIN
+      STRONG  : Malee >= STRONG_RATIO_MIN * avg AND Malee - avg >= STRONG_DIFF_MIN
+      none    : otherwise
+    A rival column that is 'not_applicable' (page has no account on this platform, e.g. Tipco Wellness
+    Herb on TikTok) is left out of the average and of the "3 of 5" count; it is not a data gap.
+    """
+    rival_status = rival_status or {}
+    vals = {c: rivals.get(c) for c in SIGNAL_RIVALS if rival_status.get(c) != 'not_applicable'}
+    missing = [c for c, v in vals.items() if v is None or rival_status.get(c) == 'no_data']
+    out = {'signal': None, 'malee': malee, 'rivals_avg': None, 'ratio': None, 'diff': None,
+           'rivals_posting': None, 'rivals_counted': None, 'reason': ''}
+    if malee is None or malee_status in ('no_data', 'not_applicable'):
+        out.update(signal='no_data', reason='Malee data missing for this row'); return out
+    if missing:
+        out.update(signal='no_data', reason='rival data missing (no data): ' + ', '.join(missing)); return out
+    if malee_status == 'partial':
+        out.update(signal='no_data', reason='Malee data is partial (lower bound)'); return out
+    nums = [v for v in vals.values()]
+    avg = round(sum(nums) / len(nums), 1) if nums else None
+    posting = sum(1 for v in nums if v >= 1)
+    out.update(rivals_avg=avg, rivals_posting=posting, rivals_counted=len(nums),
+               diff=round(avg - malee, 1) if avg is not None else None,
+               ratio=round(malee / avg, 2) if avg else None)
+    if avg is None:
+        out.update(signal='no_data', reason='no rival column applies'); return out
+    if malee <= GAP_RATIO_MAX * avg and (avg - malee) >= GAP_DIFF_MIN and posting >= GAP_RIVALS_POSTING_MIN:
+        out.update(signal='gap', reason=f'Malee {malee} <= {GAP_RATIO_MAX} x rivals avg {avg}, avg - Malee = {round(avg-malee,1)} >= {GAP_DIFF_MIN}, {posting} of {len(nums)} rival columns posted')
+    elif malee >= STRONG_RATIO_MIN * avg and (malee - avg) >= STRONG_DIFF_MIN:
+        out.update(signal='strong', reason=f'Malee {malee} >= {STRONG_RATIO_MIN} x rivals avg {avg}, Malee - avg = {round(malee-avg,1)} >= {STRONG_DIFF_MIN}')
+    else:
+        out.update(signal='none', reason='thresholds not met')
+    return out
+
+def gap_check(rows, s, e, platform='all'):
+    """Per-row signals for one window and one platform view (all | facebook | tiktok)."""
+    rin = [r for r in rows if in_range(r, s, e) and platform in ('all', r['platform'])]
+    status = {c: column_status(c, rin, platform)[0] for c in COLS}
+    res = {'rule': 'user rule 8 Dec 2026 15:20 (see signal_for_row docstring and METHOD.md)',
+           'platform': platform, 'rivals': SIGNAL_RIVALS, 'rows': []}
+    keys = [('format', f) for f in FORMATS] + [('theme', t) for t in THEMES]
+    for kind, k in keys:
+        pick = (lambda r, k=k: k in themes_of(r)) if kind == 'theme' else (lambda r, k=k: r['format'] == k)
+        cnt = {c: sum(1 for r in rin if r['page_column'] == c and pick(r)) for c in COLS}
+        def val(c):
+            return None if status[c] in ('no_data', 'not_applicable') else cnt[c]
+        sig = signal_for_row(val('malee'), {c: val(c) for c in SIGNAL_RIVALS}, status['malee'],
+                             {c: status[c] for c in SIGNAL_RIVALS})
+        sig['row'] = f'{kind}:{k}'
+        res['rows'].append(sig)
     return res
+
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument('--start',default=''); ap.add_argument('--end',default='')
     ap.add_argument('--platform',default='all'); ap.add_argument('--theme-col',default='theme'); ap.add_argument('--all-windows',action='store_true')
@@ -117,7 +173,8 @@ def main():
         out['windows'][k] = {'start':s,'end':e,'definition':why,
             'combined_all_platforms': build(rows,s,e,'all'),
             'by_platform_optional': {p: build(rows,s,e,p) for p in ('facebook','tiktok')},
-            'gap_check': gap_check(rows,s,e)}
+            'gap_check': gap_check(rows,s,e,'all'),
+            'gap_check_by_platform': {p: gap_check(rows,s,e,p) for p in ('facebook','tiktok')}}
     json.dump(out, open(HERE/'aggregates.json','w'), ensure_ascii=False, indent=1)
     print('wrote aggregates.json')
 if __name__=='__main__': main()

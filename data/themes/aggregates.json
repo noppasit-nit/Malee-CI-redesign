@@ -2139,79 +2139,308 @@
     }
    },
    "gap_check": {
-    "rule": "allow if >=3 of 4 rivals have >=5 posts in range; marker if Malee=0 and >=3 of 4 rivals have >=2 posts in the row",
-    "rivals_with_5_posts": 3,
-    "allowed": true,
-    "markers": [
-     {
-      "row": "format:video",
-      "marker": "gap: 3 of 4 rivals post this, Malee 0",
-      "rival_counts": {
-       "malee": 0,
-       "cocomax": 8,
-       "if": 4,
-       "unif": 0,
-       "tipco": 10
-      }
-     }
+    "rule": "user rule 8 Dec 2026 15:20 (see signal_for_row docstring and METHOD.md)",
+    "platform": "all",
+    "rivals": [
+     "cocomax",
+     "if",
+     "unif",
+     "tipco_hs",
+     "tipco_wh"
     ],
-    "counts": {
-     "theme:trends_culture": {
-      "malee": 1,
-      "cocomax": 1,
-      "if": 1,
-      "unif": 0,
-      "tipco": 0
-     },
-     "theme:consumer_engagement": {
-      "malee": 2,
-      "cocomax": 5,
-      "if": 8,
-      "unif": 0,
-      "tipco": 3
-     },
-     "theme:branding_storytelling": {
-      "malee": 1,
-      "cocomax": 8,
-      "if": 3,
-      "unif": 0,
-      "tipco": 29
-     },
-     "theme:sales_promotion": {
-      "malee": 1,
-      "cocomax": 5,
-      "if": 3,
-      "unif": 1,
-      "tipco": 8
-     },
-     "format:video": {
+    "rows": [
+     {
+      "signal": "gap",
       "malee": 0,
-      "cocomax": 8,
-      "if": 4,
-      "unif": 0,
-      "tipco": 10
+      "rivals_avg": 4.4,
+      "ratio": 0.0,
+      "diff": 4.4,
+      "rivals_posting": 4,
+      "rivals_counted": 5,
+      "reason": "Malee 0 <= 0.5 x rivals avg 4.4, avg - Malee = 4.4 >= 3, 4 of 5 rival columns posted",
+      "row": "format:video"
      },
-     "format:single_photo": {
+     {
+      "signal": "none",
       "malee": 4,
-      "cocomax": 10,
-      "if": 8,
-      "unif": 1,
-      "tipco": 17
+      "rivals_avg": 7.2,
+      "ratio": 0.56,
+      "diff": 3.2,
+      "rivals_posting": 5,
+      "rivals_counted": 5,
+      "reason": "thresholds not met",
+      "row": "format:single_photo"
      },
-     "format:multi_photo": {
+     {
+      "signal": "none",
       "malee": 1,
-      "cocomax": 1,
-      "if": 1,
-      "unif": 0,
-      "tipco": 13
+      "rivals_avg": 3.0,
+      "ratio": 0.33,
+      "diff": 2.0,
+      "rivals_posting": 4,
+      "rivals_counted": 5,
+      "reason": "thresholds not met",
+      "row": "format:multi_photo"
      },
-     "format:text": {
+     {
+      "signal": "none",
       "malee": 0,
-      "cocomax": 0,
-      "if": 1,
-      "unif": 0,
-      "tipco": 0
+      "rivals_avg": 0.2,
+      "ratio": 0.0,
+      "diff": 0.2,
+      "rivals_posting": 1,
+      "rivals_counted": 5,
+      "reason": "thresholds not met",
+      "row": "format:text"
+     },
+     {
+      "signal": "none",
+      "malee": 1,
+      "rivals_avg": 0.4,
+      "ratio": 2.5,
+      "diff": -0.6,
+      "rivals_posting": 2,
+      "rivals_counted": 5,
+      "reason": "thresholds not met",
+      "row": "theme:trends_culture"
+     },
+     {
+      "signal": "none",
+      "malee": 2,
+      "rivals_avg": 3.2,
+      "ratio": 0.62,
+      "diff": 1.2,
+      "rivals_posting": 3,
+      "rivals_counted": 5,
+      "reason": "thresholds not met",
+      "row": "theme:consumer_engagement"
+     },
+     {
+      "signal": "gap",
+      "malee": 1,
+      "rivals_avg": 8.0,
+      "ratio": 0.12,
+      "diff": 7.0,
+      "rivals_posting": 4,
+      "rivals_counted": 5,
+      "reason": "Malee 1 <= 0.5 x rivals avg 8.0, avg - Malee = 7.0 >= 3, 4 of 5 rival columns posted",
+      "row": "theme:branding_storytelling"
+     },
+     {
+      "signal": "none",
+      "malee": 1,
+      "rivals_avg": 3.4,
+      "ratio": 0.29,
+      "diff": 2.4,
+      "rivals_posting": 4,
+      "rivals_counted": 5,
+      "reason": "thresholds not met",
+      "row": "theme:sales_promotion"
      }
+    ]
+   },
+   "gap_check_by_platform": {
+    "facebook": {
+     "rule": "user rule 8 Dec 2026 15:20 (see signal_for_row docstring and METHOD.md)",
+     "platform": "facebook",
+     "rivals": [
+      "cocomax",
+      "if",
+      "unif",
+      "tipco_hs",
+      "tipco_wh"
+     ],
+     "rows": [
+      {
+       "signal": "none",
+       "malee": 0,
+       "rivals_avg": 2.6,
+       "ratio": 0.0,
+       "diff": 2.6,
+       "rivals_posting": 4,
+       "rivals_counted": 5,
+       "reason": "thresholds not met",
+       "row": "format:video"
+      },
+      {
+       "signal": "none",
+       "malee": 4,
+       "rivals_avg": 7.2,
+       "ratio": 0.56,
+       "diff": 3.2,
+       "rivals_posting": 5,
+       "rivals_counted": 5,
+       "reason": "thresholds not met",
+       "row": "format:single_photo"
+      },
+      {
+       "signal": "none",
+       "malee": 1,
+       "rivals_avg": 1.4,
+       "ratio": 0.71,
+       "diff": 0.4,
+       "rivals_posting": 4,
+       "rivals_counted": 5,
+       "reason": "thresholds not met",
+       "row": "format:multi_photo"
+      },
+      {
+       "signal": "none",
+       "malee": 0,
+       "rivals_avg": 0.2,
+       "ratio": 0.0,
+       "diff": 0.2,
+       "rivals_posting": 1,
+       "rivals_counted": 5,
+       "reason": "thresholds not met",
+       "row": "format:text"
+      },
+      {
+       "signal": "none",
+       "malee": 1,
+       "rivals_avg": 0.4,
+       "ratio": 2.5,
+       "diff": -0.6,
+       "rivals_posting": 2,
+       "rivals_counted": 5,
+       "reason": "thresholds not met",
+       "row": "theme:trends_culture"
+      },
+      {
+       "signal": "none",
+       "malee": 2,
+       "rivals_avg": 2.0,
+       "ratio": 1.0,
+       "diff": 0.0,
+       "rivals_posting": 3,
+       "rivals_counted": 5,
+       "reason": "thresholds not met",
+       "row": "theme:consumer_engagement"
+      },
+      {
+       "signal": "gap",
+       "malee": 1,
+       "rivals_avg": 6.4,
+       "ratio": 0.16,
+       "diff": 5.4,
+       "rivals_posting": 4,
+       "rivals_counted": 5,
+       "reason": "Malee 1 <= 0.5 x rivals avg 6.4, avg - Malee = 5.4 >= 3, 4 of 5 rival columns posted",
+       "row": "theme:branding_storytelling"
+      },
+      {
+       "signal": "none",
+       "malee": 1,
+       "rivals_avg": 2.8,
+       "ratio": 0.36,
+       "diff": 1.8,
+       "rivals_posting": 4,
+       "rivals_counted": 5,
+       "reason": "thresholds not met",
+       "row": "theme:sales_promotion"
+      }
+     ]
+    },
+    "tiktok": {
+     "rule": "user rule 8 Dec 2026 15:20 (see signal_for_row docstring and METHOD.md)",
+     "platform": "tiktok",
+     "rivals": [
+      "cocomax",
+      "if",
+      "unif",
+      "tipco_hs",
+      "tipco_wh"
+     ],
+     "rows": [
+      {
+       "signal": "none",
+       "malee": 0,
+       "rivals_avg": 2.2,
+       "ratio": 0.0,
+       "diff": 2.2,
+       "rivals_posting": 3,
+       "rivals_counted": 4,
+       "reason": "thresholds not met",
+       "row": "format:video"
+      },
+      {
+       "signal": "none",
+       "malee": 0,
+       "rivals_avg": 0.0,
+       "ratio": null,
+       "diff": 0.0,
+       "rivals_posting": 0,
+       "rivals_counted": 4,
+       "reason": "thresholds not met",
+       "row": "format:single_photo"
+      },
+      {
+       "signal": "none",
+       "malee": 0,
+       "rivals_avg": 2.0,
+       "ratio": 0.0,
+       "diff": 2.0,
+       "rivals_posting": 1,
+       "rivals_counted": 4,
+       "reason": "thresholds not met",
+       "row": "format:multi_photo"
+      },
+      {
+       "signal": "none",
+       "malee": 0,
+       "rivals_avg": 0.0,
+       "ratio": null,
+       "diff": 0.0,
+       "rivals_posting": 0,
+       "rivals_counted": 4,
+       "reason": "thresholds not met",
+       "row": "format:text"
+      },
+      {
+       "signal": "none",
+       "malee": 0,
+       "rivals_avg": 0.0,
+       "ratio": null,
+       "diff": 0.0,
+       "rivals_posting": 0,
+       "rivals_counted": 4,
+       "reason": "thresholds not met",
+       "row": "theme:trends_culture"
+      },
+      {
+       "signal": "none",
+       "malee": 0,
+       "rivals_avg": 1.5,
+       "ratio": 0.0,
+       "diff": 1.5,
+       "rivals_posting": 3,
+       "rivals_counted": 4,
+       "reason": "thresholds not met",
+       "row": "theme:consumer_engagement"
+      },
+      {
+       "signal": "none",
+       "malee": 0,
+       "rivals_avg": 2.0,
+       "ratio": 0.0,
+       "diff": 2.0,
+       "rivals_posting": 2,
+       "rivals_counted": 4,
+       "reason": "thresholds not met",
+       "row": "theme:branding_storytelling"
+      },
+      {
+       "signal": "none",
+       "malee": 0,
+       "rivals_avg": 0.8,
+       "ratio": 0.0,
+       "diff": 0.8,
+       "rivals_posting": 1,
+       "rivals_counted": 4,
+       "reason": "thresholds not met",
+       "row": "theme:sales_promotion"
+      }
+     ]
     }
    }
   },
@@ -4241,79 +4470,308 @@
     }
    },
    "gap_check": {
-    "rule": "allow if >=3 of 4 rivals have >=5 posts in range; marker if Malee=0 and >=3 of 4 rivals have >=2 posts in the row",
-    "rivals_with_5_posts": 3,
-    "allowed": true,
-    "markers": [
-     {
-      "row": "theme:trends_culture",
-      "marker": "gap: 3 of 4 rivals post this, Malee 0",
-      "rival_counts": {
-       "malee": 0,
-       "cocomax": 2,
-       "if": 2,
-       "unif": 2,
-       "tipco": 0
-      }
-     }
+    "rule": "user rule 8 Dec 2026 15:20 (see signal_for_row docstring and METHOD.md)",
+    "platform": "all",
+    "rivals": [
+     "cocomax",
+     "if",
+     "unif",
+     "tipco_hs",
+     "tipco_wh"
     ],
-    "counts": {
-     "theme:trends_culture": {
+    "rows": [
+     {
+      "signal": "gap",
       "malee": 0,
-      "cocomax": 2,
-      "if": 2,
-      "unif": 2,
-      "tipco": 0
+      "rivals_avg": 5.4,
+      "ratio": 0.0,
+      "diff": 5.4,
+      "rivals_posting": 5,
+      "rivals_counted": 5,
+      "reason": "Malee 0 <= 0.5 x rivals avg 5.4, avg - Malee = 5.4 >= 3, 5 of 5 rival columns posted",
+      "row": "format:video"
      },
-     "theme:consumer_engagement": {
+     {
+      "signal": "strong",
+      "malee": 12,
+      "rivals_avg": 3.6,
+      "ratio": 3.33,
+      "diff": -8.4,
+      "rivals_posting": 5,
+      "rivals_counted": 5,
+      "reason": "Malee 12 >= 2.0 x rivals avg 3.6, Malee - avg = 8.4 >= 3",
+      "row": "format:single_photo"
+     },
+     {
+      "signal": "none",
       "malee": 0,
-      "cocomax": 0,
-      "if": 2,
-      "unif": 0,
-      "tipco": 4
+      "rivals_avg": 1.8,
+      "ratio": 0.0,
+      "diff": 1.8,
+      "rivals_posting": 3,
+      "rivals_counted": 5,
+      "reason": "thresholds not met",
+      "row": "format:multi_photo"
      },
-     "theme:branding_storytelling": {
+     {
+      "signal": "none",
+      "malee": 0,
+      "rivals_avg": 0.2,
+      "ratio": 0.0,
+      "diff": 0.2,
+      "rivals_posting": 1,
+      "rivals_counted": 5,
+      "reason": "thresholds not met",
+      "row": "format:text"
+     },
+     {
+      "signal": "none",
+      "malee": 0,
+      "rivals_avg": 1.2,
+      "ratio": 0.0,
+      "diff": 1.2,
+      "rivals_posting": 3,
+      "rivals_counted": 5,
+      "reason": "thresholds not met",
+      "row": "theme:trends_culture"
+     },
+     {
+      "signal": "none",
+      "malee": 0,
+      "rivals_avg": 1.2,
+      "ratio": 0.0,
+      "diff": 1.2,
+      "rivals_posting": 2,
+      "rivals_counted": 5,
+      "reason": "thresholds not met",
+      "row": "theme:consumer_engagement"
+     },
+     {
+      "signal": "gap",
       "malee": 1,
-      "cocomax": 4,
-      "if": 2,
-      "unif": 1,
-      "tipco": 28
+      "rivals_avg": 7.0,
+      "ratio": 0.14,
+      "diff": 6.0,
+      "rivals_posting": 5,
+      "rivals_counted": 5,
+      "reason": "Malee 1 <= 0.5 x rivals avg 7.0, avg - Malee = 6.0 >= 3, 5 of 5 rival columns posted",
+      "row": "theme:branding_storytelling"
      },
-     "theme:sales_promotion": {
+     {
+      "signal": "strong",
       "malee": 12,
-      "cocomax": 2,
-      "if": 3,
-      "unif": 0,
-      "tipco": 6
-     },
-     "format:video": {
-      "malee": 0,
-      "cocomax": 3,
-      "if": 1,
-      "unif": 1,
-      "tipco": 22
-     },
-     "format:single_photo": {
-      "malee": 12,
-      "cocomax": 5,
-      "if": 6,
-      "unif": 2,
-      "tipco": 5
-     },
-     "format:multi_photo": {
-      "malee": 0,
-      "cocomax": 0,
-      "if": 1,
-      "unif": 0,
-      "tipco": 8
-     },
-     "format:text": {
-      "malee": 0,
-      "cocomax": 0,
-      "if": 0,
-      "unif": 0,
-      "tipco": 1
+      "rivals_avg": 2.2,
+      "ratio": 5.45,
+      "diff": -9.8,
+      "rivals_posting": 3,
+      "rivals_counted": 5,
+      "reason": "Malee 12 >= 2.0 x rivals avg 2.2, Malee - avg = 9.8 >= 3",
+      "row": "theme:sales_promotion"
      }
+    ]
+   },
+   "gap_check_by_platform": {
+    "facebook": {
+     "rule": "user rule 8 Dec 2026 15:20 (see signal_for_row docstring and METHOD.md)",
+     "platform": "facebook",
+     "rivals": [
+      "cocomax",
+      "if",
+      "unif",
+      "tipco_hs",
+      "tipco_wh"
+     ],
+     "rows": [
+      {
+       "signal": "gap",
+       "malee": 0,
+       "rivals_avg": 3.0,
+       "ratio": 0.0,
+       "diff": 3.0,
+       "rivals_posting": 5,
+       "rivals_counted": 5,
+       "reason": "Malee 0 <= 0.5 x rivals avg 3.0, avg - Malee = 3.0 >= 3, 5 of 5 rival columns posted",
+       "row": "format:video"
+      },
+      {
+       "signal": "strong",
+       "malee": 12,
+       "rivals_avg": 3.6,
+       "ratio": 3.33,
+       "diff": -8.4,
+       "rivals_posting": 5,
+       "rivals_counted": 5,
+       "reason": "Malee 12 >= 2.0 x rivals avg 3.6, Malee - avg = 8.4 >= 3",
+       "row": "format:single_photo"
+      },
+      {
+       "signal": "none",
+       "malee": 0,
+       "rivals_avg": 1.0,
+       "ratio": 0.0,
+       "diff": 1.0,
+       "rivals_posting": 3,
+       "rivals_counted": 5,
+       "reason": "thresholds not met",
+       "row": "format:multi_photo"
+      },
+      {
+       "signal": "none",
+       "malee": 0,
+       "rivals_avg": 0.2,
+       "ratio": 0.0,
+       "diff": 0.2,
+       "rivals_posting": 1,
+       "rivals_counted": 5,
+       "reason": "thresholds not met",
+       "row": "format:text"
+      },
+      {
+       "signal": "none",
+       "malee": 0,
+       "rivals_avg": 1.2,
+       "ratio": 0.0,
+       "diff": 1.2,
+       "rivals_posting": 3,
+       "rivals_counted": 5,
+       "reason": "thresholds not met",
+       "row": "theme:trends_culture"
+      },
+      {
+       "signal": "none",
+       "malee": 0,
+       "rivals_avg": 0.8,
+       "ratio": 0.0,
+       "diff": 0.8,
+       "rivals_posting": 2,
+       "rivals_counted": 5,
+       "reason": "thresholds not met",
+       "row": "theme:consumer_engagement"
+      },
+      {
+       "signal": "gap",
+       "malee": 1,
+       "rivals_avg": 4.8,
+       "ratio": 0.21,
+       "diff": 3.8,
+       "rivals_posting": 5,
+       "rivals_counted": 5,
+       "reason": "Malee 1 <= 0.5 x rivals avg 4.8, avg - Malee = 3.8 >= 3, 5 of 5 rival columns posted",
+       "row": "theme:branding_storytelling"
+      },
+      {
+       "signal": "strong",
+       "malee": 12,
+       "rivals_avg": 1.4,
+       "ratio": 8.57,
+       "diff": -10.6,
+       "rivals_posting": 3,
+       "rivals_counted": 5,
+       "reason": "Malee 12 >= 2.0 x rivals avg 1.4, Malee - avg = 10.6 >= 3",
+       "row": "theme:sales_promotion"
+      }
+     ]
+    },
+    "tiktok": {
+     "rule": "user rule 8 Dec 2026 15:20 (see signal_for_row docstring and METHOD.md)",
+     "platform": "tiktok",
+     "rivals": [
+      "cocomax",
+      "if",
+      "unif",
+      "tipco_hs",
+      "tipco_wh"
+     ],
+     "rows": [
+      {
+       "signal": "none",
+       "malee": 0,
+       "rivals_avg": 3.0,
+       "ratio": 0.0,
+       "diff": 3.0,
+       "rivals_posting": 1,
+       "rivals_counted": 4,
+       "reason": "thresholds not met",
+       "row": "format:video"
+      },
+      {
+       "signal": "none",
+       "malee": 0,
+       "rivals_avg": 0.0,
+       "ratio": null,
+       "diff": 0.0,
+       "rivals_posting": 0,
+       "rivals_counted": 4,
+       "reason": "thresholds not met",
+       "row": "format:single_photo"
+      },
+      {
+       "signal": "none",
+       "malee": 0,
+       "rivals_avg": 1.0,
+       "ratio": 0.0,
+       "diff": 1.0,
+       "rivals_posting": 1,
+       "rivals_counted": 4,
+       "reason": "thresholds not met",
+       "row": "format:multi_photo"
+      },
+      {
+       "signal": "none",
+       "malee": 0,
+       "rivals_avg": 0.0,
+       "ratio": null,
+       "diff": 0.0,
+       "rivals_posting": 0,
+       "rivals_counted": 4,
+       "reason": "thresholds not met",
+       "row": "format:text"
+      },
+      {
+       "signal": "none",
+       "malee": 0,
+       "rivals_avg": 0.0,
+       "ratio": null,
+       "diff": 0.0,
+       "rivals_posting": 0,
+       "rivals_counted": 4,
+       "reason": "thresholds not met",
+       "row": "theme:trends_culture"
+      },
+      {
+       "signal": "none",
+       "malee": 0,
+       "rivals_avg": 0.5,
+       "ratio": 0.0,
+       "diff": 0.5,
+       "rivals_posting": 1,
+       "rivals_counted": 4,
+       "reason": "thresholds not met",
+       "row": "theme:consumer_engagement"
+      },
+      {
+       "signal": "none",
+       "malee": 0,
+       "rivals_avg": 2.8,
+       "ratio": 0.0,
+       "diff": 2.8,
+       "rivals_posting": 1,
+       "rivals_counted": 4,
+       "reason": "thresholds not met",
+       "row": "theme:branding_storytelling"
+      },
+      {
+       "signal": "none",
+       "malee": 0,
+       "rivals_avg": 1.0,
+       "ratio": 0.0,
+       "diff": 1.0,
+       "rivals_posting": 1,
+       "rivals_counted": 4,
+       "reason": "thresholds not met",
+       "row": "theme:sales_promotion"
+      }
+     ]
     }
    }
   },
@@ -6409,79 +6867,308 @@
     }
    },
    "gap_check": {
-    "rule": "allow if >=3 of 4 rivals have >=5 posts in range; marker if Malee=0 and >=3 of 4 rivals have >=2 posts in the row",
-    "rivals_with_5_posts": 3,
-    "allowed": true,
-    "markers": [
-     {
-      "row": "format:video",
-      "marker": "gap: 3 of 4 rivals post this, Malee 0",
-      "rival_counts": {
-       "malee": 0,
-       "cocomax": 8,
-       "if": 4,
-       "unif": 0,
-       "tipco": 10
-      }
-     }
+    "rule": "user rule 8 Dec 2026 15:20 (see signal_for_row docstring and METHOD.md)",
+    "platform": "all",
+    "rivals": [
+     "cocomax",
+     "if",
+     "unif",
+     "tipco_hs",
+     "tipco_wh"
     ],
-    "counts": {
-     "theme:trends_culture": {
+    "rows": [
+     {
+      "signal": "gap",
       "malee": 0,
-      "cocomax": 1,
-      "if": 1,
-      "unif": 0,
-      "tipco": 0
+      "rivals_avg": 4.4,
+      "ratio": 0.0,
+      "diff": 4.4,
+      "rivals_posting": 4,
+      "rivals_counted": 5,
+      "reason": "Malee 0 <= 0.5 x rivals avg 4.4, avg - Malee = 4.4 >= 3, 4 of 5 rival columns posted",
+      "row": "format:video"
      },
-     "theme:consumer_engagement": {
-      "malee": 2,
-      "cocomax": 4,
-      "if": 8,
-      "unif": 0,
-      "tipco": 3
-     },
-     "theme:branding_storytelling": {
-      "malee": 1,
-      "cocomax": 8,
-      "if": 3,
-      "unif": 0,
-      "tipco": 28
-     },
-     "theme:sales_promotion": {
-      "malee": 1,
-      "cocomax": 5,
-      "if": 3,
-      "unif": 1,
-      "tipco": 8
-     },
-     "format:video": {
-      "malee": 0,
-      "cocomax": 8,
-      "if": 4,
-      "unif": 0,
-      "tipco": 10
-     },
-     "format:single_photo": {
+     {
+      "signal": "gap",
       "malee": 3,
-      "cocomax": 10,
-      "if": 8,
-      "unif": 1,
-      "tipco": 17
+      "rivals_avg": 7.2,
+      "ratio": 0.42,
+      "diff": 4.2,
+      "rivals_posting": 5,
+      "rivals_counted": 5,
+      "reason": "Malee 3 <= 0.5 x rivals avg 7.2, avg - Malee = 4.2 >= 3, 5 of 5 rival columns posted",
+      "row": "format:single_photo"
      },
-     "format:multi_photo": {
+     {
+      "signal": "none",
       "malee": 1,
-      "cocomax": 0,
-      "if": 1,
-      "unif": 0,
-      "tipco": 12
+      "rivals_avg": 2.6,
+      "ratio": 0.38,
+      "diff": 1.6,
+      "rivals_posting": 3,
+      "rivals_counted": 5,
+      "reason": "thresholds not met",
+      "row": "format:multi_photo"
      },
-     "format:text": {
+     {
+      "signal": "none",
       "malee": 0,
-      "cocomax": 0,
-      "if": 1,
-      "unif": 0,
-      "tipco": 0
+      "rivals_avg": 0.2,
+      "ratio": 0.0,
+      "diff": 0.2,
+      "rivals_posting": 1,
+      "rivals_counted": 5,
+      "reason": "thresholds not met",
+      "row": "format:text"
+     },
+     {
+      "signal": "none",
+      "malee": 0,
+      "rivals_avg": 0.4,
+      "ratio": 0.0,
+      "diff": 0.4,
+      "rivals_posting": 2,
+      "rivals_counted": 5,
+      "reason": "thresholds not met",
+      "row": "theme:trends_culture"
+     },
+     {
+      "signal": "none",
+      "malee": 2,
+      "rivals_avg": 3.0,
+      "ratio": 0.67,
+      "diff": 1.0,
+      "rivals_posting": 3,
+      "rivals_counted": 5,
+      "reason": "thresholds not met",
+      "row": "theme:consumer_engagement"
+     },
+     {
+      "signal": "gap",
+      "malee": 1,
+      "rivals_avg": 7.8,
+      "ratio": 0.13,
+      "diff": 6.8,
+      "rivals_posting": 4,
+      "rivals_counted": 5,
+      "reason": "Malee 1 <= 0.5 x rivals avg 7.8, avg - Malee = 6.8 >= 3, 4 of 5 rival columns posted",
+      "row": "theme:branding_storytelling"
+     },
+     {
+      "signal": "none",
+      "malee": 1,
+      "rivals_avg": 3.4,
+      "ratio": 0.29,
+      "diff": 2.4,
+      "rivals_posting": 4,
+      "rivals_counted": 5,
+      "reason": "thresholds not met",
+      "row": "theme:sales_promotion"
      }
+    ]
+   },
+   "gap_check_by_platform": {
+    "facebook": {
+     "rule": "user rule 8 Dec 2026 15:20 (see signal_for_row docstring and METHOD.md)",
+     "platform": "facebook",
+     "rivals": [
+      "cocomax",
+      "if",
+      "unif",
+      "tipco_hs",
+      "tipco_wh"
+     ],
+     "rows": [
+      {
+       "signal": "none",
+       "malee": 0,
+       "rivals_avg": 2.6,
+       "ratio": 0.0,
+       "diff": 2.6,
+       "rivals_posting": 4,
+       "rivals_counted": 5,
+       "reason": "thresholds not met",
+       "row": "format:video"
+      },
+      {
+       "signal": "gap",
+       "malee": 3,
+       "rivals_avg": 7.2,
+       "ratio": 0.42,
+       "diff": 4.2,
+       "rivals_posting": 5,
+       "rivals_counted": 5,
+       "reason": "Malee 3 <= 0.5 x rivals avg 7.2, avg - Malee = 4.2 >= 3, 5 of 5 rival columns posted",
+       "row": "format:single_photo"
+      },
+      {
+       "signal": "none",
+       "malee": 1,
+       "rivals_avg": 1.0,
+       "ratio": 1.0,
+       "diff": 0.0,
+       "rivals_posting": 3,
+       "rivals_counted": 5,
+       "reason": "thresholds not met",
+       "row": "format:multi_photo"
+      },
+      {
+       "signal": "none",
+       "malee": 0,
+       "rivals_avg": 0.2,
+       "ratio": 0.0,
+       "diff": 0.2,
+       "rivals_posting": 1,
+       "rivals_counted": 5,
+       "reason": "thresholds not met",
+       "row": "format:text"
+      },
+      {
+       "signal": "none",
+       "malee": 0,
+       "rivals_avg": 0.4,
+       "ratio": 0.0,
+       "diff": 0.4,
+       "rivals_posting": 2,
+       "rivals_counted": 5,
+       "reason": "thresholds not met",
+       "row": "theme:trends_culture"
+      },
+      {
+       "signal": "none",
+       "malee": 2,
+       "rivals_avg": 1.8,
+       "ratio": 1.11,
+       "diff": -0.2,
+       "rivals_posting": 3,
+       "rivals_counted": 5,
+       "reason": "thresholds not met",
+       "row": "theme:consumer_engagement"
+      },
+      {
+       "signal": "gap",
+       "malee": 1,
+       "rivals_avg": 6.2,
+       "ratio": 0.16,
+       "diff": 5.2,
+       "rivals_posting": 4,
+       "rivals_counted": 5,
+       "reason": "Malee 1 <= 0.5 x rivals avg 6.2, avg - Malee = 5.2 >= 3, 4 of 5 rival columns posted",
+       "row": "theme:branding_storytelling"
+      },
+      {
+       "signal": "none",
+       "malee": 1,
+       "rivals_avg": 2.8,
+       "ratio": 0.36,
+       "diff": 1.8,
+       "rivals_posting": 4,
+       "rivals_counted": 5,
+       "reason": "thresholds not met",
+       "row": "theme:sales_promotion"
+      }
+     ]
+    },
+    "tiktok": {
+     "rule": "user rule 8 Dec 2026 15:20 (see signal_for_row docstring and METHOD.md)",
+     "platform": "tiktok",
+     "rivals": [
+      "cocomax",
+      "if",
+      "unif",
+      "tipco_hs",
+      "tipco_wh"
+     ],
+     "rows": [
+      {
+       "signal": "none",
+       "malee": 0,
+       "rivals_avg": 2.2,
+       "ratio": 0.0,
+       "diff": 2.2,
+       "rivals_posting": 3,
+       "rivals_counted": 4,
+       "reason": "thresholds not met",
+       "row": "format:video"
+      },
+      {
+       "signal": "none",
+       "malee": 0,
+       "rivals_avg": 0.0,
+       "ratio": null,
+       "diff": 0.0,
+       "rivals_posting": 0,
+       "rivals_counted": 4,
+       "reason": "thresholds not met",
+       "row": "format:single_photo"
+      },
+      {
+       "signal": "none",
+       "malee": 0,
+       "rivals_avg": 2.0,
+       "ratio": 0.0,
+       "diff": 2.0,
+       "rivals_posting": 1,
+       "rivals_counted": 4,
+       "reason": "thresholds not met",
+       "row": "format:multi_photo"
+      },
+      {
+       "signal": "none",
+       "malee": 0,
+       "rivals_avg": 0.0,
+       "ratio": null,
+       "diff": 0.0,
+       "rivals_posting": 0,
+       "rivals_counted": 4,
+       "reason": "thresholds not met",
+       "row": "format:text"
+      },
+      {
+       "signal": "none",
+       "malee": 0,
+       "rivals_avg": 0.0,
+       "ratio": null,
+       "diff": 0.0,
+       "rivals_posting": 0,
+       "rivals_counted": 4,
+       "reason": "thresholds not met",
+       "row": "theme:trends_culture"
+      },
+      {
+       "signal": "none",
+       "malee": 0,
+       "rivals_avg": 1.5,
+       "ratio": 0.0,
+       "diff": 1.5,
+       "rivals_posting": 3,
+       "rivals_counted": 4,
+       "reason": "thresholds not met",
+       "row": "theme:consumer_engagement"
+      },
+      {
+       "signal": "none",
+       "malee": 0,
+       "rivals_avg": 2.0,
+       "ratio": 0.0,
+       "diff": 2.0,
+       "rivals_posting": 2,
+       "rivals_counted": 4,
+       "reason": "thresholds not met",
+       "row": "theme:branding_storytelling"
+      },
+      {
+       "signal": "none",
+       "malee": 0,
+       "rivals_avg": 0.8,
+       "ratio": 0.0,
+       "diff": 0.8,
+       "rivals_posting": 1,
+       "rivals_counted": 4,
+       "reason": "thresholds not met",
+       "row": "theme:sales_promotion"
+      }
+     ]
     }
    }
   },
@@ -8493,67 +9180,308 @@
     }
    },
    "gap_check": {
-    "rule": "allow if >=3 of 4 rivals have >=5 posts in range; marker if Malee=0 and >=3 of 4 rivals have >=2 posts in the row",
-    "rivals_with_5_posts": 3,
-    "allowed": true,
-    "markers": [],
-    "counts": {
-     "theme:trends_culture": {
-      "malee": 1,
-      "cocomax": 2,
-      "if": 2,
-      "unif": 2,
-      "tipco": 0
-     },
-     "theme:consumer_engagement": {
+    "rule": "user rule 8 Dec 2026 15:20 (see signal_for_row docstring and METHOD.md)",
+    "platform": "all",
+    "rivals": [
+     "cocomax",
+     "if",
+     "unif",
+     "tipco_hs",
+     "tipco_wh"
+    ],
+    "rows": [
+     {
+      "signal": "gap",
       "malee": 0,
-      "cocomax": 1,
-      "if": 2,
-      "unif": 0,
-      "tipco": 4
+      "rivals_avg": 5.2,
+      "ratio": 0.0,
+      "diff": 5.2,
+      "rivals_posting": 5,
+      "rivals_counted": 5,
+      "reason": "Malee 0 <= 0.5 x rivals avg 5.2, avg - Malee = 5.2 >= 3, 5 of 5 rival columns posted",
+      "row": "format:video"
      },
-     "theme:branding_storytelling": {
-      "malee": 1,
-      "cocomax": 4,
-      "if": 2,
-      "unif": 1,
-      "tipco": 28
-     },
-     "theme:sales_promotion": {
-      "malee": 7,
-      "cocomax": 2,
-      "if": 3,
-      "unif": 0,
-      "tipco": 6
-     },
-     "format:video": {
-      "malee": 0,
-      "cocomax": 3,
-      "if": 1,
-      "unif": 1,
-      "tipco": 21
-     },
-     "format:single_photo": {
+     {
+      "signal": "strong",
       "malee": 8,
-      "cocomax": 5,
-      "if": 6,
-      "unif": 2,
-      "tipco": 5
+      "rivals_avg": 3.6,
+      "ratio": 2.22,
+      "diff": -4.4,
+      "rivals_posting": 5,
+      "rivals_counted": 5,
+      "reason": "Malee 8 >= 2.0 x rivals avg 3.6, Malee - avg = 4.4 >= 3",
+      "row": "format:single_photo"
      },
-     "format:multi_photo": {
+     {
+      "signal": "none",
       "malee": 0,
-      "cocomax": 1,
-      "if": 1,
-      "unif": 0,
-      "tipco": 9
+      "rivals_avg": 2.2,
+      "ratio": 0.0,
+      "diff": 2.2,
+      "rivals_posting": 4,
+      "rivals_counted": 5,
+      "reason": "thresholds not met",
+      "row": "format:multi_photo"
      },
-     "format:text": {
+     {
+      "signal": "none",
       "malee": 0,
-      "cocomax": 0,
-      "if": 0,
-      "unif": 0,
-      "tipco": 1
+      "rivals_avg": 0.2,
+      "ratio": 0.0,
+      "diff": 0.2,
+      "rivals_posting": 1,
+      "rivals_counted": 5,
+      "reason": "thresholds not met",
+      "row": "format:text"
+     },
+     {
+      "signal": "none",
+      "malee": 1,
+      "rivals_avg": 1.2,
+      "ratio": 0.83,
+      "diff": 0.2,
+      "rivals_posting": 3,
+      "rivals_counted": 5,
+      "reason": "thresholds not met",
+      "row": "theme:trends_culture"
+     },
+     {
+      "signal": "none",
+      "malee": 0,
+      "rivals_avg": 1.4,
+      "ratio": 0.0,
+      "diff": 1.4,
+      "rivals_posting": 3,
+      "rivals_counted": 5,
+      "reason": "thresholds not met",
+      "row": "theme:consumer_engagement"
+     },
+     {
+      "signal": "gap",
+      "malee": 1,
+      "rivals_avg": 7.0,
+      "ratio": 0.14,
+      "diff": 6.0,
+      "rivals_posting": 5,
+      "rivals_counted": 5,
+      "reason": "Malee 1 <= 0.5 x rivals avg 7.0, avg - Malee = 6.0 >= 3, 5 of 5 rival columns posted",
+      "row": "theme:branding_storytelling"
+     },
+     {
+      "signal": "strong",
+      "malee": 7,
+      "rivals_avg": 2.2,
+      "ratio": 3.18,
+      "diff": -4.8,
+      "rivals_posting": 3,
+      "rivals_counted": 5,
+      "reason": "Malee 7 >= 2.0 x rivals avg 2.2, Malee - avg = 4.8 >= 3",
+      "row": "theme:sales_promotion"
      }
+    ]
+   },
+   "gap_check_by_platform": {
+    "facebook": {
+     "rule": "user rule 8 Dec 2026 15:20 (see signal_for_row docstring and METHOD.md)",
+     "platform": "facebook",
+     "rivals": [
+      "cocomax",
+      "if",
+      "unif",
+      "tipco_hs",
+      "tipco_wh"
+     ],
+     "rows": [
+      {
+       "signal": "none",
+       "malee": 0,
+       "rivals_avg": 2.8,
+       "ratio": 0.0,
+       "diff": 2.8,
+       "rivals_posting": 5,
+       "rivals_counted": 5,
+       "reason": "thresholds not met",
+       "row": "format:video"
+      },
+      {
+       "signal": "strong",
+       "malee": 8,
+       "rivals_avg": 3.6,
+       "ratio": 2.22,
+       "diff": -4.4,
+       "rivals_posting": 5,
+       "rivals_counted": 5,
+       "reason": "Malee 8 >= 2.0 x rivals avg 3.6, Malee - avg = 4.4 >= 3",
+       "row": "format:single_photo"
+      },
+      {
+       "signal": "none",
+       "malee": 0,
+       "rivals_avg": 1.4,
+       "ratio": 0.0,
+       "diff": 1.4,
+       "rivals_posting": 4,
+       "rivals_counted": 5,
+       "reason": "thresholds not met",
+       "row": "format:multi_photo"
+      },
+      {
+       "signal": "none",
+       "malee": 0,
+       "rivals_avg": 0.2,
+       "ratio": 0.0,
+       "diff": 0.2,
+       "rivals_posting": 1,
+       "rivals_counted": 5,
+       "reason": "thresholds not met",
+       "row": "format:text"
+      },
+      {
+       "signal": "none",
+       "malee": 1,
+       "rivals_avg": 1.2,
+       "ratio": 0.83,
+       "diff": 0.2,
+       "rivals_posting": 3,
+       "rivals_counted": 5,
+       "reason": "thresholds not met",
+       "row": "theme:trends_culture"
+      },
+      {
+       "signal": "none",
+       "malee": 0,
+       "rivals_avg": 1.0,
+       "ratio": 0.0,
+       "diff": 1.0,
+       "rivals_posting": 3,
+       "rivals_counted": 5,
+       "reason": "thresholds not met",
+       "row": "theme:consumer_engagement"
+      },
+      {
+       "signal": "gap",
+       "malee": 1,
+       "rivals_avg": 4.8,
+       "ratio": 0.21,
+       "diff": 3.8,
+       "rivals_posting": 5,
+       "rivals_counted": 5,
+       "reason": "Malee 1 <= 0.5 x rivals avg 4.8, avg - Malee = 3.8 >= 3, 5 of 5 rival columns posted",
+       "row": "theme:branding_storytelling"
+      },
+      {
+       "signal": "strong",
+       "malee": 7,
+       "rivals_avg": 1.4,
+       "ratio": 5.0,
+       "diff": -5.6,
+       "rivals_posting": 3,
+       "rivals_counted": 5,
+       "reason": "Malee 7 >= 2.0 x rivals avg 1.4, Malee - avg = 5.6 >= 3",
+       "row": "theme:sales_promotion"
+      }
+     ]
+    },
+    "tiktok": {
+     "rule": "user rule 8 Dec 2026 15:20 (see signal_for_row docstring and METHOD.md)",
+     "platform": "tiktok",
+     "rivals": [
+      "cocomax",
+      "if",
+      "unif",
+      "tipco_hs",
+      "tipco_wh"
+     ],
+     "rows": [
+      {
+       "signal": "none",
+       "malee": 0,
+       "rivals_avg": 3.0,
+       "ratio": 0.0,
+       "diff": 3.0,
+       "rivals_posting": 1,
+       "rivals_counted": 4,
+       "reason": "thresholds not met",
+       "row": "format:video"
+      },
+      {
+       "signal": "none",
+       "malee": 0,
+       "rivals_avg": 0.0,
+       "ratio": null,
+       "diff": 0.0,
+       "rivals_posting": 0,
+       "rivals_counted": 4,
+       "reason": "thresholds not met",
+       "row": "format:single_photo"
+      },
+      {
+       "signal": "none",
+       "malee": 0,
+       "rivals_avg": 1.0,
+       "ratio": 0.0,
+       "diff": 1.0,
+       "rivals_posting": 1,
+       "rivals_counted": 4,
+       "reason": "thresholds not met",
+       "row": "format:multi_photo"
+      },
+      {
+       "signal": "none",
+       "malee": 0,
+       "rivals_avg": 0.0,
+       "ratio": null,
+       "diff": 0.0,
+       "rivals_posting": 0,
+       "rivals_counted": 4,
+       "reason": "thresholds not met",
+       "row": "format:text"
+      },
+      {
+       "signal": "none",
+       "malee": 0,
+       "rivals_avg": 0.0,
+       "ratio": null,
+       "diff": 0.0,
+       "rivals_posting": 0,
+       "rivals_counted": 4,
+       "reason": "thresholds not met",
+       "row": "theme:trends_culture"
+      },
+      {
+       "signal": "none",
+       "malee": 0,
+       "rivals_avg": 0.5,
+       "ratio": 0.0,
+       "diff": 0.5,
+       "rivals_posting": 1,
+       "rivals_counted": 4,
+       "reason": "thresholds not met",
+       "row": "theme:consumer_engagement"
+      },
+      {
+       "signal": "none",
+       "malee": 0,
+       "rivals_avg": 2.8,
+       "ratio": 0.0,
+       "diff": 2.8,
+       "rivals_posting": 1,
+       "rivals_counted": 4,
+       "reason": "thresholds not met",
+       "row": "theme:branding_storytelling"
+      },
+      {
+       "signal": "none",
+       "malee": 0,
+       "rivals_avg": 1.0,
+       "ratio": 0.0,
+       "diff": 1.0,
+       "rivals_posting": 1,
+       "rivals_counted": 4,
+       "reason": "thresholds not met",
+       "row": "theme:sales_promotion"
+      }
+     ]
     }
    }
   },
@@ -10137,67 +11065,308 @@
     }
    },
    "gap_check": {
-    "rule": "allow if >=3 of 4 rivals have >=5 posts in range; marker if Malee=0 and >=3 of 4 rivals have >=2 posts in the row",
-    "rivals_with_5_posts": 1,
-    "allowed": false,
-    "markers": [],
-    "counts": {
-     "theme:trends_culture": {
+    "rule": "user rule 8 Dec 2026 15:20 (see signal_for_row docstring and METHOD.md)",
+    "platform": "all",
+    "rivals": [
+     "cocomax",
+     "if",
+     "unif",
+     "tipco_hs",
+     "tipco_wh"
+    ],
+    "rows": [
+     {
+      "signal": "no_data",
       "malee": 0,
-      "cocomax": 0,
-      "if": 0,
-      "unif": 0,
-      "tipco": 0
+      "rivals_avg": null,
+      "ratio": null,
+      "diff": null,
+      "rivals_posting": null,
+      "rivals_counted": null,
+      "reason": "rival data missing (no data): unif",
+      "row": "format:video"
      },
-     "theme:consumer_engagement": {
-      "malee": 0,
-      "cocomax": 0,
-      "if": 1,
-      "unif": 0,
-      "tipco": 3
-     },
-     "theme:branding_storytelling": {
-      "malee": 0,
-      "cocomax": 2,
-      "if": 2,
-      "unif": 0,
-      "tipco": 6
-     },
-     "theme:sales_promotion": {
+     {
+      "signal": "no_data",
       "malee": 1,
-      "cocomax": 1,
-      "if": 1,
-      "unif": 0,
-      "tipco": 1
+      "rivals_avg": null,
+      "ratio": null,
+      "diff": null,
+      "rivals_posting": null,
+      "rivals_counted": null,
+      "reason": "rival data missing (no data): unif",
+      "row": "format:single_photo"
      },
-     "format:video": {
+     {
+      "signal": "no_data",
       "malee": 0,
-      "cocomax": 0,
-      "if": 1,
-      "unif": 0,
-      "tipco": 2
+      "rivals_avg": null,
+      "ratio": null,
+      "diff": null,
+      "rivals_posting": null,
+      "rivals_counted": null,
+      "reason": "rival data missing (no data): unif",
+      "row": "format:multi_photo"
      },
-     "format:single_photo": {
+     {
+      "signal": "no_data",
+      "malee": 0,
+      "rivals_avg": null,
+      "ratio": null,
+      "diff": null,
+      "rivals_posting": null,
+      "rivals_counted": null,
+      "reason": "rival data missing (no data): unif",
+      "row": "format:text"
+     },
+     {
+      "signal": "no_data",
+      "malee": 0,
+      "rivals_avg": null,
+      "ratio": null,
+      "diff": null,
+      "rivals_posting": null,
+      "rivals_counted": null,
+      "reason": "rival data missing (no data): unif",
+      "row": "theme:trends_culture"
+     },
+     {
+      "signal": "no_data",
+      "malee": 0,
+      "rivals_avg": null,
+      "ratio": null,
+      "diff": null,
+      "rivals_posting": null,
+      "rivals_counted": null,
+      "reason": "rival data missing (no data): unif",
+      "row": "theme:consumer_engagement"
+     },
+     {
+      "signal": "no_data",
+      "malee": 0,
+      "rivals_avg": null,
+      "ratio": null,
+      "diff": null,
+      "rivals_posting": null,
+      "rivals_counted": null,
+      "reason": "rival data missing (no data): unif",
+      "row": "theme:branding_storytelling"
+     },
+     {
+      "signal": "no_data",
       "malee": 1,
-      "cocomax": 3,
-      "if": 2,
-      "unif": 0,
-      "tipco": 5
-     },
-     "format:multi_photo": {
-      "malee": 0,
-      "cocomax": 0,
-      "if": 1,
-      "unif": 0,
-      "tipco": 3
-     },
-     "format:text": {
-      "malee": 0,
-      "cocomax": 0,
-      "if": 0,
-      "unif": 0,
-      "tipco": 0
+      "rivals_avg": null,
+      "ratio": null,
+      "diff": null,
+      "rivals_posting": null,
+      "rivals_counted": null,
+      "reason": "rival data missing (no data): unif",
+      "row": "theme:sales_promotion"
      }
+    ]
+   },
+   "gap_check_by_platform": {
+    "facebook": {
+     "rule": "user rule 8 Dec 2026 15:20 (see signal_for_row docstring and METHOD.md)",
+     "platform": "facebook",
+     "rivals": [
+      "cocomax",
+      "if",
+      "unif",
+      "tipco_hs",
+      "tipco_wh"
+     ],
+     "rows": [
+      {
+       "signal": "no_data",
+       "malee": 0,
+       "rivals_avg": null,
+       "ratio": null,
+       "diff": null,
+       "rivals_posting": null,
+       "rivals_counted": null,
+       "reason": "rival data missing (no data): unif",
+       "row": "format:video"
+      },
+      {
+       "signal": "no_data",
+       "malee": 1,
+       "rivals_avg": null,
+       "ratio": null,
+       "diff": null,
+       "rivals_posting": null,
+       "rivals_counted": null,
+       "reason": "rival data missing (no data): unif",
+       "row": "format:single_photo"
+      },
+      {
+       "signal": "no_data",
+       "malee": 0,
+       "rivals_avg": null,
+       "ratio": null,
+       "diff": null,
+       "rivals_posting": null,
+       "rivals_counted": null,
+       "reason": "rival data missing (no data): unif",
+       "row": "format:multi_photo"
+      },
+      {
+       "signal": "no_data",
+       "malee": 0,
+       "rivals_avg": null,
+       "ratio": null,
+       "diff": null,
+       "rivals_posting": null,
+       "rivals_counted": null,
+       "reason": "rival data missing (no data): unif",
+       "row": "format:text"
+      },
+      {
+       "signal": "no_data",
+       "malee": 0,
+       "rivals_avg": null,
+       "ratio": null,
+       "diff": null,
+       "rivals_posting": null,
+       "rivals_counted": null,
+       "reason": "rival data missing (no data): unif",
+       "row": "theme:trends_culture"
+      },
+      {
+       "signal": "no_data",
+       "malee": 0,
+       "rivals_avg": null,
+       "ratio": null,
+       "diff": null,
+       "rivals_posting": null,
+       "rivals_counted": null,
+       "reason": "rival data missing (no data): unif",
+       "row": "theme:consumer_engagement"
+      },
+      {
+       "signal": "no_data",
+       "malee": 0,
+       "rivals_avg": null,
+       "ratio": null,
+       "diff": null,
+       "rivals_posting": null,
+       "rivals_counted": null,
+       "reason": "rival data missing (no data): unif",
+       "row": "theme:branding_storytelling"
+      },
+      {
+       "signal": "no_data",
+       "malee": 1,
+       "rivals_avg": null,
+       "ratio": null,
+       "diff": null,
+       "rivals_posting": null,
+       "rivals_counted": null,
+       "reason": "rival data missing (no data): unif",
+       "row": "theme:sales_promotion"
+      }
+     ]
+    },
+    "tiktok": {
+     "rule": "user rule 8 Dec 2026 15:20 (see signal_for_row docstring and METHOD.md)",
+     "platform": "tiktok",
+     "rivals": [
+      "cocomax",
+      "if",
+      "unif",
+      "tipco_hs",
+      "tipco_wh"
+     ],
+     "rows": [
+      {
+       "signal": "none",
+       "malee": 0,
+       "rivals_avg": 0.2,
+       "ratio": 0.0,
+       "diff": 0.2,
+       "rivals_posting": 1,
+       "rivals_counted": 4,
+       "reason": "thresholds not met",
+       "row": "format:video"
+      },
+      {
+       "signal": "none",
+       "malee": 0,
+       "rivals_avg": 0.0,
+       "ratio": null,
+       "diff": 0.0,
+       "rivals_posting": 0,
+       "rivals_counted": 4,
+       "reason": "thresholds not met",
+       "row": "format:single_photo"
+      },
+      {
+       "signal": "none",
+       "malee": 0,
+       "rivals_avg": 0.2,
+       "ratio": 0.0,
+       "diff": 0.2,
+       "rivals_posting": 1,
+       "rivals_counted": 4,
+       "reason": "thresholds not met",
+       "row": "format:multi_photo"
+      },
+      {
+       "signal": "none",
+       "malee": 0,
+       "rivals_avg": 0.0,
+       "ratio": null,
+       "diff": 0.0,
+       "rivals_posting": 0,
+       "rivals_counted": 4,
+       "reason": "thresholds not met",
+       "row": "format:text"
+      },
+      {
+       "signal": "none",
+       "malee": 0,
+       "rivals_avg": 0.0,
+       "ratio": null,
+       "diff": 0.0,
+       "rivals_posting": 0,
+       "rivals_counted": 4,
+       "reason": "thresholds not met",
+       "row": "theme:trends_culture"
+      },
+      {
+       "signal": "none",
+       "malee": 0,
+       "rivals_avg": 0.5,
+       "ratio": 0.0,
+       "diff": 0.5,
+       "rivals_posting": 1,
+       "rivals_counted": 4,
+       "reason": "thresholds not met",
+       "row": "theme:consumer_engagement"
+      },
+      {
+       "signal": "none",
+       "malee": 0,
+       "rivals_avg": 0.0,
+       "ratio": null,
+       "diff": 0.0,
+       "rivals_posting": 0,
+       "rivals_counted": 4,
+       "reason": "thresholds not met",
+       "row": "theme:branding_storytelling"
+      },
+      {
+       "signal": "none",
+       "malee": 0,
+       "rivals_avg": 0.0,
+       "ratio": null,
+       "diff": 0.0,
+       "rivals_posting": 0,
+       "rivals_counted": 4,
+       "reason": "thresholds not met",
+       "row": "theme:sales_promotion"
+      }
+     ]
     }
    }
   },
@@ -11837,67 +13006,308 @@
     }
    },
    "gap_check": {
-    "rule": "allow if >=3 of 4 rivals have >=5 posts in range; marker if Malee=0 and >=3 of 4 rivals have >=2 posts in the row",
-    "rivals_with_5_posts": 2,
-    "allowed": false,
-    "markers": [],
-    "counts": {
-     "theme:trends_culture": {
-      "malee": 0,
-      "cocomax": 1,
-      "if": 1,
-      "unif": 0,
-      "tipco": 0
+    "rule": "user rule 8 Dec 2026 15:20 (see signal_for_row docstring and METHOD.md)",
+    "platform": "all",
+    "rivals": [
+     "cocomax",
+     "if",
+     "unif",
+     "tipco_hs",
+     "tipco_wh"
+    ],
+    "rows": [
+     {
+      "signal": "no_data",
+      "malee": null,
+      "rivals_avg": null,
+      "ratio": null,
+      "diff": null,
+      "rivals_posting": null,
+      "rivals_counted": null,
+      "reason": "Malee data missing for this row",
+      "row": "format:video"
      },
-     "theme:consumer_engagement": {
-      "malee": 0,
-      "cocomax": 2,
-      "if": 3,
-      "unif": 0,
-      "tipco": 0
+     {
+      "signal": "no_data",
+      "malee": null,
+      "rivals_avg": null,
+      "ratio": null,
+      "diff": null,
+      "rivals_posting": null,
+      "rivals_counted": null,
+      "reason": "Malee data missing for this row",
+      "row": "format:single_photo"
      },
-     "theme:branding_storytelling": {
-      "malee": 0,
-      "cocomax": 3,
-      "if": 0,
-      "unif": 0,
-      "tipco": 9
+     {
+      "signal": "no_data",
+      "malee": null,
+      "rivals_avg": null,
+      "ratio": null,
+      "diff": null,
+      "rivals_posting": null,
+      "rivals_counted": null,
+      "reason": "Malee data missing for this row",
+      "row": "format:multi_photo"
      },
-     "theme:sales_promotion": {
-      "malee": 0,
-      "cocomax": 1,
-      "if": 1,
-      "unif": 1,
-      "tipco": 2
+     {
+      "signal": "no_data",
+      "malee": null,
+      "rivals_avg": null,
+      "ratio": null,
+      "diff": null,
+      "rivals_posting": null,
+      "rivals_counted": null,
+      "reason": "Malee data missing for this row",
+      "row": "format:text"
      },
-     "format:video": {
-      "malee": 0,
-      "cocomax": 4,
-      "if": 1,
-      "unif": 0,
-      "tipco": 6
+     {
+      "signal": "no_data",
+      "malee": null,
+      "rivals_avg": null,
+      "ratio": null,
+      "diff": null,
+      "rivals_posting": null,
+      "rivals_counted": null,
+      "reason": "Malee data missing for this row",
+      "row": "theme:trends_culture"
      },
-     "format:single_photo": {
-      "malee": 0,
-      "cocomax": 3,
-      "if": 3,
-      "unif": 1,
-      "tipco": 2
+     {
+      "signal": "no_data",
+      "malee": null,
+      "rivals_avg": null,
+      "ratio": null,
+      "diff": null,
+      "rivals_posting": null,
+      "rivals_counted": null,
+      "reason": "Malee data missing for this row",
+      "row": "theme:consumer_engagement"
      },
-     "format:multi_photo": {
-      "malee": 0,
-      "cocomax": 0,
-      "if": 0,
-      "unif": 0,
-      "tipco": 3
+     {
+      "signal": "no_data",
+      "malee": null,
+      "rivals_avg": null,
+      "ratio": null,
+      "diff": null,
+      "rivals_posting": null,
+      "rivals_counted": null,
+      "reason": "Malee data missing for this row",
+      "row": "theme:branding_storytelling"
      },
-     "format:text": {
-      "malee": 0,
-      "cocomax": 0,
-      "if": 0,
-      "unif": 0,
-      "tipco": 0
+     {
+      "signal": "no_data",
+      "malee": null,
+      "rivals_avg": null,
+      "ratio": null,
+      "diff": null,
+      "rivals_posting": null,
+      "rivals_counted": null,
+      "reason": "Malee data missing for this row",
+      "row": "theme:sales_promotion"
      }
+    ]
+   },
+   "gap_check_by_platform": {
+    "facebook": {
+     "rule": "user rule 8 Dec 2026 15:20 (see signal_for_row docstring and METHOD.md)",
+     "platform": "facebook",
+     "rivals": [
+      "cocomax",
+      "if",
+      "unif",
+      "tipco_hs",
+      "tipco_wh"
+     ],
+     "rows": [
+      {
+       "signal": "no_data",
+       "malee": null,
+       "rivals_avg": null,
+       "ratio": null,
+       "diff": null,
+       "rivals_posting": null,
+       "rivals_counted": null,
+       "reason": "Malee data missing for this row",
+       "row": "format:video"
+      },
+      {
+       "signal": "no_data",
+       "malee": null,
+       "rivals_avg": null,
+       "ratio": null,
+       "diff": null,
+       "rivals_posting": null,
+       "rivals_counted": null,
+       "reason": "Malee data missing for this row",
+       "row": "format:single_photo"
+      },
+      {
+       "signal": "no_data",
+       "malee": null,
+       "rivals_avg": null,
+       "ratio": null,
+       "diff": null,
+       "rivals_posting": null,
+       "rivals_counted": null,
+       "reason": "Malee data missing for this row",
+       "row": "format:multi_photo"
+      },
+      {
+       "signal": "no_data",
+       "malee": null,
+       "rivals_avg": null,
+       "ratio": null,
+       "diff": null,
+       "rivals_posting": null,
+       "rivals_counted": null,
+       "reason": "Malee data missing for this row",
+       "row": "format:text"
+      },
+      {
+       "signal": "no_data",
+       "malee": null,
+       "rivals_avg": null,
+       "ratio": null,
+       "diff": null,
+       "rivals_posting": null,
+       "rivals_counted": null,
+       "reason": "Malee data missing for this row",
+       "row": "theme:trends_culture"
+      },
+      {
+       "signal": "no_data",
+       "malee": null,
+       "rivals_avg": null,
+       "ratio": null,
+       "diff": null,
+       "rivals_posting": null,
+       "rivals_counted": null,
+       "reason": "Malee data missing for this row",
+       "row": "theme:consumer_engagement"
+      },
+      {
+       "signal": "no_data",
+       "malee": null,
+       "rivals_avg": null,
+       "ratio": null,
+       "diff": null,
+       "rivals_posting": null,
+       "rivals_counted": null,
+       "reason": "Malee data missing for this row",
+       "row": "theme:branding_storytelling"
+      },
+      {
+       "signal": "no_data",
+       "malee": null,
+       "rivals_avg": null,
+       "ratio": null,
+       "diff": null,
+       "rivals_posting": null,
+       "rivals_counted": null,
+       "reason": "Malee data missing for this row",
+       "row": "theme:sales_promotion"
+      }
+     ]
+    },
+    "tiktok": {
+     "rule": "user rule 8 Dec 2026 15:20 (see signal_for_row docstring and METHOD.md)",
+     "platform": "tiktok",
+     "rivals": [
+      "cocomax",
+      "if",
+      "unif",
+      "tipco_hs",
+      "tipco_wh"
+     ],
+     "rows": [
+      {
+       "signal": "none",
+       "malee": 0,
+       "rivals_avg": 1.0,
+       "ratio": 0.0,
+       "diff": 1.0,
+       "rivals_posting": 2,
+       "rivals_counted": 4,
+       "reason": "thresholds not met",
+       "row": "format:video"
+      },
+      {
+       "signal": "none",
+       "malee": 0,
+       "rivals_avg": 0.0,
+       "ratio": null,
+       "diff": 0.0,
+       "rivals_posting": 0,
+       "rivals_counted": 4,
+       "reason": "thresholds not met",
+       "row": "format:single_photo"
+      },
+      {
+       "signal": "none",
+       "malee": 0,
+       "rivals_avg": 0.5,
+       "ratio": 0.0,
+       "diff": 0.5,
+       "rivals_posting": 1,
+       "rivals_counted": 4,
+       "reason": "thresholds not met",
+       "row": "format:multi_photo"
+      },
+      {
+       "signal": "none",
+       "malee": 0,
+       "rivals_avg": 0.0,
+       "ratio": null,
+       "diff": 0.0,
+       "rivals_posting": 0,
+       "rivals_counted": 4,
+       "reason": "thresholds not met",
+       "row": "format:text"
+      },
+      {
+       "signal": "none",
+       "malee": 0,
+       "rivals_avg": 0.0,
+       "ratio": null,
+       "diff": 0.0,
+       "rivals_posting": 0,
+       "rivals_counted": 4,
+       "reason": "thresholds not met",
+       "row": "theme:trends_culture"
+      },
+      {
+       "signal": "none",
+       "malee": 0,
+       "rivals_avg": 0.5,
+       "ratio": 0.0,
+       "diff": 0.5,
+       "rivals_posting": 1,
+       "rivals_counted": 4,
+       "reason": "thresholds not met",
+       "row": "theme:consumer_engagement"
+      },
+      {
+       "signal": "none",
+       "malee": 0,
+       "rivals_avg": 0.8,
+       "ratio": 0.0,
+       "diff": 0.8,
+       "rivals_posting": 2,
+       "rivals_counted": 4,
+       "reason": "thresholds not met",
+       "row": "theme:branding_storytelling"
+      },
+      {
+       "signal": "none",
+       "malee": 0,
+       "rivals_avg": 0.2,
+       "ratio": 0.0,
+       "diff": 0.2,
+       "rivals_posting": 1,
+       "rivals_counted": 4,
+       "reason": "thresholds not met",
+       "row": "theme:sales_promotion"
+      }
+     ]
     }
    }
   },
@@ -13363,67 +14773,308 @@
     }
    },
    "gap_check": {
-    "rule": "allow if >=3 of 4 rivals have >=5 posts in range; marker if Malee=0 and >=3 of 4 rivals have >=2 posts in the row",
-    "rivals_with_5_posts": 1,
-    "allowed": false,
-    "markers": [],
-    "counts": {
-     "theme:trends_culture": {
-      "malee": 0,
-      "cocomax": 0,
-      "if": 0,
-      "unif": 0,
-      "tipco": 0
+    "rule": "user rule 8 Dec 2026 15:20 (see signal_for_row docstring and METHOD.md)",
+    "platform": "all",
+    "rivals": [
+     "cocomax",
+     "if",
+     "unif",
+     "tipco_hs",
+     "tipco_wh"
+    ],
+    "rows": [
+     {
+      "signal": "no_data",
+      "malee": null,
+      "rivals_avg": null,
+      "ratio": null,
+      "diff": null,
+      "rivals_posting": null,
+      "rivals_counted": null,
+      "reason": "Malee data missing for this row",
+      "row": "format:video"
      },
-     "theme:consumer_engagement": {
-      "malee": 0,
-      "cocomax": 0,
-      "if": 0,
-      "unif": 0,
-      "tipco": 0
+     {
+      "signal": "no_data",
+      "malee": null,
+      "rivals_avg": null,
+      "ratio": null,
+      "diff": null,
+      "rivals_posting": null,
+      "rivals_counted": null,
+      "reason": "Malee data missing for this row",
+      "row": "format:single_photo"
      },
-     "theme:branding_storytelling": {
-      "malee": 0,
-      "cocomax": 1,
-      "if": 1,
-      "unif": 0,
-      "tipco": 5
+     {
+      "signal": "no_data",
+      "malee": null,
+      "rivals_avg": null,
+      "ratio": null,
+      "diff": null,
+      "rivals_posting": null,
+      "rivals_counted": null,
+      "reason": "Malee data missing for this row",
+      "row": "format:multi_photo"
      },
-     "theme:sales_promotion": {
-      "malee": 0,
-      "cocomax": 0,
-      "if": 0,
-      "unif": 0,
-      "tipco": 0
+     {
+      "signal": "no_data",
+      "malee": null,
+      "rivals_avg": null,
+      "ratio": null,
+      "diff": null,
+      "rivals_posting": null,
+      "rivals_counted": null,
+      "reason": "Malee data missing for this row",
+      "row": "format:text"
      },
-     "format:video": {
-      "malee": 0,
-      "cocomax": 0,
-      "if": 1,
-      "unif": 0,
-      "tipco": 1
+     {
+      "signal": "no_data",
+      "malee": null,
+      "rivals_avg": null,
+      "ratio": null,
+      "diff": null,
+      "rivals_posting": null,
+      "rivals_counted": null,
+      "reason": "Malee data missing for this row",
+      "row": "theme:trends_culture"
      },
-     "format:single_photo": {
-      "malee": 0,
-      "cocomax": 1,
-      "if": 0,
-      "unif": 0,
-      "tipco": 3
+     {
+      "signal": "no_data",
+      "malee": null,
+      "rivals_avg": null,
+      "ratio": null,
+      "diff": null,
+      "rivals_posting": null,
+      "rivals_counted": null,
+      "reason": "Malee data missing for this row",
+      "row": "theme:consumer_engagement"
      },
-     "format:multi_photo": {
-      "malee": 0,
-      "cocomax": 0,
-      "if": 0,
-      "unif": 0,
-      "tipco": 1
+     {
+      "signal": "no_data",
+      "malee": null,
+      "rivals_avg": null,
+      "ratio": null,
+      "diff": null,
+      "rivals_posting": null,
+      "rivals_counted": null,
+      "reason": "Malee data missing for this row",
+      "row": "theme:branding_storytelling"
      },
-     "format:text": {
-      "malee": 0,
-      "cocomax": 0,
-      "if": 0,
-      "unif": 0,
-      "tipco": 0
+     {
+      "signal": "no_data",
+      "malee": null,
+      "rivals_avg": null,
+      "ratio": null,
+      "diff": null,
+      "rivals_posting": null,
+      "rivals_counted": null,
+      "reason": "Malee data missing for this row",
+      "row": "theme:sales_promotion"
      }
+    ]
+   },
+   "gap_check_by_platform": {
+    "facebook": {
+     "rule": "user rule 8 Dec 2026 15:20 (see signal_for_row docstring and METHOD.md)",
+     "platform": "facebook",
+     "rivals": [
+      "cocomax",
+      "if",
+      "unif",
+      "tipco_hs",
+      "tipco_wh"
+     ],
+     "rows": [
+      {
+       "signal": "no_data",
+       "malee": null,
+       "rivals_avg": null,
+       "ratio": null,
+       "diff": null,
+       "rivals_posting": null,
+       "rivals_counted": null,
+       "reason": "Malee data missing for this row",
+       "row": "format:video"
+      },
+      {
+       "signal": "no_data",
+       "malee": null,
+       "rivals_avg": null,
+       "ratio": null,
+       "diff": null,
+       "rivals_posting": null,
+       "rivals_counted": null,
+       "reason": "Malee data missing for this row",
+       "row": "format:single_photo"
+      },
+      {
+       "signal": "no_data",
+       "malee": null,
+       "rivals_avg": null,
+       "ratio": null,
+       "diff": null,
+       "rivals_posting": null,
+       "rivals_counted": null,
+       "reason": "Malee data missing for this row",
+       "row": "format:multi_photo"
+      },
+      {
+       "signal": "no_data",
+       "malee": null,
+       "rivals_avg": null,
+       "ratio": null,
+       "diff": null,
+       "rivals_posting": null,
+       "rivals_counted": null,
+       "reason": "Malee data missing for this row",
+       "row": "format:text"
+      },
+      {
+       "signal": "no_data",
+       "malee": null,
+       "rivals_avg": null,
+       "ratio": null,
+       "diff": null,
+       "rivals_posting": null,
+       "rivals_counted": null,
+       "reason": "Malee data missing for this row",
+       "row": "theme:trends_culture"
+      },
+      {
+       "signal": "no_data",
+       "malee": null,
+       "rivals_avg": null,
+       "ratio": null,
+       "diff": null,
+       "rivals_posting": null,
+       "rivals_counted": null,
+       "reason": "Malee data missing for this row",
+       "row": "theme:consumer_engagement"
+      },
+      {
+       "signal": "no_data",
+       "malee": null,
+       "rivals_avg": null,
+       "ratio": null,
+       "diff": null,
+       "rivals_posting": null,
+       "rivals_counted": null,
+       "reason": "Malee data missing for this row",
+       "row": "theme:branding_storytelling"
+      },
+      {
+       "signal": "no_data",
+       "malee": null,
+       "rivals_avg": null,
+       "ratio": null,
+       "diff": null,
+       "rivals_posting": null,
+       "rivals_counted": null,
+       "reason": "Malee data missing for this row",
+       "row": "theme:sales_promotion"
+      }
+     ]
+    },
+    "tiktok": {
+     "rule": "user rule 8 Dec 2026 15:20 (see signal_for_row docstring and METHOD.md)",
+     "platform": "tiktok",
+     "rivals": [
+      "cocomax",
+      "if",
+      "unif",
+      "tipco_hs",
+      "tipco_wh"
+     ],
+     "rows": [
+      {
+       "signal": "none",
+       "malee": 0,
+       "rivals_avg": 0.0,
+       "ratio": null,
+       "diff": 0.0,
+       "rivals_posting": 0,
+       "rivals_counted": 4,
+       "reason": "thresholds not met",
+       "row": "format:video"
+      },
+      {
+       "signal": "none",
+       "malee": 0,
+       "rivals_avg": 0.0,
+       "ratio": null,
+       "diff": 0.0,
+       "rivals_posting": 0,
+       "rivals_counted": 4,
+       "reason": "thresholds not met",
+       "row": "format:single_photo"
+      },
+      {
+       "signal": "none",
+       "malee": 0,
+       "rivals_avg": 0.0,
+       "ratio": null,
+       "diff": 0.0,
+       "rivals_posting": 0,
+       "rivals_counted": 4,
+       "reason": "thresholds not met",
+       "row": "format:multi_photo"
+      },
+      {
+       "signal": "none",
+       "malee": 0,
+       "rivals_avg": 0.0,
+       "ratio": null,
+       "diff": 0.0,
+       "rivals_posting": 0,
+       "rivals_counted": 4,
+       "reason": "thresholds not met",
+       "row": "format:text"
+      },
+      {
+       "signal": "none",
+       "malee": 0,
+       "rivals_avg": 0.0,
+       "ratio": null,
+       "diff": 0.0,
+       "rivals_posting": 0,
+       "rivals_counted": 4,
+       "reason": "thresholds not met",
+       "row": "theme:trends_culture"
+      },
+      {
+       "signal": "none",
+       "malee": 0,
+       "rivals_avg": 0.0,
+       "ratio": null,
+       "diff": 0.0,
+       "rivals_posting": 0,
+       "rivals_counted": 4,
+       "reason": "thresholds not met",
+       "row": "theme:consumer_engagement"
+      },
+      {
+       "signal": "none",
+       "malee": 0,
+       "rivals_avg": 0.0,
+       "ratio": null,
+       "diff": 0.0,
+       "rivals_posting": 0,
+       "rivals_counted": 4,
+       "reason": "thresholds not met",
+       "row": "theme:branding_storytelling"
+      },
+      {
+       "signal": "none",
+       "malee": 0,
+       "rivals_avg": 0.0,
+       "ratio": null,
+       "diff": 0.0,
+       "rivals_posting": 0,
+       "rivals_counted": 4,
+       "reason": "thresholds not met",
+       "row": "theme:sales_promotion"
+      }
+     ]
     }
    }
   },
@@ -18743,67 +20394,308 @@
     }
    },
    "gap_check": {
-    "rule": "allow if >=3 of 4 rivals have >=5 posts in range; marker if Malee=0 and >=3 of 4 rivals have >=2 posts in the row",
-    "rivals_with_5_posts": 4,
-    "allowed": true,
-    "markers": [],
-    "counts": {
-     "theme:trends_culture": {
-      "malee": 6,
-      "cocomax": 3,
-      "if": 16,
-      "unif": 20,
-      "tipco": 4
-     },
-     "theme:consumer_engagement": {
-      "malee": 11,
-      "cocomax": 7,
-      "if": 31,
-      "unif": 8,
-      "tipco": 20
-     },
-     "theme:branding_storytelling": {
-      "malee": 30,
-      "cocomax": 14,
-      "if": 42,
-      "unif": 94,
-      "tipco": 116
-     },
-     "theme:sales_promotion": {
-      "malee": 17,
-      "cocomax": 9,
-      "if": 9,
-      "unif": 5,
-      "tipco": 18
-     },
-     "format:video": {
+    "rule": "user rule 8 Dec 2026 15:20 (see signal_for_row docstring and METHOD.md)",
+    "platform": "all",
+    "rivals": [
+     "cocomax",
+     "if",
+     "unif",
+     "tipco_hs",
+     "tipco_wh"
+    ],
+    "rows": [
+     {
+      "signal": "none",
       "malee": 43,
-      "cocomax": 15,
-      "if": 75,
-      "unif": 110,
-      "tipco": 85
+      "rivals_avg": 57.0,
+      "ratio": 0.75,
+      "diff": 14.0,
+      "rivals_posting": 5,
+      "rivals_counted": 5,
+      "reason": "thresholds not met",
+      "row": "format:video"
      },
-     "format:single_photo": {
+     {
+      "signal": "none",
       "malee": 17,
-      "cocomax": 15,
-      "if": 16,
-      "unif": 14,
-      "tipco": 22
+      "rivals_avg": 13.4,
+      "ratio": 1.27,
+      "diff": -3.6,
+      "rivals_posting": 5,
+      "rivals_counted": 5,
+      "reason": "thresholds not met",
+      "row": "format:single_photo"
      },
-     "format:multi_photo": {
+     {
+      "signal": "gap",
       "malee": 2,
-      "cocomax": 1,
-      "if": 3,
-      "unif": 0,
-      "tipco": 46
+      "rivals_avg": 10.0,
+      "ratio": 0.2,
+      "diff": 8.0,
+      "rivals_posting": 4,
+      "rivals_counted": 5,
+      "reason": "Malee 2 <= 0.5 x rivals avg 10.0, avg - Malee = 8.0 >= 3, 4 of 5 rival columns posted",
+      "row": "format:multi_photo"
      },
-     "format:text": {
+     {
+      "signal": "none",
       "malee": 0,
-      "cocomax": 0,
-      "if": 1,
-      "unif": 1,
-      "tipco": 1
+      "rivals_avg": 0.6,
+      "ratio": 0.0,
+      "diff": 0.6,
+      "rivals_posting": 3,
+      "rivals_counted": 5,
+      "reason": "thresholds not met",
+      "row": "format:text"
+     },
+     {
+      "signal": "none",
+      "malee": 6,
+      "rivals_avg": 8.6,
+      "ratio": 0.7,
+      "diff": 2.6,
+      "rivals_posting": 4,
+      "rivals_counted": 5,
+      "reason": "thresholds not met",
+      "row": "theme:trends_culture"
+     },
+     {
+      "signal": "none",
+      "malee": 11,
+      "rivals_avg": 13.2,
+      "ratio": 0.83,
+      "diff": 2.2,
+      "rivals_posting": 4,
+      "rivals_counted": 5,
+      "reason": "thresholds not met",
+      "row": "theme:consumer_engagement"
+     },
+     {
+      "signal": "none",
+      "malee": 30,
+      "rivals_avg": 53.2,
+      "ratio": 0.56,
+      "diff": 23.2,
+      "rivals_posting": 5,
+      "rivals_counted": 5,
+      "reason": "thresholds not met",
+      "row": "theme:branding_storytelling"
+     },
+     {
+      "signal": "strong",
+      "malee": 17,
+      "rivals_avg": 8.2,
+      "ratio": 2.07,
+      "diff": -8.8,
+      "rivals_posting": 4,
+      "rivals_counted": 5,
+      "reason": "Malee 17 >= 2.0 x rivals avg 8.2, Malee - avg = 8.8 >= 3",
+      "row": "theme:sales_promotion"
      }
+    ]
+   },
+   "gap_check_by_platform": {
+    "facebook": {
+     "rule": "user rule 8 Dec 2026 15:20 (see signal_for_row docstring and METHOD.md)",
+     "platform": "facebook",
+     "rivals": [
+      "cocomax",
+      "if",
+      "unif",
+      "tipco_hs",
+      "tipco_wh"
+     ],
+     "rows": [
+      {
+       "signal": "none",
+       "malee": 10,
+       "rivals_avg": 10.4,
+       "ratio": 0.96,
+       "diff": 0.4,
+       "rivals_posting": 5,
+       "rivals_counted": 5,
+       "reason": "thresholds not met",
+       "row": "format:video"
+      },
+      {
+       "signal": "none",
+       "malee": 17,
+       "rivals_avg": 13.4,
+       "ratio": 1.27,
+       "diff": -3.6,
+       "rivals_posting": 5,
+       "rivals_counted": 5,
+       "reason": "thresholds not met",
+       "row": "format:single_photo"
+      },
+      {
+       "signal": "none",
+       "malee": 2,
+       "rivals_avg": 2.6,
+       "ratio": 0.77,
+       "diff": 0.6,
+       "rivals_posting": 4,
+       "rivals_counted": 5,
+       "reason": "thresholds not met",
+       "row": "format:multi_photo"
+      },
+      {
+       "signal": "none",
+       "malee": 0,
+       "rivals_avg": 0.6,
+       "ratio": 0.0,
+       "diff": 0.6,
+       "rivals_posting": 3,
+       "rivals_counted": 5,
+       "reason": "thresholds not met",
+       "row": "format:text"
+      },
+      {
+       "signal": "none",
+       "malee": 1,
+       "rivals_avg": 2.0,
+       "ratio": 0.5,
+       "diff": 1.0,
+       "rivals_posting": 3,
+       "rivals_counted": 5,
+       "reason": "thresholds not met",
+       "row": "theme:trends_culture"
+      },
+      {
+       "signal": "none",
+       "malee": 4,
+       "rivals_avg": 4.0,
+       "ratio": 1.0,
+       "diff": 0.0,
+       "rivals_posting": 4,
+       "rivals_counted": 5,
+       "reason": "thresholds not met",
+       "row": "theme:consumer_engagement"
+      },
+      {
+       "signal": "none",
+       "malee": 11,
+       "rivals_avg": 16.4,
+       "ratio": 0.67,
+       "diff": 5.4,
+       "rivals_posting": 5,
+       "rivals_counted": 5,
+       "reason": "thresholds not met",
+       "row": "theme:branding_storytelling"
+      },
+      {
+       "signal": "strong",
+       "malee": 14,
+       "rivals_avg": 5.6,
+       "ratio": 2.5,
+       "diff": -8.4,
+       "rivals_posting": 4,
+       "rivals_counted": 5,
+       "reason": "Malee 14 >= 2.0 x rivals avg 5.6, Malee - avg = 8.4 >= 3",
+       "row": "theme:sales_promotion"
+      }
+     ]
+    },
+    "tiktok": {
+     "rule": "user rule 8 Dec 2026 15:20 (see signal_for_row docstring and METHOD.md)",
+     "platform": "tiktok",
+     "rivals": [
+      "cocomax",
+      "if",
+      "unif",
+      "tipco_hs",
+      "tipco_wh"
+     ],
+     "rows": [
+      {
+       "signal": "none",
+       "malee": 33,
+       "rivals_avg": 58.2,
+       "ratio": 0.57,
+       "diff": 25.2,
+       "rivals_posting": 4,
+       "rivals_counted": 4,
+       "reason": "thresholds not met",
+       "row": "format:video"
+      },
+      {
+       "signal": "none",
+       "malee": 0,
+       "rivals_avg": 0.0,
+       "ratio": null,
+       "diff": 0.0,
+       "rivals_posting": 0,
+       "rivals_counted": 4,
+       "reason": "thresholds not met",
+       "row": "format:single_photo"
+      },
+      {
+       "signal": "none",
+       "malee": 0,
+       "rivals_avg": 9.2,
+       "ratio": 0.0,
+       "diff": 9.2,
+       "rivals_posting": 1,
+       "rivals_counted": 4,
+       "reason": "thresholds not met",
+       "row": "format:multi_photo"
+      },
+      {
+       "signal": "none",
+       "malee": 0,
+       "rivals_avg": 0.0,
+       "ratio": null,
+       "diff": 0.0,
+       "rivals_posting": 0,
+       "rivals_counted": 4,
+       "reason": "thresholds not met",
+       "row": "format:text"
+      },
+      {
+       "signal": "none",
+       "malee": 5,
+       "rivals_avg": 8.2,
+       "ratio": 0.61,
+       "diff": 3.2,
+       "rivals_posting": 3,
+       "rivals_counted": 4,
+       "reason": "thresholds not met",
+       "row": "theme:trends_culture"
+      },
+      {
+       "signal": "none",
+       "malee": 7,
+       "rivals_avg": 11.5,
+       "ratio": 0.61,
+       "diff": 4.5,
+       "rivals_posting": 4,
+       "rivals_counted": 4,
+       "reason": "thresholds not met",
+       "row": "theme:consumer_engagement"
+      },
+      {
+       "signal": "gap",
+       "malee": 19,
+       "rivals_avg": 46.0,
+       "ratio": 0.41,
+       "diff": 27.0,
+       "rivals_posting": 4,
+       "rivals_counted": 4,
+       "reason": "Malee 19 <= 0.5 x rivals avg 46.0, avg - Malee = 27.0 >= 3, 4 of 4 rival columns posted",
+       "row": "theme:branding_storytelling"
+      },
+      {
+       "signal": "none",
+       "malee": 3,
+       "rivals_avg": 3.2,
+       "ratio": 0.94,
+       "diff": 0.2,
+       "rivals_posting": 3,
+       "rivals_counted": 4,
+       "reason": "thresholds not met",
+       "row": "theme:sales_promotion"
+      }
+     ]
     }
    }
   }

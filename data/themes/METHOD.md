@@ -106,12 +106,27 @@ Columns (since 8 Dec 14:41): Malee, Cocomax, IF, Unif, Tipco juice (Health Socie
 - **No data rule:** a page column with 0 posts in a window is "no data" when any of its accounts has partial coverage (all Facebook accounts do); a zero from a complete source (TikTok) is a real 0. No data columns are left out of the average. Facebook counts are lower bounds. In the standard windows (current, previous, last 30 days) no column is no data; in last 7 days Unif is.
 - Windows precomputed: current_window, previous_window (meta.windows), last_30d, previous_30d, last_7d, previous_7d, this_calendar_week, all_dates.
 
-## Gap marker (rule unchanged)
-Allowed only if at least 3 of 4 rivals have at least 5 posts in range; fires when Malee has 0 in the row and at least 3 of 4 rivals have at least 2. It works per brand (Tipco's pages summed) and uses multi-theme membership for theme rows.
-After the 2:05pm rule:
-- current_window and last_30d: fires on format video (Malee 0; Cocomax 8, IF 4, Tipco 10, Unif 0).
-- previous_window: NEW, fires on theme trends_culture (Malee 0; Cocomax 2, IF 2, Unif 2, Tipco 0). IF reaches 2 because p041 (10 Oct) now has theme2 trends_culture.
-- previous_30d, last_7d, previous_7d, this_calendar_week, all_dates: nothing fires (the short windows are not allowed).
+## User rule 8 Dec 2026 15:20: gap / strong signal (replaces the old gap marker)
+Plain English. The rule applies to every format row and every theme row, in each window and each platform view (all, Facebook, TikTok).
+- Rivals are the 5 rival page columns: Cocomax, IF, Unif, Tipco juice (tipco_hs), Tipco Wellness Herb (tipco_wh). Tipco is not summed. The rivals' average is the mean of those 5 columns.
+- **GAP:** Malee is at most half the rivals' average, AND the rivals' average minus Malee is at least 3, AND at least 3 of the 5 rival columns have at least 1 post in that row.
+- **STRONG:** Malee is at least twice the rivals' average, AND Malee minus the rivals' average is at least 3.
+- Otherwise: no signal.
+- A cell that is "no data" or partial is never treated as 0. If Malee's data, or a rival's data, for that row is missing ("no data"), the signal is "no data", not gap.
+- A rival page with no account on the chosen platform (Tipco Wellness Herb on TikTok) is left out of the average and of the count of rivals posting. It is not a data gap.
+- The thresholds are named constants in `aggregate.py`: `GAP_RATIO_MAX = 0.5`, `GAP_DIFF_MIN = 3`, `GAP_RIVALS_POSTING_MIN = 3`, `STRONG_RATIO_MIN = 2.0`, `STRONG_DIFF_MIN = 3`. The function `signal_for_row()` is written so the site can mirror it and recompute live when the brand filter changes.
+- Output per row: signal (gap / strong / none / no_data), malee, rivals_avg, ratio (Malee / rivals' average), diff (rivals' average - Malee), rivals_posting, reason. In `aggregates.json`: `gap_check` (combined) and `gap_check_by_platform`.
+
+ไทย: ถ้ามาลีมีโพสต์ไม่เกินครึ่งของค่าเฉลี่ยคู่แข่ง และค่าเฉลี่ยคู่แข่งมากกว่ามาลีอย่างน้อย 3 โพสต์ และมีคู่แข่งอย่างน้อย 3 ใน 5 คอลัมน์ที่โพสต์ในแถวนั้น = "gap" (มาลีตามหลัง). ถ้ามาลีมีอย่างน้อย 2 เท่าของค่าเฉลี่ยคู่แข่ง และมากกว่าค่าเฉลี่ยอย่างน้อย 3 โพสต์ = "strong" (มาลีนำ). ถ้าข้อมูลของมาลีหรือคู่แข่งขาด = "no data".
+
+**[Unverified interpretation]** "at least 3 rivals posted" is read as: at least 3 of the 5 rival page columns have at least 1 post in that row. The user should confirm.
+
+Worked example, current window (31 Oct - 1 Dec 2026), all platforms:
+- Format video: Malee 0, rivals Cocomax 8, IF 4, Unif 0, Tipco juice 4, Tipco Wellness Herb 6. Average (8+4+0+4+6)/5 = 4.4. Malee 0 <= 0.5 x 4.4 = 2.2; 4.4 - 0 = 4.4 >= 3; 4 of 5 rival columns posted. **GAP.**
+- Theme branding_storytelling: Malee 1, rivals 8, 3, 0, 14, 15. Average 8.0. 1 <= 4.0; 8.0 - 1 = 7.0 >= 3; 4 of 5 posted. **GAP.**
+- Format single_photo: Malee 4, average 7.2. 4 <= 3.6 is false, and 4 >= 14.4 is false. **No signal.**
+
+Note on "partial": every Facebook account has partial coverage (lower bound). I did not treat a lower-bound count above zero as "partial" for this rule; only a cell marked "no data" (a zero from a partial source) or missing blocks the signal. If the user means every Facebook-based count is partial, all combined and Facebook views would be "no data". [Unverified interpretation]
 
 ## Not verified
 - Theme labels have no independent second reader.

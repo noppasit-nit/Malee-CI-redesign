@@ -20,7 +20,7 @@ Decided by the user; these replace the earlier launch rule.
 2. **A shop footer alone is not Sales.** "Now available", where-to-buy lines and shop links do not make a post sales_promotion.
 3. **Content-led rule (replaces the launch rule).** A post is sales_promotion only when its MAIN message is a deal/promotion: discount, promo price, buy-X-get-Y, a sale event such as 12.12 with a deal, or a purchase-required contest. If the post tells the product story or its claims (including new-product launches, story-style ads, presenter campaign content) it is branding_storytelling, even with "now available", shop links or buy footers. A shelf price with no discount is not a deal.
 4. **Cover-photo updates are excluded.** The 3 Facebook cover-photo updates (Cocomax 1622088049959528, Malee 1545540860942596, Unif 1572921631546494) stay in the file with `in_tables = false` and `exclusion_note = "cover photo update, not a content post"`, and are left out of every count.
-5. **Tipco TikTok is its own column.** TikTok @tipco.online stays "Tipco (other account)" (`page_column = tipco_other`). Every row has `platform` and `page_column`, so the planned platform filter works.
+5. **Tipco TikTok column (superseded 8 Dec 14:41, see below).** Earlier TikTok @tipco.online was kept as its own column. Every row has `platform` and `page_column`, so the planned platform filter works.
 
 ### What changed when the rules were applied
 - Re-read: the 57 launch posts, the 2 "12.12 TikTok Shop sale tag" posts, and every other sales_promotion post.
@@ -71,6 +71,11 @@ Result: 5 posts have a theme2, all from the user's exact labels for the close ca
 - No primary theme changed in this pass.
 - Posts with a theme2 now: 13.
 
+## User decision 8 Dec 14:41: Tipco has 2 columns
+- Tipco has only 2 columns, not 3. TikTok @tipco.online is a juice account (95 of 101 captions mention juice or fruit, 0 mention herbs), so it merges into the non-herb Tipco column together with Facebook Tipco.HealthSociety.
+- In `post_labels.csv` the 101 TikTok @tipco.online rows, previously a separate column, now have `page_column = tipco_hs`. `page` and `platform` are unchanged. Themes and formats are unchanged.
+- `aggregate.py`: the separate TikTok Tipco column dropped; tipco_hs display name = "Tipco juice (Health Society FB + TikTok tipco.online)"; rivals average over 5 columns. The earlier the old "rivals average excluding the separate TikTok Tipco column" field field is removed. Gap-check logic unchanged (Tipco is still one rival there).
+
 ## Themes (one per post, by reading the caption)
 Each caption was read by a person-style reader pass, not matched on keywords. The old keyword rules in app.js are not used.
 - trends_culture, consumer_engagement, branding_storytelling, sales_promotion.
@@ -90,14 +95,14 @@ Taken from the source `format` column and kept as originally recorded: video (re
 Counts: video 328, single_photo 90, multi_photo 52, text 3 (all 473).
 
 ## Pages and Tipco
-Columns: Malee, Cocomax, IF, Unif, Tipco Health Society, Tipco Wellness Herb, Tipco (other account).
+Columns (since 8 Dec 14:41): Malee, Cocomax, IF, Unif, Tipco juice (Health Society FB + TikTok tipco.online), Tipco Wellness Herb.
 - Facebook Tipco.HealthSociety -> Tipco Health Society (29 posts); TipcoWellnessHerb.Official -> Tipco Wellness Herb (24 posts).
-- TikTok @tipco.online (101 posts) names neither page and nothing in accounts.csv ties it to either, so it is kept apart as "Tipco (other account)". No guess was made.
+- TikTok @tipco.online (101 posts) is merged into the Tipco juice column with Facebook Tipco.HealthSociety (29 posts), by the user decision of 8 Dec 14:41. The `page` and `platform` fields still show the TikTok account.
 - X: no Tipco account is collected. No Instagram or YouTube data exists for Tipco.
 
 ## Aggregation
 - Primary tables combine all platforms in one table per window: format rows (video, photo>single, photo>multi, text, Total) and theme rows (4 themes, no_caption, Total) by page column. Per-platform tables are an optional extra in the same file.
-- `rivals_avg` = mean of the rival page columns (Cocomax, IF, Unif, Tipco HS, Tipco WH, Tipco other) that have data, rounded to 1 decimal, Tipco NOT merged. The pages averaged are listed per table. `rivals_avg_excl_tipco_other` is given too, because the unassigned TikTok account is one of the six.
+- `rivals_avg` = mean of the 5 rival page columns (Cocomax, IF, Unif, Tipco juice, Tipco Wellness Herb) that have data, rounded to 1 decimal. The pages averaged are listed per table.
 - **No data rule:** a page column with 0 posts in a window is "no data" when any of its accounts has partial coverage (all Facebook accounts do); a zero from a complete source (TikTok) is a real 0. No data columns are left out of the average. Facebook counts are lower bounds. In the standard windows (current, previous, last 30 days) no column is no data; in last 7 days Unif is.
 - Windows precomputed: current_window, previous_window (meta.windows), last_30d, previous_30d, last_7d, previous_7d, this_calendar_week, all_dates.
 

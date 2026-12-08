@@ -66,9 +66,8 @@
   "th": "โพสต์ที่ไม่มีแคปชันที่อ่านได้และติดป้ายจากรูปไม่ได้; การเปลี่ยนรูปปก Facebook 3 โพสต์ถูกตัดออกจากการนับทั้งหมด"
  },
  "page_columns": {
-  "tipco_hs": "Tipco Health Society (Facebook Tipco.HealthSociety)",
-  "tipco_wh": "Tipco Wellness Herb (Facebook TipcoWellnessHerb.Official)",
-  "tipco_other": "Tipco (other account): TikTok @tipco.online, which does not name either page, so it is kept apart"
+  "tipco_hs": "Tipco juice (Facebook Tipco.HealthSociety + TikTok @tipco.online)",
+  "tipco_wh": "Tipco Wellness Herb (Facebook TipcoWellnessHerb.Official)"
  },
  "second_theme": {
   "en": "A post can have a second theme (theme2) only when it clearly does a second, separate job, for example a new-product story that also announces a special price. A shop footer never counts. At most 2 themes.",

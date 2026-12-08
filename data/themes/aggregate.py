@@ -10,10 +10,10 @@ Each cell lists the post URLs behind it. Nothing is estimated.
 import argparse, csv, json, sys
 from pathlib import Path
 HERE = Path(__file__).resolve().parent
-COLS = ['malee','cocomax','if','unif','tipco_hs','tipco_wh','tipco_other']
-NAMES = {'malee':'Malee','cocomax':'Cocomax','if':'IF','unif':'Unif','tipco_hs':'Tipco Health Society','tipco_wh':'Tipco Wellness Herb','tipco_other':'Tipco (other account: TikTok tipco.online)'}
+COLS = ['malee','cocomax','if','unif','tipco_hs','tipco_wh']
+NAMES = {'malee':'Malee','cocomax':'Cocomax','if':'IF','unif':'Unif','tipco_hs':'Tipco juice (Health Society FB + TikTok tipco.online)','tipco_wh':'Tipco Wellness Herb'}
 RIVALS = COLS[1:]
-BRAND_OF = {'malee':'malee','cocomax':'cocomax','if':'if','unif':'unif','tipco_hs':'tipco','tipco_wh':'tipco','tipco_other':'tipco'}
+BRAND_OF = {'malee':'malee','cocomax':'cocomax','if':'if','unif':'unif','tipco_hs':'tipco','tipco_wh':'tipco'}
 # accounts whose Facebook coverage is partial (source: data/coverage.csv, all five brands partial on Facebook)
 PARTIAL_PLATFORMS = {'facebook'}
 THEMES = ['trends_culture','consumer_engagement','branding_storytelling','sales_promotion']
@@ -37,7 +37,7 @@ def in_range(r, s, e):
 def column_status(col, rows_in, platform):
     """returns (status, value_note). status: ok | no_data | not_applicable"""
     accts = {'malee':['facebook','tiktok'],'cocomax':['facebook','tiktok'],'if':['facebook','tiktok'],'unif':['facebook','tiktok'],
-             'tipco_hs':['facebook'],'tipco_wh':['facebook'],'tipco_other':['tiktok']}[col]
+             'tipco_hs':['facebook','tiktok'],'tipco_wh':['facebook']}[col]
     use = [a for a in accts if platform in ('all', a)]
     if not use: return 'not_applicable', 'no account of this page on this platform'
     n = sum(1 for r in rows_in if r['page_column'] == col)
@@ -64,8 +64,7 @@ def table(rows_in, kind, keys, platform):
     def add(name, pick):
         cells = {c: cell(c, pick) for c in COLS}
         rv = [cells[c]['value'] for c in RIVALS]
-        rv_ex = [cells[c]['value'] for c in RIVALS if c!='tipco_other']
-        out_rows.append({'row': name, 'cells': cells, 'rivals_avg': avg(rv), 'rivals_avg_excl_tipco_other': avg(rv_ex)})
+        out_rows.append({'row': name, 'cells': cells, 'rivals_avg': avg(rv)})
     for key in keys:
         if kind=='theme':
             add(key, lambda r, k=key: k in themes_of(r))
@@ -76,7 +75,7 @@ def table(rows_in, kind, keys, platform):
         add('in_2_themes', lambda r: len(themes_of(r))==2)
     pages = [c for c in RIVALS if status[c][0]=='ok']
     return {'columns': COLS, 'column_status': {c:{'status':status[c][0],'note':status[c][1]} for c in COLS},
-            'rivals_avg_pages': pages, 'rivals_avg_pages_excl_tipco_other':[c for c in pages if c!='tipco_other'],
+            'rivals_avg_pages': pages,
             'rows': out_rows}
 def build(rows, s, e, platform='all', theme_col='theme'):
     rin = [r for r in rows if in_range(r, s, e) and platform in ('all', r['platform'])]

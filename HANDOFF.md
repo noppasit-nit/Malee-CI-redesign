@@ -1,44 +1,30 @@
-# HANDOFF: step 2, date picker + theme and format tables
-Read AGENTS.md first. Its rules apply. Draw every number from data/ only; never type numbers in.
+# HANDOFF: step 3, run A: sticky bar, date buttons, emoji, small fixes
+Read AGENTS.md first. Its rules apply. Never edit data/. Never type numbers in.
 
 ## Progress
-- Done: rounds 1–10, data (#7), source cards/colour/alerts (#8), CI theme labels (#9), Tipco 2 columns (#10), CI gap/strong rule (#11), cleanup (#12).
-- Now: step 2 (this run). Later: step 3 = sticky tabs/filter, minimal animation, small bugs, full checks.
+- Done: up to the date picker and theme/format tables (#13).
+- Now: run A (this run): build + quick check + screenshots. The user reviews the look before any full checks.
+- Later: run B = full checks (only after the user OKs the look).
 
 ## Next step
-A. DATE PICKER in the pinned filter bar (applies to every tab), replacing the old range chips.
-- 📅 button shows "1 Dec 2026 – 7 Dec 2026"; opens a calendar: pick a start day and an end day, with month and year navigation. Quick buttons: This week (DEFAULT), Last 7 days, This month, Last 30 days, This year.
-- Ranges reaching partial coverage (column_status / coverage notes, e.g. Facebook before Oct for Cocomax and Tipco) show a small grey "partial" note; empty = "no data", never 0.
-- TH/EN for every label and date.
-B. TWO SEPARATE TABLES on the Posts tab, replacing the old keyword theme table (THEME_DEFS keyword logic, THEME_IDEAS, and the theme-rules section on Data notes all go).
-- Columns: Malee | Cocomax | IF | Unif | Tipco juice (tipco_hs) | Tipco herb (tipco_wh) | Rivals average | Signal.
-- THEMES table: Trends & Culture, Consumer Engagement, Branding & Storytelling, Sales & Promotion; THICK line; Total (bold); thin line; "In 2 or more themes" (grey, not added into Total).
-- FORMATS table: Video; Photo as a merged cell over Single photo and Multi-photo; Text; THICK line; Total (bold). Theme Total = Format Total.
-- Thin lines between rows and columns; Malee's column has a light blue edge.
-- Tables follow the filter bar's platform chip (All / Facebook / TikTok; others = "no data") and the date picker. "n/a" where a page has no account (Tipco herb on TikTok); n/a is left out of the average.
-- Counts: per post fields theme4, theme2, format4, page_column, platform, in_tables (in_tables=yes only), same rules as data/themes/aggregate.py. For each of CI's 8 windows the page MUST equal data.json theme_aggregates and data/themes/aggregates.json exactly. Add a test that proves it.
-- Rivals average: per page column, as in aggregate.py, and it follows the brand filter (only the competitors shown).
-- Malee's cell only: light green/red vs rivals average past the COMPARE cutoffs (more posts = green). Other columns stay plain.
-- Signal column: mirror signal_for_row() in data/themes/aggregate.py and its constants (GAP_RATIO_MAX 0.5, GAP_DIFF_MIN 3, GAP_RIVALS_POSTING_MIN 3, STRONG_RATIO_MIN 2.0, STRONG_DIFF_MIN 3). "▼ Gap" = red pill, "▲ Strong" = green pill, always arrow + word, TH/EN. Recompute live when filters change. MUST match gap_check and gap_check_by_platform for CI's windows; add a test. Replace the old gap markers in app.js.
-- 📖 "What counts here": a closed <details> under each table with one line per row from theme_notes (TH/EN) plus its example post link.
-C. CLICKS
-- A number goes to the content feed on the Posts tab, filtered to that column + row + date range, with the filter chips visible.
-- "Back to table" scrolls back to the EXACT cell clicked and highlights it once (no motion if prefers-reduced-motion). Today's Back has a bug: reproduce it and fix it.
-- A signal goes to the feed for that row + range, rivals only, with a "+ Include Malee" toggle button at the top (Malee posts in Malee blue).
-D. REMOVE the month heat table on the Scores tab (no duplicate). The Brand × Platform table on Posts follows the date picker instead. Keep Overview alerts working.
-E. PHONE (390px): tables scroll sideways with the row name + Malee column pinned left; the Signal pill moves under the row name.
-F. EMOJI only on these controls: 📅 date, 🏷️ brand, 📱 platform, 🔄 reset, 📖 What counts here. Never in data cells or signals. Update the AGENTS.md "Look" line to say exactly this.
-G. Switch the smoke checks from scripts/theme_counts.py to theme_aggregates.
+A. STICKY: the tab row and filter bar stay visible at the top while scrolling, on every tab. Desktop: the full bar. Phone (390px): tabs plus a one-line filter summary that opens the full filter; the summary must never be cut off (that's a current bug). Solid background with a thin bottom line, no shadow. Anchor jumps (number click, Back to table) must land below the sticky bar, not hidden under it.
+B. ANIMATION: minimal. Only short fades (≤150ms) on opening menus and the one-time cell highlight; none if prefers-reduced-motion. No other motion.
+C. DATE QUICK BUTTONS: exactly This week (DEFAULT), 7 days, 30 days, 1 year (= the last 12 months). All count back from TODAY (the real current date), not from the newest data. Remove This month and This year. Empty ranges show "no data" honestly, never 0. Everything else goes through the 📅 calendar. TH/EN.
+D. EMOJI on table titles and in front of row names (Themes/Formats tables, TH and EN, desktop and phone, including the pinned row name): 🧩 Themes, 🔥 Trends & Culture, 💬 Consumer Engagement, 🎬 Branding & Storytelling, 💰 Sales & Promotion, 🗂️ Formats, 🎥 Video, 📷 Photo, 📝 Text. Total and "In 2 or more themes" stay plain. Never in number cells or signal pills. Update the AGENTS.md "Look" line: emoji on controls (📅 🏷️ 📱 🔄 📖) and on table titles/row names only; never in number cells or signals.
+E. PRESENTER: remove both ticks ("Include presenter posts", "Include presenter-only praise") from the filter bar, with their i18n keys, and fix both states ON (today's default, so no number changes). Keep the Presenter tag on posts. Leave the with/without presenter views on Scores alone (a later sentiment rework handles them).
+F. CLICKS stay as they are: a Malee cell opens Malee's posts for that cell; a Gap/Strong pill opens the rivals' posts plus "+ Include Malee". Don't change these.
+G. SMALL BUGS:
+- Source cards: show a plain date (e.g. "1 Dec 2026", TH: "1 ธ.ค. 2569") instead of the raw ISO date, and an "Open post" link instead of the long URL.
+- Phone Brand × Platform switcher: make Instagram clickable like the others.
 
-## How to check
-- Smoke passes, no console errors at 1280/390 in EN and TH, plus the two new match tests (counts and signals vs CI's windows).
-- Screenshots in docs/review/s2b-*.png: date picker open; both tables (EN desktop, TH phone); a feed after a number click; a feed after a signal click with Include Malee; Back returning to the cell.
+## How to check (quick only)
+- Smoke passes; no console errors at 1280 and 390, EN and TH. No full checks in this run.
+- Screenshots in docs/review/s3a-*.png: Posts tab scrolled down with the sticky bar (EN desktop, TH phone); the date menu with the 4 buttons; both tables with emoji (EN desktop, TH phone); a source card; the phone filter summary opened.
 
 ## Merge
-Open a PR to main. Do NOT merge. The user merges after checking.
+Open a PR to main. Do NOT merge. The user merges.
 
 ## Report back (short, plain words)
-- PR link; did it do exactly what was agreed (yes/no; list any difference).
-- Current-window table numbers for Malee and the Rivals average, and which signals fire.
-- Anything needed from CI (missing fields, mismatches); anything not verified.
+- PR link and branch name; did it do exactly what was agreed (list any difference).
+- Anything needed from CI; anything not verified.
 Then STOP.

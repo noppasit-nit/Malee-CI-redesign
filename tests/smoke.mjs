@@ -8,6 +8,7 @@
  */
 import { createRequire } from "node:module";
 import { execFileSync } from "node:child_process";
+import { readFileSync } from "node:fs";
 import { mkdir } from "node:fs/promises";
 
 const require = createRequire(import.meta.url);
@@ -17,6 +18,49 @@ const chrome = process.env.CHROME || "/usr/local/bin/google-chrome";
 const base = process.env.BASE || "http://127.0.0.1:8765/";
 const outDir = process.env.SHOTS || "/opt/cursor/artifacts";
 const results = [];
+
+function sameNum(a, b) {
+  if (typeof a === "number" && typeof b === "number") return Math.abs(a - b) < 0.001;
+  return a === b;
+}
+
+async function matchAggregates(page) {
+  const agg = JSON.parse(readFileSync(new URL("../data/themes/aggregates.json", import.meta.url), "utf8"));
+  const data = JSON.parse(readFileSync(new URL("../data/data.json", import.meta.url), "utf8"));
+  let countFail = "";
+  let signalFail = "";
+  for (const name of Object.keys(agg.windows)) {
+    const win = agg.windows[name];
+    for (const platform of ["all", "facebook", "tiktok"]) {
+      const block = platform === "all" ? win.combined_all_platforms : win.by_platform_optional[platform];
+      const stored = platform === "all" ? data.theme_aggregates.windows[name].combined_all_platforms : null;
+      await page.evaluate(function (start, end, plat) { window.__setCiView(start, end, plat); }, win.start, win.end, platform);
+      const snap = await page.evaluate(function () { return window.__ciSnapshot(); });
+      for (const kind of ["themes", "formats"]) {
+        for (const row of snap[kind]) {
+          const jr = block[kind].rows.find(function (item) { return item.row === row.row; });
+          if (!jr) { countFail = name + " " + platform + " missing " + row.row; break; }
+          for (const col of Object.keys(row.cells)) {
+            const jv = col === "rivals_avg" ? jr.rivals_avg : jr.cells[col].value;
+            if (!sameNum(row.cells[col], jv)) countFail = name + " " + platform + " " + kind + " " + row.row + " " + col + " page " + row.cells[col] + " json " + jv;
+            if (stored) {
+              const dr = stored[kind].rows.find(function (item) { return item.row === row.row; });
+              const dv = col === "rivals_avg" ? dr.rivals_avg : dr.cells[col].value;
+              if (!sameNum(row.cells[col], dv)) countFail = name + " data.json " + kind + " " + row.row + " " + col;
+            }
+          }
+          const gap = platform === "all" ? win.gap_check : win.gap_check_by_platform[platform];
+          const key = (kind === "themes" ? "theme:" : "format:") + row.row;
+          const gr = gap.rows.find(function (item) { return item.row === key; });
+          if (gr && row.signal !== gr.signal) signalFail = name + " " + platform + " " + key + " page " + row.signal + " json " + gr.signal;
+        }
+      }
+    }
+  }
+  record("counts match theme_aggregates for CI windows", !countFail, countFail);
+  record("signals match gap_check for CI windows", !signalFail, signalFail);
+  await page.evaluate(function () { document.getElementById("reset").click(); });
+}
 
 function record(name, ok, detail) {
   results.push({ name: name, ok: !!ok, detail: detail || "" });
@@ -82,9 +126,10 @@ async function runSuite(browser, width, lang) {
   await page.waitForFunction(function (next) { return document.documentElement.lang === next; }, {}, lang);
 
   await page.click("#tab-scores");
-  const month = await page.$eval("#score-month", function (el) { return el.value; });
-  const minis = await page.$$eval(".mini", function (nodes) { return nodes.length; });
-  record(tag + " all months is the default", month === "all" && minis > 0, "value=" + month + " minis=" + minis);
+  const monthGone = await page.evaluate(function () {
+    return { board: !!document.getElementById("month-board"), select: !!document.getElementById("score-month"), heat: document.querySelectorAll("table.month-table").length };
+  });
+  record(tag + " the month heat table is gone", !monthGone.board && !monthGone.select && monthGone.heat === 0, JSON.stringify(monthGone));
   const drawn = await page.evaluate(function () {
     var bad = [];
     document.querySelectorAll("canvas").forEach(function (canvas) {
@@ -107,105 +152,9 @@ async function runSuite(browser, width, lang) {
     return { bad: bad, repeat: text.indexOf("Share of voice") !== -1 || text.indexOf("สัดส่วนการพูดถึง") !== -1 };
   });
   record(tag + " open charts are drawn and the repeated trio is gone", drawn.bad.length === 0 && !drawn.repeat, JSON.stringify(drawn));
-  await page.select("#score-month", "2026-11");
-  await page.waitForFunction(function () { return document.querySelectorAll(".mini").length === 0 && document.getElementById("score-month").value === "2026-11"; });
-  record(tag + " single month hides the mini numbers", true, "");
-  await page.select("#score-month", "all");
-  await page.waitForSelector(".mini");
-
-  const heatCount = await page.$$eval("table.month-table button.ev", function (nodes) { return nodes.length; });
-  let heatFail = "";
-  let sourceFail = "";
-  for (let i = 0; i < heatCount; i += 1) {
-    const card = await page.evaluate(function (index) {
-      var buttons = document.querySelectorAll("table.month-table button.ev");
-      buttons[index].click();
-      var pop = document.getElementById("pop");
-      var link = pop.querySelector("a[href^='http']");
-      var when = pop.querySelector(".when");
-      var method = pop.querySelector(".muted");
-      var methodText = method ? method.textContent.trim() : "";
-      return {
-        open: !pop.hidden && pop.textContent.trim().length > 20,
-        url: link ? link.getAttribute("href") : "",
-        date: when ? when.textContent.trim() : "",
-        method: methodText
-      };
-    }, i);
-    if (!card.open) { heatFail = "cell " + i; break; }
-    if (!/^https?:\/\//.test(card.url) || card.date.length < 8 || card.method.length < 12) {
-      sourceFail = "cell " + i + " " + JSON.stringify(card);
-      await closeDrawer(page);
-      break;
-    }
-    await closeDrawer(page);
-  }
-  record(tag + " every month-table number opens the drawer", !heatFail && heatCount > 0, heatFail || String(heatCount) + " cells");
-  record(tag + " every heat number opens a source card", !heatFail && !sourceFail && heatCount > 0, sourceFail || String(heatCount) + " cards");
-
-  const colourMonths = await page.$$eval("#score-month option", function (nodes) { return nodes.map(function (node) { return node.value; }); });
-  let colourFail = "";
-  let alertFail = "";
-  for (const month of colourMonths) {
-    await page.select("#score-month", month);
-    await page.waitForFunction(function (value) { return document.getElementById("score-month").value === value; }, {}, month);
-    const audit = await page.evaluate(function () {
-      function toneOf(cell) {
-        var status = cell.getAttribute("data-status");
-        var table = cell.closest("table");
-        var gap = Number(table.getAttribute("data-gap"));
-        var num = Number(table.getAttribute("data-ratio-num"));
-        var den = Number(table.getAttribute("data-ratio-den"));
-        var n = Number(cell.getAttribute("data-n") || "0");
-        var sumText = cell.getAttribute("data-sum");
-        var countText = cell.getAttribute("data-count");
-        var us = cell.getAttribute("data-us") === "1";
-        if (status !== "complete" || !us || !n || sumText == null || sumText === "" || countText == null || countText === "") return "";
-        var sum = Number(sumText);
-        var count = Number(countText);
-        if (!(sum > 0)) return "";
-        if (Math.abs(count * n - sum) < gap * n) return "";
-        if (count * n > sum) {
-          if (count * den * n < sum * num) return "";
-          return "above";
-        }
-        if (count * n < sum) {
-          if (count > 0 && sum * den < count * num * n) return "";
-          return "below";
-        }
-        return "";
-      }
-      var badColour = [];
-      document.querySelectorAll("table.month-table [data-heat-cell]").forEach(function (cell) {
-        var actual = cell.classList.contains("heat-above") ? "above" : (cell.classList.contains("heat-below") ? "below" : "");
-        var expect = toneOf(cell);
-        var status = cell.getAttribute("data-status");
-        if ((status === "nodata" || status === "partial") && actual) badColour.push(status + " coloured");
-        if (actual !== expect) badColour.push((cell.getAttribute("data-table") || "") + " " + status + " count " + cell.getAttribute("data-count") + " got " + (actual || "plain") + " want " + (expect || "plain"));
-      });
-      var alerts = document.querySelectorAll("table.month-table .alert-line, table.month-table [data-alert], table.month-table .heat-mark");
-      var arrows = 0;
-      document.querySelectorAll("table.month-table td").forEach(function (cell) {
-        if (/[▲▼]/.test(cell.textContent || "")) arrows += 1;
-      });
-      return { badColour: badColour.slice(0, 4), alerts: alerts.length, arrows: arrows };
-    });
-    if (!colourFail && audit.badColour.length) colourFail = month + " " + audit.badColour.join("; ");
-    if (!alertFail && (audit.alerts || audit.arrows)) alertFail = month + " alerts " + audit.alerts + " arrows " + audit.arrows;
-  }
-  await page.select("#score-month", "all");
-  await page.waitForSelector(".mini");
-  record(tag + " heat colour stays inside the cutoff", !colourFail, colourFail || colourMonths.join(","));
-  record(tag + " month tables have no alert line", !alertFail, alertFail || "none");
 
   const dash = await page.$$eval(".heat-dash", function (nodes) { return nodes.length; });
-  if (dash) {
-    await page.click(".heat-dash");
-    const still = await page.$eval("#pop", function (el) { return el.hidden; });
-    record(tag + " dash cells are not clickable", still, "dashes=" + dash);
-  } else {
-    record(tag + " dash cells are not clickable", false, "no dash cell on this view");
-  }
+  record(tag + " month dashes are gone with the heat table", dash === 0, "dashes=" + dash);
 
   await page.click("#tab-overview");
   const sourceOpened = await page.evaluate(function () {
@@ -261,15 +210,15 @@ async function runSuite(browser, width, lang) {
   record(tag + " action date is dd/mm/yy", /\d{2}\/\d{2}\/\d{2}/.test(shortDate), shortDate);
 
   await page.click("#tab-posts");
-  const chip = await page.$("[data-theme-id]");
-  const beforePressed = await page.evaluate(function (el) { return el.getAttribute("aria-pressed"); }, chip);
-  await page.evaluate(function (el) { el.click(); }, chip);
-  const afterPressed = await page.evaluate(function () { return document.querySelector("[data-theme-id].on, [data-theme-id][aria-pressed='true']") ? "true" : "false"; });
-  record(tag + " theme chip toggles", beforePressed !== "true" && afterPressed === "true", beforePressed + " -> " + afterPressed);
-  await page.click("#theme-q");
-  await page.type("#theme-q", "coco");
-  await page.waitForFunction(function () { return document.getElementById("theme-q").value === "coco"; });
-  record(tag + " theme search keeps the query", true, "");
+  const tables = await page.evaluate(function () {
+    return {
+      themes: document.querySelectorAll("#theme-table tbody tr").length,
+      formats: document.querySelectorAll("#format-table tbody tr").length,
+      search: !!document.getElementById("theme-q"),
+      rules: !!document.getElementById("theme-rules")
+    };
+  });
+  record(tag + " theme and format tables replace the keyword picker", tables.themes >= 6 && tables.formats >= 5 && !tables.search && !tables.rules, JSON.stringify(tables));
 
   const thumb = await page.$eval(".cw-card:not(.cw-noimg) .cw-media img", function (img) {
     const box = img.getBoundingClientRect();
@@ -364,15 +313,16 @@ async function runSuite(browser, width, lang) {
   await page.evaluate(function () { var close = document.getElementById("pop-close"); if (close) close.click(); });
 
   await page.click("#tab-posts");
-  await page.waitForSelector("[data-content-range='30']");
-  const defDates = await page.$eval("#content-dates", function (el) { return el.textContent; });
-  const defMalee = await page.$eval("#focus-strip [data-brand='malee']", function (el) { return el.getAttribute("data-total"); });
-  const expectedNow = JSON.parse(execFileSync("python3", ["scripts/content_counts.py", "--json"], { encoding: "utf8" }));
-  record(tag + " default range is last 30 days", defMalee === String(expectedNow.last30.counts.malee) && defDates.indexOf(expectedNow.last30.start.slice(8).replace(/^0/, "")) !== -1, defDates + " malee=" + defMalee);
-  await page.evaluate(function () { document.querySelector("[data-content-range='7']").click(); });
+  await page.waitForSelector("#date-open");
+  const defDates = await page.$eval("#date-open", function (el) { return el.getAttribute("data-preset") + " " + el.textContent; });
+  record(tag + " default range is this week", defDates.indexOf("week") === 0 && (defDates.indexOf("30") !== -1) && (defDates.indexOf("Nov") !== -1 || defDates.indexOf("พ.ย.") !== -1), defDates);
+  if (width <= 800) await page.click("#edit-filters");
+  await page.evaluate(function () { document.getElementById("date-open").click(); });
+  await page.waitForSelector("[data-date-preset='last7']");
+  await page.evaluate(function () { document.querySelector("[data-date-preset='last7']").click(); });
   await page.waitForFunction(function () {
-    var text = document.getElementById("content-dates").textContent;
-    return text.indexOf("Dec") !== -1 || text.indexOf("ธ.ค.") !== -1;
+    var text = document.getElementById("date-open").textContent;
+    return document.getElementById("date-open").getAttribute("data-preset") === "last7" && (text.indexOf("Dec") !== -1 || text.indexOf("ธ.ค.") !== -1);
   });
   const week = await page.evaluate(function () {
     const dates = document.getElementById("content-dates").textContent;
@@ -381,25 +331,20 @@ async function runSuite(browser, width, lang) {
       const parts = [].slice.call(card.querySelectorAll("[data-plat]")).reduce(function (sum, el) { return sum + Number(el.getAttribute("data-n")); }, 0);
       cards[card.getAttribute("data-brand")] = { total: card.getAttribute("data-total"), parts: parts };
     });
-    const themes = [].slice.call(document.querySelectorAll("#gap-themes tbody tr")).every(function (row) {
-      const sum = [].slice.call(row.querySelectorAll("[data-n]")).reduce(function (n, el) { return n + Number(el.getAttribute("data-n")); }, 0);
-      return sum === Number(row.getAttribute("data-row-total"));
-    });
-    const formats = [].slice.call(document.querySelectorAll("#gap-formats tbody tr")).every(function (row) {
-      const sum = [].slice.call(row.querySelectorAll("[data-n]")).reduce(function (n, el) { return n + Number(el.getAttribute("data-n")); }, 0);
-      return sum === Number(row.getAttribute("data-row-total"));
-    });
+    function totalOf(id, rowName) {
+      var row = document.querySelector("#" + id + " tr[data-row='" + rowName + "']");
+      var cell = row ? row.querySelector("[data-cell$='|malee']") : null;
+      return cell ? cell.getAttribute("data-value") : "";
+    }
     return {
       dates: dates,
       cards: cards,
-      themes: themes,
-      formats: formats,
-      gaps: document.getElementById("gap-themes").getAttribute("data-gaps"),
-      markers: document.querySelectorAll("#gap-themes .gap-marker, #gap-formats .gap-marker").length
+      themeTotal: totalOf("theme-table", "total"),
+      formatTotal: totalOf("format-table", "total"),
+      markers: document.querySelectorAll(".gap-marker").length
     };
   });
   const expected = JSON.parse(execFileSync("python3", ["scripts/content_counts.py", "--json"], { encoding: "utf8" }));
-  const themeCounts = JSON.parse(execFileSync("python3", ["scripts/theme_counts.py", "--json"], { encoding: "utf8" }));
   const weekCards = week.cards;
   const weekMatch = Object.keys(expected.last7.counts).every(function (id) {
     return weekCards[id] && weekCards[id].total === String(expected.last7.counts[id]);
@@ -407,12 +352,19 @@ async function runSuite(browser, width, lang) {
   const weekSums = Object.keys(weekCards).every(function (id) { return String(weekCards[id].parts) === weekCards[id].total; });
   record(tag + " last 7 days changes the counts and the date label", weekMatch && (week.dates.indexOf("Dec") !== -1 || week.dates.indexOf("ธ.ค.") !== -1), week.dates + " " + JSON.stringify(weekCards));
   record(tag + " focus strip platform counts add up", weekSums, "");
-  record(tag + " gap cells add up to the row total", week.themes && week.formats, "");
-  record(tag + " a small sample hides gap markers", week.gaps === "off" && week.markers === 0, week.gaps + " markers=" + week.markers);
-  await page.evaluate(function () { document.querySelector("[data-content-range='30']").click(); });
-  await page.waitForFunction(function () { return document.getElementById("gap-themes").getAttribute("data-gaps") === "on"; });
-  const gapN = await page.$eval("#gap-themes [data-gap]", function (el) { return el.getAttribute("data-n"); });
-  await page.evaluate(function () { document.querySelector("#gap-themes [data-gap]").click(); });
+  record(tag + " theme total equals format total", week.themeTotal === week.formatTotal && week.themeTotal !== "" && week.markers === 0, week.themeTotal + " " + week.formatTotal);
+  await page.evaluate(function () { document.getElementById("date-open").click(); });
+  await page.waitForSelector("[data-date-preset='last30']");
+  await page.evaluate(function () { document.querySelector("[data-date-preset='last30']").click(); });
+  await page.waitForFunction(function () { return document.getElementById("date-open").getAttribute("data-preset") === "last30"; });
+  const gapN = await page.evaluate(function () {
+    var buttons = [].slice.call(document.querySelectorAll("#theme-table button.gap-num"));
+    var btn = buttons.filter(function (el) { return Number(el.getAttribute("data-n")) > 0; })[0];
+    if (!btn) return "";
+    var n = btn.getAttribute("data-n");
+    btn.click();
+    return n;
+  });
   const gapList = await page.evaluate(function () {
     var cards = document.querySelectorAll("#click-list .post-card").length;
     var label = document.getElementById("list-count") ? document.getElementById("list-count").textContent : "";
@@ -422,7 +374,7 @@ async function runSuite(browser, width, lang) {
   const feed = await page.evaluate(function () {
     var cards = document.querySelectorAll("#content-feed .post-card").length;
     var label = document.getElementById("feed-count") ? document.getElementById("feed-count").textContent : "";
-    return { cards: cards, label: label, low: !!document.getElementById("malee-low"), share: document.querySelectorAll("#gap-themes .share").length };
+    return { cards: cards, label: label };
   });
   record(tag + " the feed count matches the cards", feed.cards > 0 && feed.label.indexOf(String(feed.cards)) !== -1, JSON.stringify(feed));
   const cardFit = await page.evaluate(function () {
@@ -438,8 +390,6 @@ async function runSuite(browser, width, lang) {
     return bad.slice(0, 4);
   });
   record(tag + " card stats stay inside the card", cardFit.length === 0, JSON.stringify(cardFit));
-  record(tag + " a low volume note shows when Malee has few posts", feed.low, "");
-  record(tag + " theme counts show each brand's own share", feed.share > 0, String(feed.share));
   const filters = await page.evaluate(function () {
     var summary = document.getElementById("filter-summary");
     var ig = document.querySelector("[data-content-platform='instagram']");
@@ -461,12 +411,7 @@ async function runSuite(browser, width, lang) {
   record(tag + " Instagram is shown and disabled", filters.ig, "");
   record(tag + " the feed has a sort control and no analysis panel", filters.sort && filters.panel === 0 && filters.strip > 0 && filters.cols === filters.expectCols, JSON.stringify(filters));
   record(tag + " the page does not scroll sideways", filters.overflow, "");
-  await page.evaluate(function () {
-    [].slice.call(document.querySelectorAll("[data-theme-id][aria-pressed='true']")).forEach(function (el) { el.click(); });
-    var box = document.getElementById("theme-q");
-    box.value = "";
-    box.dispatchEvent(new Event("input", { bubbles: true }));
-  });
+  await page.evaluate(function () { window.__setCiView("2026-11-02", "2026-12-01", "all"); });
   await page.waitForFunction(function () { return document.querySelectorAll("#top-strip .cw-an").length >= 10; });
   const insights = await page.evaluate(function () {
     var known = ["1624297989738534", "1621973326637667", "1619575846877415", "1517478747150292", "1626454062856260", "7708623887772224774", "7707227296565824775", "7704242210035731720", "7711587266124205320", "7709415276839800065"];
@@ -502,11 +447,11 @@ async function runSuite(browser, width, lang) {
   });
   record(tag + " collected thumbs fill empty pictures and the three missing stays short", thumbs.placeholders && thumbs.fallback, JSON.stringify(thumbs));
   record(tag + " the full filter labels views as TikTok only", thumbs.summary.indexOf("TikTok only") !== -1 || thumbs.summary.indexOf("เฉพาะติ๊กต็อก") !== -1, thumbs.summary);
-  await page.evaluate(function () { document.querySelector("[data-content-range='all']").click(); });
+  await page.evaluate(function () { window.__setCiView("", "", "all"); });
   await page.waitForSelector("[data-post-id='1558089416363049']");
   const thirdMissing = await page.$eval("[data-post-id='1558089416363049']", function (el) { return el.classList.contains("cw-noimg"); });
   record(tag + " the older cannot-collect post stays a placeholder", thirdMissing, "");
-  await page.evaluate(function () { document.querySelector("[data-content-range='30']").click(); });
+  await page.evaluate(function () { window.__setCiView("2026-11-02", "2026-12-01", "all"); });
   await page.click("#tab-posts");
   const bxpN = await page.$eval("#bxp [data-bxp$='|postN']", function (el) { return el.textContent.trim(); });
   await page.evaluate(function () { document.querySelector("#bxp [data-bxp$='|postN']").click(); });
@@ -562,25 +507,13 @@ async function runSuite(browser, width, lang) {
     return { reconcile: reconcile, own: own, rivalTint: rivalTint, vsGone: vsGone, n: nodes.length };
   });
   record(tag + " praise totals reconcile", praise.reconcile && praise.vsGone && praise.own > 0 && !praise.rivalTint, JSON.stringify(praise));
-  var shareOk = themeCounts.max_bucket_share <= 0.36 && themeCounts.buckets.product_general > 0;
-  record(tag + " product sub-buckets stay under 36 percent of owned posts", themeCounts.owned_no_theme_old_full === 108 && themeCounts.owned_no_theme_old_first200 === 121 && shareOk, JSON.stringify(themeCounts.buckets) + " share=" + themeCounts.max_bucket_share);
-  await page.evaluate(function () { document.querySelector("[data-content-range='30']").click(); });
-  await page.waitForFunction(function () { return document.getElementById("content-dates").textContent.indexOf("2") !== -1; });
-  var gapMatch = await page.evaluate(function (buckets) {
-    return Object.keys(buckets).every(function (id) {
-      var cells = [].slice.call(document.querySelectorAll("#gap-themes [data-gap^='" + id + "|']"));
-      if (!cells.length) return false;
-      var sum = cells.reduce(function (n, el) { return n + Number(el.getAttribute("data-n")); }, 0);
-      return sum === buckets[id];
-    });
-  }, themeCounts.last30 || {});
-  record(tag + " last 30 gap rows match the theme script", gapMatch, "");
+  if (width === 1280 && lang === "en") await matchAggregates(page);
 
   const pinned = await page.evaluate(function () {
     var bar = document.querySelector(".site-bar");
     var row = document.querySelector(".bar-pin");
     var header = document.querySelector("header");
-    var date = document.querySelector("[data-content-range='30']");
+    var date = document.getElementById("date-open");
     var note = document.getElementById("date-note");
     var narrow = window.innerWidth <= 800;
     var pinEl = narrow ? row : bar;
@@ -598,7 +531,7 @@ async function runSuite(browser, width, lang) {
       scroll: document.documentElement.scrollWidth <= window.innerWidth + 1,
       dateDisabled: !!(date && date.disabled),
       note: note && !note.hidden ? note.textContent : "",
-      allWide: (document.querySelector("[data-content-range='all']") || { getBoundingClientRect: function () { return { width: 0 }; } }).getBoundingClientRect().width > 0
+      allWide: (document.getElementById("date-open") || { getBoundingClientRect: function () { return { width: 0 }; } }).getBoundingClientRect().width > 0
     };
   });
   var pinLimit = width <= 800 ? 64 : 120;
@@ -652,13 +585,24 @@ async function runSuite(browser, width, lang) {
   }
   await page.click("#tab-overview");
   const grey = await page.evaluate(function () {
-    var date = document.querySelector("[data-content-range='30']");
+    var date = document.getElementById("date-open");
     var note = document.getElementById("date-note");
-    return { disabled: !!(date && date.disabled), note: note ? note.textContent : "", hidden: note ? note.hidden : true };
+    return { disabled: !!(date && date.disabled), hidden: note ? note.hidden : true, preset: date ? date.getAttribute("data-preset") : "" };
   });
-  record(tag + " date chips are greyed off Posts", grey.disabled && !grey.hidden && (grey.note.indexOf("Posts") !== -1 || grey.note.indexOf("โพสต์") !== -1), JSON.stringify(grey));
+  record(tag + " the date picker stays available on every tab", grey.preset === "week" && !grey.disabled && grey.hidden, JSON.stringify(grey));
   await page.click("#tab-posts");
-  await page.evaluate(function () { document.querySelector("#gap-themes [data-gap]").click(); });
+  await page.evaluate(function () {
+    var buttons = [].slice.call(document.querySelectorAll("#theme-table button.gap-num")).filter(function (el) {
+      return el.getAttribute("data-n") === "1" && el.getAttribute("data-cell").indexOf("rivals_avg") === -1;
+    });
+    if (!buttons.length) {
+      window.__setCiView("2026-11-02", "2026-12-01", "all");
+      buttons = [].slice.call(document.querySelectorAll("#theme-table button.gap-num")).filter(function (el) {
+        return el.getAttribute("data-n") === "1" && el.getAttribute("data-cell").indexOf("rivals_avg") === -1;
+      });
+    }
+    if (buttons[0]) buttons[0].click();
+  });
   await page.waitForFunction(function () {
     var list = document.getElementById("click-list");
     if (!list || !list.querySelector("h2")) return false;
@@ -699,9 +643,11 @@ async function runSuite(browser, width, lang) {
   record(tag + " a result card shows every stat", listFit.length === 0, JSON.stringify(listFit));
   await page.evaluate(function () { document.querySelector("#click-list [data-drill-back]").click(); });
   const returned = await page.evaluate(function () {
-    return { gone: !document.getElementById("click-list"), focus: document.activeElement && document.activeElement.hasAttribute("data-gap") };
+    var flash = document.querySelector(".cell-flash");
+    return { gone: !document.getElementById("click-list"), focus: document.activeElement && document.activeElement.hasAttribute("data-cell"), flash: !!flash };
   });
-  record(tag + " back returns to the clicked cell", returned.gone && returned.focus, JSON.stringify(returned));
+  record(tag + " back returns to the clicked cell", returned.gone && returned.focus && returned.flash, JSON.stringify(returned));
+  await page.evaluate(function () { window.__setCiView("2026-11-02", "2026-12-01", "all"); });
   const analysis = await page.evaluate(function () {
     var button = document.querySelector("#top-strip .cw-top-group[data-channel='facebook'] [data-analysis]");
     if (!button) return { ok: false };
@@ -711,34 +657,16 @@ async function runSuite(browser, width, lang) {
     return { ok: !!(detail && group && group.getAttribute("data-channel") === "facebook"), channel: group ? group.getAttribute("data-channel") : "" };
   });
   record(tag + " analysis detail sits under the Facebook row", analysis.ok, JSON.stringify(analysis));
-  await page.evaluate(function () {
-    var chips = [].slice.call(document.querySelectorAll("#theme-picker [data-theme-id]")).filter(function (el) {
-      return el.textContent.indexOf("Gap") === -1 && el.textContent.indexOf("ช่องว่าง") === -1;
-    });
-    chips[0].click();
-  });
-  await page.evaluate(function () {
-    var chips = [].slice.call(document.querySelectorAll("#theme-picker [data-theme-id]")).filter(function (el) {
-      return el.textContent.indexOf("Gap") === -1 && el.textContent.indexOf("ช่องว่าง") === -1 && el.getAttribute("aria-pressed") !== "true";
-    });
-    chips[0].click();
-  });
-  const themes = await page.evaluate(function () {
-    return { blocks: document.querySelectorAll("#theme-picker .theme-block").length, full: !!document.querySelector("#full-theme-table:not([open])") };
-  });
-  record(tag + " two picked themes are separate blocks", themes.blocks === 2 && themes.full, JSON.stringify(themes));
   await page.evaluate(function () { document.getElementById("reset").click(); });
   const cleared = await page.evaluate(function () {
-    var search = document.getElementById("theme-q");
+    var date = document.getElementById("date-open");
     return {
-      themes: document.querySelectorAll("#theme-picker .theme-block").length,
-      search: search ? search.value : "missing",
       drill: !!document.getElementById("click-list") || !!document.getElementById("click-list-overview"),
       detail: !!document.getElementById("cw-top-detail"),
-      range: document.querySelector("[data-content-range='30'][aria-pressed='true']") ? "30" : ""
+      range: date ? date.getAttribute("data-preset") : ""
     };
   });
-  record(tag + " reset clears picks, search, and open lists", cleared.themes === 0 && cleared.search === "" && !cleared.drill && !cleared.detail && cleared.range === "30", JSON.stringify(cleared));
+  record(tag + " reset clears open lists and returns to this week", !cleared.drill && !cleared.detail && cleared.range === "week", JSON.stringify(cleared));
   if (width === 1280 && lang === "en") {
     const heights = await page.evaluate(function () {
       var out = {};
@@ -778,7 +706,7 @@ async function shots(browser) {
     for (const tab of tabs) {
       await page.click("#tab-" + tab);
       await page.waitForSelector("#panel-" + tab + " h2.panel-title");
-      if (tab === "scores") await page.waitForSelector("#score-month");
+      if (tab === "posts") await page.waitForSelector("#theme-table");
       const file = outDir + "/r4-" + tab + "-" + job[1] + "-" + job[2] + ".png";
       await page.screenshot({ path: file, fullPage: true });
       console.log("SHOT " + file);

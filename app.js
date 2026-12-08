@@ -43,7 +43,12 @@
     presenterTag: false,
     scoreMonth: "all",
     heatKey: "",
-    contentRange: "30",
+    dateStart: "",
+    dateEnd: "",
+    datePreset: "week",
+    dateOpen: false,
+    calMonth: "",
+    pickPhase: "",
     feedSort: "new",
     analysisId: "",
     insights: {},
@@ -57,12 +62,25 @@
     drillOverview: null,
     backNav: null
   };
-  /* Gap markers. Change the numbers here only.
-     samplePosts: a rival counts toward the sample at this many owned posts in the range.
-     sampleRivals: markers stay off until this many rivals clear samplePosts.
-     themePosts: a rival "posts this theme" at this many posts in it.
-     themeRivals: this many of the four rivals must clear themePosts, with Malee at 0. */
-  var GAP = { samplePosts: 5, sampleRivals: 3, themePosts: 2, themeRivals: 3 };
+  /* Signal rule, same constants as data/themes/aggregate.py signal_for_row(). */
+  var GAP_RATIO_MAX = 0.5;
+  var GAP_DIFF_MIN = 3;
+  var GAP_RIVALS_POSTING_MIN = 3;
+  var STRONG_RATIO_MIN = 2.0;
+  var STRONG_DIFF_MIN = 3;
+  var PAGE_COLS = ["malee", "cocomax", "if", "unif", "tipco_hs", "tipco_wh"];
+  var SIGNAL_RIVALS = ["cocomax", "if", "unif", "tipco_hs", "tipco_wh"];
+  var THEME_ROWS = ["trends_culture", "consumer_engagement", "branding_storytelling", "sales_promotion"];
+  var FORMAT_ROWS = ["video", "single_photo", "multi_photo", "text"];
+  var COL_BRAND = { malee: "malee", cocomax: "cocomax", if: "if", unif: "unif", tipco_hs: "tipco", tipco_wh: "tipco" };
+  var COL_ACCOUNTS = {
+    malee: ["facebook", "tiktok"],
+    cocomax: ["facebook", "tiktok"],
+    if: ["facebook", "tiktok"],
+    unif: ["facebook", "tiktok"],
+    tipco_hs: ["facebook", "tiktok"],
+    tipco_wh: ["facebook"]
+  };
   var PRAISE_TOPICS = [
     ["taste", "topic_taste"],
     ["availability", "topic_availability"],
@@ -2118,7 +2136,7 @@
       '<div id="trend-range"></div>' +
       '<button type="button" class="toggle" data-trend-numbers="1" aria-expanded="' + (state.trendNumbers ? "true" : "false") + '"><span class="chev" aria-hidden="true"></span>' + esc(state.trendNumbers ? t("hide_numbers") : t("show_numbers")) + "</button>" +
       '<div id="trend-numbers"' + (state.trendNumbers ? "" : " hidden") + "></div></article>" +
-      monthSection() + "</section>";
+      "</section>";
   }
   function shadeEmptyPlugin(drawMarker) {
     return {
@@ -2511,7 +2529,6 @@
       },
       options: chartOpts(true)
     }));
-    timeCanvas.closest(".card").insertAdjacentHTML("beforeend", publicNumbersHtml());
     const topicIds = [];
     const negNow = current.filter(function (item) { return item.label.sentiment === "negative" || item.label.sentiment === "mixed"; });
     negNow.forEach(function (item) { (item.label.topics || []).forEach(function (tag) { if (topicIds.indexOf(tag) === -1) topicIds.push(tag); }); });
@@ -2745,11 +2762,17 @@
   function drillHtml(where) {
     var pack = drillPack(where);
     if (!pack) return "";
-    var posts = pack.posts || [];
+    var posts = (pack.posts || []).slice();
+    if (pack.signal && pack.includeOn) posts = posts.concat(pack.maleePosts || []);
+    if (pack.signal) posts = sortFeed(posts);
     var id = where === "overview" ? "click-list-overview" : "click-list";
     var html = '<section class="click-list" id="' + id + '">';
     html += '<div class="click-bar"><button type="button" data-drill-back="' + where + '">' + esc(t("back_table")) + '</button><button type="button" data-drill-close="' + where + '">' + esc(t("close")) + "</button></div>";
     html += "<h2>" + esc(pack.title) + "</h2>";
+    if (pack.chips && pack.chips.length) {
+      html += '<div class="drill-chips">' + pack.chips.map(function (label) { return '<span class="chip">' + esc(label) + "</span>"; }).join("") + "</div>";
+    }
+    if (pack.signal) html += '<p><button type="button" id="include-malee" aria-pressed="' + (pack.includeOn ? "true" : "false") + '">' + esc(t("include_malee")) + "</button></p>";
     if (pack.note) html += '<p class="hint" id="' + (where === "overview" ? "not-post-based-overview" : "not-post-based") + '">' + esc(pack.note) + "</p>";
     html += '<p class="hint" id="' + (where === "overview" ? "list-count-overview" : "list-count") + '">' + esc(listedPhrase(posts.length)) + "</p>";
     html += '<div class="cw-feed">' + posts.map(gridCard).join("") + "</div></section>";
@@ -2757,6 +2780,15 @@
   }
   function originSelector(el) {
     if (!el) return "";
+    var cell = el.getAttribute("data-cell");
+    if (cell) {
+      var safe = cell.replace(/"/g, "");
+      if (el.hasAttribute("data-signal")) {
+        var phone = window.matchMedia && window.matchMedia("(max-width: 700px)").matches;
+        return phone ? '[data-cell="' + safe + '"][data-sig-under]' : '[data-cell="' + safe + '"]:not([data-sig-under])';
+      }
+      return '[data-cell="' + safe + '"]';
+    }
     var gap = el.getAttribute("data-gap");
     if (gap) return '[data-gap="' + gap.replace(/"/g, "") + '"]';
     var mark = el.getAttribute("data-gap-marker");
@@ -2782,8 +2814,19 @@
     window.scrollTo({ top: Math.max(0, top), behavior: listMotion() });
     head.focus({ preventScroll: true });
   }
-  function openList(where, title, posts, note, origin) {
-    var pack = { title: title, posts: posts || [], note: note || "", origin: originSelector(origin), y: window.scrollY };
+  function openList(where, title, posts, note, origin, extra) {
+    extra = extra || {};
+    var pack = {
+      title: title,
+      posts: posts || [],
+      note: note || "",
+      origin: originSelector(origin),
+      y: window.scrollY,
+      chips: extra.chips || [],
+      signal: !!extra.signal,
+      maleePosts: extra.maleePosts || [],
+      includeOn: false
+    };
     if (where === "overview") state.drillOverview = pack;
     else state.drillPosts = pack;
     renderExplorer();
@@ -2803,11 +2846,30 @@
     closeList(where);
     if (!pack) return;
     var el = pack.origin ? document.querySelector(pack.origin) : null;
-    if (el) {
-      el.setAttribute("tabindex", "-1");
-      el.scrollIntoView({ behavior: listMotion(), block: "center" });
-      el.focus({ preventScroll: true });
-    } else window.scrollTo({ top: pack.y || 0, behavior: listMotion() });
+    if (!el) {
+      window.scrollTo({ top: pack.y || 0, behavior: listMotion() });
+      return;
+    }
+    var cell = el.closest ? (el.closest("td, th") || el) : el;
+    var scroller = cell.closest ? cell.closest(".table-scroll, .count-scroll") : null;
+    if (scroller) {
+      var pinW = 0;
+      scroller.querySelectorAll(".pin-grp, .pin-name, .pin-malee").forEach(function (pin) {
+        if (pin === cell || (pin.contains && pin.contains(el))) return;
+        pinW += pin.getBoundingClientRect().width;
+      });
+      var left = cell.getBoundingClientRect().left - scroller.getBoundingClientRect().left;
+      var right = cell.getBoundingClientRect().right;
+      var edge = scroller.getBoundingClientRect().right;
+      if (left < pinW - 1 || right > edge + 1) scroller.scrollLeft += left - pinW - 8;
+    }
+    var offset = pinOffset() + 12;
+    var top = cell.getBoundingClientRect().top + window.scrollY - offset;
+    window.scrollTo({ top: Math.max(0, top), behavior: listMotion() });
+    cell.classList.add("cell-flash");
+    window.setTimeout(function () { cell.classList.remove("cell-flash"); }, 1400);
+    el.setAttribute("tabindex", "-1");
+    el.focus({ preventScroll: true });
   }
   function formatLabel(fmt) {
     const key = { video: "format_video", photo: "format_photo", album: "format_album", carousel: "format_carousel", text: "format_text" }[fmt];
@@ -2996,46 +3058,6 @@
     const root = document.getElementById("top-posts");
     if (!root) return;
     root.innerHTML = '<p><a href="#posts" data-goto="posts" data-goto-id="top-strip">' + esc(t("top_strip")) + "</a></p>";
-  }
-  var THEME_DEFS = [
-    { id: "promo", re: /โปรโมชั่น|โปรโมชัน|ลดอย่างแรง|ส่วนลด|แจก|payday|all member|แต้ม|แถม|บาท|ราคา/i, synonyms: ["โปร", "โปรโมชั่น", "โปรโมชัน", "promo", "promotion", "discount", "sale", "ลด", "แจก", "ราคา", "บาท"] },
-    { id: "new_product", re: /เปิดตัว|รสชาติใหม่|รสใหม่|สูตรใหม่|just squeezed|พลัสแมกนีเซียม|plus magnesium|coming soon|ใหม่!/i, synonyms: ["สินค้าใหม่", "new product", "launch", "เปิดตัว", "ใหม่", "just squeezed"] },
-    { id: "recipe", re: /เมนู|americano|recipe|วิธีชง|จับคู่|เมนูโปรด|moccona|supermatcha/i, synonyms: ["สูตร", "เมนู", "recipe", "menu", "ชง", "วิธีดื่ม", "usage"] },
-    { id: "product_flavour", productSub: true, re: /ชาพีช|ชามะขาม|ชาผลไม้|ฟรุ๊ตที|ฟรุตที|fruit\s*tea|น้ำส้ม|ทิปโก้น้ำส้ม|tipconfc|ทับทิม|สับปะรด|เอสเพรสโซ่?|mon\s?passion|black\s*&\s*white|blackandwhite/i, synonyms: ["รส", "flavour", "ชาพีช", "น้ำส้ม", "เอสเพรสโซ"] },
-    { id: "product_taste", productSub: true, re: /เปรี้ยว|หวาน|กลมกล่อม|เข้มข้น|รสชาติแท้|หอมกรุ่น|สดใหม่|หอม/i, synonyms: ["รสชาติ", "taste", "เปรี้ยว", "หวาน", "หอม"] },
-    { id: "product_health", productSub: true, re: /แมกนีเซียม|magnesium|วิตามิน|vitamin|ไฟเบอร์|fibre|fiber|collagen|คอลลาเจน|สมุนไพร|ขมิ้น|turmeric|สุขภาพ|healthy|พลังงาน|ภูมิคุ้มกัน/i, synonyms: ["สุขภาพ", "health", "วิตามิน", "แมกนีเซียม"] },
-    { id: "product_occasion", productSub: true, re: /เบรก|break|มื้อเช้า|ตอนเช้า|ออฟฟิศ|เดดไลน์|ออกกำลัง|หลังวิ่ง|ปิกนิก/i, synonyms: ["จังหวะ", "occasion", "เบรก", "เช้า", "ออฟฟิศ"] },
-    { id: "product_pack", productSub: true, re: /\d+\s*มล\.?|\d+\s*ml\b|กล่องใหม่|ยกลัง|ขนาด\s*\d|แพ็ค|แพ็ก|ขวด/i, synonyms: ["ขนาด", "pack", "มล", "กล่อง", "ขวด"] },
-    { id: "product_general", residual: true, re: /น้ำมะพร้าว|coconut|น้ำผลไม้|juice|ฟรุ๊ตที|ฟรุตที|fruit tea|ชาพีช|ชามะขาม|ชาผลไม้|น้ำส้ม|ทิปโก้น้ำส้ม|tipconfc|ทับทิม|สับปะรด|magnesium|แมกนีเซียม|fibre|ไฟเบอร์|collagen|วิตามิน|turmeric|ขมิ้น|สมุนไพร|ชาดำ|\btea\b|#?unif\b|#?ยูนิฟ|mon\s?passion|กาแฟ|เอสเพรสโซ่?|tipcoherbs|black\s*&\s*white|blackandwhite/i, synonyms: ["สินค้า", "product", "น้ำมะพร้าว", "กาแฟ"] },
-    { id: "campaign", re: /แคมเปญ|campaign|กิจกรรม|giveaway|ลุ้นรับ|ชวนมา|challenge/i, synonyms: ["แคมเปญ", "campaign", "กิจกรรม", "giveaway"] },
-    { id: "corporate", re: /รางวัล|superbrands|ผู้ถือหุ้น|งบการเงิน|csr|ความยั่งยืน/i, synonyms: ["องค์กร", "corporate", "รางวัล", "superbrands", "csr"] },
-    { id: "seasonal", re: /ลอยกระทง|loy krathong|สงกรานต์|ปีใหม่|คริสต์มาส|christmas|ตรุษ|วันพ่อ|วันแม่|วันหยุด|เทศกาล|merrychristmas|ฮาโลวีน|halloween|วาเลนไทน์|valentine/i, synonyms: ["เทศกาล", "seasonal", "festival", "ลอยกระทง", "วันหยุด", "christmas", "คริสต์มาส", "ตรุษ", "ฮาโลวีน", "วาเลนไทน์"] },
-    { id: "where_to_buy", re: /7-?\s*eleven|เซเว่น|หรือช้อปออนไลน์ได้ที่|กูร์เมต์\s*มาร์เก็ต|gourmet\s*market/i, synonyms: ["หาซื้อ", "where to buy", "7-eleven", "เซเว่น", "กูร์เมต์ มาร์เก็ต"] },
-    { id: "complaint_response", re: /ผิดปกติ|ขอโทษ|ชี้แจง|ร้องเรียน|sorry|สีเหมือนน้ำชา/i, synonyms: ["ร้องเรียน", "complaint", "ขอโทษ", "apology", "สีชา", "tea-coloured", "tea coloured"] }
-  ];
-  var PRESENTER_RE = /บิวกิ้น|billkin|เซียวจ้าน|xiao\s?zhan|xiaozhan|เฉินเจ๋อหย่วน|chen zhe|พรีเซนเตอร์|ambassador|greatwarintorn/i;
-  var PRESENTER_SYNONYMS = ["พรีเซนเตอร์", "presenter", "celebrity", "ดารา", "เซเลบ", "billkin", "บิวกิ้น", "เซียวจ้าน"];
-
-  function themeName(id) {
-    return t("theme_" + id);
-  }
-  function isPresenterTag(item) {
-    return !!(item.presenter || item.type === "fan" || PRESENTER_RE.test(item.title || ""));
-  }
-  function themeIdsOf(item) {
-    var text = item.title || "";
-    var ids = [];
-    var sub = false;
-    THEME_DEFS.forEach(function (theme) {
-      if (theme.residual) return;
-      if (theme.re.test(text)) {
-        ids.push(theme.id);
-        if (theme.productSub) sub = true;
-      }
-    });
-    var general = THEME_DEFS.filter(function (theme) { return theme.residual; })[0];
-    if (!sub && general && general.re.test(text)) ids.push(general.id);
-    return ids;
   }
   function explorerPosts() {
     var bounds = contentBounds();
@@ -3276,70 +3298,346 @@
     html += complaints.length ? '<div class="alert-grid">' + complaints.map(issueCard).join("") + "</div>" : "<p>" + nodata() + "</p>";
     root.innerHTML = html;
   }
-  function nearestTheme(query, posts) {
-    var q = String(query || "").trim().toLowerCase();
-    var best = null;
-    var bestScore = 0;
-    if (q) {
-      THEME_DEFS.forEach(function (theme) {
-        var score = 0;
-        theme.synonyms.concat([theme.id, themeName(theme.id).toLowerCase()]).forEach(function (synonym) {
-          var s = String(synonym).toLowerCase();
-          if (!s) return;
-          if (s === q || q.indexOf(s) !== -1 || (q.length >= 2 && s.indexOf(q) !== -1)) score += s === q ? 5 : 2;
-        });
-        if (score > bestScore) { best = theme; bestScore = score; }
-      });
-    }
-    if (best) return best;
-    var counts = {};
-    posts.forEach(function (item) {
-      themeIdsOf(item).forEach(function (id) { counts[id] = (counts[id] || 0) + 1; });
-    });
-    var top = Object.keys(counts).sort(function (a, b) { return counts[b] - counts[a]; })[0];
-    return THEME_DEFS.filter(function (theme) { return theme.id === top; })[0] || null;
-  }
-  function queryPosts(posts, query) {
-    var q = String(query || "").trim().toLowerCase();
-    if (!q) return [];
-    var themeIds = [];
-    THEME_DEFS.forEach(function (theme) {
-      var hit = theme.synonyms.concat([theme.id, themeName(theme.id)]).some(function (synonym) {
-        var s = String(synonym).toLowerCase();
-        return s === q || (q.length >= 2 && (s.indexOf(q) !== -1 || q.indexOf(s) !== -1));
-      });
-      if (hit) themeIds.push(theme.id);
-    });
-    var wantPresenter = PRESENTER_SYNONYMS.some(function (synonym) {
-      var s = String(synonym).toLowerCase();
-      return s === q || (q.length >= 2 && (s.indexOf(q) !== -1 || q.indexOf(s) !== -1));
-    });
-    return posts.filter(function (item) {
-      var text = String(item.title || "").toLowerCase();
-      if (text.indexOf(q) !== -1) return true;
-      if (wantPresenter && isPresenterTag(item)) return true;
-      if (!themeIds.length) return false;
-      var ids = themeIdsOf(item);
-      return themeIds.some(function (id) { return ids.indexOf(id) !== -1; });
-    });
-  }
-  function platformBlocks(groups) {
-    var order = ["facebook", "tiktok", "x", "news", "pantip"];
-    var html = "";
-    order.forEach(function (channel) {
-      var themes = groups[channel];
-      if (!themes || !themes.length) return;
-      html += "<h3>" + platformIcon(channel, channelName(channel)) + esc(channelName(channel)) + "</h3>";
-      themes.forEach(function (row) {
-        html += '<div class="ex-block"><h3>' + esc(themeName(row.id)) + ' <span class="unverified">' + esc(t("unverified")) + "</span></h3>";
-        html += "<p>" + String(row.posts.length) + " " + esc(postsWord(row.posts.length)) + ". " + esc(t("theme_rank")) + " " + engagementHtml(row.sum) + ". " + String(row.sum.n) + " " + esc(t("theme_with_figure")) + ". " + esc(t("theme_left_out")) + "</p>";
-        html += '<div class="cw-feed">' + row.examples.map(gridCard).join("") + "</div></div>";
-      });
-    });
-    return html;
+  function pyRound(n, digits) {
+    var factor = Math.pow(10, digits);
+    var x = n * factor;
+    var neg = x < 0;
+    x = Math.abs(x);
+    var floor = Math.floor(x + 1e-10);
+    var diff = x - floor;
+    var out;
+    if (diff > 0.5 + 1e-8) out = floor + 1;
+    else if (diff < 0.5 - 1e-8) out = floor;
+    else out = (floor % 2 === 0) ? floor : floor + 1;
+    return (neg ? -1 : 1) * out / factor;
   }
   function collectedDay() {
-    return String((state.data.meta && state.data.meta.collected_date) || "2026-12-01").slice(0, 10);
+    return String((state.data.meta && state.data.meta.collected_date) || "").slice(0, 10);
+  }
+  function mondayOf(iso) {
+    var p = String(iso).split("-").map(Number);
+    var dt = new Date(Date.UTC(p[0], p[1] - 1, p[2]));
+    var delta = (dt.getUTCDay() + 6) % 7;
+    dt.setUTCDate(dt.getUTCDate() - delta);
+    return dt.toISOString().slice(0, 10);
+  }
+  function presetBounds(preset) {
+    var end = collectedDay();
+    if (!end) return { start: "", end: "" };
+    var y = end.slice(0, 4);
+    var m = end.slice(5, 7);
+    if (preset === "week") return { start: mondayOf(end), end: end };
+    if (preset === "last7") return { start: addDays(end, -6), end: end };
+    if (preset === "month") return { start: y + "-" + m + "-01", end: end };
+    if (preset === "last30") return { start: addDays(end, -29), end: end };
+    if (preset === "year") return { start: y + "-01-01", end: end };
+    return { start: state.dateStart || "", end: state.dateEnd || "" };
+  }
+  function pickerLabel(start, end) {
+    function one(iso) {
+      var parts = String(iso).slice(0, 10).split("-");
+      var month = MONTHS[state.lang][Number(parts[1]) - 1] || "";
+      return Number(parts[2]) + " " + month + " " + parts[0];
+    }
+    if (!start && !end) return t("all_dates");
+    if (!start || !end) return one(start || end);
+    return one(start) + " – " + one(end);
+  }
+  function shiftCal(ym, months) {
+    var p = String(ym || collectedDay().slice(0, 7)).split("-").map(Number);
+    var dt = new Date(Date.UTC(p[0], (p[1] || 1) - 1 + months, 1));
+    return dt.getUTCFullYear() + "-" + String(dt.getUTCMonth() + 1).padStart(2, "0");
+  }
+  function tablePlatform() {
+    if (state.channel === "all" || state.channel === "facebook" || state.channel === "tiktok") return state.channel;
+    return "none";
+  }
+  function countedPost(item) {
+    if (!item || item.kind !== "post") return false;
+    var flag = String(item.in_tables == null || item.in_tables === "" ? "yes" : item.in_tables).trim().toLowerCase();
+    if (flag !== "yes" && flag !== "true") return false;
+    var plat = item.platform || "";
+    if (plat !== "facebook" && plat !== "tiktok") return false;
+    return !!item.page_column;
+  }
+  function themesOf(item) {
+    var primary = item.theme4 || "";
+    var out = [primary];
+    var second = String(item.theme2 || "").trim();
+    if (second && second !== primary) out.push(second);
+    return out;
+  }
+  function rowsInRange(start, end, platform) {
+    return (state.data.items || []).filter(function (item) {
+      if (!countedPost(item)) return false;
+      if (platform !== "all" && item.platform !== platform) return false;
+      return dateIn(item.date, start, end);
+    });
+  }
+  function columnStatus(col, rows, platform) {
+    var accounts = (COL_ACCOUNTS[col] || []).filter(function (acct) { return platform === "all" || platform === acct; });
+    if (!accounts.length) return { status: "not_applicable", note: "no account of this page on this platform" };
+    var n = rows.filter(function (item) { return item.page_column === col; }).length;
+    var partial = accounts.indexOf("facebook") !== -1;
+    if (n === 0 && partial) return { status: "no_data", note: "zero posts collected and Facebook coverage is partial, so zero cannot be told from a missed post" };
+    return { status: "ok", note: partial ? "Facebook coverage partial: counts are a lower bound" : "" };
+  }
+  function partialFloors() {
+    var floors = {};
+    (state.data.coverage_previous || []).forEach(function (row) {
+      if (row.channel !== "facebook" || row.status !== "partial") return;
+      var match = String(row.note || "").match(/reaches back only to (\d{4}-\d{2}-\d{2})/);
+      if (!match) return;
+      var col = "";
+      if (row.handle === "Tipco.HealthSociety") col = "tipco_hs";
+      else if (row.handle === "TipcoWellnessHerb.Official") col = "tipco_wh";
+      else if (COL_ACCOUNTS[row.brand]) col = row.brand;
+      if (col) floors[col] = match[1];
+    });
+    return floors;
+  }
+  function columnPartial(col, start, platform) {
+    if (platform !== "all" && platform !== "facebook") return false;
+    var floor = partialFloors()[col];
+    if (!floor) return false;
+    if (!start) return true;
+    return start < floor;
+  }
+  function shownCols() {
+    return PAGE_COLS.filter(function (col) { return state.brands.has(COL_BRAND[col]); });
+  }
+  function avgOfVals(vals) {
+    var nums = vals.filter(function (v) { return typeof v === "number"; });
+    if (!nums.length) return "no data";
+    var sum = 0;
+    nums.forEach(function (n) { sum += n; });
+    return pyRound(sum / nums.length, 1);
+  }
+  function signalForRow(malee, rivals, maleeStatus, rivalStatus) {
+    var vals = {};
+    SIGNAL_RIVALS.forEach(function (col) {
+      if (rivalStatus[col] === "not_applicable" || rivalStatus[col] === "hidden") return;
+      vals[col] = rivals[col];
+    });
+    var keys = Object.keys(vals);
+    var missing = keys.filter(function (col) { return vals[col] == null || rivalStatus[col] === "no_data"; });
+    var out = { signal: "none", malee: malee, rivals_avg: null, ratio: null, diff: null, rivals_posting: null };
+    if (malee == null || maleeStatus === "no_data" || maleeStatus === "not_applicable" || maleeStatus === "hidden") {
+      out.signal = "no_data";
+      return out;
+    }
+    if (missing.length || maleeStatus === "partial") {
+      out.signal = "no_data";
+      return out;
+    }
+    var nums = keys.map(function (col) { return vals[col]; });
+    if (!nums.length) { out.signal = "no_data"; return out; }
+    var sum = 0;
+    nums.forEach(function (n) { sum += n; });
+    var avg = pyRound(sum / nums.length, 1);
+    var posting = nums.filter(function (n) { return n >= 1; }).length;
+    out.rivals_avg = avg;
+    out.rivals_posting = posting;
+    out.diff = pyRound(avg - malee, 1);
+    out.ratio = avg ? pyRound(malee / avg, 2) : null;
+    if (malee <= GAP_RATIO_MAX * avg && (avg - malee) >= GAP_DIFF_MIN && posting >= GAP_RIVALS_POSTING_MIN) out.signal = "gap";
+    else if (malee >= STRONG_RATIO_MIN * avg && (malee - avg) >= STRONG_DIFF_MIN) out.signal = "strong";
+    else out.signal = "none";
+    return out;
+  }
+  function buildCountTable(kind, start, end, platform) {
+    var keys = kind === "theme" ? THEME_ROWS : FORMAT_ROWS;
+    var cols = shownCols();
+    if (platform === "none") {
+      return {
+        cols: cols,
+        status: {},
+        partial: {},
+        rows: keys.concat(kind === "theme" ? ["total", "in_2_themes"] : ["total"]).map(function (key) {
+          var cells = {};
+          cols.forEach(function (col) { cells[col] = { value: "no data", posts: [] }; });
+          return { row: key, cells: cells, rivals_avg: "no data", signal: { signal: "no_data" } };
+        })
+      };
+    }
+    var rows = rowsInRange(start, end, platform);
+    var status = {};
+    var partial = {};
+    PAGE_COLS.forEach(function (col) {
+      status[col] = columnStatus(col, rows, platform);
+      partial[col] = columnPartial(col, start, platform);
+    });
+    function pick(item, key) {
+      if (key === "total") return true;
+      if (key === "in_2_themes") return themesOf(item).length === 2;
+      if (kind === "theme") return themesOf(item).indexOf(key) !== -1;
+      return item.format4 === key;
+    }
+    function cell(col, key) {
+      var st = status[col].status;
+      if (st !== "ok") return { value: st === "no_data" ? "no data" : "n/a", posts: [] };
+      var posts = rows.filter(function (item) { return item.page_column === col && pick(item, key); });
+      return { value: posts.length, posts: posts };
+    }
+    function add(key) {
+      var cells = {};
+      cols.forEach(function (col) { cells[col] = cell(col, key); });
+      var rivalVals = SIGNAL_RIVALS.filter(function (col) { return cols.indexOf(col) !== -1; }).map(function (col) { return cells[col].value; });
+      var rivalStatus = {};
+      var rivalCounts = {};
+      SIGNAL_RIVALS.forEach(function (col) {
+        if (cols.indexOf(col) === -1) { rivalStatus[col] = "hidden"; rivalCounts[col] = null; return; }
+        rivalStatus[col] = status[col].status;
+        rivalCounts[col] = cells[col].value === "no data" || cells[col].value === "n/a" ? null : cells[col].value;
+      });
+      var maleeStatus = cols.indexOf("malee") === -1 ? "hidden" : status.malee.status;
+      var maleeVal = cols.indexOf("malee") === -1 || !cells.malee || cells.malee.value === "no data" || cells.malee.value === "n/a" ? null : cells.malee.value;
+      var signal = (key === "total" || key === "in_2_themes") ? { signal: "none" } : signalForRow(maleeVal, rivalCounts, maleeStatus, rivalStatus);
+      return { row: key, cells: cells, rivals_avg: avgOfVals(rivalVals), signal: signal };
+    }
+    var outRows = keys.map(add);
+    outRows.push(add("total"));
+    if (kind === "theme") outRows.push(add("in_2_themes"));
+    return { cols: cols, status: status, partial: partial, rows: outRows };
+  }
+  function maleeTone(count, avg) {
+    if (typeof count !== "number" || typeof avg !== "number" || !(avg > 0)) return "";
+    var c10 = Math.round(count * 10);
+    var a10 = Math.round(avg * 10);
+    if (Math.abs(c10 - a10) < COMPARE.gapOwn * 10) return "";
+    if (c10 > a10) {
+      if (c10 * COMPARE.ratioDen < a10 * COMPARE.ratioNum) return "";
+      return "above";
+    }
+    if (c10 < a10) {
+      if (c10 > 0 && a10 * COMPARE.ratioDen < c10 * COMPARE.ratioNum) return "";
+      return "below";
+    }
+    return "";
+  }
+  function colLabel(col) {
+    if (col === "tipco_hs") return t("col_tipco_hs");
+    if (col === "tipco_wh") return t("col_tipco_wh");
+    return brandName(COL_BRAND[col]);
+  }
+  function rowLabel(key) {
+    return t("row_" + key);
+  }
+  function cellText(value) {
+    if (value === "no data") return t("no_data");
+    if (value === "n/a") return t("na");
+    return String(value);
+  }
+  function signalHtml(row, kind, under) {
+    var sig = row.signal && row.signal.signal;
+    if (sig !== "gap" && sig !== "strong") {
+      if (sig === "no_data" && row.row !== "total" && row.row !== "in_2_themes") return '<span class="nodata">' + esc(t("no_data")) + "</span>";
+      return "";
+    }
+    var id = kind + "|" + row.row;
+    var cls = "signal-pill " + sig + (under ? " sig-under" : "");
+    var extra = under ? ' data-sig-under="1"' : "";
+    return '<button type="button" class="' + cls + '" data-signal="' + esc(id) + '" data-cell="' + esc(id + "|signal") + '"' + extra + ">" + esc(t(sig === "gap" ? "signal_gap" : "signal_strong")) + "</button>";
+  }
+  function countCellHtml(kind, row, col, status) {
+    var cell = row.cells[col];
+    var id = kind + "|" + row.row + "|" + col;
+    var tone = "";
+    if (col === "malee" && status === "ok" && typeof cell.value === "number" && typeof row.rivals_avg === "number") tone = maleeTone(cell.value, row.rivals_avg);
+    var cls = col === "malee" ? "pin-malee" : "";
+    if (tone === "above") cls += " cmp-above";
+    if (tone === "below") cls += " cmp-below";
+    var inner = typeof cell.value === "number"
+      ? '<button type="button" class="gap-num" data-cell="' + esc(id) + '" data-n="' + String(cell.value) + '">' + esc(cellText(cell.value)) + "</button>"
+      : esc(cellText(cell.value));
+    return '<td class="' + cls.trim() + '" data-cell="' + esc(id) + '" data-value="' + esc(cell.value) + '" data-status="' + esc(status || "") + '">' + inner + "</td>";
+  }
+  function notesFor(kind) {
+    var notes = state.data.theme_notes || {};
+    var bag = kind === "theme" ? (notes.themes || {}) : (notes.formats || {});
+    var keys = kind === "theme" ? THEME_ROWS.concat(["in_2_themes"]) : FORMAT_ROWS;
+    var html = '<details class="what-counts"><summary>📖 ' + esc(t("what_counts")) + "</summary><ul>";
+    keys.forEach(function (key) {
+      var note = key === "in_2_themes" ? (notes.second_theme || null) : bag[key];
+      if (!note) return;
+      var text = state.lang === "th" ? (note.th || note.en || "") : (note.en || note.th || "");
+      html += "<li><strong>" + esc(rowLabel(key)) + "</strong> " + esc(text);
+      if (note.example_url) html += ' <a href="' + esc(note.example_url) + '" target="_blank" rel="noopener">' + esc(t("open_post")) + "</a>";
+      if (note.also_example_url) html += ' <a href="' + esc(note.also_example_url) + '" target="_blank" rel="noopener">' + esc(t("open_post")) + "</a>";
+      html += "</li>";
+    });
+    return html + "</ul></details>";
+  }
+  function countTableHtml(kind) {
+    var bounds = contentBounds();
+    var platform = tablePlatform();
+    var built = buildCountTable(kind, bounds.start, bounds.end, platform);
+    var title = kind === "theme" ? t("themes_title") : t("formats_title");
+    var grp = kind === "format" ? "4.75rem" : "0px";
+    var nameW = kind === "format" ? "7.5rem" : "9.5rem";
+    var html = '<section id="' + kind + '-block"><h2>' + esc(title) + "</h2>";
+    html += '<div class="count-scroll table-scroll"><table class="count-table" id="' + kind + '-table" data-kind="' + kind + '" style="--grp-w:' + grp + ';--name-w:' + nameW + '"><thead><tr>';
+    if (kind === "format") html += '<th class="pin-grp"></th>';
+    html += '<th class="pin-name"></th>';
+    built.cols.forEach(function (col) {
+      var note = built.partial[col] ? '<span class="partial-note">' + esc(t("partial")) + "</span>" : "";
+      var cls = col === "malee" ? ' class="pin-malee"' : "";
+      html += "<th" + cls + ">" + esc(colLabel(col)) + note + "</th>";
+    });
+    html += '<th>' + esc(t("col_avg")) + '</th><th class="sig-col">' + esc(t("col_signal")) + "</th></tr></thead><tbody>";
+    function rowHtml(row, extra) {
+      var thick = row.row === "total" ? " thick" : "";
+      var grey = row.row === "in_2_themes" ? " row-extra" : "";
+      var bold = row.row === "total" ? " row-total" : "";
+      html += '<tr class="' + (extra || "") + thick + grey + bold + '" data-row="' + esc(row.row) + '">';
+      if (kind === "format" && extra !== "photo-2") {
+        if (row.row === "single_photo") html += '<th class="pin-grp" rowspan="2">' + esc(t("row_photo")) + "</th>";
+        else if (row.row !== "multi_photo") html += '<th class="pin-grp"></th>';
+      }
+      html += '<th class="pin-name">' + esc(rowLabel(row.row)) + signalHtml(row, kind, true) + "</th>";
+      built.cols.forEach(function (col) {
+        var st = built.status[col] ? built.status[col].status : "no_data";
+        html += countCellHtml(kind, row, col, st);
+      });
+      var avgId = kind + "|" + row.row + "|rivals_avg";
+      var avgText = cellText(row.rivals_avg);
+      var avgInner = typeof row.rivals_avg === "number"
+        ? '<button type="button" class="gap-num" data-cell="' + esc(avgId) + '" data-n="' + String(row.rivals_avg) + '">' + esc(avgText) + "</button>"
+        : esc(avgText);
+      html += '<td data-cell="' + esc(avgId) + '" data-value="' + esc(row.rivals_avg) + '">' + avgInner + "</td>";
+      html += '<td class="sig-col" data-signal-for="' + esc(kind + "|" + row.row) + '" data-signal="' + esc((row.signal && row.signal.signal) || "") + '">' + signalHtml(row, kind, false) + "</td></tr>";
+    }
+    built.rows.forEach(function (row) {
+      if (kind === "format" && row.row === "single_photo") rowHtml(row, "photo");
+      else if (kind === "format" && row.row === "multi_photo") rowHtml(row, "photo-2");
+      else rowHtml(row, "");
+    });
+    html += "</tbody></table></div>";
+    html += notesFor(kind);
+    html += "</section>";
+    return html;
+  }
+  function postsForCount(kind, rowKey, col) {
+    var bounds = contentBounds();
+    var platform = tablePlatform();
+    if (platform === "none") return [];
+    var rows = rowsInRange(bounds.start, bounds.end, platform);
+    function pick(item) {
+      if (rowKey === "total") return true;
+      if (rowKey === "in_2_themes") return themesOf(item).length === 2;
+      if (kind === "theme") return themesOf(item).indexOf(rowKey) !== -1;
+      return item.format4 === rowKey;
+    }
+    return rows.filter(function (item) {
+      if (!pick(item)) return false;
+      if (col === "rivals_avg" || col === "signal") {
+        if (item.page_column === "malee") return false;
+        if (!state.brands.has(COL_BRAND[item.page_column])) return false;
+        var st = columnStatus(item.page_column, rows, platform).status;
+        return st === "ok";
+      }
+      return item.page_column === col;
+    });
   }
   function dateIn(date, start, end) {
     if (!start && !end) return true;
@@ -3355,11 +3653,13 @@
     return Math.round((Date.UTC(b[0], b[1] - 1, b[2]) - Date.UTC(a[0], a[1] - 1, a[2])) / 86400000) + 1;
   }
   function contentBounds() {
-    var end = collectedDay();
-    if (state.contentRange === "7") return { start: addDays(end, -6), end: end };
-    if (state.contentRange === "30") return { start: addDays(end, -29), end: end };
-    if (state.contentRange === "all") return { start: "", end: "" };
-    return { start: addDays(end, -29), end: end };
+    if (state.datePreset && state.datePreset !== "custom") {
+      var preset = presetBounds(state.datePreset);
+      state.dateStart = preset.start;
+      state.dateEnd = preset.end;
+      return preset;
+    }
+    return { start: state.dateStart || "", end: state.dateEnd || "" };
   }
   function previousBounds(bounds) {
     if (!bounds.start || !bounds.end) return null;
@@ -3399,29 +3699,6 @@
       return row.brand === brandId && row.channel === "facebook" && row.status === "partial";
     });
   }
-  function topThemes(posts) {
-    var counts = {};
-    posts.forEach(function (item) {
-      themeIdsOf(item).forEach(function (id) { counts[id] = (counts[id] || 0) + 1; });
-    });
-    return Object.keys(counts).sort(function (a, b) {
-      return counts[b] - counts[a] || a.localeCompare(b);
-    }).slice(0, 2).map(function (id) { return { id: id, n: counts[id] }; });
-  }
-  function topFormat(posts) {
-    var counts = {};
-    posts.forEach(function (item) {
-      var key = item.format || "missing";
-      counts[key] = (counts[key] || 0) + 1;
-    });
-    var best = "";
-    var bestN = 0;
-    Object.keys(counts).forEach(function (key) {
-      if (counts[key] > bestN) { best = key; bestN = counts[key]; }
-    });
-    if (!best) return "";
-    return (best === "missing" ? t("format_missing") : (formatLabel(best) || best)) + " " + String(bestN);
-  }
   function signedCount(n) {
     if (n > 0) return "+" + String(n);
     if (n < 0) return "−" + String(Math.abs(n));
@@ -3446,13 +3723,6 @@
     pinned = true;
     var close = document.getElementById("pop-close");
     if (close) close.focus();
-  }
-  function postsForCell(brandId, themeId) {
-    return ownedIn(contentBounds()).filter(function (item) {
-      if (brandId && item.brand !== brandId) return false;
-      if (!themeId) return true;
-      return themeIdsOf(item).indexOf(themeId) !== -1;
-    });
   }
   function ownedScoped(bounds, brandId) {
     return state.data.items.filter(function (item) {
@@ -3511,7 +3781,6 @@
       var mine = posts.filter(function (item) { return item.brand === brand.id; });
       var fb = mine.filter(function (item) { return item.channel === "facebook"; }).length;
       var tt = mine.filter(function (item) { return item.channel === "tiktok"; }).length;
-      var themes = topThemes(mine);
       html += '<article class="focus-card" data-brand="' + esc(brand.id) + '" data-total="' + String(mine.length) + '" style="border-top-color:' + esc(brand.color || "#1A1814") + '">';
       html += '<div class="bhead">' + brandLogo(brand) + "<strong>" + esc(brand.name) + "</strong>" + (brand.us ? '<span class="us-tag">' + esc(t("us")) + "</span>" : "") + "</div>";
       if (!mine.length) {
@@ -3521,17 +3790,6 @@
         html += "<p><strong>" + String(mine.length) + "</strong> " + esc(postsWord(mine.length)) + "</p>";
       }
       html += '<p class="hint"><span data-plat="facebook" data-n="' + String(fb) + '">' + esc(channelName("facebook")) + " " + String(fb) + '</span> · <span data-plat="tiktok" data-n="' + String(tt) + '">' + esc(channelName("tiktok")) + " " + String(tt) + "</span></p>";
-      if (mine.length && themes.length) {
-        html += "<p>" + themes.map(function (theme) {
-          return '<button type="button" class="gap-num" data-focus-theme="' + esc(brand.id + "|" + theme.id) + '">' + esc(themeName(theme.id)) + " " + String(theme.n) + "</button>";
-        }).join(" · ") + ' <span class="unverified">' + esc(t("unverified")) + "</span></p>";
-      } else if (mine.length) {
-        html += "<p>" + esc(t("thin").replace("{n}", String(mine.length))) + "</p>";
-      }
-      if (mine.length) {
-        var format = topFormat(mine);
-        if (format) html += "<p>" + esc(format) + "</p>";
-      }
       if (prev && prevKnown) {
         var before = prevPosts.filter(function (item) { return item.brand === brand.id; }).length;
         var diff = mine.length - before;
@@ -3545,83 +3803,6 @@
       html += "</article>";
     });
     html += "</div></section>";
-    return html;
-  }
-  function gapMarker(maleeN, rivalHits, anyRival, allow) {
-    if (!allow) return "";
-    if (maleeN === 0 && rivalHits >= GAP.themeRivals) return t("gap_marker").replace("{n}", String(rivalHits));
-    if (maleeN > 0 && !anyRival) return t("gap_only");
-    return "";
-  }
-  function countTable(title, rows, posts, allow, rivalPostN, withShare) {
-    var brands = state.data.brands;
-    var max = 1;
-    rows.forEach(function (row) {
-      brands.forEach(function (brand) {
-        var n = posts.filter(function (item) { return item.brand === brand.id && row.pick(item); }).length;
-        if (n > max) max = n;
-      });
-    });
-    var html = '<h3>' + esc(title) + ' <span class="unverified">' + esc(t("unverified")) + "</span></h3>";
-    if (!allow) html += '<p class="gap-banner">' + esc(t("gap_banner").replace("{n}", String(rivalPostN))) + "</p>";
-    html += '<div class="table-scroll"><table class="month-table"><thead><tr><th>' + esc(t("brand")) + "</th>";
-    brands.forEach(function (brand) { html += "<th>" + esc(brand.name) + "</th>"; });
-    html += "<th>" + esc(t("gap_vs")) + "</th></tr></thead><tbody>";
-    rows.forEach(function (row) {
-      var counts = {};
-      var rowTotal = 0;
-      brands.forEach(function (brand) {
-        counts[brand.id] = posts.filter(function (item) { return item.brand === brand.id && row.pick(item); }).length;
-        rowTotal += counts[brand.id];
-      });
-      var rivals = brands.filter(function (brand) { return !brand.us; });
-      var maleeN = counts.malee || 0;
-      var rivalHits = rivals.filter(function (brand) { return counts[brand.id] >= GAP.themePosts; }).length;
-      var anyRival = rivals.some(function (brand) { return counts[brand.id] > 0; });
-      var marker = gapMarker(maleeN, rivalHits, anyRival, allow);
-      html += '<tr data-row-total="' + String(rowTotal) + '"><th>' + esc(row.label) + "</th>";
-      brands.forEach(function (brand) {
-        var n = counts[brand.id];
-        var alpha = n ? (0.08 + 0.32 * (n / max)) : 0;
-        var share = "";
-        if (withShare) {
-          var ownTotal = posts.filter(function (item) { return item.brand === brand.id; }).length;
-          if (ownTotal > 0) share = ' <span class="share">' + String(Math.round(100 * n / ownTotal)) + "%</span>";
-        }
-        html += '<td' + (alpha ? ' style="background:rgba(26,24,20,' + alpha.toFixed(3) + ')"' : "") + '><button type="button" class="gap-num" data-gap="' + esc(row.id + "|" + brand.id) + '" data-n="' + String(n) + '">' + String(n) + "</button>" + share + "</td>";
-      });
-      html += "<td>" + (marker ? '<button type="button" class="gap-marker" data-gap-marker="' + esc(row.id) + '">' + esc(marker) + "</button>" : "") + "</td></tr>";
-    });
-    html += "</tbody></table></div>";
-    return html;
-  }
-  function gapHtml() {
-    var posts = ownedIn(contentBounds());
-    var rivals = state.data.brands.filter(function (brand) { return !brand.us; });
-    var ready = rivals.filter(function (brand) {
-      return posts.filter(function (item) { return item.brand === brand.id; }).length >= GAP.samplePosts;
-    }).length;
-    var allow = ready >= GAP.sampleRivals;
-    var rivalPostN = posts.filter(function (item) { return !state.data.brands.some(function (brand) { return brand.us && brand.id === item.brand; }); }).length;
-    var themes = THEME_DEFS.map(function (theme) {
-      return { id: theme.id, label: themeName(theme.id), pick: function (item) { return themeIdsOf(item).indexOf(theme.id) !== -1; } };
-    });
-    var formats = ["photo", "video", "album", "carousel", "text"].map(function (id) {
-      return { id: "fmt-" + id, label: formatLabel(id), pick: function (item) { return item.format === id; } };
-    });
-    var missing = posts.filter(function (item) { return !item.format; }).length;
-    if (missing) formats.push({ id: "fmt-missing", label: t("format_missing"), pick: function (item) { return !item.format; } });
-    var html = '<section id="gap-table"><h2>' + esc(t("gap_title")) + "</h2>";
-    html += '<div id="gap-themes" data-gaps="' + (allow ? "on" : "off") + '">' + countTable(t("explorer_themes"), themes, posts, allow, rivalPostN, true) + "</div>";
-    var maleePosts = posts.filter(function (item) { return item.brand === "malee"; }).length;
-    if (maleePosts < 10) {
-      var lowLine = t("malee_low").replace("{n}", String(maleePosts));
-      if (state.lang === "en" && maleePosts === 1) lowLine = lowLine.replace("1 posts", "1 post");
-      html += '<p class="hint" id="malee-low">' + esc(lowLine) + "</p>";
-    }
-    html += '<div id="gap-formats">' + countTable(t("format_table"), formats, posts, allow, rivalPostN) + "</div>";
-    html += '<p class="hint">' + esc(t("window_caption").replace("{w}", rangePhrase(contentBounds().start, contentBounds().end))) + "</p>";
-    html += '<p class="hint">' + esc(t("gap_rule")) + ' <span class="unverified">' + esc(t("unverified")) + "</span></p></section>";
     return html;
   }
   function praiseBucket(rows) {
@@ -3704,102 +3885,16 @@
     html += "</tr></tbody></table></div></section>";
     return html;
   }
-  function gapThemeIds(posts) {
-    var rivals = (state.data.brands || []).filter(function (brand) { return !brand.us; });
-    var ready = rivals.filter(function (brand) {
-      return posts.filter(function (item) { return item.brand === brand.id; }).length >= GAP.samplePosts;
-    }).length;
-    if (ready < GAP.sampleRivals) return [];
-    return THEME_DEFS.filter(function (theme) {
-      var maleeN = posts.filter(function (item) { return item.brand === "malee" && themeIdsOf(item).indexOf(theme.id) !== -1; }).length;
-      var hits = rivals.filter(function (brand) {
-        return posts.filter(function (item) { return item.brand === brand.id && themeIdsOf(item).indexOf(theme.id) !== -1; }).length >= GAP.themePosts;
-      }).length;
-      return maleeN === 0 && hits >= GAP.themeRivals;
-    }).map(function (theme) { return theme.id; });
-  }
-  function themePickerHtml(ownedPosts, grouped, searched) {
-    var selected = state.themeOn || [];
-    var bounds = contentBounds();
-    var html = '<section id="theme-picker"><h2>' + esc(t("theme_pick")) + "</h2>";
-    html += '<p class="hint">' + esc(t("window_caption").replace("{w}", rangePhrase(bounds.start, bounds.end))) + "</p>";
-    html += '<div class="theme-box"><label for="theme-q">' + esc(t("explorer_box")) + "</label>";
-    html += '<input id="theme-q" type="text" value="' + esc(state.themeQuery || "") + '" placeholder="' + esc(t("explorer_placeholder")) + '"></div>';
-    html += '<p class="hint" id="theme-hint">' + esc(t("theme_hint")) + "</p>";
-    html += '<div class="chips" role="group">';
-    gapThemeIds(ownedPosts).forEach(function (id) {
-      var on = selected.indexOf(id) !== -1;
-      html += '<button type="button" class="chip' + (on ? " on" : "") + '" data-theme-id="' + esc(id) + '" aria-pressed="' + (on ? "true" : "false") + '">' + esc(t("gap_themes")) + " · " + esc(themeName(id)) + "</button>";
-    });
-    THEME_DEFS.forEach(function (def) {
-      var count = (searched || []).filter(function (item) { return themeIdsOf(item).indexOf(def.id) !== -1; }).length;
-      var on = selected.indexOf(def.id) !== -1;
-      html += '<button type="button" class="chip' + (on ? " on" : "") + '" data-theme-id="' + esc(def.id) + '" aria-pressed="' + (on ? "true" : "false") + '">' + esc(themeName(def.id)) + " " + String(count) + "</button>";
-    });
-    html += "</div>";
-    if (!selected.length) html += '<p class="hint">' + esc(t("theme_none")) + "</p>";
-    selected.forEach(function (id) {
-      var mine = ownedPosts.filter(function (item) { return themeIdsOf(item).indexOf(id) !== -1; });
-      html += '<section class="theme-block" id="theme-block-' + esc(id) + '"><h3>' + esc(themeName(id)) + "</h3>";
-      html += countTable(themeName(id), [{ id: id, label: themeName(id), pick: function (item) { return themeIdsOf(item).indexOf(id) !== -1; } }], ownedPosts, true, ownedPosts.length, true);
-      if (mine.length) html += '<div class="cw-feed">' + mine.slice(0, 3).map(gridCard).join("") + "</div>";
-      html += '<button type="button" data-show-theme="' + esc(id) + '">' + esc(showAllPhrase(mine.length)) + "</button></section>";
-    });
-    html += '<details id="full-theme-table"><summary class="toggle" aria-expanded="false">' + esc(t("show_full_table")) + "</summary>" + platformBlocks(grouped) + "</details></section>";
-    return html;
-  }
+
   function renderExplorer() {
     var root = document.getElementById("explorer");
     if (!root) return;
-    var posts = explorerPosts();
-    var byTheme = {};
-    var unclassified = 0;
-    THEME_DEFS.forEach(function (theme) { byTheme[theme.id] = []; });
-    posts.forEach(function (item) {
-      var ids = themeIdsOf(item);
-      if (!ids.length) { unclassified += 1; return; }
-      ids.forEach(function (id) { byTheme[id].push(item); });
-    });
-    var grouped = {};
-    ["facebook", "tiktok", "x", "news", "pantip"].forEach(function (channel) {
-      var rows = [];
-      THEME_DEFS.forEach(function (theme) {
-        var mine = byTheme[theme.id].filter(function (item) { return item.channel === channel; });
-        if (!mine.length) return;
-        var sum = sumEngagement(mine);
-        var examples = mine.slice().sort(function (a, b) {
-          var left = engagementOf(a);
-          var right = engagementOf(b);
-          return Number(right ? right.display : -1) - Number(left ? left.display : -1);
-        }).slice(0, 2);
-        rows.push({ id: theme.id, posts: mine, sum: sum, examples: examples, rank: Number(sum.total || 0) });
-      });
-      rows.sort(function (a, b) { return b.rank - a.rank || b.posts.length - a.posts.length; });
-      grouped[channel] = rows;
-    });
-    var query = state.themeQuery || "";
-    var searched = query.trim() ? queryPosts(posts, query) : posts;
-    var selected = state.themeOn || [];
-    var filtered = searched.filter(function (item) {
-      if (state.presenterTag && !isPresenterTag(item)) return false;
-      if (!selected.length) return true;
-      var ids = themeIdsOf(item);
-      return selected.some(function (id) { return ids.indexOf(id) !== -1; });
-    });
-    var theme = nearestTheme(query, filtered);
-    function byEngagement(list) {
-      return list.slice().sort(function (a, b) {
-        var left = engagementOf(a);
-        var right = engagementOf(b);
-        return Number(right ? right.display : -1) - Number(left ? left.display : -1);
-      });
-    }
-    var ownedFeed = sortFeed(filtered.filter(isOwnedPost));
+    var ownedFeed = sortFeed(explorerPosts().filter(isOwnedPost));
     var html = '<p class="hint" id="counts-differ">' + esc(t("counts_differ")) + "</p>";
     html += focusHtml();
     html += topStrip(ownedFeed);
-    html += gapHtml();
-    html += themePickerHtml(ownedFeed, grouped, searched);
+    html += countTableHtml("theme");
+    html += countTableHtml("format");
     html += drillHtml("posts");
     html += '<details id="praise-wrap"><summary class="toggle" aria-expanded="false">' + esc(t("praise_title") || "Praise") + "</summary>" + praiseHtml() + "</details>";
     html += feedBlock(ownedFeed);
@@ -3820,19 +3915,7 @@
   }
   function renderThemeRules() {
     var root = document.getElementById("theme-rules");
-    if (!root) return;
-    var html = "<h2>" + esc(t("notes_rules")) + "</h2>";
-    html += "<p class=\"reading\">" + esc(t("explorer_hint")) + "</p>";
-    html += "<p class=\"reading\">" + esc(t("explorer_keyword")) + ' <span class="unverified">' + esc(t("unverified")) + "</span>. " + esc(t("theme_left_out")) + " " + esc(t("formula_lead")) + ": views × 0.01 + likes or reactions + comments × 2 + shares. " + esc(t("top_keep")) + "</p>";
-    html += "<ul>";
-    html += "<li><strong>" + esc(t("tag_presenter")) + "</strong> " + esc(PRESENTER_RE.source) + "; type fan; presenter flag. " + esc(PRESENTER_SYNONYMS.join(", ")) + "</li>";
-    THEME_DEFS.forEach(function (theme) {
-      html += "<li><strong>" + esc(themeName(theme.id)) + "</strong> " + esc(theme.re.source) + ". " + esc(theme.synonyms.join(", ")) + (theme.residual ? " " + esc(t("product_general_rule")) : "") + "</li>";
-    });
-    html += "<li>" + esc(t("dedupe_note")) + "</li>";
-    html += "<li>" + esc(fillCutoff("heat_rule")) + ' <span class="unverified">' + esc(t("unverified")) + "</span></li>";
-    html += "</ul>";
-    root.innerHTML = html;
+    if (root) root.innerHTML = "";
   }
 
   function activityBag(brand, windowName) {
@@ -3960,7 +4043,7 @@
       "<ul><li>" + fillHtml("v3_find", { tt: maleeTt, tipcoTt: tipcoTt, tipcoFb: tipcoFb }) + "</li>" +
       "<li>" + fillHtml("v3_why", { views: tipcoViews }) + "</li>" +
       "<li>" + esc(t("v3_act")) + "</li></ul>" +
-      '<p><a href="#scores" data-goto="scores" data-goto-id="month-board">' + esc(t("see_evidence")) + "</a></p>" +
+      '<p><a href="#scores" data-goto="scores" data-goto-id="weekly-posts">' + esc(t("see_evidence")) + "</a></p>" +
       '<p class="fixed-note">' + esc(t("filters_fixed")) + "</p></div></article>";
     const scoreHtml = maleeModel ? scoreButton(maleeModel.headline, "malee", activeMode() === "without" ? "nofan" : "all") : nodata();
     const deltaHtml = maleeModel && maleeModel.part ? (function () {
@@ -4015,7 +4098,6 @@
     });
     html += "</details>";
     html += "<h3>" + esc(t("month_title")) + "</h3><p class=\"reading\">" + esc(fillCutoff("heat_rule")) + ' <span class="unverified">' + esc(t("unverified")) + "</span></p>";
-    html += "<p class=\"reading\">" + esc(t("gap_rule")) + ' <span class="unverified">' + esc(t("unverified")) + "</span></p>";
     html += "<p class=\"reading\">" + esc(t("window_truth")) + "</p>";
     var unlabelled = unlabelledCommentCount();
     if (unlabelled) html += "<p class=\"reading\">" + esc(t("unlabelled_note").replace("{n}", String(unlabelled))) + ' <span class="unverified">' + esc(t("unverified")) + "</span></p>";
@@ -4208,45 +4290,71 @@
     html += "</ol>";
     root.innerHTML = html;
   }
+  function datePopHtml(bounds) {
+    if (!state.dateOpen) return "";
+    var ym = state.calMonth || String(bounds.start || collectedDay()).slice(0, 7);
+    state.calMonth = ym;
+    var parts = ym.split("-").map(Number);
+    var first = new Date(Date.UTC(parts[0], parts[1] - 1, 1));
+    var startPad = (first.getUTCDay() + 6) % 7;
+    var html = '<div class="date-pop" id="date-pop" role="dialog" aria-label="' + esc(t("filter_date")) + '"><div class="chips">';
+    [["week", "preset_week"], ["last7", "preset_last7"], ["month", "preset_month"], ["last30", "preset_last30"], ["year", "preset_year"]].forEach(function (pair) {
+      var on = state.datePreset === pair[0];
+      html += '<button type="button" class="chip' + (on ? " on" : "") + '" data-date-preset="' + pair[0] + '" aria-pressed="' + (on ? "true" : "false") + '">' + esc(t(pair[1])) + "</button>";
+    });
+    html += '</div><div class="cal-nav">';
+    html += '<button type="button" data-cal="year-prev" aria-label="' + esc(t("cal_prev_year")) + '">«</button>';
+    html += '<button type="button" data-cal="month-prev" aria-label="' + esc(t("cal_prev_month")) + '">‹</button>';
+    html += "<strong>" + esc((MONTHS[state.lang][parts[1] - 1] || "") + " " + parts[0]) + "</strong>";
+    html += '<button type="button" data-cal="month-next" aria-label="' + esc(t("cal_next_month")) + '">›</button>';
+    html += '<button type="button" data-cal="year-next" aria-label="' + esc(t("cal_next_year")) + '">»</button></div><div class="cal-grid">';
+    String(t("cal_dow") || "").split(",").forEach(function (name) { html += "<span>" + esc(name) + "</span>"; });
+    var cursor = new Date(first.getTime());
+    cursor.setUTCDate(cursor.getUTCDate() - startPad);
+    var i;
+    for (i = 0; i < 42; i += 1) {
+      var iso = cursor.toISOString().slice(0, 10);
+      var out = cursor.getUTCMonth() !== parts[1] - 1;
+      var inRange = bounds.start && bounds.end && iso >= bounds.start && iso <= bounds.end;
+      var edge = iso === bounds.start || iso === bounds.end;
+      html += '<button type="button" data-day="' + iso + '" class="' + (out ? "out " : "") + (inRange ? "in-range " : "") + (edge ? "is-edge" : "") + '">' + String(cursor.getUTCDate()) + "</button>";
+      cursor.setUTCDate(cursor.getUTCDate() + 1);
+    }
+    return html + "</div></div>";
+  }
   function renderSiteBar() {
     var root = document.getElementById("site-bar");
     if (!root) return;
     var bounds = contentBounds();
-    var datesOn = state.tab === "posts";
     var brandOn = selectedBrandChip();
     var html = '<div class="bar-pin"><div class="wrap">';
     html += '<p class="filter-summary" id="filter-summary">' + esc(summarySide(brandName("malee"), ownedScoped(bounds, "malee"))) + " | " + esc(summarySide(t("all"), ownedScoped(bounds, ""))) + "</p>";
     html += '<button type="button" class="edit-filters" id="edit-filters" aria-expanded="' + (state.filtersOpen ? "true" : "false") + '">' + esc(t("edit_filters")) + "</button>";
-    html += '<button type="button" id="reset">' + esc(t("reset")) + "</button>";
+    html += '<button type="button" id="reset">🔄 ' + esc(t("reset")) + "</button>";
     if (state.backNav) html += '<button type="button" id="back-chip">' + esc(t("back")) + "</button>";
     html += "</div></div>";
     html += '<div class="site-chips"><div class="wrap">';
-    html += '<div class="fg" role="group" aria-label="' + esc(t("filter_brand")) + '"><span class="fg-k">' + esc(t("filter_brand")) + "</span>";
+    html += '<div class="fg" role="group" aria-label="' + esc(t("filter_brand")) + '"><span class="fg-k">🏷️ ' + esc(t("filter_brand")) + "</span>";
     html += '<button type="button" class="chip' + (brandOn === "all" ? " on" : "") + '" data-content-brand="all" aria-pressed="' + (brandOn === "all" ? "true" : "false") + '">' + esc(t("all")) + "</button>";
     (state.data.brands || []).forEach(function (brand) {
       var on = brandOn === brand.id;
       html += '<button type="button" class="chip' + (on ? " on" : "") + '" data-content-brand="' + esc(brand.id) + '" aria-pressed="' + (on ? "true" : "false") + '">' + esc(brand.name) + "</button>";
     });
     html += "</div>";
-    html += '<div class="fg" role="group" aria-label="' + esc(t("filter_platform")) + '"><span class="fg-k">' + esc(t("filter_platform")) + "</span>";
+    html += '<div class="fg" role="group" aria-label="' + esc(t("filter_platform")) + '"><span class="fg-k">📱 ' + esc(t("filter_platform")) + "</span>";
     [["all", t("all")], ["facebook", channelName("facebook")], ["tiktok", channelName("tiktok")]].forEach(function (pair) {
       var on = state.channel === pair[0];
       html += '<button type="button" class="chip' + (on ? " on" : "") + '" data-content-platform="' + pair[0] + '" aria-pressed="' + (on ? "true" : "false") + '">' + esc(pair[1]) + "</button>";
     });
     html += '<button type="button" class="chip" data-content-platform="instagram" disabled aria-disabled="true">' + esc(channelName("instagram")) + " · " + esc(t("not_collected")) + "</button>";
     html += '<button type="button" class="chip' + (state.channel === "x" ? " on" : "") + '" data-content-platform="x" aria-pressed="' + (state.channel === "x" ? "true" : "false") + '">' + esc(channelName("x")) + "</button></div>";
-    html += '<div class="fg dates' + (datesOn ? "" : " is-grey") + '" role="group" aria-label="' + esc(t("filter_date")) + '"><span class="fg-k">' + esc(t("filter_date")) + "</span>";
-    [["7", "filter_7"], ["30", "filter_30"], ["all", "filter_all"]].forEach(function (pair) {
-      var on = state.contentRange === pair[0];
-      html += '<button type="button" class="chip' + (on ? " on" : "") + '" data-content-range="' + pair[0] + '" aria-pressed="' + (on ? "true" : "false") + '"' + (datesOn ? "" : " disabled") + ">" + esc(t(pair[1])) + "</button>";
-    });
-    html += '<span class="hint" id="content-dates">' + esc(rangePhrase(bounds.start, bounds.end)) + "</span></div>";
+    html += '<div class="fg dates" role="group" aria-label="' + esc(t("filter_date")) + '">';
+    html += '<button type="button" class="chip" id="date-open" data-preset="' + esc(state.datePreset || "custom") + '" aria-expanded="' + (state.dateOpen ? "true" : "false") + '" aria-haspopup="dialog">📅 ' + esc(pickerLabel(bounds.start, bounds.end)) + "</button>";
+    html += '<span id="content-dates" hidden>' + esc(pickerLabel(bounds.start, bounds.end)) + "</span>";
+    html += datePopHtml(bounds) + "</div>";
     html += "</div></div>";
     var note = document.getElementById("date-note");
-    if (note) {
-      note.hidden = datesOn;
-      note.textContent = t("date_posts_only");
-    }
+    if (note) note.hidden = true;
     root.className = "site-bar" + (state.filtersOpen ? " open" : "");
     root.innerHTML = html;
     pinOffset();
@@ -4262,7 +4370,12 @@
   }
   function resetView() {
     applyDefaults();
-    state.contentRange = "30";
+    state.datePreset = "week";
+    state.dateStart = "";
+    state.dateEnd = "";
+    state.dateOpen = false;
+    state.pickPhase = "";
+    state.calMonth = "";
     state.themeQuery = "";
     state.themeOn = [];
     state.presenterTag = false;
@@ -4473,6 +4586,40 @@
       if (el && el.focus) el.focus();
     }
   }
+  window.__setCiView = function (start, end, platform) {
+    state.datePreset = "custom";
+    state.dateStart = start || "";
+    state.dateEnd = end || "";
+    state.dateOpen = false;
+    state.pickPhase = "";
+    state.channel = platform && platform !== "all" ? platform : "all";
+    state.brands = new Set((state.data.brands || []).map(function (brand) { return brand.id; }));
+    state.drillPosts = null;
+    state.tab = "posts";
+    renderSections();
+  };
+  window.__ciSnapshot = function () {
+    function read(id) {
+      var table = document.getElementById(id);
+      if (!table) return [];
+      return [].slice.call(table.querySelectorAll("tbody tr")).map(function (tr) {
+        var cells = {};
+        [].slice.call(tr.querySelectorAll("td[data-value]")).forEach(function (td) {
+          var parts = String(td.getAttribute("data-cell") || "").split("|");
+          var key = parts[2] || "";
+          var raw = td.getAttribute("data-value");
+          cells[key] = raw === "no data" || raw === "n/a" ? raw : Number(raw);
+        });
+        var sig = tr.querySelector("[data-signal-for]");
+        return {
+          row: tr.getAttribute("data-row"),
+          cells: cells,
+          signal: sig ? sig.getAttribute("data-signal") : ""
+        };
+      });
+    }
+    return { themes: read("theme-table"), formats: read("format-table") };
+  };
   window.applyInsights = function (data) {
     window.__TEST_INSIGHTS__ = data || {};
     state.insights = Object.assign({}, state.insights || {}, data || {});
@@ -4520,19 +4667,83 @@
     if (drillBack) { backToOrigin(drillBack.getAttribute("data-drill-back")); return; }
     const drillClose = event.target.closest ? event.target.closest("[data-drill-close]") : null;
     if (drillClose) { closeList(drillClose.getAttribute("data-drill-close")); return; }
-    const showTheme = event.target.closest ? event.target.closest("[data-show-theme]") : null;
-    if (showTheme) {
-      var showId = showTheme.getAttribute("data-show-theme");
-      var showPosts = ownedIn(contentBounds()).filter(function (item) { return themeIdsOf(item).indexOf(showId) !== -1; });
-      openList("posts", themeName(showId) + " — " + showPosts.length + " " + postsWord(showPosts.length) + " · " + rangePhrase(contentBounds().start, contentBounds().end), showPosts, "", showTheme);
+    if (event.target.id === "date-open" || (event.target.closest && event.target.closest("#date-open"))) {
+      state.dateOpen = !state.dateOpen;
+      if (state.dateOpen && !state.calMonth) state.calMonth = String((contentBounds().start || collectedDay())).slice(0, 7);
+      renderSiteBar();
       return;
     }
-    const rangeBtn = event.target.closest ? event.target.closest("[data-content-range]") : null;
-    if (rangeBtn && !rangeBtn.disabled) {
-      state.contentRange = rangeBtn.getAttribute("data-content-range") || "30";
+    const presetBtn = event.target.closest ? event.target.closest("[data-date-preset]") : null;
+    if (presetBtn) {
+      state.datePreset = presetBtn.getAttribute("data-date-preset") || "week";
+      state.dateOpen = false;
+      state.pickPhase = "";
       closePhoneFilters();
       clearTransient();
-      keepScroll(function () { renderExplorer(); renderBxp(); renderSiteBar(); });
+      keepScroll(function () { renderSections(); });
+      return;
+    }
+    const calBtn = event.target.closest ? event.target.closest("[data-cal]") : null;
+    if (calBtn) {
+      var whichCal = calBtn.getAttribute("data-cal");
+      var calDelta = whichCal === "year-prev" ? -12 : whichCal === "year-next" ? 12 : whichCal === "month-prev" ? -1 : 1;
+      state.calMonth = shiftCal(state.calMonth || collectedDay().slice(0, 7), calDelta);
+      state.dateOpen = true;
+      renderSiteBar();
+      return;
+    }
+    const dayBtn = event.target.closest ? event.target.closest("[data-day]") : null;
+    if (dayBtn) {
+      var picked = dayBtn.getAttribute("data-day");
+      if (state.pickPhase !== "end") {
+        state.dateStart = picked;
+        state.dateEnd = picked;
+        state.pickPhase = "end";
+        state.datePreset = "custom";
+        state.dateOpen = true;
+      } else {
+        var fromDay = state.dateStart;
+        var toDay = picked;
+        if (toDay < fromDay) { var swapDay = fromDay; fromDay = toDay; toDay = swapDay; }
+        state.dateStart = fromDay;
+        state.dateEnd = toDay;
+        state.datePreset = "custom";
+        state.pickPhase = "";
+        state.dateOpen = false;
+        clearTransient();
+      }
+      keepScroll(function () { renderSections(); });
+      return;
+    }
+    if (state.dateOpen && !(event.target.closest && event.target.closest("#date-pop"))) {
+      state.dateOpen = false;
+      renderSiteBar();
+    }
+    if (event.target.id === "include-malee") {
+      if (state.drillPosts) state.drillPosts.includeOn = !state.drillPosts.includeOn;
+      keepScroll(function () { renderExplorer(); });
+      return;
+    }
+    const sigBtn = event.target.closest ? event.target.closest("[data-signal]") : null;
+    if (sigBtn) {
+      var sigParts = sigBtn.getAttribute("data-signal").split("|");
+      var sigBounds = contentBounds();
+      var rivalPosts = postsForCount(sigParts[0], sigParts[1], "signal");
+      var maleePosts = postsForCount(sigParts[0], sigParts[1], "malee");
+      var sigChips = [rowLabel(sigParts[1]), t("col_avg"), pickerLabel(sigBounds.start, sigBounds.end)];
+      if (tablePlatform() === "facebook" || tablePlatform() === "tiktok") sigChips.push(channelName(tablePlatform()));
+      openList("posts", rowLabel(sigParts[1]) + " — " + rivalPosts.length + " " + postsWord(rivalPosts.length) + " · " + pickerLabel(sigBounds.start, sigBounds.end), rivalPosts, "", sigBtn, { chips: sigChips, signal: true, maleePosts: maleePosts });
+      return;
+    }
+    const numBtn = event.target.closest ? event.target.closest("button[data-cell]") : null;
+    if (numBtn) {
+      var numParts = numBtn.getAttribute("data-cell").split("|");
+      var numBounds = contentBounds();
+      var numPosts = postsForCount(numParts[0], numParts[1], numParts[2]);
+      var numName = numParts[2] === "rivals_avg" ? t("col_avg") : colLabel(numParts[2]);
+      var numChips = [rowLabel(numParts[1]), numName, pickerLabel(numBounds.start, numBounds.end)];
+      if (tablePlatform() === "facebook" || tablePlatform() === "tiktok") numChips.push(channelName(tablePlatform()));
+      openList("posts", rowLabel(numParts[1]) + " · " + numName + " — " + numPosts.length + " " + postsWord(numPosts.length) + " · " + pickerLabel(numBounds.start, numBounds.end), numPosts, "", numBtn, { chips: numChips });
       return;
     }
     const brandChip = event.target.closest ? event.target.closest("[data-content-brand]") : null;
@@ -4559,40 +4770,6 @@
       state.analysisId = state.analysisId === analysisId ? "" : analysisId;
       state.scrollAnalysis = !!state.analysisId;
       renderExplorer();
-      return;
-    }
-    const focusTheme = event.target.closest ? event.target.closest("[data-focus-theme]") : null;
-    if (focusTheme) {
-      var focusParts = focusTheme.getAttribute("data-focus-theme").split("|");
-      var focusPosts = postsForCell(focusParts[0], focusParts[1]);
-      openContentDrawer(themeName(focusParts[1]) + " · " + brandName(focusParts[0]), focusPosts);
-      return;
-    }
-    const gapCell = event.target.closest ? event.target.closest("[data-gap]") : null;
-    if (gapCell && String(gapCell.getAttribute("data-gap") || "").indexOf("|") !== -1) {
-      var gapParts = gapCell.getAttribute("data-gap").split("|");
-      var gapPosts = gapParts[0].indexOf("fmt-") === 0
-        ? ownedIn(contentBounds()).filter(function (item) {
-          if (item.brand !== gapParts[1]) return false;
-          var fmt = gapParts[0].slice(4);
-          return fmt === "missing" ? !item.format : item.format === fmt;
-        })
-        : postsForCell(gapParts[1], gapParts[0]);
-      openList("posts", (gapParts[0].indexOf("fmt-") === 0 ? (gapParts[0].slice(4) === "missing" ? t("format_missing") : formatLabel(gapParts[0].slice(4))) : themeName(gapParts[0])) + " · " + brandName(gapParts[1]) + " — " + gapPosts.length + " " + postsWord(gapPosts.length) + " · " + rangePhrase(contentBounds().start, contentBounds().end), gapPosts, "", gapCell);
-      return;
-    }
-    const gapMark = event.target.closest ? event.target.closest("[data-gap-marker]") : null;
-    if (gapMark) {
-      var themeId = gapMark.getAttribute("data-gap-marker");
-      var owned = ownedIn(contentBounds());
-      var rivals = state.data.brands.filter(function (brand) { return !brand.us; });
-      var hit = rivals.filter(function (brand) {
-        return owned.filter(function (item) { return item.brand === brand.id && themeIdsOf(item).indexOf(themeId) !== -1; }).length >= GAP.themePosts;
-      });
-      var marked = owned.filter(function (item) {
-        return hit.some(function (brand) { return brand.id === item.brand; }) && themeIdsOf(item).indexOf(themeId) !== -1;
-      });
-      openList("posts", themeName(themeId) + " — " + marked.length + " " + postsWord(marked.length) + " · " + rangePhrase(contentBounds().start, contentBounds().end), marked, "", gapMark);
       return;
     }
     const openPost = event.target.closest ? event.target.closest("[data-open-post]") : null;

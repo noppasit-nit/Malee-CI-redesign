@@ -113,15 +113,90 @@ async function runSuite(browser, width, lang) {
   await page.select("#score-month", "all");
   await page.waitForSelector(".mini");
 
-  const heatCount = await page.$$eval("button.heat-num", function (nodes) { return nodes.length; });
+  const heatCount = await page.$$eval("table.month-table button.ev", function (nodes) { return nodes.length; });
   let heatFail = "";
+  let sourceFail = "";
   for (let i = 0; i < heatCount; i += 1) {
-    await page.evaluate(function (index) { document.querySelectorAll("button.heat-num")[index].click(); }, i);
-    const open = await popOpen(page);
-    if (!open) { heatFail = "cell " + i; break; }
+    const card = await page.evaluate(function (index) {
+      var buttons = document.querySelectorAll("table.month-table button.ev");
+      buttons[index].click();
+      var pop = document.getElementById("pop");
+      var link = pop.querySelector("a[href^='http']");
+      var when = pop.querySelector(".when");
+      var method = pop.querySelector(".muted");
+      var methodText = method ? method.textContent.trim() : "";
+      return {
+        open: !pop.hidden && pop.textContent.trim().length > 20,
+        url: link ? link.getAttribute("href") : "",
+        date: when ? when.textContent.trim() : "",
+        method: methodText
+      };
+    }, i);
+    if (!card.open) { heatFail = "cell " + i; break; }
+    if (!/^https?:\/\//.test(card.url) || card.date.length < 8 || card.method.length < 12) {
+      sourceFail = "cell " + i + " " + JSON.stringify(card);
+      await closeDrawer(page);
+      break;
+    }
     await closeDrawer(page);
   }
   record(tag + " every month-table number opens the drawer", !heatFail && heatCount > 0, heatFail || String(heatCount) + " cells");
+  record(tag + " every heat number opens a source card", !heatFail && !sourceFail && heatCount > 0, sourceFail || String(heatCount) + " cards");
+
+  const colourMonths = await page.$$eval("#score-month option", function (nodes) { return nodes.map(function (node) { return node.value; }); });
+  let colourFail = "";
+  let alertFail = "";
+  for (const month of colourMonths) {
+    await page.select("#score-month", month);
+    await page.waitForFunction(function (value) { return document.getElementById("score-month").value === value; }, {}, month);
+    const audit = await page.evaluate(function () {
+      function toneOf(cell) {
+        var status = cell.getAttribute("data-status");
+        var table = cell.closest("table");
+        var gap = Number(table.getAttribute("data-gap"));
+        var num = Number(table.getAttribute("data-ratio-num"));
+        var den = Number(table.getAttribute("data-ratio-den"));
+        var n = Number(cell.getAttribute("data-n") || "0");
+        var sumText = cell.getAttribute("data-sum");
+        var countText = cell.getAttribute("data-count");
+        var us = cell.getAttribute("data-us") === "1";
+        if (status !== "complete" || !us || !n || sumText == null || sumText === "" || countText == null || countText === "") return "";
+        var sum = Number(sumText);
+        var count = Number(countText);
+        if (!(sum > 0)) return "";
+        if (Math.abs(count * n - sum) < gap * n) return "";
+        if (count * n > sum) {
+          if (count * den * n < sum * num) return "";
+          return "above";
+        }
+        if (count * n < sum) {
+          if (count > 0 && sum * den < count * num * n) return "";
+          return "below";
+        }
+        return "";
+      }
+      var badColour = [];
+      document.querySelectorAll("table.month-table [data-heat-cell]").forEach(function (cell) {
+        var actual = cell.classList.contains("heat-above") ? "above" : (cell.classList.contains("heat-below") ? "below" : "");
+        var expect = toneOf(cell);
+        var status = cell.getAttribute("data-status");
+        if ((status === "nodata" || status === "partial") && actual) badColour.push(status + " coloured");
+        if (actual !== expect) badColour.push((cell.getAttribute("data-table") || "") + " " + status + " count " + cell.getAttribute("data-count") + " got " + (actual || "plain") + " want " + (expect || "plain"));
+      });
+      var alerts = document.querySelectorAll("table.month-table .alert-line, table.month-table [data-alert], table.month-table .heat-mark");
+      var arrows = 0;
+      document.querySelectorAll("table.month-table td").forEach(function (cell) {
+        if (/[▲▼]/.test(cell.textContent || "")) arrows += 1;
+      });
+      return { badColour: badColour.slice(0, 4), alerts: alerts.length, arrows: arrows };
+    });
+    if (!colourFail && audit.badColour.length) colourFail = month + " " + audit.badColour.join("; ");
+    if (!alertFail && (audit.alerts || audit.arrows)) alertFail = month + " alerts " + audit.alerts + " arrows " + audit.arrows;
+  }
+  await page.select("#score-month", "all");
+  await page.waitForSelector(".mini");
+  record(tag + " heat colour stays inside the cutoff", !colourFail, colourFail || colourMonths.join(","));
+  record(tag + " month tables have no alert line", !alertFail, alertFail || "none");
 
   const dash = await page.$$eval(".heat-dash", function (nodes) { return nodes.length; });
   if (dash) {

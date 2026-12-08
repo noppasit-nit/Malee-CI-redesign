@@ -276,15 +276,17 @@
       heat_title: "Who posted most",
       heat_aria_public: "Which brands are behind this number",
       heat_panel_public: "Which brands are behind this",
-      heat_hint: "Click a number to see who is behind it.",
+      heat_hint: "Click a number to open its source, collected date, and method.",
       all_months: "All months",
       chart_tip: "Chart. Arrow keys show the number for each bar or point.",
       more_actions: "More actions ({n})",
-      heat_rule: "Cell colour compares Malee with the average of the rival counts stored for that month and channel. Rivals with no stored count are left out of the average. A partial count is a lower bound and stays in the average, marked unverified. All months adds those stored monthly counts. It does not recount posts. A partial month keeps the total as a lower bound. The small numbers under a total are the stored count for each month, oldest first. This average is derived. It is not a new collected figure.",
+      heat_rule: "Cell colour compares Malee with the average of the rival counts stored for that month and channel. A Malee cell is coloured only when that stored count is at least {ratio}× the average and the gap is at least {posts} posts, or {mentions} for public mentions. Green means Malee is clearly above that average. Red means Malee is clearly below. Every other cell stays plain. Rivals with no stored count are left out of the average. A partial count is a lower bound and stays in the average, marked unverified. It is not coloured and it is not treated as zero. A missing or zero average is not coloured. All months adds those stored monthly counts. It does not recount posts. A partial month keeps the total as a lower bound, and that total is not coloured. The small numbers under a total are the stored count for each month, oldest first. This average is derived. It is not a new collected figure.",
       month_pick: "Month",
       no_data_dash: "—",
-      legend_malee_above: "Malee above the rival average",
-      legend_malee_below: "Malee below the rival average",
+      legend_malee_above: "Green: Malee clearly above the rival average",
+      legend_malee_below: "Red: Malee clearly below the rival average",
+      legend_plain: "Plain: inside the cutoff, a rival, partial, or no data",
+      legend_cutoff: "Provisional cutoff: at least {ratio}× the rival average and a gap of {posts} posts, or {mentions} for public mentions. Partial and no-data cells are never coloured and are not counted as zero. A zero or missing average is not coloured.",
       legend_rival_above: "Rival above the average",
       legend_dash: "No stored count",
       snap_title: "Account snapshots",
@@ -831,15 +833,17 @@
       heat_title: "ใครโพสต์มากสุด",
       heat_aria_public: "แบรนด์ใดอยู่หลังตัวเลขนี้",
       heat_panel_public: "แบรนด์ใดอยู่เบื้องหลัง",
-      heat_hint: "คลิกตัวเลขเพื่อดูว่าใครอยู่เบื้องหลัง",
+      heat_hint: "คลิกตัวเลขเพื่อเปิดแหล่งที่มา วันที่เก็บ และวิธีเก็บ",
       all_months: "ทุกเดือน",
       chart_tip: "กราฟ ปุ่มลูกศรแสดงตัวเลขของแต่ละแท่งหรือจุด",
       more_actions: "การดำเนินการเพิ่มเติม ({n})",
-      heat_rule: "สีช่องเทียบมาลีกับค่าเฉลี่ยของจำนวนคู่แข่งที่เก็บไว้ในเดือนและช่องทางนั้น คู่แข่งที่ไม่มีจำนวนที่เก็บไว้ไม่ถูกใส่ในค่าเฉลี่ย จำนวนบางส่วนเป็นขอบล่างและยังอยู่ในค่าเฉลี่ย พร้อมเครื่องหมายยังไม่ยืนยัน ทุกเดือนบวกจำนวนรายเดือนที่เก็บไว้ ไม่ได้นับโพสต์ใหม่ เดือนที่เป็นบางส่วนทำให้ยอดรวมยังเป็นขอบล่าง ตัวเลขเล็กใต้ยอดรวมคือจำนวนที่เก็บไว้ของแต่ละเดือน จากเก่าไปใหม่ ค่าเฉลี่ยนี้คำนวณเพิ่ม ไม่ใช่ตัวเลขที่เก็บมาใหม่",
+      heat_rule: "สีช่องเทียบมาลีกับค่าเฉลี่ยของจำนวนคู่แข่งที่เก็บไว้ในเดือนและช่องทางนั้น ช่องของมาลีจะลงสีเมื่อจำนวนที่เก็บไว้อย่างน้อย {ratio} เท่าของค่าเฉลี่ย และห่างอย่างน้อย {posts} โพสต์ หรือ {mentions} สำหรับการพูดถึงสาธารณะ เขียวหมายถึงมาลีสูงกว่าค่าเฉลี่ยนั้นชัด แดงหมายถึงมาลีต่ำกว่าชัด ช่องอื่นเป็นสีธรรมดา คู่แข่งที่ไม่มีจำนวนที่เก็บไว้ไม่ถูกใส่ในค่าเฉลี่ย จำนวนบางส่วนเป็นขอบล่างและยังอยู่ในค่าเฉลี่ย พร้อมเครื่องหมายยังไม่ยืนยัน ไม่ถูกใส่สี และไม่ถูกนับเป็นศูนย์ ค่าเฉลี่ยที่ไม่มีหรือเป็นศูนย์ไม่ถูกใส่สี ทุกเดือนบวกจำนวนรายเดือนที่เก็บไว้ ไม่ได้นับโพสต์ใหม่ เดือนที่เป็นบางส่วนทำให้ยอดรวมยังเป็นขอบล่าง และยอดรวมนั้นไม่ถูกใส่สี ตัวเลขเล็กใต้ยอดรวมคือจำนวนที่เก็บไว้ของแต่ละเดือน จากเก่าไปใหม่ ค่าเฉลี่ยนี้คำนวณเพิ่ม ไม่ใช่ตัวเลขที่เก็บมาใหม่",
       month_pick: "เดือน",
       no_data_dash: "—",
-      legend_malee_above: "มาลีสูงกว่าค่าเฉลี่ยคู่แข่ง",
-      legend_malee_below: "มาลีต่ำกว่าค่าเฉลี่ยคู่แข่ง",
+      legend_malee_above: "เขียว: มาลีสูงกว่าค่าเฉลี่ยคู่แข่งชัดเจน",
+      legend_malee_below: "แดง: มาลีต่ำกว่าค่าเฉลี่ยคู่แข่งชัดเจน",
+      legend_plain: "สีธรรมดา: ยังไม่ถึงเกณฑ์ เป็นคู่แข่ง บางส่วน หรือไม่มีข้อมูล",
+      legend_cutoff: "เกณฑ์ชั่วคราว: อย่างน้อย {ratio} เท่าของค่าเฉลี่ยคู่แข่ง และห่างอย่างน้อย {posts} โพสต์ หรือ {mentions} สำหรับการพูดถึงสาธารณะ ช่องที่บางส่วนหรือไม่มีข้อมูลไม่ถูกใส่สี และไม่ถูกนับเป็นศูนย์ ค่าเฉลี่ยที่เป็นศูนย์หรือไม่มีไม่ถูกใส่สี",
       legend_rival_above: "คู่แข่งสูงกว่าค่าเฉลี่ย",
       legend_dash: "ไม่มีจำนวนที่เก็บไว้",
       snap_title: "ภาพรวมบัญชี",
@@ -3049,6 +3053,9 @@
     if (!posts.length && fallback && goodSource(fallback)) return [fallback];
     return sources.length === posts.length ? sources : [];
   }
+  // Provisional cutoffs, one place. Month-table colour uses ratioNum/ratioDen (1.5×)
+  // and gapOwn posts, or gapPublic for public mentions. shadeMid and shadeHigh
+  // are the older versus-Malee bands. They do not colour the heat tables.
   var COMPARE = { ratioNum: 3, ratioDen: 2, gapOwn: 3, gapPublic: 10, shadeMid: 3, shadeHigh: 6 };
   function gapFloor(table) {
     return table === "public" ? COMPARE.gapPublic : COMPARE.gapOwn;
@@ -3422,41 +3429,86 @@
     rows.sort(function (a, b) { return b.count - a.count || a.name.localeCompare(b.name); });
     return { avg: sum / rows.length, n: rows.length, partial: partial, rows: rows };
   }
+  function heatStatsSum(stats) {
+    var sum = 0;
+    ((stats && stats.rows) || []).forEach(function (row) { sum += row.count; });
+    return sum;
+  }
+  function heatTone(table, count, status, stats) {
+    if (status !== "complete" || count == null || !stats || !stats.n || !(stats.avg > 0)) return "";
+    var sum = heatStatsSum(stats);
+    var n = stats.n;
+    if (!(sum > 0) || !(n > 0)) return "";
+    var floor = gapFloor(table);
+    if (Math.abs(count * n - sum) < floor * n) return "";
+    if (count * n > sum) {
+      if (count * COMPARE.ratioDen * n < sum * COMPARE.ratioNum) return "";
+      return "above";
+    }
+    if (count * n < sum) {
+      if (count > 0 && sum * COMPARE.ratioDen < count * COMPARE.ratioNum * n) return "";
+      return "below";
+    }
+    return "";
+  }
+  function fillCutoff(key) {
+    return t(key)
+      .replace(/\{ratio\}/g, formatRatio(COMPARE.ratioNum, COMPARE.ratioDen))
+      .replace(/\{posts\}/g, String(COMPARE.gapOwn))
+      .replace(/\{mentions\}/g, String(COMPARE.gapPublic));
+  }
+  function attachRollupSources(series, cell) {
+    var sources = [];
+    var missing = false;
+    series.forEach(function (row) {
+      if (!row.cell || row.cell.count == null || row.cell.status === "nodata") return;
+      var good = (row.cell.sources || []).filter(goodSource);
+      if (!good.length) missing = true;
+      good.forEach(function (source) { sources.push(source); });
+    });
+    if (missing || !sources.length) return { status: "nodata", count: null, sources: [] };
+    return { status: cell.status, count: cell.count, sources: sources };
+  }
+  function heatAttrs(table, cell, stats, us) {
+    var status = cell && cell.status ? cell.status : "nodata";
+    var count = cell && cell.count != null ? String(cell.count) : "";
+    var n = stats && stats.n ? stats.n : 0;
+    var sum = n ? String(heatStatsSum(stats)) : "";
+    return ' data-heat-cell data-status="' + esc(status) + '" data-count="' + esc(count) + '" data-sum="' + esc(sum) + '" data-n="' + n + '" data-us="' + (us ? "1" : "0") + '" data-table="' + esc(table) + '"';
+  }
+  function heatDash(table, cell, stats, us) {
+    return '<td' + heatAttrs(table, cell, stats, us) + '><span class="heat-dash">' + esc(t("no_data_dash")) + "</span></td>";
+  }
   function heatCell(table, channel, brand, ym) {
     var series = monthSeries(table, channel, brand.id);
     var cell = ym === "all" ? rollup(series) : buildCell(table, channel, brand.id, ym);
+    if (ym === "all" && cell && cell.count != null && cell.status !== "nodata") cell = attachRollupSources(series, cell);
     var stats = ym === "all" ? rivalTotals(table, channel) : rivalStats(table, channel, ym);
-    var key = table + "|" + channel;
-    var open = state.heatKey === key ? " aria-pressed=\"true\"" : "";
-    if (!cell || cell.status === "nodata" || cell.count == null) {
-      return '<td><span class="heat-dash">' + esc(t("no_data_dash")) + "</span></td>";
-    }
+    if (!cell || cell.status === "nodata" || cell.count == null) return heatDash(table, { status: "nodata", count: null }, stats, brand.us);
     var shown = (cell.status === "partial" ? "≥" : "") + String(cell.count);
-    var label = table === "public" ? t("heat_aria_public") : t("heat_title");
-    var number = '<button type="button" class="heat-num" data-heat="' + esc(key) + '" aria-label="' + esc(label) + '"' + open + ">" + esc(shown) + "</button>";
-    var cls = "";
-    var extra = "";
-    if (brand.us && stats.avg != null) {
-      if (cell.count > stats.avg) {
-        cls = "heat-above";
-        extra = " ▲ " + esc(t("above_avg"));
-      } else if (cell.count < stats.avg) {
-        cls = "heat-below";
-        extra = " ▼ " + esc(t("below_avg"));
-      }
-      if (cell.status === "partial" || stats.partial) extra += ' <span class="unverified">' + esc(t("unverified")) + "</span>";
-    } else if (!brand.us && stats.avg != null && cell.count > stats.avg) {
-      extra = ' <span class="heat-mark">▲</span>';
+    var number = numButton(shown, cell.sources, "heat-num");
+    if (number === esc(shown)) return heatDash(table, { status: "nodata", count: null }, stats, brand.us);
+    var tone = brand.us ? heatTone(table, cell.count, cell.status, stats) : "";
+    var cls = tone === "above" ? "heat-above" : (tone === "below" ? "heat-below" : "");
+    var flag = "";
+    if (brand.us && stats && stats.avg != null && (cell.status === "partial" || stats.partial)) {
+      flag = ' <span class="unverified">' + esc(t("unverified")) + "</span>";
     }
-    var mini = ym === "all" ? '<span class="mini">' + series.map(function (row) {
-      if (!row.cell || row.cell.count == null || row.cell.status === "nodata") return esc(t("no_data_dash"));
-      return esc((row.cell.status === "partial" ? "≥" : "") + String(row.cell.count));
-    }).join(" · ") + "</span>" : "";
-    return '<td class="' + cls + '">' + number + extra + mini + "</td>";
+    var mini = "";
+    if (ym === "all") {
+      mini = '<span class="mini">' + series.map(function (row) {
+        if (!row.cell || row.cell.count == null || row.cell.status === "nodata") return esc(t("no_data_dash"));
+        var bit = (row.cell.status === "partial" ? "≥" : "") + String(row.cell.count);
+        var btn = numButton(bit, row.cell.sources, "heat-num");
+        return btn === esc(bit) ? esc(t("no_data_dash")) : btn;
+      }).join(" · ") + "</span>";
+    }
+    return '<td class="' + cls + '"' + heatAttrs(table, cell, stats, brand.us) + ">" + number + flag + mini + "</td>";
   }
   function heatTable(table, channels, ym) {
     var brands = state.data.brands.slice().sort(function (a, b) { return (a.us ? 0 : 1) - (b.us ? 0 : 1); });
-    var html = '<div class="table-scroll"><table class="month-table"><thead><tr><th>' + esc(t("brand")) + "</th>";
+    var gap = gapFloor(table);
+    var html = '<div class="table-scroll"><table class="month-table" data-heat-table="' + esc(table) + '" data-ratio-num="' + COMPARE.ratioNum + '" data-ratio-den="' + COMPARE.ratioDen + '" data-gap="' + gap + '"><thead><tr><th>' + esc(t("brand")) + "</th>";
     channels.forEach(function (channel) {
       html += "<th>" + platformIcon(channel.id, channel.label) + esc(channel.label) + "</th>";
     });
@@ -3470,21 +3522,8 @@
     return html;
   }
   function heatLegend() {
-    return '<p class="legend-note"><span class="delta up">▲ ' + esc(t("legend_malee_above")) + '</span><span class="delta down">▼ ' + esc(t("legend_malee_below")) + '</span><span class="heat-mark">▲ ' + esc(t("legend_rival_above")) + '</span><span>' + esc(t("no_data_dash")) + " " + esc(t("legend_dash")) + "</span></p>";
-  }
-  function heatPanel(ym) {
-    if (!state.heatKey) return "";
-    var parts = state.heatKey.split("|");
-    var stats = rivalStats(parts[0], parts[1], ym);
-    var heading = parts[0] === "public" ? t("heat_panel_public") : t("heat_title");
-    var html = '<div id="heat-panel"><h3>' + esc(heading) + " · " + esc(parts[0] === "own" && parts[1] === "x" ? t("x_official") : parts[0] === "public" && parts[1] === "x" ? t("x_public") : channelName(parts[1])) + " · " + esc(monthLabel(ym)) + "</h3>";
-    if (!stats.rows.length) return html + "<p>" + esc(t("no_data_dash")) + "</p></div>";
-    html += "<ol>";
-    stats.rows.forEach(function (row) {
-      html += "<li>" + esc(row.name) + " " + esc(String(row.count)) + (row.status === "partial" ? " ≥" : "") + "</li>";
-    });
-    html += "</ol></div>";
-    return html;
+    return '<p class="legend-note heat-legend"><span class="heat-swatch above">' + esc(t("legend_malee_above")) + '</span><span class="heat-swatch below">' + esc(t("legend_malee_below")) + '</span><span>' + esc(t("legend_plain")) + '</span><span>' + esc(t("no_data_dash")) + " " + esc(t("legend_dash")) + "</span></p>" +
+      '<p class="hint heat-legend">' + esc(fillCutoff("legend_cutoff")) + "</p>";
   }
   function monthSection() {
     var ym = activeScoreMonth();
@@ -3519,33 +3558,9 @@
       "<h3>" + esc(t("month_public")) + "</h3>" +
       '<p class="hint">' + esc(t("window_caption").replace("{w}", ym === "all" ? t("all_months") : monthLabel(ym))) + "</p>" +
       heatTable("public", publicChannels, ym) +
-      '<p class="hint">' + esc(t("heat_hint")) + "</p></details>";
-  }
-  function openHeatDrawer(key) {
-    var parts = String(key || "").split("|");
-    var ym = activeScoreMonth();
-    var stats = ym === "all" ? rivalTotals(parts[0], parts[1]) : rivalStats(parts[0], parts[1], ym);
-    var heading = parts[0] === "public" ? t("heat_panel_public") : t("heat_title");
-    var channelLabelText = parts[0] === "own" && parts[1] === "x" ? t("x_official") : parts[0] === "public" && parts[1] === "x" ? t("x_public") : channelName(parts[1]);
-    var whenLabel = ym === "all" ? t("all_months") : monthLabel(ym);
-    var html = '<div class="pop-h"><strong>' + esc(heading) + '</strong><button type="button" class="ghost" id="pop-close">' + esc(t("close")) + "</button></div>";
-    html += "<p>" + esc(channelLabelText) + " · " + esc(whenLabel) + "</p>";
-    if (!stats.rows.length) html += "<p>" + esc(t("no_data_dash")) + "</p>";
-    else {
-      html += "<ol>";
-      stats.rows.forEach(function (row) {
-        html += "<li>" + esc(row.name) + " " + esc((row.status === "partial" ? "≥" : "") + String(row.count)) + "</li>";
-      });
-      html += "</ol>";
-    }
-    var back = document.getElementById("drawer-back");
-    pop.className = "src-pop";
-    pop.innerHTML = html;
-    pop.hidden = false;
-    if (back) back.hidden = false;
-    pinned = true;
-    var close = document.getElementById("pop-close");
-    if (close) close.focus();
+      '<p class="hint">' + esc(t("heat_hint")) + "</p>" +
+      heatLegend() +
+      "</details>";
   }
   function collectingLine() {
     const n = ((state.data.history || {}).snapshots || []).length;
@@ -5644,7 +5659,7 @@
       html += "<li><strong>" + esc(themeName(theme.id)) + "</strong> " + esc(theme.re.source) + ". " + esc(theme.synonyms.join(", ")) + (theme.residual ? " " + esc(t("product_general_rule")) : "") + "</li>";
     });
     html += "<li>" + esc(t("dedupe_note")) + "</li>";
-    html += "<li>" + esc(t("heat_rule")) + ' <span class="unverified">' + esc(t("unverified")) + "</span></li>";
+    html += "<li>" + esc(fillCutoff("heat_rule")) + ' <span class="unverified">' + esc(t("unverified")) + "</span></li>";
     html += "</ul>";
     root.innerHTML = html;
   }
@@ -5866,7 +5881,7 @@
       html += "<h3>" + esc(brand.name) + "</h3>" + addsLine(rows);
     });
     html += "</details>";
-    html += "<h3>" + esc(t("month_title")) + "</h3><p class=\"reading\">" + esc(t("heat_rule")) + ' <span class="unverified">' + esc(t("unverified")) + "</span></p>";
+    html += "<h3>" + esc(t("month_title")) + "</h3><p class=\"reading\">" + esc(fillCutoff("heat_rule")) + ' <span class="unverified">' + esc(t("unverified")) + "</span></p>";
     html += "<p class=\"reading\">" + esc(t("gap_rule")) + ' <span class="unverified">' + esc(t("unverified")) + "</span></p>";
     html += "<p class=\"reading\">" + esc(t("window_truth")) + "</p>";
     var unlabelled = unlabelledCommentCount();
@@ -6569,12 +6584,6 @@
           feedback.textContent = t("send_failed");
         });
       });
-      return;
-    }
-    const heatBtn = event.target.closest ? event.target.closest("[data-heat]") : null;
-    if (heatBtn) {
-      event.preventDefault();
-      openHeatDrawer(heatBtn.getAttribute("data-heat"));
       return;
     }
     const themeChip = event.target.closest ? event.target.closest("[data-theme-id]") : null;

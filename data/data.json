@@ -54,7 +54,7 @@
       "checky_results_all.csv": 1192,
       "alerts.json": 14,
       "recommendations.json": 5,
-      "history.json": 2
+      "history.json": 4
     }
   },
   "brands": [
@@ -171060,12 +171060,12 @@
       "account_url": "https://www.facebook.com/MaleeSociety/",
       "followers_url": "https://www.facebook.com/MaleeSociety/",
       "counts_url": "https://www.facebook.com/MaleeSociety/ + https://www.facebook.com/MaleeSociety/reels/",
-      "collected_at": "2026-11-30",
-      "method": "Googlebot UA page HTML (feed ~20 posts) + reels tab",
+      "collected_at": "2026-12-01T15:52:19+07:00",
+      "method": "Googlebot UA page HTML (feed ~20 posts) + reels tab; post list refreshed 2026-12-01",
       "followers_collected": "2026-11-30",
       "followers_method": "og:description on official page (facebookexternalhit/Googlebot UA)",
-      "counts_collected": "2026-11-30",
-      "counts_method": "Googlebot UA page HTML (feed ~20 posts) + reels tab",
+      "counts_collected": "2026-12-01T15:52:19+07:00",
+      "counts_method": "Googlebot UA page HTML (feed ~20 posts) + reels tab; post list refreshed 2026-12-01",
       "last_post_date": "2026-11-26",
       "previous_coverage": "complete for the crawler feed (feed back to 2026-09-17, reels back to 2026-06-01); the crawler feed can skip a post",
       "partial_previous": false,
@@ -171089,8 +171089,8 @@
           "sources": [
             {
               "url": "https://www.facebook.com/MaleeSociety/ + https://www.facebook.com/MaleeSociety/reels/",
-              "collected_at": "2026-11-30",
-              "method": "Googlebot UA page HTML (feed ~20 posts) + reels tab",
+              "collected_at": "2026-12-01T15:52:19+07:00",
+              "method": "Googlebot UA page HTML (feed ~20 posts) + reels tab; post list refreshed 2026-12-01",
               "label": "posts_current"
             }
           ]
@@ -171101,8 +171101,8 @@
           "sources": [
             {
               "url": "https://www.facebook.com/MaleeSociety/ + https://www.facebook.com/MaleeSociety/reels/",
-              "collected_at": "2026-11-30",
-              "method": "Googlebot UA page HTML (feed ~20 posts) + reels tab",
+              "collected_at": "2026-12-01T15:52:19+07:00",
+              "method": "Googlebot UA page HTML (feed ~20 posts) + reels tab; post list refreshed 2026-12-01",
               "label": "posts_previous"
             }
           ]
@@ -171116,12 +171116,12 @@
       "account_url": "https://www.facebook.com/Tipco.HealthSociety/",
       "followers_url": "https://www.facebook.com/Tipco.HealthSociety/",
       "counts_url": "https://www.facebook.com/Tipco.HealthSociety/ + https://www.facebook.com/Tipco.HealthSociety/reels/",
-      "collected_at": "2026-11-30",
-      "method": "Googlebot UA page HTML (feed ~20 posts) + reels tab",
+      "collected_at": "2026-12-01T15:52:19+07:00",
+      "method": "Googlebot UA page HTML (feed ~20 posts) + reels tab; post list refreshed 2026-12-01",
       "followers_collected": "2026-11-30",
       "followers_method": "og:description on official page (facebookexternalhit/Googlebot UA)",
-      "counts_collected": "2026-11-30",
-      "counts_method": "Googlebot UA page HTML (feed ~20 posts) + reels tab",
+      "counts_collected": "2026-12-01T15:52:19+07:00",
+      "counts_method": "Googlebot UA page HTML (feed ~20 posts) + reels tab; post list refreshed 2026-12-01",
       "last_post_date": "2026-11-30",
       "previous_coverage": "partial: page feed reaches back only to 2026-10-27; before that only reels (reels tab back to 2026-09-01). 14 posts found = lower bound, not a full count",
       "partial_previous": true,
@@ -171145,8 +171145,8 @@
           "sources": [
             {
               "url": "https://www.facebook.com/Tipco.HealthSociety/ + https://www.facebook.com/Tipco.HealthSociety/reels/",
-              "collected_at": "2026-11-30",
-              "method": "Googlebot UA page HTML (feed ~20 posts) + reels tab",
+              "collected_at": "2026-12-01T15:52:19+07:00",
+              "method": "Googlebot UA page HTML (feed ~20 posts) + reels tab; post list refreshed 2026-12-01",
               "label": "posts_current"
             }
           ]
@@ -171157,8 +171157,8 @@
           "sources": [
             {
               "url": "https://www.facebook.com/Tipco.HealthSociety/ + https://www.facebook.com/Tipco.HealthSociety/reels/",
-              "collected_at": "2026-11-30",
-              "method": "Googlebot UA page HTML (feed ~20 posts) + reels tab",
+              "collected_at": "2026-12-01T15:52:19+07:00",
+              "method": "Googlebot UA page HTML (feed ~20 posts) + reels tab; post list refreshed 2026-12-01",
               "label": "posts_previous"
             }
           ]
@@ -171172,13 +171172,13 @@
       "account_url": "https://www.facebook.com/TipcoWellnessHerb.Official/",
       "followers_url": "https://www.facebook.com/TipcoWellnessHerb.Official/",
       "counts_url": "https://www.facebook.com/TipcoWellnessHerb.Official/ + https://www.facebook.com/TipcoWellnessHerb.Official/reels/",
-      "collected_at": "2026-11-30",
-      "method": "Googlebot UA page HTML (feed ~20 posts) + reels tab",
+      "collected_at": "2026-12-01T15:52:19+07:00",
+      "method": "Googlebot UA page HTML (feed ~20 posts) + reels tab; post list refreshed 2026-12-01",
       "followers_collected": "2026-11-30",
       "followers_method": "og:description on official page (facebookexternalhit/Googlebot UA)",
-      "counts_collected": "2026-11-30",
-      "counts_method": "Googlebot UA page HTML (feed ~20 posts) + reels tab",
-      "last_post_date": "2026-11-30",
+      "counts_collected": "2026-12-01T15:52:19+07:00",
+      "counts_method": "Googlebot UA page HTML (feed ~20 posts) + reels tab; post list refreshed 2026-12-01",
+      "last_post_date": "2026-12-01",
       "previous_coverage": "complete for the crawler feed (feed back to 2026-09-16, reels back to 2026-08-27); the crawler feed can skip a post",
       "partial_previous": false,
       "note": "",
@@ -171196,13 +171196,13 @@
           ]
         },
         "posts_current": {
-          "display": "13",
+          "display": "15",
           "summable": true,
           "sources": [
             {
               "url": "https://www.facebook.com/TipcoWellnessHerb.Official/ + https://www.facebook.com/TipcoWellnessHerb.Official/reels/",
-              "collected_at": "2026-11-30",
-              "method": "Googlebot UA page HTML (feed ~20 posts) + reels tab",
+              "collected_at": "2026-12-01T15:52:19+07:00",
+              "method": "Googlebot UA page HTML (feed ~20 posts) + reels tab; post list refreshed 2026-12-01",
               "label": "posts_current"
             }
           ]
@@ -171213,8 +171213,8 @@
           "sources": [
             {
               "url": "https://www.facebook.com/TipcoWellnessHerb.Official/ + https://www.facebook.com/TipcoWellnessHerb.Official/reels/",
-              "collected_at": "2026-11-30",
-              "method": "Googlebot UA page HTML (feed ~20 posts) + reels tab",
+              "collected_at": "2026-12-01T15:52:19+07:00",
+              "method": "Googlebot UA page HTML (feed ~20 posts) + reels tab; post list refreshed 2026-12-01",
               "label": "posts_previous"
             }
           ]
@@ -171228,12 +171228,12 @@
       "account_url": "https://www.facebook.com/ILoveUnif/",
       "followers_url": "https://www.facebook.com/ILoveUnif/",
       "counts_url": "https://www.facebook.com/ILoveUnif/ + https://www.facebook.com/ILoveUnif/reels/",
-      "collected_at": "2026-11-30",
-      "method": "Googlebot UA page HTML (feed ~20 posts) + reels tab",
+      "collected_at": "2026-12-01T15:52:19+07:00",
+      "method": "Googlebot UA page HTML (feed ~20 posts) + reels tab; post list refreshed 2026-12-01",
       "followers_collected": "2026-11-30",
       "followers_method": "og:description on official page (facebookexternalhit/Googlebot UA)",
-      "counts_collected": "2026-11-30",
-      "counts_method": "Googlebot UA page HTML (feed ~20 posts) + reels tab",
+      "counts_collected": "2026-12-01T15:52:19+07:00",
+      "counts_method": "Googlebot UA page HTML (feed ~20 posts) + reels tab; post list refreshed 2026-12-01",
       "last_post_date": "2026-11-22",
       "previous_coverage": "complete for the crawler feed (feed back to 2026-08-19, reels back to 2026-05-08); the crawler feed can skip a post",
       "partial_previous": false,
@@ -171257,8 +171257,8 @@
           "sources": [
             {
               "url": "https://www.facebook.com/ILoveUnif/ + https://www.facebook.com/ILoveUnif/reels/",
-              "collected_at": "2026-11-30",
-              "method": "Googlebot UA page HTML (feed ~20 posts) + reels tab",
+              "collected_at": "2026-12-01T15:52:19+07:00",
+              "method": "Googlebot UA page HTML (feed ~20 posts) + reels tab; post list refreshed 2026-12-01",
               "label": "posts_current"
             }
           ]
@@ -171269,8 +171269,8 @@
           "sources": [
             {
               "url": "https://www.facebook.com/ILoveUnif/ + https://www.facebook.com/ILoveUnif/reels/",
-              "collected_at": "2026-11-30",
-              "method": "Googlebot UA page HTML (feed ~20 posts) + reels tab",
+              "collected_at": "2026-12-01T15:52:19+07:00",
+              "method": "Googlebot UA page HTML (feed ~20 posts) + reels tab; post list refreshed 2026-12-01",
               "label": "posts_previous"
             }
           ]
@@ -171284,13 +171284,13 @@
       "account_url": "https://www.facebook.com/ifofficialTH/",
       "followers_url": "https://www.facebook.com/ifofficialTH/",
       "counts_url": "https://www.facebook.com/ifofficialTH/ + https://www.facebook.com/ifofficialTH/reels/",
-      "collected_at": "2026-11-30",
-      "method": "Googlebot UA page HTML (feed ~20 posts) + reels tab",
+      "collected_at": "2026-12-01T15:52:19+07:00",
+      "method": "Googlebot UA page HTML (feed ~20 posts) + reels tab; post list refreshed 2026-12-01",
       "followers_collected": "2026-11-30",
       "followers_method": "og:description on official page (facebookexternalhit/Googlebot UA)",
-      "counts_collected": "2026-11-30",
-      "counts_method": "Googlebot UA page HTML (feed ~20 posts) + reels tab",
-      "last_post_date": "2026-11-29",
+      "counts_collected": "2026-12-01T15:52:19+07:00",
+      "counts_method": "Googlebot UA page HTML (feed ~20 posts) + reels tab; post list refreshed 2026-12-01",
+      "last_post_date": "2026-12-01",
       "previous_coverage": "complete for the crawler feed (feed back to 2026-09-20, reels back to 2026-07-22); the crawler feed can skip a post",
       "partial_previous": false,
       "note": "",
@@ -171308,13 +171308,13 @@
           ]
         },
         "posts_current": {
-          "display": "12",
+          "display": "13",
           "summable": true,
           "sources": [
             {
               "url": "https://www.facebook.com/ifofficialTH/ + https://www.facebook.com/ifofficialTH/reels/",
-              "collected_at": "2026-11-30",
-              "method": "Googlebot UA page HTML (feed ~20 posts) + reels tab",
+              "collected_at": "2026-12-01T15:52:19+07:00",
+              "method": "Googlebot UA page HTML (feed ~20 posts) + reels tab; post list refreshed 2026-12-01",
               "label": "posts_current"
             }
           ]
@@ -171325,8 +171325,8 @@
           "sources": [
             {
               "url": "https://www.facebook.com/ifofficialTH/ + https://www.facebook.com/ifofficialTH/reels/",
-              "collected_at": "2026-11-30",
-              "method": "Googlebot UA page HTML (feed ~20 posts) + reels tab",
+              "collected_at": "2026-12-01T15:52:19+07:00",
+              "method": "Googlebot UA page HTML (feed ~20 posts) + reels tab; post list refreshed 2026-12-01",
               "label": "posts_previous"
             }
           ]
@@ -171340,12 +171340,12 @@
       "account_url": "https://www.facebook.com/CocomaxThailand/",
       "followers_url": "https://www.facebook.com/CocomaxThailand/",
       "counts_url": "https://www.facebook.com/CocomaxThailand/ + https://www.facebook.com/CocomaxThailand/reels/",
-      "collected_at": "2026-11-30",
-      "method": "Googlebot UA page HTML (feed ~20 posts) + reels tab",
+      "collected_at": "2026-12-01T15:52:19+07:00",
+      "method": "Googlebot UA page HTML (feed ~20 posts) + reels tab; post list refreshed 2026-12-01",
       "followers_collected": "2026-11-30",
       "followers_method": "og:description on official page (facebookexternalhit/Googlebot UA)",
-      "counts_collected": "2026-11-30",
-      "counts_method": "Googlebot UA page HTML (feed ~20 posts) + reels tab",
+      "counts_collected": "2026-12-01T15:52:19+07:00",
+      "counts_method": "Googlebot UA page HTML (feed ~20 posts) + reels tab; post list refreshed 2026-12-01",
       "last_post_date": "2026-11-30",
       "previous_coverage": "partial: page feed reaches back only to 2026-10-20; before that only reels (reels tab back to 2026-09-01). 8 posts found = lower bound, not a full count",
       "partial_previous": true,
@@ -171369,8 +171369,8 @@
           "sources": [
             {
               "url": "https://www.facebook.com/CocomaxThailand/ + https://www.facebook.com/CocomaxThailand/reels/",
-              "collected_at": "2026-11-30",
-              "method": "Googlebot UA page HTML (feed ~20 posts) + reels tab",
+              "collected_at": "2026-12-01T15:52:19+07:00",
+              "method": "Googlebot UA page HTML (feed ~20 posts) + reels tab; post list refreshed 2026-12-01",
               "label": "posts_current"
             }
           ]
@@ -171381,8 +171381,8 @@
           "sources": [
             {
               "url": "https://www.facebook.com/CocomaxThailand/ + https://www.facebook.com/CocomaxThailand/reels/",
-              "collected_at": "2026-11-30",
-              "method": "Googlebot UA page HTML (feed ~20 posts) + reels tab",
+              "collected_at": "2026-12-01T15:52:19+07:00",
+              "method": "Googlebot UA page HTML (feed ~20 posts) + reels tab; post list refreshed 2026-12-01",
               "label": "posts_previous"
             }
           ]
@@ -171396,16 +171396,16 @@
       "account_url": "https://www.tiktok.com/@malee_onlinestore",
       "followers_url": "https://www.tiktok.com/embed/@malee_onlinestore",
       "counts_url": "https://www.tiktok.com/@malee_onlinestore",
-      "collected_at": "2026-11-30",
-      "method": "yt-dlp --flat-playlist (curl_cffi), playlist-end 40",
+      "collected_at": "2026-12-01T15:52:19+07:00",
+      "method": "yt-dlp --flat-playlist (curl_cffi), impersonate chrome; playlist-end 100 or full list; tiktokuser:{channel_id} used when the @handle URL failed (Unif, Cocomax)",
       "followers_collected": "2026-11-30",
       "followers_method": "TikTok creator embed followerCount",
-      "counts_collected": "2026-11-30",
-      "counts_method": "yt-dlp --flat-playlist (curl_cffi), playlist-end 40",
+      "counts_collected": "2026-12-01T15:52:19+07:00",
+      "counts_method": "yt-dlp --flat-playlist (curl_cffi), impersonate chrome; playlist-end 100 or full list; tiktokuser:{channel_id} used when the @handle URL failed (Unif, Cocomax)",
       "last_post_date": "2026-07-15",
       "previous_coverage": "complete",
       "partial_previous": false,
-      "note": "post list reaches back before 1 Oct 2026, so both windows are complete",
+      "note": "full public list is 33 videos; newest public video is still 2026-07-15; both windows are complete (no posts in either)",
       "metrics": {
         "followers": {
           "display": "5260",
@@ -171425,8 +171425,8 @@
           "sources": [
             {
               "url": "https://www.tiktok.com/@malee_onlinestore",
-              "collected_at": "2026-11-30",
-              "method": "yt-dlp --flat-playlist (curl_cffi), playlist-end 40",
+              "collected_at": "2026-12-01T15:52:19+07:00",
+              "method": "yt-dlp --flat-playlist (curl_cffi), impersonate chrome; playlist-end 100 or full list; tiktokuser:{channel_id} used when the @handle URL failed (Unif, Cocomax)",
               "label": "posts_current"
             }
           ]
@@ -171437,8 +171437,8 @@
           "sources": [
             {
               "url": "https://www.tiktok.com/@malee_onlinestore",
-              "collected_at": "2026-11-30",
-              "method": "yt-dlp --flat-playlist (curl_cffi), playlist-end 40",
+              "collected_at": "2026-12-01T15:52:19+07:00",
+              "method": "yt-dlp --flat-playlist (curl_cffi), impersonate chrome; playlist-end 100 or full list; tiktokuser:{channel_id} used when the @handle URL failed (Unif, Cocomax)",
               "label": "posts_previous"
             }
           ]
@@ -171452,16 +171452,16 @@
       "account_url": "https://www.tiktok.com/@tipco.online",
       "followers_url": "https://www.tiktok.com/embed/@tipco.online",
       "counts_url": "https://www.tiktok.com/@tipco.online",
-      "collected_at": "2026-11-30",
-      "method": "yt-dlp --flat-playlist (curl_cffi), playlist-end 40",
+      "collected_at": "2026-12-01T15:52:19+07:00",
+      "method": "yt-dlp --flat-playlist (curl_cffi), impersonate chrome; playlist-end 100 or full list; tiktokuser:{channel_id} used when the @handle URL failed (Unif, Cocomax)",
       "followers_collected": "2026-11-30",
       "followers_method": "TikTok creator embed followerCount",
-      "counts_collected": "2026-11-30",
-      "counts_method": "yt-dlp --flat-playlist (curl_cffi), playlist-end 40",
+      "counts_collected": "2026-12-01T15:52:19+07:00",
+      "counts_method": "yt-dlp --flat-playlist (curl_cffi), impersonate chrome; playlist-end 100 or full list; tiktokuser:{channel_id} used when the @handle URL failed (Unif, Cocomax)",
       "last_post_date": "2026-11-28",
       "previous_coverage": "complete",
       "partial_previous": false,
-      "note": "post list reaches back before 1 Oct 2026, so both windows are complete",
+      "note": "public list pulled to 101 videos (reaches 2026-02-20); the list reaches back before 1 Oct 2026, so both windows are complete",
       "metrics": {
         "followers": {
           "display": "13100",
@@ -171481,8 +171481,8 @@
           "sources": [
             {
               "url": "https://www.tiktok.com/@tipco.online",
-              "collected_at": "2026-11-30",
-              "method": "yt-dlp --flat-playlist (curl_cffi), playlist-end 40",
+              "collected_at": "2026-12-01T15:52:19+07:00",
+              "method": "yt-dlp --flat-playlist (curl_cffi), impersonate chrome; playlist-end 100 or full list; tiktokuser:{channel_id} used when the @handle URL failed (Unif, Cocomax)",
               "label": "posts_current"
             }
           ]
@@ -171493,8 +171493,8 @@
           "sources": [
             {
               "url": "https://www.tiktok.com/@tipco.online",
-              "collected_at": "2026-11-30",
-              "method": "yt-dlp --flat-playlist (curl_cffi), playlist-end 40",
+              "collected_at": "2026-12-01T15:52:19+07:00",
+              "method": "yt-dlp --flat-playlist (curl_cffi), impersonate chrome; playlist-end 100 or full list; tiktokuser:{channel_id} used when the @handle URL failed (Unif, Cocomax)",
               "label": "posts_previous"
             }
           ]
@@ -171508,16 +171508,16 @@
       "account_url": "https://www.tiktok.com/@iloveunif",
       "followers_url": "https://www.tiktok.com/embed/@iloveunif",
       "counts_url": "https://www.tiktok.com/@iloveunif",
-      "collected_at": "2026-11-30",
-      "method": "yt-dlp --flat-playlist (curl_cffi), playlist-end 40",
+      "collected_at": "2026-12-01T15:52:19+07:00",
+      "method": "yt-dlp --flat-playlist (curl_cffi), impersonate chrome; playlist-end 100 or full list; tiktokuser:{channel_id} used when the @handle URL failed (Unif, Cocomax)",
       "followers_collected": "2026-11-30",
       "followers_method": "TikTok creator embed followerCount",
-      "counts_collected": "2026-11-30",
-      "counts_method": "yt-dlp --flat-playlist (curl_cffi), playlist-end 40",
+      "counts_collected": "2026-12-01T15:52:19+07:00",
+      "counts_method": "yt-dlp --flat-playlist (curl_cffi), impersonate chrome; playlist-end 100 or full list; tiktokuser:{channel_id} used when the @handle URL failed (Unif, Cocomax)",
       "last_post_date": "2026-09-11",
       "previous_coverage": "complete",
       "partial_previous": false,
-      "note": "post list reaches back before 1 Oct 2026, so both windows are complete",
+      "note": "public list pulled to 100 videos (newest still 2026-09-11); both windows are complete (no posts in either)",
       "metrics": {
         "followers": {
           "display": "34300",
@@ -171537,8 +171537,8 @@
           "sources": [
             {
               "url": "https://www.tiktok.com/@iloveunif",
-              "collected_at": "2026-11-30",
-              "method": "yt-dlp --flat-playlist (curl_cffi), playlist-end 40",
+              "collected_at": "2026-12-01T15:52:19+07:00",
+              "method": "yt-dlp --flat-playlist (curl_cffi), impersonate chrome; playlist-end 100 or full list; tiktokuser:{channel_id} used when the @handle URL failed (Unif, Cocomax)",
               "label": "posts_current"
             }
           ]
@@ -171549,8 +171549,8 @@
           "sources": [
             {
               "url": "https://www.tiktok.com/@iloveunif",
-              "collected_at": "2026-11-30",
-              "method": "yt-dlp --flat-playlist (curl_cffi), playlist-end 40",
+              "collected_at": "2026-12-01T15:52:19+07:00",
+              "method": "yt-dlp --flat-playlist (curl_cffi), impersonate chrome; playlist-end 100 or full list; tiktokuser:{channel_id} used when the @handle URL failed (Unif, Cocomax)",
               "label": "posts_previous"
             }
           ]
@@ -171564,16 +171564,16 @@
       "account_url": "https://www.tiktok.com/@if_thailand_official",
       "followers_url": "https://www.tiktok.com/embed/@if_thailand_official",
       "counts_url": "https://www.tiktok.com/@if_thailand_official",
-      "collected_at": "2026-11-30",
-      "method": "yt-dlp --flat-playlist (curl_cffi), playlist-end 40",
+      "collected_at": "2026-12-01T15:52:19+07:00",
+      "method": "yt-dlp --flat-playlist (curl_cffi), impersonate chrome; playlist-end 100 or full list; tiktokuser:{channel_id} used when the @handle URL failed (Unif, Cocomax)",
       "followers_collected": "2026-11-30",
       "followers_method": "TikTok creator embed followerCount",
-      "counts_collected": "2026-11-30",
-      "counts_method": "yt-dlp --flat-playlist (curl_cffi), playlist-end 40",
+      "counts_collected": "2026-12-01T15:52:19+07:00",
+      "counts_method": "yt-dlp --flat-playlist (curl_cffi), impersonate chrome; playlist-end 100 or full list; tiktokuser:{channel_id} used when the @handle URL failed (Unif, Cocomax)",
       "last_post_date": "2026-11-05",
       "previous_coverage": "complete",
       "partial_previous": false,
-      "note": "post list reaches back before 1 Oct 2026, so both windows are complete",
+      "note": "full public list is 64 videos (playlist_count 64); the list reaches back before 1 Oct 2026, so both windows are complete",
       "metrics": {
         "followers": {
           "display": "6884",
@@ -171593,8 +171593,8 @@
           "sources": [
             {
               "url": "https://www.tiktok.com/@if_thailand_official",
-              "collected_at": "2026-11-30",
-              "method": "yt-dlp --flat-playlist (curl_cffi), playlist-end 40",
+              "collected_at": "2026-12-01T15:52:19+07:00",
+              "method": "yt-dlp --flat-playlist (curl_cffi), impersonate chrome; playlist-end 100 or full list; tiktokuser:{channel_id} used when the @handle URL failed (Unif, Cocomax)",
               "label": "posts_current"
             }
           ]
@@ -171605,8 +171605,8 @@
           "sources": [
             {
               "url": "https://www.tiktok.com/@if_thailand_official",
-              "collected_at": "2026-11-30",
-              "method": "yt-dlp --flat-playlist (curl_cffi), playlist-end 40",
+              "collected_at": "2026-12-01T15:52:19+07:00",
+              "method": "yt-dlp --flat-playlist (curl_cffi), impersonate chrome; playlist-end 100 or full list; tiktokuser:{channel_id} used when the @handle URL failed (Unif, Cocomax)",
               "label": "posts_previous"
             }
           ]
@@ -171620,12 +171620,12 @@
       "account_url": "https://www.tiktok.com/@cocomaxofficial",
       "followers_url": "https://www.tiktok.com/embed/@cocomaxofficial",
       "counts_url": "https://www.tiktok.com/@cocomaxofficial",
-      "collected_at": "2026-11-30",
-      "method": "yt-dlp --flat-playlist (curl_cffi), playlist-end 40",
+      "collected_at": "2026-12-01T15:52:19+07:00",
+      "method": "yt-dlp --flat-playlist (curl_cffi), impersonate chrome; playlist-end 100 or full list; tiktokuser:{channel_id} used when the @handle URL failed (Unif, Cocomax)",
       "followers_collected": "2026-11-30",
       "followers_method": "TikTok creator embed followerCount",
-      "counts_collected": "2026-11-30",
-      "counts_method": "yt-dlp --flat-playlist (curl_cffi), playlist-end 40",
+      "counts_collected": "2026-12-01T15:52:19+07:00",
+      "counts_method": "yt-dlp --flat-playlist (curl_cffi), impersonate chrome; playlist-end 100 or full list; tiktokuser:{channel_id} used when the @handle URL failed (Unif, Cocomax)",
       "last_post_date": "2026-11-20",
       "previous_coverage": "no posts exist in Oct 2026 (account starts 16 Nov)",
       "partial_previous": false,
@@ -171649,8 +171649,8 @@
           "sources": [
             {
               "url": "https://www.tiktok.com/@cocomaxofficial",
-              "collected_at": "2026-11-30",
-              "method": "yt-dlp --flat-playlist (curl_cffi), playlist-end 40",
+              "collected_at": "2026-12-01T15:52:19+07:00",
+              "method": "yt-dlp --flat-playlist (curl_cffi), impersonate chrome; playlist-end 100 or full list; tiktokuser:{channel_id} used when the @handle URL failed (Unif, Cocomax)",
               "label": "posts_current"
             }
           ]
@@ -171661,8 +171661,8 @@
           "sources": [
             {
               "url": "https://www.tiktok.com/@cocomaxofficial",
-              "collected_at": "2026-11-30",
-              "method": "yt-dlp --flat-playlist (curl_cffi), playlist-end 40",
+              "collected_at": "2026-12-01T15:52:19+07:00",
+              "method": "yt-dlp --flat-playlist (curl_cffi), impersonate chrome; playlist-end 100 or full list; tiktokuser:{channel_id} used when the @handle URL failed (Unif, Cocomax)",
               "label": "posts_previous"
             }
           ]
@@ -172271,7 +172271,7 @@
       "brand": "malee",
       "channel": "instagram",
       "hold": "followers_only",
-      "collected_at": "2026-11-30",
+      "collected_at": "2026-12-01",
       "method": "Access test. Public Instagram profile fetch. Followers and the post total are the saved profile fields. Where the page text and the page data disagree, both are kept. Post text was not collected.",
       "source_url": "https://www.instagram.com/malee_thailand/",
       "metrics": {
@@ -172281,7 +172281,7 @@
           "sources": [
             {
               "url": "https://www.instagram.com/malee_thailand/",
-              "collected_at": "2026-11-30",
+              "collected_at": "2026-12-01",
               "method": "Access test. Public Instagram profile fetch. Followers and the post total are the saved profile fields. Where the page text and the page data disagree, both are kept. Post text was not collected.",
               "label": "followers as shown"
             }
@@ -172293,7 +172293,7 @@
           "sources": [
             {
               "url": "https://www.instagram.com/malee_thailand/",
-              "collected_at": "2026-11-30",
+              "collected_at": "2026-12-01",
               "method": "Access test. Public Instagram profile fetch. Followers and the post total are the saved profile fields. Where the page text and the page data disagree, both are kept. Post text was not collected.",
               "label": "posts on the profile"
             }
@@ -172305,7 +172305,7 @@
       "brand": "tipco",
       "channel": "instagram",
       "hold": "followers_only",
-      "collected_at": "2026-11-30",
+      "collected_at": "2026-12-01",
       "method": "Access test. Public Instagram profile fetch. Followers and the post total are the saved profile fields. Where the page text and the page data disagree, both are kept. Post text was not collected.",
       "source_url": "https://www.instagram.com/tipco.official/",
       "metrics": {
@@ -172315,7 +172315,7 @@
           "sources": [
             {
               "url": "https://www.instagram.com/tipco.official/",
-              "collected_at": "2026-11-30",
+              "collected_at": "2026-12-01",
               "method": "Access test. Public Instagram profile fetch. Followers and the post total are the saved profile fields. Where the page text and the page data disagree, both are kept. Post text was not collected.",
               "label": "followers as shown"
             }
@@ -172327,7 +172327,7 @@
           "sources": [
             {
               "url": "https://www.instagram.com/tipco.official/",
-              "collected_at": "2026-11-30",
+              "collected_at": "2026-12-01",
               "method": "Access test. Public Instagram profile fetch. Followers and the post total are the saved profile fields. Where the page text and the page data disagree, both are kept. Post text was not collected.",
               "label": "followers in the page data"
             }
@@ -172339,7 +172339,7 @@
           "sources": [
             {
               "url": "https://www.instagram.com/tipco.official/",
-              "collected_at": "2026-11-30",
+              "collected_at": "2026-12-01",
               "method": "Access test. Public Instagram profile fetch. Followers and the post total are the saved profile fields. Where the page text and the page data disagree, both are kept. Post text was not collected.",
               "label": "posts on the profile"
             }
@@ -172351,7 +172351,7 @@
       "brand": "unif",
       "channel": "instagram",
       "hold": "followers_only",
-      "collected_at": "2026-11-30",
+      "collected_at": "2026-12-01",
       "method": "Access test. Public Instagram profile fetch. Followers and the post total are the saved profile fields. Where the page text and the page data disagree, both are kept. Post text was not collected.",
       "source_url": "https://www.instagram.com/iloveunif/",
       "metrics": {
@@ -172361,7 +172361,7 @@
           "sources": [
             {
               "url": "https://www.instagram.com/iloveunif/",
-              "collected_at": "2026-11-30",
+              "collected_at": "2026-12-01",
               "method": "Access test. Public Instagram profile fetch. Followers and the post total are the saved profile fields. Where the page text and the page data disagree, both are kept. Post text was not collected.",
               "label": "followers as shown"
             }
@@ -172373,7 +172373,7 @@
           "sources": [
             {
               "url": "https://www.instagram.com/iloveunif/",
-              "collected_at": "2026-11-30",
+              "collected_at": "2026-12-01",
               "method": "Access test. Public Instagram profile fetch. Followers and the post total are the saved profile fields. Where the page text and the page data disagree, both are kept. Post text was not collected.",
               "label": "posts on the profile"
             }
@@ -172385,7 +172385,7 @@
       "brand": "if",
       "channel": "instagram",
       "hold": "followers_only",
-      "collected_at": "2026-11-30",
+      "collected_at": "2026-12-01",
       "method": "Access test. Public Instagram profile fetch. Followers and the post total are the saved profile fields. Where the page text and the page data disagree, both are kept. Post text was not collected.",
       "source_url": "https://www.instagram.com/iffruitamin/",
       "metrics": {
@@ -172395,7 +172395,7 @@
           "sources": [
             {
               "url": "https://www.instagram.com/iffruitamin/",
-              "collected_at": "2026-11-30",
+              "collected_at": "2026-12-01",
               "method": "Access test. Public Instagram profile fetch. Followers and the post total are the saved profile fields. Where the page text and the page data disagree, both are kept. Post text was not collected.",
               "label": "followers as shown"
             }
@@ -172407,7 +172407,7 @@
           "sources": [
             {
               "url": "https://www.instagram.com/iffruitamin/",
-              "collected_at": "2026-11-30",
+              "collected_at": "2026-12-01",
               "method": "Access test. Public Instagram profile fetch. Followers and the post total are the saved profile fields. Where the page text and the page data disagree, both are kept. Post text was not collected.",
               "label": "followers in the page data"
             }
@@ -172419,7 +172419,7 @@
           "sources": [
             {
               "url": "https://www.instagram.com/iffruitamin/",
-              "collected_at": "2026-11-30",
+              "collected_at": "2026-12-01",
               "method": "Access test. Public Instagram profile fetch. Followers and the post total are the saved profile fields. Where the page text and the page data disagree, both are kept. Post text was not collected.",
               "label": "posts on the profile"
             }
@@ -172431,7 +172431,7 @@
       "brand": "cocomax",
       "channel": "instagram",
       "hold": "followers_only",
-      "collected_at": "2026-11-30",
+      "collected_at": "2026-12-01",
       "method": "Access test. Public Instagram profile fetch. Followers and the post total are the saved profile fields. Where the page text and the page data disagree, both are kept. Post text was not collected.",
       "source_url": "https://www.instagram.com/cocomax_live/",
       "metrics": {
@@ -172441,7 +172441,7 @@
           "sources": [
             {
               "url": "https://www.instagram.com/cocomax_live/",
-              "collected_at": "2026-11-30",
+              "collected_at": "2026-12-01",
               "method": "Access test. Public Instagram profile fetch. Followers and the post total are the saved profile fields. Where the page text and the page data disagree, both are kept. Post text was not collected.",
               "label": "followers as shown"
             }
@@ -172453,7 +172453,7 @@
           "sources": [
             {
               "url": "https://www.instagram.com/cocomax_live/",
-              "collected_at": "2026-11-30",
+              "collected_at": "2026-12-01",
               "method": "Access test. Public Instagram profile fetch. Followers and the post total are the saved profile fields. Where the page text and the page data disagree, both are kept. Post text was not collected.",
               "label": "posts on the profile"
             }
@@ -172465,7 +172465,7 @@
       "brand": "malee",
       "channel": "tiktok",
       "hold": "followers_only",
-      "collected_at": "2026-11-30",
+      "collected_at": "2026-12-01",
       "method": "Access test. Official TikTok embed. The follower figure is followerCount. The official video total was blocked, so no post total is shown.",
       "source_url": "https://www.tiktok.com/embed/@malee_onlinestore",
       "metrics": {
@@ -172475,7 +172475,7 @@
           "sources": [
             {
               "url": "https://www.tiktok.com/embed/@malee_onlinestore",
-              "collected_at": "2026-11-30",
+              "collected_at": "2026-12-01",
               "method": "Access test. Official TikTok embed. The follower figure is followerCount. The official video total was blocked, so no post total is shown.",
               "label": "followers"
             }
@@ -172487,7 +172487,7 @@
       "brand": "tipco",
       "channel": "tiktok",
       "hold": "followers_only",
-      "collected_at": "2026-11-30",
+      "collected_at": "2026-12-01",
       "method": "Access test. Official TikTok embed. The follower figure is followerCount. The official video total was blocked, so no post total is shown.",
       "source_url": "https://www.tiktok.com/embed/@tipco.online",
       "metrics": {
@@ -172497,7 +172497,7 @@
           "sources": [
             {
               "url": "https://www.tiktok.com/embed/@tipco.online",
-              "collected_at": "2026-11-30",
+              "collected_at": "2026-12-01",
               "method": "Access test. Official TikTok embed. The follower figure is followerCount. The official video total was blocked, so no post total is shown.",
               "label": "followers"
             }
@@ -172509,7 +172509,7 @@
       "brand": "unif",
       "channel": "tiktok",
       "hold": "followers_only",
-      "collected_at": "2026-11-30",
+      "collected_at": "2026-12-01",
       "method": "Access test. Official TikTok embed. The follower figure is followerCount. The official video total was blocked, so no post total is shown.",
       "source_url": "https://www.tiktok.com/embed/@iloveunif",
       "metrics": {
@@ -172519,7 +172519,7 @@
           "sources": [
             {
               "url": "https://www.tiktok.com/embed/@iloveunif",
-              "collected_at": "2026-11-30",
+              "collected_at": "2026-12-01",
               "method": "Access test. Official TikTok embed. The follower figure is followerCount. The official video total was blocked, so no post total is shown.",
               "label": "followers"
             }
@@ -172531,7 +172531,7 @@
       "brand": "if",
       "channel": "tiktok",
       "hold": "followers_only",
-      "collected_at": "2026-11-30",
+      "collected_at": "2026-12-01",
       "method": "Access test. Official TikTok embed. The follower figure is followerCount. The official video total was blocked, so no post total is shown.",
       "source_url": "https://www.tiktok.com/embed/@if_thailand_official",
       "metrics": {
@@ -172541,7 +172541,7 @@
           "sources": [
             {
               "url": "https://www.tiktok.com/embed/@if_thailand_official",
-              "collected_at": "2026-11-30",
+              "collected_at": "2026-12-01",
               "method": "Access test. Official TikTok embed. The follower figure is followerCount. The official video total was blocked, so no post total is shown.",
               "label": "followers"
             }
@@ -172553,7 +172553,7 @@
       "brand": "cocomax",
       "channel": "tiktok",
       "hold": "followers_only",
-      "collected_at": "2026-11-30",
+      "collected_at": "2026-12-01",
       "method": "Access test. Official TikTok embed. The follower figure is followerCount. The official video total was blocked, so no post total is shown.",
       "source_url": "https://www.tiktok.com/embed/@cocomaxofficial",
       "metrics": {
@@ -172563,7 +172563,7 @@
           "sources": [
             {
               "url": "https://www.tiktok.com/embed/@cocomaxofficial",
-              "collected_at": "2026-11-30",
+              "collected_at": "2026-12-01",
               "method": "Access test. Official TikTok embed. The follower figure is followerCount. The official video total was blocked, so no post total is shown.",
               "label": "followers"
             }
@@ -189365,11 +189365,11 @@
       "brand": "malee",
       "channel": "facebook",
       "status": "partial",
-      "reason_en": "Partial. The public page fetch is one recent window and can skip posts. Saved comments are previews, not the full thread.",
-      "reason_th": "บางส่วน การดึงเพจสาธารณะได้แค่หน้าต่างโพสต์ล่าสุด และอาจข้ามโพสต์ คอมเมนต์ที่เก็บเป็นตัวอย่าง ไม่ใช่ทั้งเธรด",
+      "reason_en": "Partial. The public page fetch is one recent window and can skip posts. A 2026-12-01 refresh added posts that were still in that public window (IF and Tipco Herbs include 1 Dec 2026). Saved comments are previews, not the full thread (137 new comment labels were added on 2026-12-01).",
+      "reason_th": "บางส่วน การดึงเพจสาธารณะได้แค่หน้าต่างโพสต์ล่าสุด และอาจข้ามโพสต์ การรีเฟรชวันที่ 1 ธ.ค. 2569 เพิ่มโพสต์ที่ยังอยู่ในหน้าต่างสาธารณะนั้น (อีฟและทิปโก้เฮิร์บมีโพสต์วันที่ 1 ธ.ค.) คอมเมนต์ที่เก็บเป็นตัวอย่าง ไม่ใช่ทั้งเธรด (เพิ่มป้ายกำกับคอมเมนต์ใหม่ 137 รายการเมื่อ 1 ธ.ค. 2569)",
       "evidence_url": "https://www.facebook.com/MaleeSociety/",
-      "collected_at": "2026-11-30 14:05:00 +07:00",
-      "method": "googlebot page fetch; comments are preview comments from the post page"
+      "collected_at": "2026-12-01T15:52:19+07:00",
+      "method": "googlebot page fetch (refreshed 2026-12-01); comments are preview comments from the post page"
     },
     {
       "brand": "malee",
@@ -189395,11 +189395,11 @@
       "brand": "malee",
       "channel": "tiktok",
       "status": "complete",
-      "reason_en": "Covered with yt-dlp, no login. The public playlist reaches back before the previous window, so both windows are complete. The last post is before both windows, so the account is quiet.",
-      "reason_th": "เก็บด้วย yt-dlp ไม่ต้องล็อกอิน รายการสาธารณะย้อนไปก่อนช่วงก่อนหน้า จึงครบทั้งสองช่วง โพสต์ล่าสุดอยู่ก่อนทั้งสองช่วง บัญชีจึงเงียบ",
+      "reason_en": "Covered with yt-dlp, no login. The public playlist reaches back before the previous window, so both windows are complete. The last post is before both windows, so the account is quiet. The 2026-12-01 refresh confirmed the full public list is still 33 videos; newest remains 2026-07-15.",
+      "reason_th": "เก็บด้วย yt-dlp ไม่ต้องล็อกอิน รายการสาธารณะย้อนไปก่อนช่วงก่อนหน้า จึงครบทั้งสองช่วง โพสต์ล่าสุดอยู่ก่อนทั้งสองช่วง บัญชีจึงเงียบ การรีเฟรช 1 ธ.ค. 2569 ยืนยันว่ารายการสาธารณะทั้งหมดยังเป็น 33 คลิป ล่าสุดยังเป็น 15 ก.ค. 2569",
       "evidence_url": "https://www.tiktok.com/@malee_onlinestore",
-      "collected_at": "2026-11-30",
-      "method": "yt-dlp --flat-playlist -J with curl_cffi, no login"
+      "collected_at": "2026-12-01T15:52:19+07:00",
+      "method": "yt-dlp --flat-playlist -J with curl_cffi, no login; playlist-end 100 or full list (2026-12-01 refresh)"
     },
     {
       "brand": "malee",
@@ -189465,11 +189465,11 @@
       "brand": "cocomax",
       "channel": "facebook",
       "status": "partial",
-      "reason_en": "Partial. The public page fetch is one recent window and can skip posts. Saved comments are previews, not the full thread.",
-      "reason_th": "บางส่วน การดึงเพจสาธารณะได้แค่หน้าต่างโพสต์ล่าสุด และอาจข้ามโพสต์ คอมเมนต์ที่เก็บเป็นตัวอย่าง ไม่ใช่ทั้งเธรด",
+      "reason_en": "Partial. The public page fetch is one recent window and can skip posts. A 2026-12-01 refresh added posts that were still in that public window (IF and Tipco Herbs include 1 Dec 2026). Saved comments are previews, not the full thread (137 new comment labels were added on 2026-12-01).",
+      "reason_th": "บางส่วน การดึงเพจสาธารณะได้แค่หน้าต่างโพสต์ล่าสุด และอาจข้ามโพสต์ การรีเฟรชวันที่ 1 ธ.ค. 2569 เพิ่มโพสต์ที่ยังอยู่ในหน้าต่างสาธารณะนั้น (อีฟและทิปโก้เฮิร์บมีโพสต์วันที่ 1 ธ.ค.) คอมเมนต์ที่เก็บเป็นตัวอย่าง ไม่ใช่ทั้งเธรด (เพิ่มป้ายกำกับคอมเมนต์ใหม่ 137 รายการเมื่อ 1 ธ.ค. 2569)",
       "evidence_url": "https://www.facebook.com/CocomaxThailand/",
-      "collected_at": "2026-11-30 14:05:00 +07:00",
-      "method": "googlebot page fetch; comments are preview comments from the post page"
+      "collected_at": "2026-12-01T15:52:19+07:00",
+      "method": "googlebot page fetch (refreshed 2026-12-01); comments are preview comments from the post page"
     },
     {
       "brand": "cocomax",
@@ -189495,11 +189495,11 @@
       "brand": "cocomax",
       "channel": "tiktok",
       "status": "complete",
-      "reason_en": "Covered with yt-dlp, no login. The full public list is the current window only. The account has no posts in the previous window because it starts in the current window. That empty previous window is complete, not a gap.",
-      "reason_th": "เก็บด้วย yt-dlp ไม่ต้องล็อกอิน รายการสาธารณะทั้งหมดอยู่ในช่วงปัจจุบัน ช่วงก่อนหน้าไม่มีโพสต์เพราะบัญชีเริ่มในช่วงปัจจุบัน ช่องว่างนั้นครบ ไม่ใช่ข้อมูลขาด",
+      "reason_en": "Covered with yt-dlp, no login. The full public list is the current window only. The account has no posts in the previous window because it starts in the current window. That empty previous window is complete, not a gap. The 2026-12-01 refresh confirmed the full public list is still 5 videos (16-20 Nov 2026).",
+      "reason_th": "เก็บด้วย yt-dlp ไม่ต้องล็อกอิน รายการสาธารณะทั้งหมดอยู่ในช่วงปัจจุบัน ช่วงก่อนหน้าไม่มีโพสต์เพราะบัญชีเริ่มในช่วงปัจจุบัน ช่องว่างนั้นครบ ไม่ใช่ข้อมูลขาด การรีเฟรช 1 ธ.ค. 2569 ยืนยันว่ารายการสาธารณะทั้งหมดยังเป็น 5 คลิป (16–20 พ.ย. 2569)",
       "evidence_url": "https://www.tiktok.com/@cocomaxofficial",
-      "collected_at": "2026-11-30",
-      "method": "yt-dlp --flat-playlist -J with curl_cffi, no login"
+      "collected_at": "2026-12-01T15:52:19+07:00",
+      "method": "yt-dlp --flat-playlist -J with curl_cffi, no login; playlist-end 100 or full list (2026-12-01 refresh)"
     },
     {
       "brand": "cocomax",
@@ -189565,11 +189565,11 @@
       "brand": "if",
       "channel": "facebook",
       "status": "partial",
-      "reason_en": "Partial. The public page fetch is one recent window and can skip posts. Saved comments are previews, not the full thread.",
-      "reason_th": "บางส่วน การดึงเพจสาธารณะได้แค่หน้าต่างโพสต์ล่าสุด และอาจข้ามโพสต์ คอมเมนต์ที่เก็บเป็นตัวอย่าง ไม่ใช่ทั้งเธรด",
+      "reason_en": "Partial. The public page fetch is one recent window and can skip posts. A 2026-12-01 refresh added posts that were still in that public window (IF and Tipco Herbs include 1 Dec 2026). Saved comments are previews, not the full thread (137 new comment labels were added on 2026-12-01).",
+      "reason_th": "บางส่วน การดึงเพจสาธารณะได้แค่หน้าต่างโพสต์ล่าสุด และอาจข้ามโพสต์ การรีเฟรชวันที่ 1 ธ.ค. 2569 เพิ่มโพสต์ที่ยังอยู่ในหน้าต่างสาธารณะนั้น (อีฟและทิปโก้เฮิร์บมีโพสต์วันที่ 1 ธ.ค.) คอมเมนต์ที่เก็บเป็นตัวอย่าง ไม่ใช่ทั้งเธรด (เพิ่มป้ายกำกับคอมเมนต์ใหม่ 137 รายการเมื่อ 1 ธ.ค. 2569)",
       "evidence_url": "https://www.facebook.com/ifofficialTH/",
-      "collected_at": "2026-11-30 14:05:00 +07:00",
-      "method": "googlebot page fetch; comments are preview comments from the post page"
+      "collected_at": "2026-12-01T15:52:19+07:00",
+      "method": "googlebot page fetch (refreshed 2026-12-01); comments are preview comments from the post page"
     },
     {
       "brand": "if",
@@ -189595,11 +189595,11 @@
       "brand": "if",
       "channel": "tiktok",
       "status": "complete",
-      "reason_en": "Covered with yt-dlp, no login. The public playlist reaches back before the previous window, so both windows are complete.",
-      "reason_th": "เก็บด้วย yt-dlp ไม่ต้องล็อกอิน รายการสาธารณะย้อนไปก่อนช่วงก่อนหน้า จึงครบทั้งสองช่วง",
+      "reason_en": "Covered with yt-dlp, no login. The public playlist reaches back before the previous window, so both windows are complete. The 2026-12-01 refresh confirmed the full public list is 64 videos, still back before 1 Oct 2026.",
+      "reason_th": "เก็บด้วย yt-dlp ไม่ต้องล็อกอิน รายการสาธารณะย้อนไปก่อนช่วงก่อนหน้า จึงครบทั้งสองช่วง การรีเฟรช 1 ธ.ค. 2569 ยืนยันว่ารายการสาธารณะทั้งหมดเป็น 64 คลิป และยังย้อนไปก่อน 1 ต.ค. 2569",
       "evidence_url": "https://www.tiktok.com/@if_thailand_official",
-      "collected_at": "2026-11-30",
-      "method": "yt-dlp --flat-playlist -J with curl_cffi, no login"
+      "collected_at": "2026-12-01T15:52:19+07:00",
+      "method": "yt-dlp --flat-playlist -J with curl_cffi, no login; playlist-end 100 or full list (2026-12-01 refresh)"
     },
     {
       "brand": "if",
@@ -189665,11 +189665,11 @@
       "brand": "unif",
       "channel": "facebook",
       "status": "partial",
-      "reason_en": "Partial. The public page fetch is one recent window and can skip posts. Saved comments are previews, not the full thread.",
-      "reason_th": "บางส่วน การดึงเพจสาธารณะได้แค่หน้าต่างโพสต์ล่าสุด และอาจข้ามโพสต์ คอมเมนต์ที่เก็บเป็นตัวอย่าง ไม่ใช่ทั้งเธรด",
+      "reason_en": "Partial. The public page fetch is one recent window and can skip posts. A 2026-12-01 refresh added posts that were still in that public window (IF and Tipco Herbs include 1 Dec 2026). Saved comments are previews, not the full thread (137 new comment labels were added on 2026-12-01).",
+      "reason_th": "บางส่วน การดึงเพจสาธารณะได้แค่หน้าต่างโพสต์ล่าสุด และอาจข้ามโพสต์ การรีเฟรชวันที่ 1 ธ.ค. 2569 เพิ่มโพสต์ที่ยังอยู่ในหน้าต่างสาธารณะนั้น (อีฟและทิปโก้เฮิร์บมีโพสต์วันที่ 1 ธ.ค.) คอมเมนต์ที่เก็บเป็นตัวอย่าง ไม่ใช่ทั้งเธรด (เพิ่มป้ายกำกับคอมเมนต์ใหม่ 137 รายการเมื่อ 1 ธ.ค. 2569)",
       "evidence_url": "https://www.facebook.com/ILoveUnif/",
-      "collected_at": "2026-11-30 14:05:00 +07:00",
-      "method": "googlebot page fetch; comments are preview comments from the post page"
+      "collected_at": "2026-12-01T15:52:19+07:00",
+      "method": "googlebot page fetch (refreshed 2026-12-01); comments are preview comments from the post page"
     },
     {
       "brand": "unif",
@@ -189695,11 +189695,11 @@
       "brand": "unif",
       "channel": "tiktok",
       "status": "complete",
-      "reason_en": "Covered with yt-dlp, no login. The public playlist reaches back before the previous window, so both windows are complete. The last post is before both windows, so the account is quiet.",
-      "reason_th": "เก็บด้วย yt-dlp ไม่ต้องล็อกอิน รายการสาธารณะย้อนไปก่อนช่วงก่อนหน้า จึงครบทั้งสองช่วง โพสต์ล่าสุดอยู่ก่อนทั้งสองช่วง บัญชีจึงเงียบ",
+      "reason_en": "Covered with yt-dlp, no login. The public playlist reaches back before the previous window, so both windows are complete. The last post is before both windows, so the account is quiet. The 2026-12-01 refresh pulled 100 public videos (previously capped at 40); newest remains 2026-09-11.",
+      "reason_th": "เก็บด้วย yt-dlp ไม่ต้องล็อกอิน รายการสาธารณะย้อนไปก่อนช่วงก่อนหน้า จึงครบทั้งสองช่วง โพสต์ล่าสุดอยู่ก่อนทั้งสองช่วง บัญชีจึงเงียบ การรีเฟรช 1 ธ.ค. 2569 ดึงได้ 100 คลิปสาธารณะ (เดิมจำกัดที่ 40) ล่าสุดยังเป็น 11 ก.ย. 2569",
       "evidence_url": "https://www.tiktok.com/@iloveunif",
-      "collected_at": "2026-11-30",
-      "method": "yt-dlp --flat-playlist -J with curl_cffi, no login"
+      "collected_at": "2026-12-01T15:52:19+07:00",
+      "method": "yt-dlp --flat-playlist -J with curl_cffi, no login; playlist-end 100 or full list (2026-12-01 refresh)"
     },
     {
       "brand": "unif",
@@ -189765,11 +189765,11 @@
       "brand": "tipco",
       "channel": "facebook",
       "status": "partial",
-      "reason_en": "Partial. The public page fetch is one recent window and can skip posts. Saved comments are previews, not the full thread.",
-      "reason_th": "บางส่วน การดึงเพจสาธารณะได้แค่หน้าต่างโพสต์ล่าสุด และอาจข้ามโพสต์ คอมเมนต์ที่เก็บเป็นตัวอย่าง ไม่ใช่ทั้งเธรด",
+      "reason_en": "Partial. The public page fetch is one recent window and can skip posts. A 2026-12-01 refresh added posts that were still in that public window (IF and Tipco Herbs include 1 Dec 2026). Saved comments are previews, not the full thread (137 new comment labels were added on 2026-12-01).",
+      "reason_th": "บางส่วน การดึงเพจสาธารณะได้แค่หน้าต่างโพสต์ล่าสุด และอาจข้ามโพสต์ การรีเฟรชวันที่ 1 ธ.ค. 2569 เพิ่มโพสต์ที่ยังอยู่ในหน้าต่างสาธารณะนั้น (อีฟและทิปโก้เฮิร์บมีโพสต์วันที่ 1 ธ.ค.) คอมเมนต์ที่เก็บเป็นตัวอย่าง ไม่ใช่ทั้งเธรด (เพิ่มป้ายกำกับคอมเมนต์ใหม่ 137 รายการเมื่อ 1 ธ.ค. 2569)",
       "evidence_url": "https://www.facebook.com/Tipco.HealthSociety/",
-      "collected_at": "2026-11-30 14:05:00 +07:00",
-      "method": "googlebot page fetch; comments are preview comments from the post page"
+      "collected_at": "2026-12-01T15:52:19+07:00",
+      "method": "googlebot page fetch (refreshed 2026-12-01); comments are preview comments from the post page"
     },
     {
       "brand": "tipco",
@@ -189795,11 +189795,11 @@
       "brand": "tipco",
       "channel": "tiktok",
       "status": "complete",
-      "reason_en": "Covered with yt-dlp, no login. The public playlist reaches back before the previous window, so both windows are complete.",
-      "reason_th": "เก็บด้วย yt-dlp ไม่ต้องล็อกอิน รายการสาธารณะย้อนไปก่อนช่วงก่อนหน้า จึงครบทั้งสองช่วง",
+      "reason_en": "Covered with yt-dlp, no login. The public playlist reaches back before the previous window, so both windows are complete. The 2026-12-01 refresh pulled 101 public videos (previously capped at 40), still back before 1 Oct 2026.",
+      "reason_th": "เก็บด้วย yt-dlp ไม่ต้องล็อกอิน รายการสาธารณะย้อนไปก่อนช่วงก่อนหน้า จึงครบทั้งสองช่วง การรีเฟรช 1 ธ.ค. 2569 ดึงได้ 101 คลิปสาธารณะ (เดิมจำกัดที่ 40) และยังย้อนไปก่อน 1 ต.ค. 2569",
       "evidence_url": "https://www.tiktok.com/@tipco.online",
-      "collected_at": "2026-11-30",
-      "method": "yt-dlp --flat-playlist -J with curl_cffi, no login"
+      "collected_at": "2026-12-01T15:52:19+07:00",
+      "method": "yt-dlp --flat-playlist -J with curl_cffi, no login; playlist-end 100 or full list (2026-12-01 refresh)"
     },
     {
       "brand": "tipco",
@@ -189871,7 +189871,7 @@
       "status": "complete",
       "note": "complete for the crawler feed (feed back to 2026-09-17, reels back to 2026-06-01); the crawler feed can skip a post",
       "source_url": "https://www.facebook.com/MaleeSociety/ + https://www.facebook.com/MaleeSociety/reels/",
-      "collected_at": "2026-11-30"
+      "collected_at": "2026-12-01T15:52:19+07:00"
     },
     {
       "brand": "tipco",
@@ -189881,7 +189881,7 @@
       "status": "partial",
       "note": "partial: page feed reaches back only to 2026-10-27; before that only reels (reels tab back to 2026-09-01). 14 posts found = lower bound, not a full count",
       "source_url": "https://www.facebook.com/Tipco.HealthSociety/ + https://www.facebook.com/Tipco.HealthSociety/reels/",
-      "collected_at": "2026-11-30"
+      "collected_at": "2026-12-01T15:52:19+07:00"
     },
     {
       "brand": "tipco",
@@ -189891,7 +189891,7 @@
       "status": "complete",
       "note": "complete for the crawler feed (feed back to 2026-09-16, reels back to 2026-08-27); the crawler feed can skip a post",
       "source_url": "https://www.facebook.com/TipcoWellnessHerb.Official/ + https://www.facebook.com/TipcoWellnessHerb.Official/reels/",
-      "collected_at": "2026-11-30"
+      "collected_at": "2026-12-01T15:52:19+07:00"
     },
     {
       "brand": "unif",
@@ -189901,7 +189901,7 @@
       "status": "complete",
       "note": "complete for the crawler feed (feed back to 2026-08-19, reels back to 2026-05-08); the crawler feed can skip a post",
       "source_url": "https://www.facebook.com/ILoveUnif/ + https://www.facebook.com/ILoveUnif/reels/",
-      "collected_at": "2026-11-30"
+      "collected_at": "2026-12-01T15:52:19+07:00"
     },
     {
       "brand": "if",
@@ -189911,7 +189911,7 @@
       "status": "complete",
       "note": "complete for the crawler feed (feed back to 2026-09-20, reels back to 2026-07-22); the crawler feed can skip a post",
       "source_url": "https://www.facebook.com/ifofficialTH/ + https://www.facebook.com/ifofficialTH/reels/",
-      "collected_at": "2026-11-30"
+      "collected_at": "2026-12-01T15:52:19+07:00"
     },
     {
       "brand": "cocomax",
@@ -189921,7 +189921,7 @@
       "status": "partial",
       "note": "partial: page feed reaches back only to 2026-10-20; before that only reels (reels tab back to 2026-09-01). 8 posts found = lower bound, not a full count",
       "source_url": "https://www.facebook.com/CocomaxThailand/ + https://www.facebook.com/CocomaxThailand/reels/",
-      "collected_at": "2026-11-30"
+      "collected_at": "2026-12-01T15:52:19+07:00"
     },
     {
       "brand": "malee",
@@ -189931,7 +189931,7 @@
       "status": "complete",
       "note": "complete",
       "source_url": "https://www.tiktok.com/@malee_onlinestore",
-      "collected_at": "2026-11-30"
+      "collected_at": "2026-12-01T15:52:19+07:00"
     },
     {
       "brand": "tipco",
@@ -189941,7 +189941,7 @@
       "status": "complete",
       "note": "complete",
       "source_url": "https://www.tiktok.com/@tipco.online",
-      "collected_at": "2026-11-30"
+      "collected_at": "2026-12-01T15:52:19+07:00"
     },
     {
       "brand": "unif",
@@ -189951,7 +189951,7 @@
       "status": "complete",
       "note": "complete",
       "source_url": "https://www.tiktok.com/@iloveunif",
-      "collected_at": "2026-11-30"
+      "collected_at": "2026-12-01T15:52:19+07:00"
     },
     {
       "brand": "if",
@@ -189961,7 +189961,7 @@
       "status": "complete",
       "note": "complete",
       "source_url": "https://www.tiktok.com/@if_thailand_official",
-      "collected_at": "2026-11-30"
+      "collected_at": "2026-12-01T15:52:19+07:00"
     },
     {
       "brand": "cocomax",
@@ -189971,7 +189971,7 @@
       "status": "complete",
       "note": "no posts exist in Oct 2026 (account starts 16 Nov)",
       "source_url": "https://www.tiktok.com/@cocomaxofficial",
-      "collected_at": "2026-11-30"
+      "collected_at": "2026-12-01T15:52:19+07:00"
     },
     {
       "brand": "malee",
@@ -190035,10 +190035,10 @@
     }
   ],
   "alerts": {
-    "generated_at": "2026-11-30T16:47:14+07:00",
+    "generated_at": "2026-12-03T11:17:02+07:00",
     "timezone": "Asia/Bangkok",
     "windows": {
-      "current": "2026-10-31..2026-11-30",
+      "current": "2026-10-31..2026-12-01",
       "previous": "2026-10-01..2026-10-30"
     },
     "rules": [
@@ -190061,8 +190061,8 @@
         "quote_th": "พอดีไปกดซื้อจากเซเว่น แล้วน้ำเป็นสีเหมือนน้ำชาแบบนี้ ผิดปกติไหมหรอคะ",
         "translation_en": "I bought it at 7-Eleven and the drink is tea-coloured like this; is that abnormal?",
         "source_file": "labels.csv",
-        "method": "label sentiment negative/mixed (rules-v1 + v2 + manual review)",
-        "collected": "2026-11-30"
+        "method": "label sentiment negative/mixed (rules-v1 + v2 + manual review); includes 2026-12-01 new comment labels",
+        "collected": "2026-11-30T15:03:44+07:00"
       },
       {
         "id": "quality_keyword-malee-1552934950203187?comment",
@@ -190076,41 +190076,41 @@
           "https://www.facebook.com/MaleeSociety/posts/1552934950203187"
         ],
         "source_file": "x_posts.csv / fb_posts.csv / fb_comments.csv / tiktok_posts.csv",
-        "method": "regex keyword scan over all collected text (both windows), then manual check to drop false hits (e.g. พิเศษ matching เศษ)",
+        "method": "regex keyword scan over all collected text (both windows), then manual check to drop false hits (e.g. พิเศษ matching เศษ); set kept from 2026-11-30 insights_build.py, evidence URLs still present",
         "collected": "2026-11-30"
       },
       {
-        "id": "mention_spike-if-2026-11-17",
+        "id": "mention_spike-if-2026-11-18",
         "type": "mention_spike",
         "brand": "if",
         "severity": "medium",
-        "title_en": "IF X mentions 2026-11-17..2026-11-23: 288 vs 9-week average 57.3 (5.0x)",
+        "title_en": "IF X mentions 2026-11-18..2026-11-24: 287 vs 9-week average 57.3 (5.0x)",
         "metric": {
-          "week": "2026-11-17..2026-11-23",
-          "count": 288,
+          "week": "2026-11-18..2026-11-24",
+          "count": 287,
           "avg_9_weeks": 57.33,
-          "ratio": 5.02,
+          "ratio": 5.01,
           "weekly_series": [
-            12,
-            10,
+            14,
+            9,
+            6,
             7,
-            5,
-            26,
-            19,
-            131,
-            288,
-            18
+            25,
+            42,
+            120,
+            287,
+            6
           ],
           "week_bins": [
-            "2026-10-01..2026-10-05",
-            "2026-10-06..2026-10-12",
-            "2026-10-13..2026-10-19",
-            "2026-10-20..2026-10-26",
-            "2026-10-27..2026-11-02",
-            "2026-11-03..2026-11-09",
-            "2026-11-10..2026-11-16",
-            "2026-11-17..2026-11-23",
-            "2026-11-24..2026-11-30"
+            "2026-10-01..2026-10-06",
+            "2026-10-07..2026-10-13",
+            "2026-10-14..2026-10-20",
+            "2026-10-21..2026-10-27",
+            "2026-10-28..2026-11-03",
+            "2026-11-04..2026-11-10",
+            "2026-11-11..2026-11-17",
+            "2026-11-18..2026-11-24",
+            "2026-11-25..2026-12-01"
           ]
         },
         "evidence": [
@@ -190121,60 +190121,17 @@
           "https://x.com/BounPrem_TH_OFC/status/2123448238133092435"
         ],
         "source_file": "x_posts.csv",
-        "method": "7-day bins ending 30 Nov 2026 (first bin 1-5 Oct is 5 days); average over all 9 bins incl. the spike week; rule count>=3 and >=3x average",
-        "collected": "2026-11-30"
+        "method": "7-day bins ending 1 Dec 2026 (first bin starts 1 Oct 2026); average over all 9 bins incl. the spike week; rule count>=3 and >=3x average. Owned posts are rows with window in {current, previous} in the 1 Dec deep files.",
+        "collected": "2026-12-01"
       },
       {
-        "id": "owned_post_spike-unif-2026-10-06",
-        "type": "owned_post_spike",
-        "brand": "unif",
-        "severity": "medium",
-        "title_en": "Unif owned posts 2026-10-06..2026-10-12: 3 vs 9-week average 0.4 (6.8x)",
-        "metric": {
-          "week": "2026-10-06..2026-10-12",
-          "count": 3,
-          "avg_9_weeks": 0.44,
-          "ratio": 6.75,
-          "weekly_series": [
-            0,
-            3,
-            0,
-            0,
-            0,
-            0,
-            0,
-            1,
-            0
-          ],
-          "week_bins": [
-            "2026-10-01..2026-10-05",
-            "2026-10-06..2026-10-12",
-            "2026-10-13..2026-10-19",
-            "2026-10-20..2026-10-26",
-            "2026-10-27..2026-11-02",
-            "2026-11-03..2026-11-09",
-            "2026-11-10..2026-11-16",
-            "2026-11-17..2026-11-23",
-            "2026-11-24..2026-11-30"
-          ]
-        },
-        "evidence": [
-          "https://www.facebook.com/ILoveUnif/posts/1604434405061883",
-          "https://www.facebook.com/ILoveUnif/posts/1603214155183908",
-          "https://www.facebook.com/ILoveUnif/posts/1600277885477535"
-        ],
-        "source_file": "fb_posts.csv + tiktok_posts.csv",
-        "method": "7-day bins ending 30 Nov 2026 (first bin 1-5 Oct is 5 days); average over all 9 bins incl. the spike week; rule count>=3 and >=3x average",
-        "collected": "2026-11-30"
-      },
-      {
-        "id": "mention_spike-unif-2026-11-03",
+        "id": "mention_spike-unif-2026-11-04",
         "type": "mention_spike",
         "brand": "unif",
         "severity": "medium",
-        "title_en": "Unif X mentions 2026-11-03..2026-11-09: 166 vs 9-week average 19.9 (8.3x)",
+        "title_en": "Unif X mentions 2026-11-04..2026-11-10: 166 vs 9-week average 19.9 (8.3x)",
         "metric": {
-          "week": "2026-11-03..2026-11-09",
+          "week": "2026-11-04..2026-11-10",
           "count": 166,
           "avg_9_weeks": 19.89,
           "ratio": 8.35,
@@ -190190,15 +190147,15 @@
             0
           ],
           "week_bins": [
-            "2026-10-01..2026-10-05",
-            "2026-10-06..2026-10-12",
-            "2026-10-13..2026-10-19",
-            "2026-10-20..2026-10-26",
-            "2026-10-27..2026-11-02",
-            "2026-11-03..2026-11-09",
-            "2026-11-10..2026-11-16",
-            "2026-11-17..2026-11-23",
-            "2026-11-24..2026-11-30"
+            "2026-10-01..2026-10-06",
+            "2026-10-07..2026-10-13",
+            "2026-10-14..2026-10-20",
+            "2026-10-21..2026-10-27",
+            "2026-10-28..2026-11-03",
+            "2026-11-04..2026-11-10",
+            "2026-11-11..2026-11-17",
+            "2026-11-18..2026-11-24",
+            "2026-11-25..2026-12-01"
           ]
         },
         "evidence": [
@@ -190209,8 +190166,8 @@
           "https://x.com/appch__/status/2118645906585108530"
         ],
         "source_file": "x_posts.csv",
-        "method": "7-day bins ending 30 Nov 2026 (first bin 1-5 Oct is 5 days); average over all 9 bins incl. the spike week; rule count>=3 and >=3x average",
-        "collected": "2026-11-30"
+        "method": "7-day bins ending 1 Dec 2026 (first bin starts 1 Oct 2026); average over all 9 bins incl. the spike week; rule count>=3 and >=3x average. Owned posts are rows with window in {current, previous} in the 1 Dec deep files.",
+        "collected": "2026-12-01"
       },
       {
         "id": "malee-neg-2116757947217048046",
@@ -190226,8 +190183,8 @@
         "quote_th": "in this economy gw beli kelapa asli drpd malee coco",
         "translation_en": "",
         "source_file": "labels.csv",
-        "method": "label sentiment negative/mixed (rules-v1 + v2 + manual review)",
-        "collected": "2026-11-30"
+        "method": "label sentiment negative/mixed (rules-v1 + v2 + manual review); includes 2026-12-01 new comment labels",
+        "collected": "2026-11-30T15:03:44+07:00"
       },
       {
         "id": "malee-neg-1532079368758555",
@@ -190243,8 +190200,8 @@
         "quote_th": "กดไม่ทันเลยค่าาา ขออีกได้ไหมคะ ฮืออออออ",
         "translation_en": "I couldn't order in time; can you add more? Sob.",
         "source_file": "labels.csv",
-        "method": "label sentiment negative/mixed (rules-v1 + v2 + manual review)",
-        "collected": "2026-11-30"
+        "method": "label sentiment negative/mixed (rules-v1 + v2 + manual review); includes 2026-12-01 new comment labels",
+        "collected": "2026-11-30T17:30:00+07:00"
       },
       {
         "id": "malee-neg-2159751854888859",
@@ -190260,8 +190217,25 @@
         "quote_th": "จะได้น้ำมะพร้าวไหมค่ะ รอบที่สั่งพวงกุญแจ ไม่ได้น้ำมะพร้าว",
         "translation_en": "Will I get the coconut water? When I ordered the keychain I didn't get any coconut water.",
         "source_file": "labels.csv",
-        "method": "label sentiment negative/mixed (rules-v1 + v2 + manual review)",
-        "collected": "2026-11-30"
+        "method": "label sentiment negative/mixed (rules-v1 + v2 + manual review); includes 2026-12-01 new comment labels",
+        "collected": "2026-11-30T17:30:00+07:00"
+      },
+      {
+        "id": "malee-neg-2463327394135881",
+        "type": "malee_negative",
+        "brand": "malee",
+        "severity": "medium",
+        "title_en": "Malee negative (outside, facebook_comment): It's very diluted, maybe even bland; honestly I'm disappointed.",
+        "topics": "taste",
+        "window": "outside",
+        "evidence": [
+          "https://www.facebook.com/MaleeSociety/posts/1411180551045295?comment_id=2463327394135881"
+        ],
+        "quote_th": "เจือจางมากครับ เผลอๆคือจืดเลยแหละครับ เอาจริงผิดหวังเลยแหละ",
+        "translation_en": "It's very diluted, maybe even bland; honestly I'm disappointed.",
+        "source_file": "labels.csv",
+        "method": "label sentiment negative/mixed (rules-v1 + v2 + manual review); includes 2026-12-01 new comment labels",
+        "collected": "2026-12-01T16:40:00+07:00"
       },
       {
         "id": "health_claim-cocomax-1621973326637667",
@@ -190277,62 +190251,62 @@
           "https://x.com/toddxsn/status/2121255487186567212"
         ],
         "source_file": "x_posts.csv / fb_posts.csv / fb_comments.csv / tiktok_posts.csv",
-        "method": "regex keyword scan over all collected text (both windows), then manual check to drop false hits (e.g. พิเศษ matching เศษ)",
+        "method": "regex keyword scan over all collected text (both windows), then manual check to drop false hits (e.g. พิเศษ matching เศษ); set kept from 2026-11-30 insights_build.py, evidence URLs still present",
         "collected": "2026-11-30"
       },
       {
-        "id": "mention_spike-cocomax-2026-11-10",
+        "id": "mention_spike-cocomax-2026-11-11",
         "type": "mention_spike",
         "brand": "cocomax",
         "severity": "low",
-        "title_en": "Cocomax X mentions 2026-11-10..2026-11-16: 75 vs 9-week average 16.8 (4.5x)",
+        "title_en": "Cocomax X mentions 2026-11-11..2026-11-17: 83 vs 9-week average 16.8 (4.9x)",
         "metric": {
-          "week": "2026-11-10..2026-11-16",
-          "count": 75,
+          "week": "2026-11-11..2026-11-17",
+          "count": 83,
           "avg_9_weeks": 16.78,
-          "ratio": 4.47,
+          "ratio": 4.95,
           "weekly_series": [
             1,
             11,
             0,
             2,
-            4,
-            5,
-            75,
-            27,
+            8,
+            1,
+            83,
+            19,
             26
           ],
           "week_bins": [
-            "2026-10-01..2026-10-05",
-            "2026-10-06..2026-10-12",
-            "2026-10-13..2026-10-19",
-            "2026-10-20..2026-10-26",
-            "2026-10-27..2026-11-02",
-            "2026-11-03..2026-11-09",
-            "2026-11-10..2026-11-16",
-            "2026-11-17..2026-11-23",
-            "2026-11-24..2026-11-30"
+            "2026-10-01..2026-10-06",
+            "2026-10-07..2026-10-13",
+            "2026-10-14..2026-10-20",
+            "2026-10-21..2026-10-27",
+            "2026-10-28..2026-11-03",
+            "2026-11-04..2026-11-10",
+            "2026-11-11..2026-11-17",
+            "2026-11-18..2026-11-24",
+            "2026-11-25..2026-12-01"
           ]
         },
         "evidence": [
           "https://x.com/BesideBillkin/status/2122323750809166107",
           "https://x.com/kkhunlu/status/2120700534256816536",
-          "https://x.com/kkhunlu/status/2121438157778596014",
-          "https://x.com/bewkeen/status/2122187778368901418",
-          "https://x.com/BiG_bLuEE/status/2120802758551077291"
+          "https://x.com/BesideBillkin/status/2122586970409074753",
+          "https://x.com/BesideBillkin/status/2122587355190264007",
+          "https://x.com/BesideBillkin/status/2122587160427794731"
         ],
         "source_file": "x_posts.csv",
-        "method": "7-day bins ending 30 Nov 2026 (first bin 1-5 Oct is 5 days); average over all 9 bins incl. the spike week; rule count>=3 and >=3x average",
-        "collected": "2026-11-30"
+        "method": "7-day bins ending 1 Dec 2026 (first bin starts 1 Oct 2026); average over all 9 bins incl. the spike week; rule count>=3 and >=3x average. Owned posts are rows with window in {current, previous} in the 1 Dec deep files.",
+        "collected": "2026-12-01"
       },
       {
-        "id": "mention_spike-tipco-2026-11-24",
+        "id": "mention_spike-tipco-2026-11-25",
         "type": "mention_spike",
         "brand": "tipco",
         "severity": "low",
-        "title_en": "Tipco X mentions 2026-11-24..2026-11-30: 11 vs 9-week average 3.4 (3.2x)",
+        "title_en": "Tipco X mentions 2026-11-25..2026-12-01: 11 vs 9-week average 3.4 (3.2x)",
         "metric": {
-          "week": "2026-11-24..2026-11-30",
+          "week": "2026-11-25..2026-12-01",
           "count": 11,
           "avg_9_weeks": 3.44,
           "ratio": 3.19,
@@ -190343,20 +190317,20 @@
             5,
             4,
             2,
-            1,
-            3,
+            2,
+            2,
             11
           ],
           "week_bins": [
-            "2026-10-01..2026-10-05",
-            "2026-10-06..2026-10-12",
-            "2026-10-13..2026-10-19",
-            "2026-10-20..2026-10-26",
-            "2026-10-27..2026-11-02",
-            "2026-11-03..2026-11-09",
-            "2026-11-10..2026-11-16",
-            "2026-11-17..2026-11-23",
-            "2026-11-24..2026-11-30"
+            "2026-10-01..2026-10-06",
+            "2026-10-07..2026-10-13",
+            "2026-10-14..2026-10-20",
+            "2026-10-21..2026-10-27",
+            "2026-10-28..2026-11-03",
+            "2026-11-04..2026-11-10",
+            "2026-11-11..2026-11-17",
+            "2026-11-18..2026-11-24",
+            "2026-11-25..2026-12-01"
           ]
         },
         "evidence": [
@@ -190367,8 +190341,8 @@
           "https://x.com/BestKumaGG/status/2126607503748366459"
         ],
         "source_file": "x_posts.csv",
-        "method": "7-day bins ending 30 Nov 2026 (first bin 1-5 Oct is 5 days); average over all 9 bins incl. the spike week; rule count>=3 and >=3x average",
-        "collected": "2026-11-30"
+        "method": "7-day bins ending 1 Dec 2026 (first bin starts 1 Oct 2026); average over all 9 bins incl. the spike week; rule count>=3 and >=3x average. Owned posts are rows with window in {current, previous} in the 1 Dec deep files.",
+        "collected": "2026-12-01"
       },
       {
         "id": "malee-neg-2113721543251681480",
@@ -190384,8 +190358,8 @@
         "quote_th": "โฆษณา malee coco ฉันเห็นภาพโฆษณาแล้วความชอบลดลงเลยล่ะ เรามันตัวแม่มองคนที่หน้าตาอยู่ละ ขนาดป้ายโฆษณาโดนรีทัชขนาดนั้นยังไ",
         "translation_en": "Seeing the behind-the-scenes of the Malee Coco ad lowered my liking; even the retouched billboard only got that far.",
         "source_file": "labels.csv",
-        "method": "label sentiment negative/mixed (rules-v1 + v2 + manual review)",
-        "collected": "2026-11-30"
+        "method": "label sentiment negative/mixed (rules-v1 + v2 + manual review); includes 2026-12-01 new comment labels",
+        "collected": "2026-11-30T17:30:00+07:00"
       },
       {
         "id": "health_claim-unif-2118645629505401298",
@@ -190399,7 +190373,7 @@
           "https://x.com/JKRIDER8/status/2112810187463721248"
         ],
         "source_file": "x_posts.csv / fb_posts.csv / fb_comments.csv / tiktok_posts.csv",
-        "method": "regex keyword scan over all collected text (both windows), then manual check to drop false hits (e.g. พิเศษ matching เศษ)",
+        "method": "regex keyword scan over all collected text (both windows), then manual check to drop false hits (e.g. พิเศษ matching เศษ); set kept from 2026-11-30 insights_build.py, evidence URLs still present",
         "collected": "2026-11-30"
       },
       {
@@ -190413,7 +190387,7 @@
           "https://x.com/Arkoiiz/status/2115823914152866087"
         ],
         "source_file": "x_posts.csv / fb_posts.csv / fb_comments.csv / tiktok_posts.csv",
-        "method": "regex keyword scan over all collected text (both windows), then manual check to drop false hits (e.g. พิเศษ matching เศษ)",
+        "method": "regex keyword scan over all collected text (both windows), then manual check to drop false hits (e.g. พิเศษ matching เศษ); set kept from 2026-11-30 insights_build.py, evidence URLs still present",
         "collected": "2026-11-30"
       }
     ]
@@ -191157,7 +191131,7 @@
   },
   "history": {
     "rule": "Append one snapshot after each refresh. Never backfill a month that was not collected. A month with no labels is not zero.",
-    "collected_at": "2026-11-30",
+    "collected_at": "2026-12-01",
     "evidence_files": [
       "data/labels.csv"
     ],
@@ -191266,6 +191240,132 @@
             "without_presenter": {
               "score": 65,
               "n": 99
+            }
+          },
+          "unif": {
+            "with_presenter": {
+              "score": 74,
+              "n": 178
+            },
+            "without_presenter": {
+              "score": 50,
+              "n": 7
+            }
+          },
+          "tipco": {
+            "with_presenter": {
+              "score": 50,
+              "n": 23
+            },
+            "without_presenter": {
+              "score": 53,
+              "n": 19
+            }
+          }
+        }
+      },
+      {
+        "window": "previous",
+        "month": "2026-10",
+        "start": "2026-10-01",
+        "end": "2026-10-30",
+        "collected_at": "2026-12-01",
+        "evidence_files": [
+          "data/labels.csv"
+        ],
+        "note": "Appended after the 2026-12-01 label refresh (labels_new.csv already merged into data/labels.csv). Not a new calendar month. Age weights use 2026-11-30, same as app.js, so a 1 Dec item is in the unk bucket. December is not a history month of its own (only 1 Dec was collected).",
+        "brands": {
+          "malee": {
+            "with_presenter": {
+              "score": 67,
+              "n": 87
+            },
+            "without_presenter": {
+              "score": 67,
+              "n": 65
+            }
+          },
+          "cocomax": {
+            "with_presenter": {
+              "score": 79,
+              "n": 17
+            },
+            "without_presenter": {
+              "score": 86,
+              "n": 11
+            }
+          },
+          "if": {
+            "with_presenter": {
+              "score": 71,
+              "n": 96
+            },
+            "without_presenter": {
+              "score": 71,
+              "n": 47
+            }
+          },
+          "unif": {
+            "with_presenter": {
+              "score": 33,
+              "n": 3
+            },
+            "without_presenter": {
+              "score": 33,
+              "n": 3
+            }
+          },
+          "tipco": {
+            "with_presenter": {
+              "score": 63,
+              "n": 26
+            },
+            "without_presenter": {
+              "score": 65,
+              "n": 24
+            }
+          }
+        }
+      },
+      {
+        "window": "current",
+        "month": "2026-11",
+        "start": "2026-10-31",
+        "end": "2026-12-01",
+        "collected_at": "2026-12-01",
+        "evidence_files": [
+          "data/labels.csv"
+        ],
+        "note": "Appended after the 2026-12-01 label refresh (labels_new.csv already merged into data/labels.csv). Not a new calendar month. Age weights use 2026-11-30, same as app.js, so a 1 Dec item is in the unk bucket. December is not a history month of its own (only 1 Dec was collected).",
+        "brands": {
+          "malee": {
+            "with_presenter": {
+              "score": 53,
+              "n": 45
+            },
+            "without_presenter": {
+              "score": 53,
+              "n": 42
+            }
+          },
+          "cocomax": {
+            "with_presenter": {
+              "score": 86,
+              "n": 189
+            },
+            "without_presenter": {
+              "score": 67,
+              "n": 44
+            }
+          },
+          "if": {
+            "with_presenter": {
+              "score": 79,
+              "n": 548
+            },
+            "without_presenter": {
+              "score": 66,
+              "n": 107
             }
           },
           "unif": {

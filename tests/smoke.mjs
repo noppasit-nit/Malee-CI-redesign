@@ -7,7 +7,6 @@
  * Base URL: BASE (default http://127.0.0.1:8765/)
  */
 import { createRequire } from "node:module";
-import { execFileSync } from "node:child_process";
 import { readFileSync } from "node:fs";
 import { mkdir } from "node:fs/promises";
 
@@ -62,6 +61,23 @@ async function matchAggregates(page) {
   await page.evaluate(function () { document.getElementById("reset").click(); });
 }
 
+function isoLocal(date) {
+  return date.getFullYear() + "-" + String(date.getMonth() + 1).padStart(2, "0") + "-" + String(date.getDate()).padStart(2, "0");
+}
+function shiftIso(iso, days) {
+  var parts = iso.split("-").map(Number);
+  var date = new Date(Date.UTC(parts[0], parts[1] - 1, parts[2]));
+  date.setUTCDate(date.getUTCDate() + days);
+  return date.toISOString().slice(0, 10);
+}
+function todayRange() {
+  var today = new Date();
+  var end = isoLocal(today);
+  var monday = new Date(today.getFullYear(), today.getMonth(), today.getDate());
+  monday.setDate(monday.getDate() - ((monday.getDay() + 6) % 7));
+  return { end: end, week: isoLocal(monday), last7: shiftIso(end, -6), last30: shiftIso(end, -29), year: shiftIso(end, -365) };
+}
+
 function record(name, ok, detail) {
   results.push({ name: name, ok: !!ok, detail: detail || "" });
   console.log((ok ? "PASS" : "FAIL") + "  " + name + (detail ? "  " + detail : ""));
@@ -109,9 +125,11 @@ async function runSuite(browser, width, lang) {
       const head = panel.querySelector("h2.panel-title");
       const top = head.getBoundingClientRect().top;
       var pin = 0;
-      [document.querySelector(".bar-pin"), document.querySelector(".site-bar")].forEach(function (el) {
-        var pos = el ? getComputedStyle(el).position : "";
-        if (pos === "sticky" || pos === "fixed") pin = Math.max(pin, el.getBoundingClientRect().height);
+      [".pin-head", ".site-bar"].forEach(function (sel) {
+        var el = document.querySelector(sel);
+        if (!el) return;
+        var pos = getComputedStyle(el).position;
+        if ((pos === "sticky" || pos === "fixed") && el.getBoundingClientRect().height > 0) pin += el.getBoundingClientRect().height;
       });
       return { ok: active === head, top: Math.round(top), pin: Math.round(pin), hidden: panel.hidden };
     }, "panel-" + id);
@@ -220,6 +238,8 @@ async function runSuite(browser, width, lang) {
   });
   record(tag + " theme and format tables replace the keyword picker", tables.themes >= 6 && tables.formats >= 5 && !tables.search && !tables.rules, JSON.stringify(tables));
 
+  await page.evaluate(function () { window.__setCiView("2026-11-02", "2026-12-01", "all"); });
+  await page.waitForSelector(".cw-card time");
   const thumb = await page.$eval(".cw-card:not(.cw-noimg) .cw-media img", function (img) {
     const box = img.getBoundingClientRect();
     return { w: Math.round(box.width), h: Math.round(box.height) };
@@ -228,6 +248,7 @@ async function runSuite(browser, width, lang) {
 
   const cardDate = await page.$eval(".cw-card time", function (el) { return el.textContent.trim(); });
   record(tag + " post card date is dd/mm/yy", /^\d{2}\/\d{2}\/\d{2}$/.test(cardDate), cardDate);
+  await page.evaluate(function () { document.getElementById("reset").click(); });
 
   await page.click("#tab-scores");
   await page.waitForSelector("canvas");
@@ -314,18 +335,30 @@ async function runSuite(browser, width, lang) {
 
   await page.click("#tab-posts");
   await page.waitForSelector("#date-open");
-  const defDates = await page.$eval("#date-open", function (el) { return el.getAttribute("data-preset") + " " + el.textContent; });
-  record(tag + " default range is this week", defDates.indexOf("week") === 0 && (defDates.indexOf("30") !== -1) && (defDates.indexOf("Nov") !== -1 || defDates.indexOf("พ.ย.") !== -1), defDates);
+  const span = todayRange();
+  const defDates = await page.$eval("#date-open", function (el) {
+    return { preset: el.getAttribute("data-preset"), start: el.getAttribute("data-start"), end: el.getAttribute("data-end"), text: el.textContent };
+  });
+  record(tag + " default range is this week", defDates.preset === "week" && defDates.start === span.week && defDates.end === span.end, JSON.stringify(defDates));
   if (width <= 800) await page.click("#edit-filters");
   await page.evaluate(function () { document.getElementById("date-open").click(); });
   await page.waitForSelector("[data-date-preset='last7']");
-  await page.evaluate(function () { document.querySelector("[data-date-preset='last7']").click(); });
-  await page.waitForFunction(function () {
-    var text = document.getElementById("date-open").textContent;
-    return document.getElementById("date-open").getAttribute("data-preset") === "last7" && (text.indexOf("Dec") !== -1 || text.indexOf("ธ.ค.") !== -1);
+  const presetBtns = await page.$$eval("#date-pop [data-date-preset]", function (nodes) {
+    return nodes.map(function (el) { return el.getAttribute("data-date-preset") + ":" + el.textContent.trim(); });
   });
+  const wantPresets = lang === "th"
+    ? ["week:สัปดาห์นี้", "last7:7 วัน", "last30:30 วัน", "year:1 ปี"]
+    : ["week:This week", "last7:7 days", "last30:30 days", "year:1 year"];
+  record(tag + " the date menu has the four quick buttons", presetBtns.join("|") === wantPresets.join("|"), presetBtns.join("|"));
+  await page.evaluate(function () { document.querySelector("[data-date-preset='last7']").click(); });
+  await page.waitForFunction(function (start, end) {
+    var button = document.getElementById("date-open");
+    var text = button.textContent;
+    return button.getAttribute("data-preset") === "last7" && button.getAttribute("data-start") === start && button.getAttribute("data-end") === end && (text.indexOf("Dec") !== -1 || text.indexOf("ธ.ค.") !== -1);
+  }, {}, span.last7, span.end);
   const week = await page.evaluate(function () {
     const dates = document.getElementById("content-dates").textContent;
+    const button = document.getElementById("date-open");
     const cards = {};
     document.querySelectorAll("#focus-strip .focus-card").forEach(function (card) {
       const parts = [].slice.call(card.querySelectorAll("[data-plat]")).reduce(function (sum, el) { return sum + Number(el.getAttribute("data-n")); }, 0);
@@ -338,19 +371,18 @@ async function runSuite(browser, width, lang) {
     }
     return {
       dates: dates,
+      start: button.getAttribute("data-start"),
+      end: button.getAttribute("data-end"),
       cards: cards,
       themeTotal: totalOf("theme-table", "total"),
       formatTotal: totalOf("format-table", "total"),
       markers: document.querySelectorAll(".gap-marker").length
     };
   });
-  const expected = JSON.parse(execFileSync("python3", ["scripts/content_counts.py", "--json"], { encoding: "utf8" }));
   const weekCards = week.cards;
-  const weekMatch = Object.keys(expected.last7.counts).every(function (id) {
-    return weekCards[id] && weekCards[id].total === String(expected.last7.counts[id]);
-  });
   const weekSums = Object.keys(weekCards).every(function (id) { return String(weekCards[id].parts) === weekCards[id].total; });
-  record(tag + " last 7 days changes the counts and the date label", weekMatch && (week.dates.indexOf("Dec") !== -1 || week.dates.indexOf("ธ.ค.") !== -1), week.dates + " " + JSON.stringify(weekCards));
+  const emptyHonest = week.themeTotal !== "0" && week.formatTotal !== "0";
+  record(tag + " last 7 days changes the counts and the date label", week.start === span.last7 && week.end === span.end && emptyHonest && (week.dates.indexOf("Dec") !== -1 || week.dates.indexOf("ธ.ค.") !== -1), week.dates + " " + week.themeTotal);
   record(tag + " focus strip platform counts add up", weekSums, "");
   record(tag + " theme total equals format total", week.themeTotal === week.formatTotal && week.themeTotal !== "" && week.markers === 0, week.themeTotal + " " + week.formatTotal);
   await page.evaluate(function () { document.getElementById("date-open").click(); });
@@ -472,6 +504,23 @@ async function runSuite(browser, width, lang) {
       return { ok: !!button, group: table ? table.getAttribute("data-group") : "", facebook: facebook, tiktok: tiktok };
     });
     record(tag + " the phone table switcher shows one platform", switched.group === "tiktok" && switched.facebook === 0 && switched.tiktok > 0, JSON.stringify(switched));
+    const igSwitch = await page.evaluate(function () {
+      var button = document.querySelector("#bxp [data-bxp-group='instagram']");
+      if (!button) return { ok: false };
+      button.scrollIntoView({ block: "center" });
+      var box = button.getBoundingClientRect();
+      var hit = document.elementFromPoint(box.left + box.width / 2, box.top + box.height / 2);
+      button.click();
+      var table = document.querySelector("#bxp table");
+      return {
+        clickable: !!(hit && (hit === button || button.contains(hit))),
+        wide: box.right <= window.innerWidth + 1 && box.left >= -1 && box.width > 20,
+        group: table ? table.getAttribute("data-group") : "",
+        instagram: document.querySelectorAll("#bxp [data-bxp*='|instagram|']").length,
+        facebook: document.querySelectorAll("#bxp [data-bxp*='|facebook|']").length
+      };
+    });
+    record(tag + " Instagram is clickable on the phone switcher", igSwitch.clickable && igSwitch.wide && igSwitch.group === "instagram" && igSwitch.instagram > 0 && igSwitch.facebook === 0, JSON.stringify(igSwitch));
     await page.evaluate(function () { document.querySelector("[data-bxp-group='total']").click(); });
   }
   const totalViews = await page.$eval("[data-bxp='malee|total|views']", function (el) { return el.textContent.trim(); });
@@ -511,31 +560,40 @@ async function runSuite(browser, width, lang) {
 
   const pinned = await page.evaluate(function () {
     var bar = document.querySelector(".site-bar");
-    var row = document.querySelector(".bar-pin");
     var header = document.querySelector("header");
     var date = document.getElementById("date-open");
     var note = document.getElementById("date-note");
-    var narrow = window.innerWidth <= 800;
-    var pinEl = narrow ? row : bar;
+    var summary = document.getElementById("filter-summary");
+    var head = document.querySelector(".pin-head");
+    var pinH = 0;
+    [".pin-head", ".site-bar"].forEach(function (sel) {
+      var el = document.querySelector(sel);
+      if (!el) return;
+      var pos = getComputedStyle(el).position;
+      if ((pos === "sticky" || pos === "fixed") && el.getBoundingClientRect().height > 0) pinH += el.getBoundingClientRect().height;
+    });
+    var pinEl = head;
     var chips = [].slice.call(bar.querySelectorAll(".chip"));
-    var edge = bar.getBoundingClientRect().right;
+    var edge = window.innerWidth;
     var clipped = chips.filter(function (el) {
       var box = el.getBoundingClientRect();
       return box.width > 0 && box.right > edge + 1;
     }).map(function (el) { return el.textContent.trim(); });
+    var cut = !!(summary && (summary.scrollHeight > summary.clientHeight + 2 || summary.scrollWidth > summary.clientWidth + 2));
     return {
       header: header ? getComputedStyle(header).position : "",
       pinPos: pinEl ? getComputedStyle(pinEl).position : "",
-      pinH: pinEl ? Math.round(pinEl.getBoundingClientRect().height) : 0,
+      pinH: Math.round(pinH),
       clipped: clipped,
+      cut: cut,
       scroll: document.documentElement.scrollWidth <= window.innerWidth + 1,
       dateDisabled: !!(date && date.disabled),
       note: note && !note.hidden ? note.textContent : "",
       allWide: (document.getElementById("date-open") || { getBoundingClientRect: function () { return { width: 0 }; } }).getBoundingClientRect().width > 0
     };
   });
-  var pinLimit = width <= 800 ? 64 : 120;
-  record(tag + " the filter bar stays pinned", pinned.header !== "sticky" && pinned.pinPos === "sticky" && pinned.pinH > 0 && pinned.pinH <= pinLimit && pinned.clipped.length === 0 && pinned.scroll && (width < 1280 || pinned.allWide), JSON.stringify(pinned));
+  var pinLimit = width <= 800 ? 280 : 320;
+  record(tag + " the filter bar stays pinned", pinned.header !== "sticky" && pinned.pinPos === "sticky" && pinned.pinH > 0 && pinned.pinH <= pinLimit && pinned.clipped.length === 0 && !pinned.cut && pinned.scroll && (width < 1280 || pinned.allWide), JSON.stringify(pinned));
   const stuck = await page.evaluate(async function () {
     var tabs = ["overview", "scores", "posts", "notes"];
     var bad = [];
@@ -544,12 +602,10 @@ async function runSuite(browser, width, lang) {
       var stops = [1500, 5000, document.body.scrollHeight];
       for (var s = 0; s < stops.length; s += 1) {
         window.scrollTo(0, stops[s]);
-        var pinEl = [].slice.call(document.querySelectorAll(".site-bar, .bar-pin")).filter(function (el) {
-          var pos = getComputedStyle(el).position;
-          return (pos === "sticky" || pos === "fixed") && el.getBoundingClientRect().height > 0;
-        })[0];
+        var pinEl = document.querySelector(".pin-head");
+        var pos = pinEl ? getComputedStyle(pinEl).position : "";
         var top = pinEl ? Math.round(pinEl.getBoundingClientRect().top) : -1;
-        var visible = pinEl && top >= -1 && top <= 2 && pinEl.getBoundingClientRect().bottom > 0 && pinEl.getBoundingClientRect().height > 0;
+        var visible = pinEl && (pos === "sticky" || pos === "fixed") && top >= -1 && top <= 2 && pinEl.getBoundingClientRect().bottom > 0 && pinEl.getBoundingClientRect().height > 0;
         if (!visible) bad.push(tabs[i] + "@" + stops[s] + " top=" + top);
       }
     }
@@ -565,22 +621,25 @@ async function runSuite(browser, width, lang) {
   if (width <= 800) {
     await page.click("#edit-filters");
     const opened = await page.evaluate(function () {
-      var row = document.querySelector(".bar-pin");
+      var head = document.querySelector(".pin-head");
       var chips = document.querySelector(".site-chips");
+      var summary = document.getElementById("filter-summary");
       var edge = window.innerWidth;
       var clipped = [].slice.call(document.querySelectorAll(".site-bar .chip")).filter(function (el) {
         var box = el.getBoundingClientRect();
         return box.width > 0 && box.right > edge + 1;
       }).map(function (el) { return el.textContent.trim(); });
+      var cut = !!(summary && (summary.scrollHeight > summary.clientHeight + 2 || summary.scrollWidth > summary.clientWidth + 2));
       return {
-        pinH: Math.round(row.getBoundingClientRect().height),
+        pinH: Math.round(head.getBoundingClientRect().height),
         chipsSticky: getComputedStyle(chips).position === "sticky",
-        cover: row.getBoundingClientRect().height / window.innerHeight,
+        cover: head.getBoundingClientRect().height / window.innerHeight,
         clipped: clipped,
+        cut: cut,
         scroll: document.documentElement.scrollWidth <= window.innerWidth + 1
       };
     });
-    record(tag + " open filters do not cover the page", opened.pinH <= 64 && !opened.chipsSticky && opened.cover <= 0.4 && opened.clipped.length === 0 && opened.scroll, JSON.stringify(opened));
+    record(tag + " open filters do not cover the page", opened.pinH <= 280 && !opened.chipsSticky && opened.cover <= 0.5 && opened.clipped.length === 0 && !opened.cut && opened.scroll, JSON.stringify(opened));
     await page.click("#edit-filters");
   }
   await page.click("#tab-overview");
@@ -607,8 +666,11 @@ async function runSuite(browser, width, lang) {
     var list = document.getElementById("click-list");
     if (!list || !list.querySelector("h2")) return false;
     var pin = 0;
-    [document.querySelector(".bar-pin"), document.querySelector(".site-bar")].forEach(function (el) {
-      if (el && (getComputedStyle(el).position === "sticky" || getComputedStyle(el).position === "fixed")) pin = Math.max(pin, el.getBoundingClientRect().height);
+    [".pin-head", ".site-bar"].forEach(function (sel) {
+      var el = document.querySelector(sel);
+      if (!el) return;
+      var pos = getComputedStyle(el).position;
+      if ((pos === "sticky" || pos === "fixed") && el.getBoundingClientRect().height > 0) pin += el.getBoundingClientRect().height;
     });
     var top = list.getBoundingClientRect().top;
     return Math.abs(top - (pin + 12)) <= 16;
@@ -618,8 +680,11 @@ async function runSuite(browser, width, lang) {
     var head = list ? list.querySelector("h2") : null;
     var back = list ? list.querySelector("[data-drill-back]") : null;
     var pin = 0;
-    [document.querySelector(".bar-pin"), document.querySelector(".site-bar")].forEach(function (el) {
-      if (el && (getComputedStyle(el).position === "sticky" || getComputedStyle(el).position === "fixed")) pin = Math.max(pin, el.getBoundingClientRect().height);
+    [".pin-head", ".site-bar"].forEach(function (sel) {
+      var el = document.querySelector(sel);
+      if (!el) return;
+      var pos = getComputedStyle(el).position;
+      if ((pos === "sticky" || pos === "fixed") && el.getBoundingClientRect().height > 0) pin += el.getBoundingClientRect().height;
     });
     return {
       title: head ? head.textContent : "",

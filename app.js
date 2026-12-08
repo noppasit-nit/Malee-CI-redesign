@@ -128,8 +128,12 @@
   }
   function pinOffset() {
     var narrow = window.matchMedia && window.matchMedia("(max-width: 800px)").matches;
-    var el = document.querySelector(narrow ? ".bar-pin" : ".site-bar");
-    var h = el ? el.offsetHeight : 0;
+    var head = document.querySelector(".pin-head");
+    var bar = document.querySelector(".site-bar");
+    var headH = head ? head.offsetHeight : 0;
+    var barH = !narrow && bar ? bar.offsetHeight : 0;
+    var h = headH + barH;
+    document.documentElement.style.setProperty("--pin-head", headH + "px");
     document.documentElement.style.setProperty("--pin", (h + 12) + "px");
     return h;
   }
@@ -158,6 +162,15 @@
     if (!month) return "";
     const era = state.lang === "th" ? " ค.ศ." : " CE";
     return Number(parts[2]) + " " + month + " " + parts[0] + era;
+  }
+  function plainDate(iso) {
+    var parts = String(iso || "").slice(0, 10).split("-");
+    if (parts.length !== 3 || parts.some(function (part) { return !/^\d+$/.test(part); })) return "";
+    var month = MONTHS[state.lang][Number(parts[1]) - 1];
+    if (!month) return "";
+    var year = Number(parts[0]);
+    if (state.lang === "th") year += 543;
+    return Number(parts[2]) + " " + month + " " + year;
   }
   function fmtShort(iso) {
     var parts = String(iso || "").slice(0, 10).split("-");
@@ -326,8 +339,6 @@
       '<label class="fblock"><span class="k">' + esc(t("from")) + '</span><input id="from" type="date" value="' + esc(state.from) + '"></label>' +
       '<label class="fblock"><span class="k">' + esc(t("to")) + '</span><input id="to" type="date" value="' + esc(state.to) + '"></label>' +
       '<div class="fblock"><span class="k">' + esc(t("type")) + '</span><div class="checks">' + types + "</div></div>" +
-      '<label class="chk"><input id="presenter" type="checkbox"' + (state.presenter ? " checked" : "") + "> <span>" + esc(t("presenter_on")) + "</span></label>" +
-      '<label class="chk"><input id="praise" type="checkbox"' + (state.praise ? " checked" : "") + "> <span>" + esc(t("praise_on")) + "</span></label>" +
       '<button type="button" class="ghost" id="all-dates">' + esc(t("all_dates")) + "</button>" +
       '<button type="button" class="ghost" id="reset">' + esc(t("reset")) + "</button>";
   }
@@ -342,16 +353,16 @@
     state.channel = document.getElementById("channel").value;
     state.from = document.getElementById("from").value;
     state.to = document.getElementById("to").value;
-    state.presenter = document.getElementById("presenter").checked;
-    state.praise = document.getElementById("praise").checked;
+    state.presenter = true;
+    state.praise = true;
   }
 
   function applyDefaults() {
     const defaults = state.data.meta.defaults || {};
     state.from = defaults.date_from || "";
     state.to = defaults.date_to || "";
-    state.presenter = defaults.include_presenter !== false;
-    state.praise = defaults.include_praise !== false;
+    state.presenter = true;
+    state.praise = true;
     state.brands = new Set(state.data.brands.map(function (brand) { return brand.id; }));
     state.types = new Set(state.data.types.map(function (entry) { return entry.id; }));
     if (defaults.include_fan === false) state.types.delete("fan");
@@ -2750,9 +2761,10 @@
       html += '<option value="' + pair[0] + '"' + (state.feedSort === pair[0] ? " selected" : "") + ">" + esc(t(pair[1])) + "</option>";
     });
     html += "</select></label></div>";
-    html += '<p class="hint" id="feed-count">' + esc(listedPhrase(posts.length)) + "</p>";
+    var outside = rangeOutsideCollection(contentBounds().start, contentBounds().end);
+    html += '<p class="hint" id="feed-count">' + (outside && !posts.length ? esc(t("no_data")) : esc(listedPhrase(posts.length))) + "</p>";
     html += '<div class="cw-feed">';
-    if (!posts.length) html += "<p>–</p>";
+    if (!posts.length && !outside) html += "<p>–</p>";
     html += posts.map(gridCard).join("");
     return html + "</div></section>";
   }
@@ -2802,7 +2814,7 @@
     return "";
   }
   function listMotion() {
-    return window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth";
+    return "auto";
   }
   function reveal(el) {
     if (!el) return;
@@ -2867,7 +2879,7 @@
     var top = cell.getBoundingClientRect().top + window.scrollY - offset;
     window.scrollTo({ top: Math.max(0, top), behavior: listMotion() });
     cell.classList.add("cell-flash");
-    window.setTimeout(function () { cell.classList.remove("cell-flash"); }, 1400);
+    window.setTimeout(function () { cell.classList.remove("cell-flash"); }, 150);
     el.setAttribute("tabindex", "-1");
     el.focus({ preventScroll: true });
   }
@@ -3314,6 +3326,38 @@
   function collectedDay() {
     return String((state.data.meta && state.data.meta.collected_date) || "").slice(0, 10);
   }
+  function collectedSpan() {
+    var min = "";
+    var max = "";
+    (state.data.items || []).forEach(function (item) {
+      if (!countedPost(item)) return;
+      var day = String(item.date || "").slice(0, 10);
+      if (!day) return;
+      if (!min || day < min) min = day;
+      if (day > max) max = day;
+    });
+    return { start: min, end: max };
+  }
+  function rangeOutsideCollection(start, end) {
+    var span = collectedSpan();
+    if (!span.start || !span.end) return true;
+    if (end && end < span.start) return true;
+    if (start && start > span.end) return true;
+    return false;
+  }
+  function todayIso() {
+    var now = new Date();
+    var month = String(now.getMonth() + 1).padStart(2, "0");
+    var day = String(now.getDate()).padStart(2, "0");
+    return now.getFullYear() + "-" + month + "-" + day;
+  }
+  function addMonths(iso, months) {
+    var parts = String(iso || "").slice(0, 10).split("-").map(Number);
+    if (parts.length !== 3) return "";
+    var date = new Date(Date.UTC(parts[0], parts[1] - 1 + months, parts[2]));
+    if (!Number.isFinite(date.getTime())) return "";
+    return date.toISOString().slice(0, 10);
+  }
   function mondayOf(iso) {
     var p = String(iso).split("-").map(Number);
     var dt = new Date(Date.UTC(p[0], p[1] - 1, p[2]));
@@ -3322,15 +3366,12 @@
     return dt.toISOString().slice(0, 10);
   }
   function presetBounds(preset) {
-    var end = collectedDay();
+    var end = todayIso();
     if (!end) return { start: "", end: "" };
-    var y = end.slice(0, 4);
-    var m = end.slice(5, 7);
     if (preset === "week") return { start: mondayOf(end), end: end };
     if (preset === "last7") return { start: addDays(end, -6), end: end };
-    if (preset === "month") return { start: y + "-" + m + "-01", end: end };
     if (preset === "last30") return { start: addDays(end, -29), end: end };
-    if (preset === "year") return { start: y + "-01-01", end: end };
+    if (preset === "year") return { start: addMonths(end, -12), end: end };
     return { start: state.dateStart || "", end: state.dateEnd || "" };
   }
   function pickerLabel(start, end) {
@@ -3448,7 +3489,7 @@
   function buildCountTable(kind, start, end, platform) {
     var keys = kind === "theme" ? THEME_ROWS : FORMAT_ROWS;
     var cols = shownCols();
-    if (platform === "none") {
+    if (platform === "none" || rangeOutsideCollection(start, end)) {
       return {
         cols: cols,
         status: {},
@@ -3523,6 +3564,17 @@
   function rowLabel(key) {
     return t("row_" + key);
   }
+  var ROW_MARK = {
+    trends_culture: "🔥 ",
+    consumer_engagement: "💬 ",
+    branding_storytelling: "🎬 ",
+    sales_promotion: "💰 ",
+    video: "🎥 ",
+    text: "📝 "
+  };
+  function rowFace(key) {
+    return (ROW_MARK[key] || "") + rowLabel(key);
+  }
   function cellText(value) {
     if (value === "no data") return t("no_data");
     if (value === "n/a") return t("na");
@@ -3535,7 +3587,7 @@
   function signalHtml(row, kind, under) {
     var sig = row.signal && row.signal.signal;
     if (sig !== "gap" && sig !== "strong") {
-      if (sig === "no_data" && row.row !== "total" && row.row !== "in_2_themes") return '<span class="nodata">' + esc(t("no_data")) + "</span>";
+      if (sig === "no_data" && row.row !== "total" && row.row !== "in_2_themes") return '<span class="nodata' + (under ? " sig-under" : "") + '">' + esc(t("no_data")) + "</span>";
       return "";
     }
     var id = kind + "|" + row.row;
@@ -3565,7 +3617,7 @@
       var note = key === "in_2_themes" ? (notes.second_theme || null) : bag[key];
       if (!note) return;
       var text = state.lang === "th" ? (note.th || note.en || "") : (note.en || note.th || "");
-      html += "<li><strong>" + esc(rowLabel(key)) + "</strong> " + esc(text);
+      html += "<li><strong>" + esc(rowFace(key)) + "</strong> " + esc(text);
       if (note.example_url) html += ' <a href="' + esc(note.example_url) + '" target="_blank" rel="noopener">' + esc(t("open_post")) + "</a>";
       if (note.also_example_url) html += ' <a href="' + esc(note.also_example_url) + '" target="_blank" rel="noopener">' + esc(t("open_post")) + "</a>";
       html += "</li>";
@@ -3576,7 +3628,7 @@
     var bounds = contentBounds();
     var platform = tablePlatform();
     var built = buildCountTable(kind, bounds.start, bounds.end, platform);
-    var title = kind === "theme" ? t("themes_title") : t("formats_title");
+    var title = kind === "theme" ? "🧩 " + t("themes_title") : "🗂️ " + t("formats_title");
     var grp = kind === "format" ? "4.75rem" : "0px";
     var nameW = kind === "format" ? "7.5rem" : "9.5rem";
     var html = '<section id="' + kind + '-block"><h2>' + esc(title) + "</h2>";
@@ -3595,14 +3647,14 @@
       var bold = row.row === "total" ? " row-total" : "";
       html += '<tr class="' + (extra || "") + thick + grey + bold + '" data-row="' + esc(row.row) + '">';
       if (kind === "format" && row.row === "single_photo") {
-        html += '<th class="pin-grp" rowspan="2">' + esc(t("row_photo")) + "</th>";
-        html += '<th class="pin-name">' + esc(rowLabel(row.row)) + signalHtml(row, kind, true) + "</th>";
+        html += '<th class="pin-grp" rowspan="2">' + esc("📷 " + t("row_photo")) + "</th>";
+        html += '<th class="pin-name">' + esc(rowFace(row.row)) + signalHtml(row, kind, true) + "</th>";
       } else if (kind === "format" && row.row === "multi_photo") {
-        html += '<th class="pin-name">' + esc(rowLabel(row.row)) + signalHtml(row, kind, true) + "</th>";
+        html += '<th class="pin-name">' + esc(rowFace(row.row)) + signalHtml(row, kind, true) + "</th>";
       } else if (kind === "format") {
-        html += '<th class="pin-name pin-span" colspan="2">' + esc(rowLabel(row.row)) + signalHtml(row, kind, true) + "</th>";
+        html += '<th class="pin-name pin-span" colspan="2">' + esc(rowFace(row.row)) + signalHtml(row, kind, true) + "</th>";
       } else {
-        html += '<th class="pin-name">' + esc(rowLabel(row.row)) + signalHtml(row, kind, true) + "</th>";
+        html += '<th class="pin-name">' + esc(rowFace(row.row)) + signalHtml(row, kind, true) + "</th>";
       }
       built.cols.forEach(function (col) {
         var st = built.status[col] ? built.status[col].status : "no_data";
@@ -3721,8 +3773,8 @@
     shown.forEach(function (item) {
       html += "<article><p>" + esc(brandName(item.brand)) + " · " + esc(channelName(item.channel)) + " · " + esc(fmtShort(item.date) || t("no_data")) + "</p>";
       if (item.title) html += '<p class="pop-title">' + esc(String(item.title).slice(0, 140)) + "</p>";
-      if (item.url) html += '<p><a href="' + esc(item.url) + '" target="_blank" rel="noopener">' + esc(item.url) + "</a></p>";
-      html += "<p><span class=\"k\">" + esc(t("collected")) + "</span> " + esc(item.collected_at || "") + "</p></article>";
+      if (item.url) html += '<p><a href="' + esc(item.url) + '" target="_blank" rel="noopener">' + esc(t("open_post")) + "</a></p>";
+      html += "<p><span class=\"k\">" + esc(t("collected")) + '</span> <span class="when">' + esc(plainDate(item.collected_at) || t("no_data")) + "</span></p></article>";
     });
     var back = document.getElementById("drawer-back");
     pop.className = "src-pop";
@@ -3758,7 +3810,7 @@
     if (facebook) text += " (" + t("views_partial") + ")";
     return text;
   }
-  function summarySide(label, posts) {
+  function summarySide(label, posts, rangeEmpty) {
     var likes = 0;
     var anyLikes = false;
     posts.forEach(function (item) {
@@ -3768,7 +3820,8 @@
       anyLikes = true;
     });
     var likeText = anyLikes ? compactCount(likes) : "–";
-    return label + " " + String(posts.length) + " " + postsWord(posts.length) + " · " + likeText + " " + t("likes") + " · " + viewsPhrase(posts);
+    var countBit = !posts.length && rangeEmpty ? t("no_data") : String(posts.length) + " " + postsWord(posts.length);
+    return label + " " + countBit + " · " + likeText + " " + t("likes") + " · " + viewsPhrase(posts);
   }
   function selectedBrandChip() {
     var ids = (state.data.brands || []).map(function (brand) { return brand.id; });
@@ -3786,19 +3839,22 @@
     var html = '<section id="focus-strip"><h2>' + esc(t("focus_title")) + "</h2>";
     html += '<p class="hint">' + esc(t("focus_change_note")) + "</p>";
     html += '<div class="focus-row">';
+    var rangeEmpty = rangeOutsideCollection(bounds.start, bounds.end);
     state.data.brands.forEach(function (brand) {
       var mine = posts.filter(function (item) { return item.brand === brand.id; });
       var fb = mine.filter(function (item) { return item.channel === "facebook"; }).length;
       var tt = mine.filter(function (item) { return item.channel === "tiktok"; }).length;
       html += '<article class="focus-card" data-brand="' + esc(brand.id) + '" data-total="' + String(mine.length) + '" style="border-top-color:' + esc(brand.color || "#1A1814") + '">';
       html += '<div class="bhead">' + brandLogo(brand) + "<strong>" + esc(brand.name) + "</strong>" + (brand.us ? '<span class="us-tag">' + esc(t("us")) + "</span>" : "") + "</div>";
-      if (!mine.length) {
+      if (rangeEmpty) {
+        html += "<p>" + nodata() + "</p>";
+      } else if (!mine.length) {
         html += "<p>" + esc(t("focus_zero")) + "</p>";
         if (fbPartial(brand.id)) html += '<p class="hint">' + esc(t("focus_partial")) + "</p>";
       } else {
         html += "<p><strong>" + String(mine.length) + "</strong> " + esc(postsWord(mine.length)) + "</p>";
       }
-      html += '<p class="hint"><span data-plat="facebook" data-n="' + String(fb) + '">' + esc(channelName("facebook")) + " " + String(fb) + '</span> · <span data-plat="tiktok" data-n="' + String(tt) + '">' + esc(channelName("tiktok")) + " " + String(tt) + "</span></p>";
+      if (!rangeEmpty) html += '<p class="hint"><span data-plat="facebook" data-n="' + String(fb) + '">' + esc(channelName("facebook")) + " " + String(fb) + '</span> · <span data-plat="tiktok" data-n="' + String(tt) + '">' + esc(channelName("tiktok")) + " " + String(tt) + "</span></p>";
       if (prev && prevKnown) {
         var before = prevPosts.filter(function (item) { return item.brand === brand.id; }).length;
         var diff = mine.length - before;
@@ -3807,7 +3863,7 @@
         var word = diff < 0 ? t("word_down") : diff > 0 ? t("word_up") : t("word_flat");
         html += '<p><span class="delta ' + tone + '">' + arrow + esc(signedCount(diff)) + " " + esc(word) + "</span> <span class=\"hint\">" + esc(t("focus_vs").replace("{n}", String(prev.n))) + "</span></p>";
       } else if (prev) {
-        html += "<p>" + esc(t("thin").replace("{n}", "0")) + "</p>";
+        html += "<p>" + nodata() + "</p>";
       }
       html += "</article>";
     });
@@ -4001,8 +4057,6 @@
     if (state.channel !== "all") n += 1;
     if ((state.from || "") !== (defaults.date_from || "") || (state.to || "") !== (defaults.date_to || "")) n += 1;
     if (state.types.size !== state.data.types.length) n += 1;
-    if (!!state.presenter !== (defaults.include_presenter !== false)) n += 1;
-    if (!!state.praise !== (defaults.include_praise !== false)) n += 1;
     const badge = document.getElementById("filter-badge");
     if (!badge) return;
     badge.hidden = n === 0;
@@ -4246,6 +4300,7 @@
       });
     });
     html += "</tr></thead><tbody>";
+    var outside = rangeOutsideCollection(contentBounds().start, contentBounds().end);
     rows.forEach(function (row) {
       html += '<tr class="' + (row.brand.us ? "bxp-us" : "") + '"><th class="sticky">' + esc(row.brand.name) + (row.brand.us ? ' <span class="ours-tag">' + esc(t("ours")) + "</span>" : "") + "</th>";
       groups.forEach(function (group) {
@@ -4254,6 +4309,10 @@
         fields.forEach(function (field, index) {
           var value = field === "postN" ? cell.postN : cell[field];
           var text = bxpText(field === "fol" ? cell.fol : value);
+          if (outside && field !== "fol") {
+            html += '<td class="' + (index === 0 ? "grp-start" : "") + '"><span class="nodata">' + esc(t("no_data")) + "</span></td>";
+            return;
+          }
           html += '<td class="' + (index === 0 ? "grp-start" : "") + '"><button type="button" class="bxp-num" data-bxp="' + esc(row.brand.id + "|" + group[0] + "|" + field) + '">' + esc(text) + "</button></td>";
         });
       });
@@ -4307,7 +4366,7 @@
     var first = new Date(Date.UTC(parts[0], parts[1] - 1, 1));
     var startPad = (first.getUTCDay() + 6) % 7;
     var html = '<div class="date-pop" id="date-pop" role="dialog" aria-label="' + esc(t("filter_date")) + '"><div class="chips">';
-    [["week", "preset_week"], ["last7", "preset_last7"], ["month", "preset_month"], ["last30", "preset_last30"], ["year", "preset_year"]].forEach(function (pair) {
+    [["week", "preset_week"], ["last7", "preset_last7"], ["last30", "preset_last30"], ["year", "preset_year"]].forEach(function (pair) {
       var on = state.datePreset === pair[0];
       html += '<button type="button" class="chip' + (on ? " on" : "") + '" data-date-preset="' + pair[0] + '" aria-pressed="' + (on ? "true" : "false") + '">' + esc(t(pair[1])) + "</button>";
     });
@@ -4332,17 +4391,21 @@
     return html + "</div></div>";
   }
   function renderSiteBar() {
+    var pin = document.getElementById("filter-pin");
     var root = document.getElementById("site-bar");
-    if (!root) return;
+    if (!root || !pin) return;
     var bounds = contentBounds();
     var brandOn = selectedBrandChip();
-    var html = '<div class="bar-pin"><div class="wrap">';
-    html += '<p class="filter-summary" id="filter-summary">' + esc(summarySide(brandName("malee"), ownedScoped(bounds, "malee"))) + " | " + esc(summarySide(t("all"), ownedScoped(bounds, ""))) + "</p>";
-    html += '<button type="button" class="edit-filters" id="edit-filters" aria-expanded="' + (state.filtersOpen ? "true" : "false") + '">' + esc(t("edit_filters")) + "</button>";
-    html += '<button type="button" id="reset">🔄 ' + esc(t("reset")) + "</button>";
-    if (state.backNav) html += '<button type="button" id="back-chip">' + esc(t("back")) + "</button>";
-    html += "</div></div>";
-    html += '<div class="site-chips"><div class="wrap">';
+    var allPosts = ownedScoped(bounds, "");
+    var rangeEmpty = rangeOutsideCollection(bounds.start, bounds.end);
+    var pinHtml = '<div class="bar-pin-row">';
+    pinHtml += '<p class="filter-summary" id="filter-summary">' + esc(summarySide(brandName("malee"), ownedScoped(bounds, "malee"), rangeEmpty)) + " | " + esc(summarySide(t("all"), allPosts, rangeEmpty)) + "</p>";
+    pinHtml += '<button type="button" class="edit-filters" id="edit-filters" aria-expanded="' + (state.filtersOpen ? "true" : "false") + '">' + esc(t("edit_filters")) + "</button>";
+    pinHtml += '<button type="button" id="reset">🔄 ' + esc(t("reset")) + "</button>";
+    if (state.backNav) pinHtml += '<button type="button" id="back-chip">' + esc(t("back")) + "</button>";
+    pinHtml += "</div>";
+    pin.innerHTML = pinHtml;
+    var html = '<div class="site-chips"><div class="wrap">';
     html += '<div class="fg" role="group" aria-label="' + esc(t("filter_brand")) + '"><span class="fg-k">🏷️ ' + esc(t("filter_brand")) + "</span>";
     html += '<button type="button" class="chip' + (brandOn === "all" ? " on" : "") + '" data-content-brand="all" aria-pressed="' + (brandOn === "all" ? "true" : "false") + '">' + esc(t("all")) + "</button>";
     (state.data.brands || []).forEach(function (brand) {
@@ -4358,7 +4421,7 @@
     html += '<button type="button" class="chip" data-content-platform="instagram" disabled aria-disabled="true">' + esc(channelName("instagram")) + " · " + esc(t("not_collected")) + "</button>";
     html += '<button type="button" class="chip' + (state.channel === "x" ? " on" : "") + '" data-content-platform="x" aria-pressed="' + (state.channel === "x" ? "true" : "false") + '">' + esc(channelName("x")) + "</button></div>";
     html += '<div class="fg dates" role="group" aria-label="' + esc(t("filter_date")) + '">';
-    html += '<button type="button" class="chip" id="date-open" data-preset="' + esc(state.datePreset || "custom") + '" aria-expanded="' + (state.dateOpen ? "true" : "false") + '" aria-haspopup="dialog">📅 ' + esc(pickerLabel(bounds.start, bounds.end)) + "</button>";
+    html += '<button type="button" class="chip" id="date-open" data-preset="' + esc(state.datePreset || "custom") + '" data-start="' + esc(bounds.start || "") + '" data-end="' + esc(bounds.end || "") + '" aria-expanded="' + (state.dateOpen ? "true" : "false") + '" aria-haspopup="dialog">📅 ' + esc(pickerLabel(bounds.start, bounds.end)) + "</button>";
     html += '<span id="content-dates" hidden>' + esc(pickerLabel(bounds.start, bounds.end)) + "</span>";
     html += datePopHtml(bounds) + "</div>";
     html += "</div></div>";
@@ -4478,7 +4541,7 @@
       if (row.sources && row.sources.length) {
         html += '<details><summary class="toggle" aria-expanded="false">' + esc(t("details_toggle")) + "</summary>";
         row.sources.forEach(function (source) {
-          html += "<p>" + esc(source.collected_at || "") + " · " + esc(t("method")) + ": " + esc(source.method || "") + "</p>";
+          html += "<p><span class=\"when\">" + esc(plainDate(source.collected_at) || t("no_data")) + "</span> · " + esc(t("method")) + ": " + esc(source.method || "") + "</p>";
         });
         html += "</details>";
       }
@@ -4505,8 +4568,8 @@
         const words = String(source.label || "").trim();
         const title = words ? '<p class="pop-title">' + esc(words.slice(0, 140)) + "</p>" : "";
         return "<article>" + title +
-          "<p><a href=\"" + esc(source.url) + "\" target=\"_blank\" rel=\"noopener\">" + esc(source.url) + "</a></p>" +
-          "<p><span class=\"k\">" + esc(t("collected")) + '</span> <span class="when">' + esc(source.collected_at) + "</span></p>" +
+          "<p><a href=\"" + esc(source.url) + "\" target=\"_blank\" rel=\"noopener\">" + esc(t("open_post")) + "</a></p>" +
+          "<p><span class=\"k\">" + esc(t("collected")) + '</span> <span class="when">' + esc(plainDate(source.collected_at) || t("no_data")) + "</span></p>" +
           '<p class="muted"><span class="k">' + esc(t("technical")) + "</span> " + esc(t("method")) + ": " + esc(source.method) + "</p>" +
           "</article>";
       }).join("");

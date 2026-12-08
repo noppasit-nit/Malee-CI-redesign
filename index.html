@@ -11,33 +11,36 @@
 </head>
 <body>
   <a class="skip" href="#app">Skip to content</a>
-  <div class="sticky">
-    <header>
-      <div class="wrap">
-        <div class="top">
-          <div class="brand">
-            <h1>Malee's CI</h1>
-            <p class="what" id="what"></p>
-          </div>
-          <div class="tools">
-            <div class="seg" id="score-switch" role="group" aria-label="Sentiment view">
-              <button type="button" data-score-mode="with" data-i18n="score_with" aria-pressed="true"></button>
-              <button type="button" data-score-mode="without" data-i18n="score_without" aria-pressed="false"></button>
-            </div>
-            <div class="seg lang" role="group" aria-label="Language">
-              <button type="button" id="lang-en" lang="en" aria-pressed="true">English</button>
-              <button type="button" id="lang-th" lang="th" aria-pressed="false">ไทย</button>
-            </div>
-          </div>
+  <header>
+    <div class="wrap">
+      <div class="top">
+        <div class="brand">
+          <h1>Malee's CI</h1>
+          <p class="what" id="what"></p>
         </div>
-        <div class="tabs" id="tabs" role="tablist" aria-label="Sections">
-          <button type="button" role="tab" id="tab-overview" data-tab="overview" aria-controls="panel-overview" data-i18n="tab_overview"></button>
-          <button type="button" role="tab" id="tab-scores" data-tab="scores" aria-controls="panel-scores" data-i18n="tab_scores"></button>
-          <button type="button" role="tab" id="tab-posts" data-tab="posts" aria-controls="panel-posts" data-i18n="tab_posts"></button>
-          <button type="button" role="tab" id="tab-notes" data-tab="notes" aria-controls="panel-notes" data-i18n="tab_notes"></button>
+        <div class="tools">
+          <div class="seg" id="score-switch" role="group" aria-label="Sentiment view">
+            <button type="button" data-score-mode="with" data-i18n="score_with" aria-pressed="true"></button>
+            <button type="button" data-score-mode="without" data-i18n="score_without" aria-pressed="false"></button>
+          </div>
+          <div class="seg lang" role="group" aria-label="Language">
+            <button type="button" id="lang-en" lang="en" aria-pressed="true">English</button>
+            <button type="button" id="lang-th" lang="th" aria-pressed="false">ไทย</button>
+          </div>
         </div>
       </div>
-    </header>
+    </div>
+  </header>
+  <div class="pin-head">
+    <div class="wrap">
+      <div class="tabs" id="tabs" role="tablist" aria-label="Sections">
+        <button type="button" role="tab" id="tab-overview" data-tab="overview" aria-controls="panel-overview" data-i18n="tab_overview"></button>
+        <button type="button" role="tab" id="tab-scores" data-tab="scores" aria-controls="panel-scores" data-i18n="tab_scores"></button>
+        <button type="button" role="tab" id="tab-posts" data-tab="posts" aria-controls="panel-posts" data-i18n="tab_posts"></button>
+        <button type="button" role="tab" id="tab-notes" data-tab="notes" aria-controls="panel-notes" data-i18n="tab_notes"></button>
+      </div>
+      <div id="filter-pin" class="bar-pin"></div>
+    </div>
   </div>
   <div id="site-bar" class="site-bar"></div>
   <p id="date-note" class="hint wrap" hidden></p>

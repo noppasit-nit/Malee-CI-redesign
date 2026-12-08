@@ -471,6 +471,106 @@ def build_items(config, tables, warnings) -> list:
     return items
 
 
+# Label file already stores these four names. The map is only a fallback
+# from the item's own format column when that cell is blank.
+FORMAT4 = {
+    "video": "video",
+    "photo": "single_photo",
+    "album": "multi_photo",
+    "carousel": "multi_photo",
+    "text": "text",
+    "": "no data",
+}
+
+
+def caption_contains_quote(caption: str, quote: str) -> bool:
+    """True when the quote sits inside the caption. A blank quote is allowed.
+
+    Some quotes drop line breaks the stored caption still has, so a miss is
+    checked again with the whitespace removed. An image-labelled post has no quote.
+    """
+    text = (quote or "").strip()
+    if not text:
+        return True
+    body = caption or ""
+    if text in body:
+        return True
+    return re.sub(r"\s+", "", text) in re.sub(r"\s+", "", body)
+
+
+def attach_post_labels(items: list, rows: list | None, warnings: list) -> None:
+    """Copy theme labels onto brand posts, joined on the post URL.
+
+    The file is data/themes/post_labels.csv. data/labels.csv is the sentiment
+    file, so this is not read from data/post_labels.csv. The second theme is
+    stored as theme2.
+
+    Every brand post is joined, including the three X posts. Those three are
+    type public on the X row and become brand only when labels.csv is applied,
+    so this runs after apply_labels. A row whose in_tables is not yes still
+    receives the fields. Those six rows stay out of the aggregate tables.
+    """
+    by_url = {}
+    for row in rows or []:
+        url = (row.get("post_url") or "").strip()
+        if url:
+            by_url[url] = row
+    for item in items:
+        if item.get("kind") != "post" or item.get("type") != "brand":
+            continue
+        url = item.get("url") or ""
+        row = by_url.get(url)
+        if not row:
+            warnings.append("no post_labels row: " + url)
+            continue
+        raw_format = (row.get("format") or "").strip()
+        quote = (row.get("evidence_quote") or "").strip()
+        item["theme4"] = (row.get("theme") or "").strip()
+        item["theme2"] = (row.get("theme2") or "").strip()
+        item["format4"] = raw_format or FORMAT4.get(item.get("format") or "", "no data")
+        item["page_column"] = (row.get("page_column") or "").strip()
+        item["platform"] = (row.get("platform") or "").strip()
+        item["in_tables"] = (row.get("in_tables") or "").strip()
+        item["theme_evidence"] = {
+            "quote": quote,
+            "reason": (row.get("reason") or "").strip(),
+            "caption_source": (row.get("caption_source") or "").strip(),
+            "labeled_at": (row.get("labeled_at") or "").strip(),
+        }
+        if not caption_contains_quote(item.get("title") or "", quote):
+            warnings.append("post_labels quote is not in the caption: " + url)
+
+
+def combined_theme_aggregates(raw: dict | None) -> dict | None:
+    """Eight windows, all platforms combined, copied from themes/aggregates.json.
+
+    Per-platform tables and the gap check stay in that file. This does not
+    recompute a count.
+    """
+    if not isinstance(raw, dict):
+        return None
+    windows = {}
+    for key, window in (raw.get("windows") or {}).items():
+        if not isinstance(window, dict):
+            continue
+        windows[key] = {
+            "start": window.get("start") if window.get("start") is not None else "",
+            "end": window.get("end") if window.get("end") is not None else "",
+            "definition": window.get("definition") or "",
+            "combined_all_platforms": window.get("combined_all_platforms"),
+        }
+    return {
+        "source": "themes/aggregates.json",
+        "generated_from": raw.get("generated_from") or "",
+        "collected_date": raw.get("collected_date") or "",
+        "timezone": raw.get("timezone") or "",
+        "page_columns": raw.get("page_columns") or {},
+        "rivals": raw.get("rivals") or [],
+        "method": raw.get("method") or "",
+        "windows": windows,
+    }
+
+
 def apply_labels(items: list, labels: list | None, config: dict, warnings: list) -> bool:
     if not labels:
         return False
@@ -1116,6 +1216,7 @@ TRACKED_SOURCES = [
     "alerts.json",
     "recommendations.json",
     "history.json",
+    "themes/post_labels.csv",
 ]
 
 
@@ -1202,9 +1303,17 @@ def compile_data(data_dir: Path, out_path: Path) -> dict:
     recommendations = read_json(data_dir, "recommendations.json", missing)
     # history.json is appended by a refresh. This build only copies it. It does not invent months.
     history = read_json(data_dir, "history.json", missing)
+    themes_dir = data_dir / "themes"
+    missing_before = len(missing)
+    post_labels = read_csv(themes_dir, "post_labels.csv", missing)
+    theme_notes = read_json(themes_dir, "notes.json", missing)
+    theme_aggregates_raw = read_json(themes_dir, "aggregates.json", missing)
+    for index in range(missing_before, len(missing)):
+        missing[index] = "themes/" + missing[index]
 
     items = build_items(config, tables, warnings)
     labels_on = apply_labels(items, labels, config, warnings)
+    attach_post_labels(items, post_labels, warnings)
     apply_checky(items, checky, config)
     mark_mention_keep(items)
     docs_media = ROOT
@@ -1288,6 +1397,8 @@ def compile_data(data_dir: Path, out_path: Path) -> dict:
         "products": config.get("products") or [],
         "role_labels": config.get("role_labels") or {},
         "items": items,
+        "theme_notes": theme_notes,
+        "theme_aggregates": combined_theme_aggregates(theme_aggregates_raw),
         "accounts": accounts,
         "social_accounts": social_accounts,
         "ad_counts": ad_counts,

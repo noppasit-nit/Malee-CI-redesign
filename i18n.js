@@ -311,6 +311,39 @@ const I18N = {
     filter_7: "7 days",
     filter_30: "30 days",
     filter_all: "All",
+    preset_week: "This week",
+    preset_last7: "Last 7 days",
+    preset_month: "This month",
+    preset_last30: "Last 30 days",
+    preset_year: "This year",
+    partial: "partial",
+    na: "n/a",
+    col_tipco_hs: "Tipco juice",
+    col_tipco_wh: "Tipco herb",
+    col_avg: "Rivals average",
+    col_signal: "Signal",
+    themes_title: "Themes",
+    formats_title: "Formats",
+    row_trends_culture: "Trends & Culture",
+    row_consumer_engagement: "Consumer Engagement",
+    row_branding_storytelling: "Branding & Storytelling",
+    row_sales_promotion: "Sales & Promotion",
+    row_in_2_themes: "In 2 or more themes",
+    row_total: "Total",
+    row_video: "Video",
+    row_photo: "Photo",
+    row_single_photo: "Single photo",
+    row_multi_photo: "Multi-photo",
+    row_text: "Text",
+    signal_gap: "▼ Gap",
+    signal_strong: "▲ Strong",
+    what_counts: "What counts here",
+    include_malee: "+ Include Malee",
+    cal_prev_month: "Previous month",
+    cal_next_month: "Next month",
+    cal_prev_year: "Previous year",
+    cal_next_year: "Next year",
+    cal_dow: "Mon,Tue,Wed,Thu,Fri,Sat,Sun",
     not_collected: "not collected",
     sort_label: "Sort",
     sort_new: "Newest",
@@ -715,6 +748,39 @@ const I18N = {
     filter_7: "7 วัน",
     filter_30: "30 วัน",
     filter_all: "ทั้งหมด",
+    preset_week: "สัปดาห์นี้",
+    preset_last7: "7 วันที่แล้ว",
+    preset_month: "เดือนนี้",
+    preset_last30: "30 วันที่แล้ว",
+    preset_year: "ปีนี้",
+    partial: "บางส่วน",
+    na: "n/a",
+    col_tipco_hs: "ทิปโก้ น้ำผลไม้",
+    col_tipco_wh: "ทิปโก้ สมุนไพร",
+    col_avg: "ค่าเฉลี่ยคู่แข่ง",
+    col_signal: "สัญญาณ",
+    themes_title: "ธีม",
+    formats_title: "รูปแบบ",
+    row_trends_culture: "เทรนด์และวัฒนธรรม",
+    row_consumer_engagement: "การมีส่วนร่วม",
+    row_branding_storytelling: "แบรนด์และเรื่องราว",
+    row_sales_promotion: "การขายและโปรโมชัน",
+    row_in_2_themes: "อยู่ใน 2 ธีมขึ้นไป",
+    row_total: "รวม",
+    row_video: "วิดีโอ",
+    row_photo: "รูปภาพ",
+    row_single_photo: "รูปเดียว",
+    row_multi_photo: "หลายรูป",
+    row_text: "ข้อความ",
+    signal_gap: "▼ ตามหลัง",
+    signal_strong: "▲ นำ",
+    what_counts: "นับอะไรที่นี่",
+    include_malee: "+ รวมมาลี",
+    cal_prev_month: "เดือนก่อน",
+    cal_next_month: "เดือนถัดไป",
+    cal_prev_year: "ปีก่อน",
+    cal_next_year: "ปีถัดไป",
+    cal_dow: "จ.,อ.,พ.,พฤ.,ศ.,ส.,อา.",
     not_collected: "ยังไม่ได้เก็บ",
     sort_label: "เรียง",
     sort_new: "ใหม่สุด",
@@ -851,104 +917,4 @@ const LINE_TH = {
   "Decision memo by end of Q1; Malee organic positive share holds or rises vs Cocomax": "บันทึกการตัดสินใจภายในสิ้นไตรมาสที่ 1 และสัดส่วนเชิงบวกแบบออร์แกนิกของมาลีทรงตัวหรือสูงขึ้นเมื่อเทียบกับโคโค่แม็ก",
   "Negative fulfilment comments per campaign (target 0); sell-through and waitlist size": "คอมเมนต์เชิงลบเรื่องการจัดส่งต่อแคมเปญ (เป้าหมาย 0) พร้อมยอดขายและขนาดรายชื่อรอ",
   "Share of Malee positive items with a product topic (taste/price/quality) up month on month": "สัดส่วนรายการเชิงบวกของมาลีที่มีหัวข้อสินค้า (รสชาติ ราคา คุณภาพ) สูงขึ้นเมื่อเทียบเดือนก่อน"
-};
-
-var THEME_IDEAS = {
-  promo: {
-    en: [
-      "Put the price and the end date in the first two lines. The matched promo captions that name a baht price do this.",
-      "If the post is a giveaway, say what is given in the same caption. The rule matches posts that use แจก.",
-      "Keep one offer in the post. A second offer in the same caption is a different post in this file."
-    ],
-    th: [
-      "ใส่ราคาและวันสิ้นสุดในสองบรรทัดแรก โพสต์โปรที่ระบุราคาเป็นบาทในไฟล์นี้ทำแบบนั้น",
-      "ถ้าเป็นโพสต์แจกของ ให้บอกในแคปชันเดียวกันว่าแจกอะไร กฎนี้จับโพสต์ที่มีคำว่าแจกซึ่งทำแบบนั้น",
-      "หนึ่งโพสต์หนึ่งข้อเสนอ ข้อเสนอที่สองในแคปชันเดียวกันเป็นคนละโพสต์ในไฟล์นี้"
-    ]
-  },
-  new_product: {
-    en: [
-      "Open with the new name. The highest posts in this theme start with a new line such as Cocomax Plus Magnesium or Just Squeezed.",
-      "Say the one new thing, such as magnesium or the fruit, in that first sentence.",
-      "Use one product in the post. The matched launch captions name one line."
-    ],
-    th: [
-      "ขึ้นต้นด้วยชื่อสินค้าใหม่ โพสต์ที่การมีส่วนร่วมสูงในธีมนี้ขึ้นต้นด้วยไลน์ใหม่ เช่น โคโค่แม็กพลัสแมกนีเซียม หรือ Just Squeezed",
-      "บอกสิ่งที่ใหม่เพียงอย่างเดียว เช่น แมกนีเซียมหรือผลไม้ ในประโยคแรกนั้น",
-      "หนึ่งโพสต์หนึ่งสินค้า แคปชันเปิดตัวที่ตรงกฎระบุไลน์เดียว"
-    ]
-  },
-  recipe: {
-    en: [
-      "Name the menu in the first line, as the IF matcha and IF coconut-coffee captions do.",
-      "Write the short steps in the caption rather than only on the picture.",
-      "On TikTok, use the format field the matched posts already use. Do not assume a format the file did not record."
-    ],
-    th: [
-      "ตั้งชื่อเมนูในบรรทัดแรก แบบแคปชันอีฟมัทฉะและอีฟกาแฟน้ำมะพร้าว",
-      "เขียนขั้นตอนสั้นๆ ในแคปชัน ไม่ใช่ไว้บนรูปอย่างเดียว",
-      "บนทิกท็อก ให้ใช้รูปแบบที่โพสต์ที่ตรงกฎบันทึกไว้แล้ว อย่าสมมติรูปแบบที่ไฟล์ไม่ได้บันทึก"
-    ]
-  },
-  presenter: {
-    en: [
-      "Put the product in the same sentence as the presenter. The highest Facebook posts in this theme are Cocomax posts that name Billkin and the magnesium line together.",
-      "On X, this theme is mostly posts typed fan. Read an X spike here as fan talk, not as the brand posting more.",
-      "Add one product fact, taste, price, or what is new, in the brand's own presenter post."
-    ],
-    th: [
-      "ใส่ชื่อสินค้าในประโยคเดียวกับพรีเซนเตอร์ โพสต์เฟซบุ๊กที่การมีส่วนร่วมสูงในธีมนี้เป็นโพสต์โคโค่แม็กที่ระบุบิวกิ้นและไลน์แมกนีเซียมพร้อมกัน",
-      "บน X ธีมนี้ส่วนใหญ่เป็นโพสต์ประเภทแฟน ให้อ่านยอดที่พุ่งบน X ว่าเป็นการคุยของแฟน ไม่ใช่แบรนด์โพสต์มากขึ้น",
-      "ใส่ข้อเท็จจริงของสินค้าหนึ่งอย่าง รสชาติ ราคา หรือสิ่งที่ใหม่ ในโพสต์พรีเซนเตอร์ของแบรนด์เอง"
-    ]
-  },
-  seasonal: {
-    en: [
-      "Name the occasion in the first line. Matched captions name Loy Krathong, Christmas, or Chinese New Year.",
-      "Name the drink in the next line of that same caption.",
-      "Keep the festival name and the drink together. Do not add a claim the caption does not make."
-    ],
-    th: [
-      "ระบุเทศกาลในบรรทัดแรก แคปชันที่ตรงกฎระบุลอยกระทง คริสต์มาส หรือตรุษจีน",
-      "ระบุเครื่องดื่มในบรรทัดถัดไปของแคปชันเดียวกัน",
-      "ให้ชื่อเทศกาลกับชื่อเครื่องดื่มอยู่ด้วยกัน อย่าเพิ่มข้ออ้างที่แคปชันไม่ได้บอก"
-    ]
-  },
-  complaint_response: { en: [], th: [] },
-  product: {
-    en: [
-      "Name the drink in the first line. The posts this rule matches do that with coconut water, juice, or tea.",
-      "If a presenter is also tagged, put the drink in the same sentence as the name.",
-      "One drink per post, matching the captions that name a single product."
-    ],
-    th: [
-      "ระบุชื่อเครื่องดื่มในบรรทัดแรก โพสต์ที่ตรงกฎนี้ทำแบบนั้นกับน้ำมะพร้าว น้ำผลไม้ หรือชา",
-      "ถ้ามีป้ายพรีเซนเตอร์ด้วย ให้ใส่ชื่อเครื่องดื่มในประโยคเดียวกับชื่อคน",
-      "หนึ่งโพสต์หนึ่งเครื่องดื่ม ตามแคปชันที่ระบุสินค้าเดียว"
-    ]
-  },
-  campaign: {
-    en: [
-      "Name the activity in the first line. Matched captions use words such as activity, invite, or giveaway.",
-      "Say what the reader does next, in that same caption.",
-      "Keep the activity to one post."
-    ],
-    th: [
-      "ระบุชื่อกิจกรรมในบรรทัดแรก แคปชันที่ตรงกฎใช้คำว่ากิจกรรม ชวน หรือแจก",
-      "บอกในแคปชันเดียวกันว่าผู้อ่านต้องทำอะไรต่อ",
-      "หนึ่งกิจกรรมต่อหนึ่งโพสต์"
-    ]
-  },
-  corporate: {
-    en: [
-      "Lead with the award or company fact. Matched captions name Superbrands or an award.",
-      "Keep the drink name in the same post so it is not only a company announcement.",
-      "One company fact per post."
-    ],
-    th: [
-      "ขึ้นต้นด้วยรางวัลหรือข้อเท็จจริงของบริษัท แคปชันที่ตรงกฎระบุ Superbrands หรือรางวัล",
-      "ใส่ชื่อเครื่องดื่มในโพสต์เดียวกัน เพื่อไม่ให้เหลือแค่ประกาศองค์กร",
-      "หนึ่งข้อเท็จจริงของบริษัทต่อหนึ่งโพสต์"
-    ]
-  }
 };

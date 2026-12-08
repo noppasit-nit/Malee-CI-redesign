@@ -484,8 +484,57 @@ details[open] > summary.toggle::before, button.toggle[aria-expanded="true"] .che
 .attention-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-4); }
 .ex-block { padding: var(--space-4) 0; border-top: 1px solid var(--line); }
 .ex-posts { display: grid; grid-template-columns: 1fr; gap: 0; min-width: 0; max-width: 100%; }
-#gap-themes table, #gap-formats table { width: max-content; min-width: 100%; }
-#gap-themes th, #gap-themes td, #gap-formats th, #gap-formats td { white-space: nowrap; }
+.count-scroll { overflow-x: auto; max-width: 100%; }
+.count-table { border-collapse: separate; border-spacing: 0; width: max-content; min-width: 100%; }
+.count-table th, .count-table td { border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 6px 8px; text-align: end; white-space: nowrap; vertical-align: top; background: var(--bg); }
+.count-table th:first-child, .count-table .pin-name, .count-table .pin-grp { text-align: start; }
+.count-table .pin-grp[rowspan] { vertical-align: middle; }
+.count-table thead th { font-weight: 600; }
+.count-table tr.thick th, .count-table tr.thick td { border-top: 3px solid var(--ink); }
+.count-table tr.row-total th, .count-table tr.row-total td { font-weight: 700; }
+.count-table tr.row-extra th, .count-table tr.row-extra td { color: #5C5852; font-weight: 400; }
+.count-table .pin-malee { box-shadow: inset 2px 0 0 #8ECAE6, inset -2px 0 0 #8ECAE6; }
+.count-table td.cmp-above { background: var(--up-bg); color: var(--up-ink); }
+.count-table td.cmp-below { background: var(--down-bg); color: var(--down-ink); }
+.partial-note { display: block; color: #5C5852; font-size: 14px; font-weight: 400; }
+.signal-pill { display: inline-block; border: 0; border-radius: 999px; padding: 2px 10px; font: inherit; font-weight: 600; cursor: pointer; min-height: 32px; }
+.signal-pill.gap { background: var(--down-bg); color: var(--down-ink); }
+.signal-pill.strong { background: var(--up-bg); color: var(--up-ink); }
+.sig-under { display: none; }
+.what-counts { margin: 8px 0 16px; }
+.what-counts summary { cursor: pointer; }
+.what-counts li { margin: 6px 0; max-width: 66ch; }
+.cell-flash { outline: 3px solid #0072B2; outline-offset: -3px; }
+@media (prefers-reduced-motion: no-preference) {
+  .cell-flash { animation: cell-flash 1.2s ease forwards; }
+}
+@keyframes cell-flash {
+  0% { outline-color: #0072B2; }
+  100% { outline-color: transparent; }
+}
+.date-pop { position: absolute; z-index: 50; background: var(--bg); border: 1px solid var(--line); padding: 8px; margin-top: 4px; }
+.date-pop .chips { display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 8px; }
+.cal-nav { display: flex; align-items: center; justify-content: space-between; gap: 4px; margin-bottom: 4px; }
+.cal-nav button { border: 1px solid var(--line); background: transparent; min-height: 36px; padding: 2px 8px; }
+.cal-grid { display: grid; grid-template-columns: repeat(7, 2.1rem); gap: 2px; }
+.cal-grid span, .cal-grid button { text-align: center; min-height: 32px; }
+.cal-grid button { border: 1px solid transparent; background: transparent; padding: 0; }
+.cal-grid button.in-range { background: #E7F2F9; }
+.cal-grid button.is-edge { border-color: var(--ink); }
+.cal-grid button.out { color: #5C5852; }
+.drill-chips { display: flex; flex-wrap: wrap; gap: 4px; margin: 8px 0; }
+.drill-chips .chip { cursor: default; }
+@media (max-width: 700px) {
+  .count-table .pin-grp, .count-table .pin-name, .count-table .pin-span, .count-table .pin-malee { position: sticky; z-index: 2; }
+  .count-table .pin-grp { left: 0; min-width: var(--grp-w, 0px); vertical-align: middle; }
+  .count-table .pin-name { left: var(--grp-w, 0px); min-width: var(--name-w, 8rem); max-width: 9.5rem; white-space: normal; }
+  .count-table .pin-name.pin-span { left: 0; max-width: none; }
+  .count-table .pin-malee { left: calc(var(--grp-w, 0px) + var(--name-w, 8rem)); }
+  .count-table td.cmp-above.pin-malee { background: var(--up-bg); }
+  .count-table td.cmp-below.pin-malee { background: var(--down-bg); }
+  .count-table .sig-col { display: none; }
+  .sig-under { display: block; margin-top: 4px; }
+}
 .ex-post { min-width: 0; max-width: 100%; }
 .ex-post .bhead { flex-wrap: wrap; min-width: 0; }
 h2, h3, [role="tabpanel"], .click-list, #cw-top-detail, button.gap-num, button.bxp-num, button.gap-marker { scroll-margin-top: var(--pin, 16rem); }

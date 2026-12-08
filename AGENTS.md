@@ -18,7 +18,8 @@
 ## 4. Look
 - Palette: Malee #0072B2 with an "Us" tag, Cocomax #E69F00, IF #7B4FA3, Unif #56B4E9, Tipco #CC79A7.
 - Red/green only for worse/better, always with an arrow, a signed number and a word; neutral surfaces.
-- No decorative gradients (OK only for a continuous data scale), drop shadows, glass, glow, emoji icons or card-in-card.
+- No decorative gradients (OK only for a continuous data scale), drop shadows, glass, glow, or card-in-card.
+- Emoji only on these controls: 📅 date, 🏷️ brand, 📱 platform, 🔄 reset, 📖 What counts here. Never in data cells or signals.
 - Colour vs the rival average only past the cutoffs in `COMPARE` in app.js.
 
 ## 5. UI patterns

@@ -488,6 +488,7 @@ details[open] > summary.toggle::before, button.toggle[aria-expanded="true"] .che
 .count-table { border-collapse: separate; border-spacing: 0; width: max-content; min-width: 100%; }
 .count-table th, .count-table td { border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 6px 8px; text-align: end; white-space: nowrap; vertical-align: top; background: var(--bg); }
 .count-table th:first-child, .count-table .pin-name, .count-table .pin-grp { text-align: start; }
+.count-table .pin-grp[rowspan] { vertical-align: middle; }
 .count-table thead th { font-weight: 600; }
 .count-table tr.thick th, .count-table tr.thick td { border-top: 3px solid var(--ink); }
 .count-table tr.row-total th, .count-table tr.row-total td { font-weight: 700; }
@@ -524,9 +525,10 @@ details[open] > summary.toggle::before, button.toggle[aria-expanded="true"] .che
 .drill-chips { display: flex; flex-wrap: wrap; gap: 4px; margin: 8px 0; }
 .drill-chips .chip { cursor: default; }
 @media (max-width: 700px) {
-  .count-table .pin-grp, .count-table .pin-name, .count-table .pin-malee { position: sticky; z-index: 2; }
-  .count-table .pin-grp { left: 0; min-width: var(--grp-w, 0px); }
+  .count-table .pin-grp, .count-table .pin-name, .count-table .pin-span, .count-table .pin-malee { position: sticky; z-index: 2; }
+  .count-table .pin-grp { left: 0; min-width: var(--grp-w, 0px); vertical-align: middle; }
   .count-table .pin-name { left: var(--grp-w, 0px); min-width: var(--name-w, 8rem); max-width: 9.5rem; white-space: normal; }
+  .count-table .pin-name.pin-span { left: 0; max-width: none; }
   .count-table .pin-malee { left: calc(var(--grp-w, 0px) + var(--name-w, 8rem)); }
   .count-table td.cmp-above.pin-malee { background: var(--up-bg); }
   .count-table td.cmp-below.pin-malee { background: var(--down-bg); }

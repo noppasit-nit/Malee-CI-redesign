@@ -3528,6 +3528,10 @@
     if (value === "n/a") return t("na");
     return String(value);
   }
+  function avgText(value) {
+    if (typeof value !== "number") return cellText(value);
+    return value.toFixed(1);
+  }
   function signalHtml(row, kind, under) {
     var sig = row.signal && row.signal.signal;
     if (sig !== "gap" && sig !== "strong") {
@@ -3577,8 +3581,8 @@
     var nameW = kind === "format" ? "7.5rem" : "9.5rem";
     var html = '<section id="' + kind + '-block"><h2>' + esc(title) + "</h2>";
     html += '<div class="count-scroll table-scroll"><table class="count-table" id="' + kind + '-table" data-kind="' + kind + '" style="--grp-w:' + grp + ';--name-w:' + nameW + '"><thead><tr>';
-    if (kind === "format") html += '<th class="pin-grp"></th>';
-    html += '<th class="pin-name"></th>';
+    if (kind === "format") html += '<th class="pin-span" colspan="2"></th>';
+    else html += '<th class="pin-name"></th>';
     built.cols.forEach(function (col) {
       var note = built.partial[col] ? '<span class="partial-note">' + esc(t("partial")) + "</span>" : "";
       var cls = col === "malee" ? ' class="pin-malee"' : "";
@@ -3590,20 +3594,25 @@
       var grey = row.row === "in_2_themes" ? " row-extra" : "";
       var bold = row.row === "total" ? " row-total" : "";
       html += '<tr class="' + (extra || "") + thick + grey + bold + '" data-row="' + esc(row.row) + '">';
-      if (kind === "format" && extra !== "photo-2") {
-        if (row.row === "single_photo") html += '<th class="pin-grp" rowspan="2">' + esc(t("row_photo")) + "</th>";
-        else if (row.row !== "multi_photo") html += '<th class="pin-grp"></th>';
+      if (kind === "format" && row.row === "single_photo") {
+        html += '<th class="pin-grp" rowspan="2">' + esc(t("row_photo")) + "</th>";
+        html += '<th class="pin-name">' + esc(rowLabel(row.row)) + signalHtml(row, kind, true) + "</th>";
+      } else if (kind === "format" && row.row === "multi_photo") {
+        html += '<th class="pin-name">' + esc(rowLabel(row.row)) + signalHtml(row, kind, true) + "</th>";
+      } else if (kind === "format") {
+        html += '<th class="pin-name pin-span" colspan="2">' + esc(rowLabel(row.row)) + signalHtml(row, kind, true) + "</th>";
+      } else {
+        html += '<th class="pin-name">' + esc(rowLabel(row.row)) + signalHtml(row, kind, true) + "</th>";
       }
-      html += '<th class="pin-name">' + esc(rowLabel(row.row)) + signalHtml(row, kind, true) + "</th>";
       built.cols.forEach(function (col) {
         var st = built.status[col] ? built.status[col].status : "no_data";
         html += countCellHtml(kind, row, col, st);
       });
       var avgId = kind + "|" + row.row + "|rivals_avg";
-      var avgText = cellText(row.rivals_avg);
+      var avgShown = avgText(row.rivals_avg);
       var avgInner = typeof row.rivals_avg === "number"
-        ? '<button type="button" class="gap-num" data-cell="' + esc(avgId) + '" data-n="' + String(row.rivals_avg) + '">' + esc(avgText) + "</button>"
-        : esc(avgText);
+        ? '<button type="button" class="gap-num" data-cell="' + esc(avgId) + '" data-n="' + String(row.rivals_avg) + '">' + esc(avgShown) + "</button>"
+        : esc(avgShown);
       html += '<td data-cell="' + esc(avgId) + '" data-value="' + esc(row.rivals_avg) + '">' + avgInner + "</td>";
       html += '<td class="sig-col" data-signal-for="' + esc(kind + "|" + row.row) + '" data-signal="' + esc((row.signal && row.signal.signal) || "") + '">' + signalHtml(row, kind, false) + "</td></tr>";
     }

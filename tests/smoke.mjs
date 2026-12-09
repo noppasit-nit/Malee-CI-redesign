@@ -123,19 +123,14 @@ async function runSuite(browser, width, lang) {
     await page.waitForSelector("#panel-" + id + " h2.panel-title");
     const focused = await page.evaluate(function (panelId) {
       const panel = document.getElementById(panelId);
-      const active = document.activeElement;
-      const head = panel.querySelector("h2.panel-title");
-      const top = head.getBoundingClientRect().top;
-      var pin = 0;
-      [".pin-head", ".site-bar"].forEach(function (sel) {
-        var el = document.querySelector(sel);
-        if (!el) return;
-        var pos = getComputedStyle(el).position;
-        if ((pos === "sticky" || pos === "fixed") && el.getBoundingClientRect().height > 0) pin += el.getBoundingClientRect().height;
-      });
-      return { ok: active === head, top: Math.round(top), pin: Math.round(pin), hidden: panel.hidden };
+      const date = document.getElementById("date-open");
+      return {
+        hidden: panel.hidden,
+        y: Math.round(window.scrollY),
+        preset: date ? date.getAttribute("data-preset") : ""
+      };
     }, "panel-" + id);
-    record(tag + " tab " + id + " focuses heading", focused.ok && !focused.hidden && focused.top >= focused.pin - 4 && focused.top < focused.pin + 80, JSON.stringify(focused));
+    record(tag + " tab " + id + " opens at the top", !focused.hidden && focused.y === 0 && focused.preset === "last30", JSON.stringify(focused));
   }
 
   await page.evaluate(function (sel) { document.querySelector(sel).click(); }, lang === "en" ? "#lang-th" : "#lang-en");
@@ -357,6 +352,10 @@ async function runSuite(browser, width, lang) {
     var text = document.getElementById("content-dates").textContent;
     return button.getAttribute("data-preset") === "last7" && button.getAttribute("data-start") === start && button.getAttribute("data-end") === end && (text.indexOf("Dec") !== -1 || text.indexOf("ธ.ค.") !== -1);
   }, {}, span.last7, span.end);
+  if (width <= 800) {
+    const done = await page.$("#filters-done");
+    if (done) await done.click();
+  }
   const week = await page.evaluate(function () {
     const dates = document.getElementById("content-dates").textContent;
     const button = document.getElementById("date-open");

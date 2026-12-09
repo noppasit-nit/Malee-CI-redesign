@@ -733,6 +733,8 @@
       button.setAttribute("aria-selected", on ? "true" : "false");
       button.tabIndex = on ? 0 : -1;
     });
+    var scoreSwitch = document.getElementById("score-switch");
+    if (scoreSwitch) scoreSwitch.hidden = state.tab !== "overview" && state.tab !== "scores";
     renderSiteBar();
     if (state.tab === "posts") drawRhythm();
     if (state.tab === "scores") {
@@ -1384,15 +1386,32 @@
       }
     }
   }
+  function adsTake(rows) {
+    var best = null;
+    var maleeN = null;
+    rows.forEach(function (row) {
+      var official = row.metrics && row.metrics.official_count;
+      var n = official && official.display != null && official.display !== "" ? Number(String(official.display).replace(/,/g, "")) : null;
+      if (n == null || !isFinite(n)) return;
+      if (row.brand === "malee" && maleeN == null) maleeN = groupNum(String(official.display));
+      var pageLabel = row.page && String(row.page).toLowerCase() !== String(brandName(row.brand)).toLowerCase() ? row.page : "";
+      var name = pageLabel || brandName(row.brand);
+      if (!best || n > best.n) best = { n: n, name: name, shown: groupNum(String(official.display)), brand: row.brand };
+    });
+    if (!best) return t("followers_note");
+    if (maleeN != null && best.brand !== "malee") return t("ads_take_malee").replace("{top}", best.name).replace("{n}", best.shown).replace("{m}", maleeN);
+    return t("ads_take").replace("{top}", best.name).replace("{n}", best.shown);
+  }
   function adsRunningHtml() {
+    var rows = (state.data.ad_counts || []).filter(function (row) {
+      return !row.brand || state.brands.has(row.brand);
+    });
     var html = '<section class="sheet" id="ads-running"><h2><span class="em">📣</span>' + esc(t("ads_running")) + "</h2>";
+    html += '<p class="takeaway">' + esc(platformOn("facebook") && rows.length ? adsTake(rows) : t("ads_not_here")) + "</p>";
     html += '<details class="what-counts"><summary>' + esc(t("ads_what")) + "</summary><p>" + esc(t("ads_what_body")) + "</p></details>";
     if (!platformOn("facebook")) {
       return html + '<p class="empty-line">' + esc(t("ads_not_here")) + "</p></section>";
     }
-    var rows = (state.data.ad_counts || []).filter(function (row) {
-      return !row.brand || state.brands.has(row.brand);
-    });
     if (!rows.length) return html + "<p>" + nodata() + "</p></section>";
     html += '<div class="table-scroll"><table class="count-table ads-table"><thead><tr><th>' + esc(t("brand")) + "</th><th>" + esc(t("ads_count")) + "</th><th>" + esc(t("note")) + "</th></tr></thead><tbody>";
     rows.forEach(function (row) {
@@ -1406,7 +1425,8 @@
       var note = "";
       if (row.has_next_page || row.count_complete === false) note = t("ads_partial_page");
       else if (offN === 0) note = t("ads_measured_zero");
-      html += "<tr><th>" + (brand ? brandLogo(brand) : "") + "<span>" + esc(brandName(row.brand) + pageLabel) + "</span></th><td>" + metric(official) + extra + "</td><td>" + esc(note) + "</td></tr>";
+      var us = brand && brand.us ? " ads-us" : "";
+      html += '<tr class="' + us.trim() + '"><th><span class="bn">' + (brand ? brandLogo(brand) : "") + "<span>" + esc(brandName(row.brand) + pageLabel) + "</span></span></th><td>" + metric(official) + extra + "</td><td>" + esc(note) + "</td></tr>";
     });
     return html + "</tbody></table></div></section>";
   }
@@ -3702,15 +3722,27 @@
     var brand = (state.data.brands || []).filter(function (row) { return row.id === COL_BRAND[col]; })[0];
     return '<span class="bh">' + (brand ? brandLogo(brand) : "") + "<span>" + esc(colLabel(col)) + "</span></span>";
   }
+  function photoCard(x, y, w, h, back) {
+    var sky = back || "#3D8FD6";
+    return '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="1.6" fill="' + sky + '"/>' +
+      '<circle cx="' + (x + w * 0.28) + '" cy="' + (y + h * 0.32) + '" r="' + (h * 0.12) + '" fill="#F6D34A"/>' +
+      '<path d="M' + x + " " + (y + h) + " L" + (x + w * 0.34) + " " + (y + h * 0.58) + " L" + (x + w * 0.55) + " " + (y + h * 0.78) + " L" + (x + w * 0.74) + " " + (y + h * 0.5) + " L" + (x + w) + " " + (y + h) + ' Z" fill="#3E9A4A"/>';
+  }
   function lineIcon(kind) {
-    var body = kind === "video"
-      ? '<rect x="2" y="6" width="13" height="12" fill="none" stroke="currentColor" stroke-width="1.6"></rect><path d="M16 9.5 22 6v12l-6-3.5z" fill="none" stroke="currentColor" stroke-width="1.6"></path>'
-      : kind === "multi_photo"
-      ? '<rect x="7" y="3" width="13" height="11" fill="none" stroke="currentColor" stroke-width="1.6"></rect><rect x="4" y="7" width="13" height="11" fill="#fff" stroke="currentColor" stroke-width="1.6"></rect><rect x="1" y="11" width="13" height="11" fill="#fff" stroke="currentColor" stroke-width="1.6"></rect>'
+    if (kind !== "single_photo" && kind !== "multi_photo" && kind !== "video" && kind !== "text") return "";
+    var body = kind === "multi_photo"
+      ? '<rect x="3.2" y="1.4" width="12.2" height="9.2" rx="1.4" fill="#F0B429"/>' +
+        '<rect x="1.2" y="4.2" width="12.2" height="9.2" rx="1.4" fill="#D5DEE7"/>' +
+        photoCard(5.2, 7.2, 16.2, 14.2)
+      : kind === "video"
+      ? photoCard(2, 4.2, 20, 15.6) + '<path d="M9.2 8.6 L16.4 12 L9.2 15.4 Z" fill="#fff"/>'
       : kind === "text"
-      ? '<path d="M4 7h16M4 12h16M4 17h10" fill="none" stroke="currentColor" stroke-width="1.6"></path>'
-      : '<rect x="3" y="5" width="18" height="14" fill="none" stroke="currentColor" stroke-width="1.6"></rect><circle cx="8" cy="10" r="1.3" fill="currentColor"></circle><path d="M3 16l5-4 3 3 3-2 6 5" fill="none" stroke="currentColor" stroke-width="1.6"></path>';
-    return '<svg class="line-icon" viewBox="0 0 24 24" aria-hidden="true">' + body + "</svg>";
+      ? '<rect x="3" y="3" width="18" height="18" rx="2" fill="#F6E7C1"/>' +
+        '<rect x="6.2" y="7" width="11.6" height="1.7" rx="0.8" fill="#5C4A32"/>' +
+        '<rect x="6.2" y="11" width="11.6" height="1.7" rx="0.8" fill="#C4A46A"/>' +
+        '<rect x="6.2" y="15" width="7.4" height="1.7" rx="0.8" fill="#8A6A3B"/>'
+      : photoCard(2, 4, 20, 16);
+    return '<svg class="format-ico" viewBox="0 0 24 24" aria-hidden="true">' + body + "</svg>";
   }
   function formatName(key) {
     return lineIcon(key) + "<span>" + esc(rowLabel(key)) + "</span>";
@@ -4363,9 +4395,12 @@
     if (channel === "instagram") return [];
     var bounds = contentBounds();
     return state.data.items.filter(function (item) {
-      if (item.kind !== "post" || item.brand !== brand || item.channel !== channel) return false;
+      if (item.brand !== brand) return false;
+      if (!dateIn(item.date, bounds.start, bounds.end) || !passContentFilters(item)) return false;
+      if (channel === "facebook" || channel === "tiktok") return countedPost(item) && (item.platform || item.channel) === channel;
+      if (item.kind !== "post" || item.channel !== channel) return false;
       if (channel === "x" && !item.official) return false;
-      return dateIn(item.date, bounds.start, bounds.end) && passContentFilters(item);
+      return true;
     });
   }
   function sumPresent(posts, keys) {
@@ -4415,6 +4450,24 @@
       return { brand: brand, cells: cells };
     }).filter(Boolean);
   }
+  function bxpTake(rows) {
+    function best(channel, field) {
+      var top = null;
+      rows.forEach(function (row) {
+        var n = row.cells[channel] && row.cells[channel][field];
+        if (typeof n !== "number") return;
+        if (!top || n > top.n) top = { n: n, name: row.brand.name };
+      });
+      return top;
+    }
+    var fb = best("facebook", "likes");
+    var tt = best("tiktok", "views");
+    if (!fb || !tt) return t("followers_note");
+    var likes = groupNum(String(fb.n));
+    var views = groupNum(String(tt.n));
+    if (fb.name === tt.name) return t("bxp_take_one").replace("{name}", fb.name).replace("{likes}", likes).replace("{views}", views);
+    return t("bxp_take_two").replace("{fb}", fb.name).replace("{likes}", likes).replace("{tt}", tt.name).replace("{views}", views);
+  }
   function bxpText(value) {
     if (value == null || value === "") return "–";
     return groupNum(value);
@@ -4439,6 +4492,7 @@
     var phone = window.matchMedia("(max-width: 800px)").matches;
     var groups = phone ? allGroups.filter(function (group) { return group[0] === (state.bxpGroup || "facebook"); }) : allGroups;
     var html = '<div class="box"><h2><span class="em">📊</span>' + esc(t("bxp_title")) + "</h2>";
+    html += '<p class="takeaway">' + esc(bxpTake(rows)) + "</p>";
     html += '<p><button type="button" class="bxp-csv">' + esc(t("download")) + "</button></p>";
     html += '<div class="bxp-switch" role="group" aria-label="' + esc(t("filter_platform")) + '">';
     allGroups.forEach(function (group) {
@@ -4456,7 +4510,7 @@
     });
     html += "</tr><tr><th class=\"sticky\"></th>";
     groups.forEach(function (group) {
-      var fields = group[0] === "instagram" ? [["fol", t("fol")]] : [["fol", t("fol")], ["postN", t("posts_word")], ["likes", t("likes_h")], ["views", t("views_h")], ["avg", t("avg_h")]];
+      var fields = group[0] === "instagram" ? [["fol", t("fol")]] : [["fol", t("fol")], ["postN", t("col_posts")], ["likes", t("likes_h")], ["views", t("views_h")], ["avg", t("avg_h")]];
       fields.forEach(function (field, index) {
         var token = group[0] + ":" + field[0];
         var active = state.bxpSort.indexOf(token + ":") === 0;
@@ -4581,8 +4635,8 @@
     if (!root || !pin) return;
     var bounds = contentBounds();
     var pinHtml = '<div class="bar-pin-row">';
-    pinHtml += '<p class="filter-summary" id="filter-summary">' + compactLine(bounds) + "</p>";
-    pinHtml += '<button type="button" class="edit-filters" id="edit-filters" aria-expanded="' + (state.filtersOpen ? "true" : "false") + '">' + esc(t("edit_filters")) + "</button>";
+    pinHtml += '<button type="button" class="filter-summary" id="filter-summary" aria-expanded="' + (state.filtersOpen ? "true" : "false") + '">' + compactLine(bounds) + "</button>";
+    pinHtml += '<button type="button" class="edit-filters" id="edit-filters" aria-expanded="' + (state.filtersOpen ? "true" : "false") + '">' + esc(t("filters_menu")) + " ▾</button>";
     pinHtml += '<button type="button" id="reset">🔄 ' + esc(t("reset")) + "</button>";
     if (state.backNav) pinHtml += '<button type="button" id="back-chip">' + esc(t("back")) + "</button>";
     pinHtml += "</div>";
@@ -4617,11 +4671,23 @@
     html += '<button type="button" class="chip" data-content-platform="instagram" disabled aria-disabled="true">' + esc(channelName("instagram")) + " · " + esc(t("not_collected")) + "</button>";
     var xOn = platformOn("x");
     html += '<button type="button" class="chip' + (xOn ? " on" : "") + '" data-content-platform="x" aria-pressed="' + (xOn ? "true" : "false") + '">' + esc(channelName("x")) + "</button></div>";
+    if (state.filtersOpen) html += '<p class="filter-done-row"><button type="button" id="filters-done">' + esc(t("filters_done")) + "</button></p>";
     html += "</div></div>";
     var note = document.getElementById("date-note");
     if (note) note.hidden = true;
-    root.className = "site-bar" + (state.filtersOpen ? " open" : "");
+    var wasOverlay = root.classList.contains("overlay");
+    var held = wasOverlay ? (state.filterSpacerH || 0) : root.offsetHeight;
+    if (state.filtersOpen && !wasOverlay) state.filterSpacerH = held;
+    if (!state.filtersOpen) state.filterSpacerH = 0;
+    root.className = "site-bar" + (state.filtersOpen ? " open overlay" : "");
     root.innerHTML = html;
+    var spacer = document.getElementById("filter-spacer");
+    var backdrop = document.getElementById("filter-backdrop");
+    if (spacer) {
+      spacer.hidden = !state.filtersOpen;
+      spacer.style.height = state.filtersOpen ? (state.filterSpacerH || 0) + "px" : "0px";
+    }
+    if (backdrop) backdrop.hidden = !state.filtersOpen;
     pinOffset();
   }
   function closePhoneFilters() {
@@ -4931,9 +4997,14 @@
       drawRhythm();
       return;
     }
-    if (event.target.id === "edit-filters") {
-      state.filtersOpen = !state.filtersOpen;
+    var summaryHit = event.target.closest && event.target.closest("#filter-summary");
+    var filtersBtn = event.target.id === "edit-filters";
+    var closeFilters = event.target.id === "filters-done" || event.target.id === "filter-backdrop";
+    if (summaryHit || filtersBtn || closeFilters) {
+      var filterY = window.scrollY;
+      state.filtersOpen = closeFilters ? false : !state.filtersOpen;
       renderSiteBar();
+      window.scrollTo(0, filterY);
       return;
     }
     if (event.target.id === "back-chip" && state.backNav) {
@@ -4955,7 +5026,6 @@
       state.datePreset = presetBtn.getAttribute("data-date-preset") || "week";
       state.dateOpen = false;
       state.pickPhase = "";
-      closePhoneFilters();
       clearTransient();
       keepScroll(function () { renderSections(); });
       return;
@@ -5030,7 +5100,6 @@
       if (brandId === "all") state.brands = new Set(ids);
       else if (state.brands.has(brandId)) state.brands.delete(brandId);
       else state.brands.add(brandId);
-      closePhoneFilters();
       clearTransient();
       keepScroll(function () { renderSections(); });
       return;
@@ -5047,7 +5116,6 @@
         else current.splice(at, 1);
         setPlatforms(current);
       }
-      closePhoneFilters();
       clearTransient();
       keepScroll(function () { renderSections(); });
       return;
@@ -5242,7 +5310,6 @@
         state.dateStart = state.dateEnd;
         state.dateEnd = swap;
       }
-      closePhoneFilters();
       clearTransient();
       keepScroll(function () { renderSections(); });
     }
@@ -5290,13 +5357,20 @@
     if (event.target.id === "price-max") state.priceMax = event.target.value;
     if (event.target.id && event.target.id.indexOf("price-") === 0) renderSections();
   });
+  document.addEventListener("keydown", function (event) {
+    if (event.key !== "Escape" || !state.filtersOpen) return;
+    var filterY = window.scrollY;
+    state.filtersOpen = false;
+    renderSiteBar();
+    window.scrollTo(0, filterY);
+  });
   document.getElementById("tabs").addEventListener("click", function (event) {
     const button = event.target.closest("[data-tab]");
     if (!button || button.dataset.tab === state.tab) return;
     state.tab = button.dataset.tab;
     if (history.replaceState) history.replaceState(null, "", "#" + state.tab);
     applyTab();
-    land(null);
+    window.scrollTo(0, 0);
   });
   document.getElementById("tabs").addEventListener("keydown", function (event) {
     const order = ["ArrowRight", "ArrowLeft", "Home", "End"];

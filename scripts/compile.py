@@ -1308,6 +1308,8 @@ def compile_data(data_dir: Path, out_path: Path) -> dict:
     post_labels = read_csv(themes_dir, "post_labels.csv", missing)
     theme_notes = read_json(themes_dir, "notes.json", missing)
     theme_aggregates_raw = read_json(themes_dir, "aggregates.json", missing)
+    # Flavour catalogue, copied as stored. This does not recompute a count.
+    new_products = read_json(themes_dir, "new_products.json", missing)
     for index in range(missing_before, len(missing)):
         missing[index] = "themes/" + missing[index]
 
@@ -1399,6 +1401,7 @@ def compile_data(data_dir: Path, out_path: Path) -> dict:
         "items": items,
         "theme_notes": theme_notes,
         "theme_aggregates": combined_theme_aggregates(theme_aggregates_raw),
+        "new_products": new_products,
         "accounts": accounts,
         "social_accounts": social_accounts,
         "ad_counts": ad_counts,

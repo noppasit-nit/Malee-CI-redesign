@@ -190,9 +190,9 @@ async function runSuite(browser, width, lang) {
   const filtersOpen = await page.$eval("#site-bar", function (el) { return !!el.querySelector("[data-content-brand]"); });
   const before = await page.$$eval("#scoreboard .bcard", function (nodes) { return nodes.length; });
   await page.evaluate(function () { document.querySelector("[data-content-brand='tipco']").click(); });
-  await page.waitForFunction(function () { return document.querySelectorAll("#scoreboard .bcard").length === 1; });
+  await page.waitForFunction(function () { return document.querySelectorAll("#scoreboard .bcard").length === 4 && !document.querySelector("#scoreboard [data-brand-card='tipco']"); });
   const after = await page.$$eval("#scoreboard .bcard", function (nodes) { return nodes.length; });
-  record(tag + " filters hide a brand", filtersOpen && after === 1 && before === 5, before + " to " + after);
+  record(tag + " filters hide a brand", filtersOpen && after === 4 && before === 5, before + " to " + after);
   await page.evaluate(function () { document.getElementById("reset").click(); });
   await page.waitForFunction(function () { return document.querySelectorAll("#scoreboard .bcard").length === 5; });
 
@@ -341,19 +341,18 @@ async function runSuite(browser, width, lang) {
   });
   record(tag + " default range is this week", defDates.preset === "week" && defDates.start === span.week && defDates.end === span.end, JSON.stringify(defDates));
   if (width <= 800) await page.click("#edit-filters");
-  await page.evaluate(function () { document.getElementById("date-open").click(); });
   await page.waitForSelector("[data-date-preset='last7']");
-  const presetBtns = await page.$$eval("#date-pop [data-date-preset]", function (nodes) {
+  const presetBtns = await page.$$eval(".join [data-date-preset]", function (nodes) {
     return nodes.map(function (el) { return el.getAttribute("data-date-preset") + ":" + el.textContent.trim(); });
   });
   const wantPresets = lang === "th"
-    ? ["week:สัปดาห์นี้", "last7:7 วัน", "last30:30 วัน", "year:1 ปี"]
-    : ["week:This week", "last7:7 days", "last30:30 days", "year:1 year"];
+    ? ["week:สัปดาห์นี้", "last7:7 วัน", "last30:30 วัน", "year:1 ปี", "all:ทั้งหมด"]
+    : ["week:This week", "last7:7 days", "last30:30 days", "year:1 year", "all:All"];
   record(tag + " the date menu has the four quick buttons", presetBtns.join("|") === wantPresets.join("|"), presetBtns.join("|"));
   await page.evaluate(function () { document.querySelector("[data-date-preset='last7']").click(); });
   await page.waitForFunction(function (start, end) {
     var button = document.getElementById("date-open");
-    var text = button.textContent;
+    var text = document.getElementById("content-dates").textContent;
     return button.getAttribute("data-preset") === "last7" && button.getAttribute("data-start") === start && button.getAttribute("data-end") === end && (text.indexOf("Dec") !== -1 || text.indexOf("ธ.ค.") !== -1);
   }, {}, span.last7, span.end);
   const week = await page.evaluate(function () {
@@ -385,7 +384,6 @@ async function runSuite(browser, width, lang) {
   record(tag + " last 7 days changes the counts and the date label", week.start === span.last7 && week.end === span.end && emptyHonest && (week.dates.indexOf("Dec") !== -1 || week.dates.indexOf("ธ.ค.") !== -1), week.dates + " " + week.themeTotal);
   record(tag + " focus strip platform counts add up", weekSums, "");
   record(tag + " theme total equals format total", week.themeTotal === week.formatTotal && week.themeTotal !== "" && week.markers === 0, week.themeTotal + " " + week.formatTotal);
-  await page.evaluate(function () { document.getElementById("date-open").click(); });
   await page.waitForSelector("[data-date-preset='last30']");
   await page.evaluate(function () { document.querySelector("[data-date-preset='last30']").click(); });
   await page.waitForFunction(function () { return document.getElementById("date-open").getAttribute("data-preset") === "last30"; });
@@ -559,6 +557,7 @@ async function runSuite(browser, width, lang) {
   if (width === 1280 && lang === "en") await matchAggregates(page);
 
   const pinned = await page.evaluate(function () {
+    window.scrollTo(0, 0);
     var bar = document.querySelector(".site-bar");
     var header = document.querySelector("header");
     var date = document.getElementById("date-open");

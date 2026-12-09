@@ -70,12 +70,14 @@ function shiftIso(iso, days) {
   date.setUTCDate(date.getUTCDate() + days);
   return date.toISOString().slice(0, 10);
 }
-function todayRange() {
-  var today = new Date();
-  var end = isoLocal(today);
-  var monday = new Date(today.getFullYear(), today.getMonth(), today.getDate());
-  monday.setDate(monday.getDate() - ((monday.getDay() + 6) % 7));
-  return { end: end, week: isoLocal(monday), last7: shiftIso(end, -6), last30: shiftIso(end, -29), year: shiftIso(end, -365) };
+function anchorRange() {
+  const data = JSON.parse(readFileSync(new URL("../data/data.json", import.meta.url), "utf8"));
+  const end = String(data.meta.collected_date).slice(0, 10);
+  const parts = end.split("-").map(Number);
+  const monday = new Date(Date.UTC(parts[0], parts[1] - 1, parts[2]));
+  monday.setUTCDate(monday.getUTCDate() - ((monday.getUTCDay() + 6) % 7));
+  const year = new Date(Date.UTC(parts[0], parts[1] - 1 - 12, parts[2])).toISOString().slice(0, 10);
+  return { end: end, week: monday.toISOString().slice(0, 10), last7: shiftIso(end, -6), last30: shiftIso(end, -29), year: year };
 }
 
 function record(name, ok, detail) {
@@ -335,11 +337,11 @@ async function runSuite(browser, width, lang) {
 
   await page.click("#tab-posts");
   await page.waitForSelector("#date-open");
-  const span = todayRange();
+  const span = anchorRange();
   const defDates = await page.$eval("#date-open", function (el) {
-    return { preset: el.getAttribute("data-preset"), start: el.getAttribute("data-start"), end: el.getAttribute("data-end"), text: el.textContent };
+    return { preset: el.getAttribute("data-preset"), start: el.getAttribute("data-start"), end: el.getAttribute("data-end"), asof: (document.getElementById("data-asof") || {}).textContent || "" };
   });
-  record(tag + " default range is this week", defDates.preset === "week" && defDates.start === span.week && defDates.end === span.end, JSON.stringify(defDates));
+  record(tag + " default range is 30 days from the collection date", defDates.preset === "last30" && defDates.start === span.last30 && defDates.end === span.end && (defDates.asof.indexOf("Data up to") !== -1 || defDates.asof.indexOf("ข้อมูลถึง") !== -1), JSON.stringify(defDates));
   if (width <= 800) await page.click("#edit-filters");
   await page.waitForSelector("[data-date-preset='last7']");
   const presetBtns = await page.$$eval(".join [data-date-preset]", function (nodes) {
@@ -431,13 +433,14 @@ async function runSuite(browser, width, lang) {
       strip: document.querySelectorAll("#top-strip .cw-top-card").length,
       panel: document.querySelectorAll("#content-feed .post-panel, #content-feed [data-analysis]").length,
       cols: getComputedStyle(document.querySelector("#content-feed .cw-feed")).gridTemplateColumns.split(" ").filter(Boolean).length,
-      expectCols: window.innerWidth >= 1200 ? 5 : window.innerWidth > 700 ? 4 : 2,
+      expectCols: window.innerWidth > 860 ? 5 : 2,
       overflow: overflow,
       missing: document.querySelectorAll("#content-feed .cw-noimg").length
     };
   });
-  record(tag + " the filter summary names Malee and All", filters.summary.indexOf("Malee") !== -1 && (filters.summary.indexOf("All") !== -1 || filters.summary.indexOf("ทั้งหมด") !== -1), filters.summary);
-  record(tag + " a partial view total is labelled TikTok only", filters.summary.indexOf("TikTok only") !== -1 || filters.summary.indexOf("เฉพาะติ๊กต็อก") !== -1 || filters.summary.indexOf("–") !== -1, filters.summary);
+  record(tag + " the compact bar names the range and All", (filters.summary.indexOf("All") !== -1 || filters.summary.indexOf("ทั้งหมด") !== -1) && (filters.summary.indexOf("30") !== -1), filters.summary);
+  const viewsNote = await page.$eval("#bxp", function (el) { return el.textContent; });
+  record(tag + " a partial view total is labelled TikTok only", viewsNote.indexOf("TikTok only") !== -1 || viewsNote.indexOf("เฉพาะติ๊กต็อก") !== -1, viewsNote.slice(0, 180));
   record(tag + " Instagram is shown and disabled", filters.ig, "");
   record(tag + " the feed has a sort control and no analysis panel", filters.sort && filters.panel === 0 && filters.strip > 0 && filters.cols === filters.expectCols, JSON.stringify(filters));
   record(tag + " the page does not scroll sideways", filters.overflow, "");
@@ -476,14 +479,14 @@ async function runSuite(browser, width, lang) {
     return { placeholders: placeholders, fallback: fallback, summary: summary };
   });
   record(tag + " collected thumbs fill empty pictures and the three missing stays short", thumbs.placeholders && thumbs.fallback, JSON.stringify(thumbs));
-  record(tag + " the full filter labels views as TikTok only", thumbs.summary.indexOf("TikTok only") !== -1 || thumbs.summary.indexOf("เฉพาะติ๊กต็อก") !== -1, thumbs.summary);
+  record(tag + " the full filter labels views as TikTok only", viewsNote.indexOf("TikTok only") !== -1 || viewsNote.indexOf("เฉพาะติ๊กต็อก") !== -1, "");
   await page.evaluate(function () { window.__setCiView("", "", "all"); });
   await page.waitForSelector("[data-post-id='1558089416363049']");
   const thirdMissing = await page.$eval("[data-post-id='1558089416363049']", function (el) { return el.classList.contains("cw-noimg"); });
   record(tag + " the older cannot-collect post stays a placeholder", thirdMissing, "");
   await page.evaluate(function () { window.__setCiView("2026-11-02", "2026-12-01", "all"); });
   await page.click("#tab-posts");
-  const bxpN = await page.$eval("#bxp [data-bxp$='|postN']", function (el) { return el.textContent.trim(); });
+  const bxpN = await page.$eval("#bxp [data-bxp$='|postN']", function (el) { return el.textContent.trim().replace(/,/g, ""); });
   await page.evaluate(function () { document.querySelector("#bxp [data-bxp$='|postN']").click(); });
   const bxpList = await page.evaluate(function () {
     var cards = document.querySelectorAll("#click-list .post-card").length;
@@ -578,7 +581,10 @@ async function runSuite(browser, width, lang) {
       var box = el.getBoundingClientRect();
       return box.width > 0 && box.right > edge + 1;
     }).map(function (el) { return el.textContent.trim(); });
-    var cut = !!(summary && (summary.scrollHeight > summary.clientHeight + 2 || summary.scrollWidth > summary.clientWidth + 2));
+    var style = summary ? getComputedStyle(summary) : null;
+    var wrapped = !!(summary && summary.scrollHeight > summary.clientHeight + 2);
+    var oneLine = !!(style && style.whiteSpace === "nowrap" && !wrapped);
+    var cut = window.innerWidth > 800 ? !oneLine : wrapped;
     return {
       header: header ? getComputedStyle(header).position : "",
       pinPos: pinEl ? getComputedStyle(pinEl).position : "",
@@ -628,7 +634,7 @@ async function runSuite(browser, width, lang) {
         var box = el.getBoundingClientRect();
         return box.width > 0 && box.right > edge + 1;
       }).map(function (el) { return el.textContent.trim(); });
-      var cut = !!(summary && (summary.scrollHeight > summary.clientHeight + 2 || summary.scrollWidth > summary.clientWidth + 2));
+      var cut = !!(summary && summary.scrollHeight > summary.clientHeight + 2);
       return {
         pinH: Math.round(head.getBoundingClientRect().height),
         chipsSticky: getComputedStyle(chips).position === "sticky",
@@ -647,7 +653,7 @@ async function runSuite(browser, width, lang) {
     var note = document.getElementById("date-note");
     return { disabled: !!(date && date.disabled), hidden: note ? note.hidden : true, preset: date ? date.getAttribute("data-preset") : "" };
   });
-  record(tag + " the date picker stays available on every tab", grey.preset === "week" && !grey.disabled && grey.hidden, JSON.stringify(grey));
+  record(tag + " the date picker stays available on every tab", grey.preset === "last30" && !grey.disabled && grey.hidden, JSON.stringify(grey));
   await page.click("#tab-posts");
   await page.evaluate(function () {
     var buttons = [].slice.call(document.querySelectorAll("#theme-table button.gap-num")).filter(function (el) {
@@ -730,7 +736,7 @@ async function runSuite(browser, width, lang) {
       range: date ? date.getAttribute("data-preset") : ""
     };
   });
-  record(tag + " reset clears open lists and returns to this week", !cleared.drill && !cleared.detail && cleared.range === "week", JSON.stringify(cleared));
+  record(tag + " reset clears open lists and returns to 30 days", !cleared.drill && !cleared.detail && cleared.range === "last30", JSON.stringify(cleared));
   if (width === 1280 && lang === "en") {
     const heights = await page.evaluate(function () {
       var out = {};

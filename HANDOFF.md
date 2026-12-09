@@ -1,36 +1,29 @@
-# HANDOFF: step 3, run 1: Posts tab redesign (look approved from a sketch)
-Read AGENTS.md first. Never edit data/ or scripts/. Never type, round or recount numbers; only show what the data gives. Posts tab only, unless a shared control (filter bar, toggle) is noted.
+# HANDOFF: step 3, run 2: make the Posts tab match the approved sketch
+Read AGENTS.md first. Never edit data/ or scripts/. Never type, round or recount numbers.
 
 ## Progress
-- Done: run A (this PR): sticky bar, date buttons, emoji, small fixes.
-- Now: run 1 (this run): the approved Posts redesign below + quick check + screenshots.
-- Later: run 2 (after CI joins product tags onto items): Launch/New product pills, New products grid, New product dropdown. Then one full check.
+- Done: run A + run 1 (in #14): Posts redesign pieces work, but the look drifted from the sketch.
+- Now: run 2 (this run): match docs/sketch/posts-sketch.html + CI's round-2 items. Quick check + screenshots.
+- Later: run 3 = product work (Launch/New product pills, New products grid with past launches + timeline, "New product ▾" dropdown filter). Do NOT build those now, even though the sketch shows them.
 
 ## Next step
-1. LANGUAGE: the EN/ไทย toggle shows ONE language across the whole page. Never show both side by side (labels, chips, headings, takeaways, empty states). Brand/product names: EN name in EN, Thai name in TH where data has one.
-2. FILTER BAR (sticky, all tabs): band #F2E7CD, top/bottom border #D9C79B, text #2E2416, labels #5A4A30. Never red/green.
-   - Dates: two inline native date boxes (calendar opens under its own box, never covering the buttons) + joined group: This week · 7 days · 30 days · 1 year · All. Count back from today.
-   - Brand and Platform: multi-select toggle chips; "All" resets. Chip: pill, 34px, border #B9A778, transparent. Hover: rgba(255,255,255,.65) + border #7A6A47. Picked: white fill, border #7A6A47, weight 600. No tick, no brand dot, no dark fill.
-   - Compact one-line sticky version on scroll (keeps run A phone summary behaviour).
-3. EVERY Posts section follows the master filter. Remove the "counts differ" note.
-4. BRAND LOGOS: the small logo from the brand cards next to the brand name in every table row and column header.
-5. BRAND × PLATFORM: Facebook and TikTok logo marks (simple SVG) in the group headers; a clear vertical divider (1px #8A8170) between the brand column and the Facebook block and between Facebook and TikTok. Shade the Malee row #F5F2EA, like the Malee column in Themes.
-6. THEMES / FORMATS: each in its own white box, emoji title, one-line takeaway, no box inside a box. Light vertical line (#E7E3D9) between brand columns. Format row icons: replace emoji with simple matching line SVG icons: single photo = one picture; multi-photo/album = 2–3 layered pictures; video; text.
-7. EMPTY STATES: no data in range = one honest line + "–" cells; Signal blank. Never 0 for missing.
-8. BRAND CARDS: total, Facebook/TikTok, change only. No theme counts.
-9. TOP POSTS: always show BOTH Facebook and TikTok rows; a platform with no posts in range shows one line ("No TikTok posts in this period" / TH). Analysis headings 💡 Why it worked, 📌 Key learning, 🎯 For Malee. Posts without an insights.json entry show a grey label "Not analysed yet" / "ยังไม่ได้วิเคราะห์".
-10. POST CARDS: same card format, smaller picture, "📝" before the caption, "🔗 Open post" link. Back from a cell click returns to that exact cell with the one-time highlight.
-11. POSTING RHYTHM (replaces the weekly frequency bar charts): one line per brand, posts per Monday-week, brand colours, from items in range. Last partial week dashed. Clicking a legend item hides/shows that line; a small "Reset" appears when any is hidden. Ranges under 30 days show one line instead: "Pick 30 days or more to see posting rhythm" / "เลือก 30 วันขึ้นไปเพื่อดูจังหวะการโพสต์". No totals.
-12. ADS RUNNING (replaces "Malee and competitors" #compare-rows): white box table like Themes, from data.json ad_counts: brand, ads running (count), note. Collapsible "ⓘ What is this?" / "นี่คืออะไร?" under the title: counts from the Meta Ad Library, Meta ads only (Facebook + Instagram), not TikTok; a count, not spend; collection date; Tipco partial (first page only) shown per page, never summed; Unif 0 = measured zero; if official count > listed, show "N listed".
-13. BIG CAMPAIGNS (replaces campaign notes): one card per data.json summary note, in the top-post analysis card style: brand + campaign, 2–3 numbers exactly as in the note, period label, then "🎯 For Malee" showing "To be written by CI" / "รอ CI เขียน" (CI will add a field later). No borrowed then_what text.
-14. CUT: "Launches, presenters and activities" (renderActivities) and the empty #competitor-feed, with their i18n keys.
+1. LOOK = SKETCH. docs/sketch/posts-sketch.html is the approved look for the Posts tab. Copy its CSS values (colours, spacing, type sizes, borders, radius, white boxes, chips, cards) into styles.css and match its layout section by section. Sketch shows EN+TH together on some labels only for review; the site keeps ONE language per toggle. Numbers in the sketch are examples; real numbers come from data.
+2. SECTION ORDER on Posts: brand cards, Brand × Platform, Themes, Formats, Top posts, Post cards, Posting rhythm, Ads running, Big campaigns (sketch order; leave a slot after Post cards for run 3's New products grid).
+3. NUMBERS: thousands separators everywhere (232,443), as the sketch.
+4. BRAND × PLATFORM: logo BESIDE the name on one line (not above); Malee row shaded like the sketch; the Instagram block either gets its header + logo + divider like Facebook/TikTok, or is removed if it was not on main's version (check main and keep what main had).
+5. BIG CAMPAIGNS: real cards as in the sketch (brand logo + campaign title, 2–3 key numbers as big figures with labels, then a "🎯 For Malee" line). Keep "To be written by CI / รอ CI เขียน" until data has a For Malee field; when CI adds it (TH+EN, plus an AI-written flag), show it. Campaign notes are FIXED notes: they do NOT follow the date filter. Show the note period clearly at the top of the section ("Campaign notes · 31 Oct–30 Nov 2026" from the data, TH equivalent) and a short line that they don't follow the filter. Remove the "Last 30 days" line on each card.
+6. POSTING RHYTHM: 30 days → weekly points; 1 year and All → MONTHLY points (no 52-week zigzag). Under 30 days keep the one-line message.
+7. STICKY: compact bar is ONE short line on desktop (truncate, never wrap).
+8. DATE ANCHOR (CI): all quick ranges count back from meta.collected_date (currently 1 Dec 2026), not today. Add a small label beside the date picker: "Data up to 1 Dec 2026" / "ข้อมูลถึง 1 ธ.ค. 2569", read from meta.collected_date. DEFAULT range = 30 days.
+9. POST COUNTS (CI): the posts feed and its count use the same rule as the tables (countedPost(), in_tables = true only). Cover-photo updates (tag cover_update, in_tables = false) are left out of the feed and counts. Remove the counts_differ message and its i18n key.
 
 ## How to check (quick only)
-- Smoke passes; no console errors at 1280 and 390, EN and TH; no mixed-language labels; data/ untouched (git diff main -- data scripts is empty).
-- Screenshots in docs/review/s3r1-*.png: Posts full page EN desktop; Posts full page TH phone; sticky bar scrolled; Brand × Platform close-up; rhythm on 30 days and on 7 days; ads with ⓘ open; an empty TikTok row; a big campaign card.
+- Smoke passes; no console errors at 1280 and 390, EN and TH; no mixed-language labels; git diff main -- data scripts is empty.
+- Side-by-side check: open docs/sketch/posts-sketch.html and the site at 1280; each section should look the same (list any difference you could not match and why).
+- Screenshots in docs/review/s3r2-*.png: Posts full page EN desktop (default 30 days); Posts full page TH phone; sticky bar scrolled; Brand × Platform; rhythm on 30 days and on 1 year; Big campaigns; the date picker with the "Data up to" label.
 
 ## Merge
-Push to this PR. Do NOT merge. The user merges.
+Open the new PR to main. Do NOT merge. The user merges.
 
 ## Report back (short, plain words)
 - PR link, branch; did it do exactly what was agreed (list any difference).

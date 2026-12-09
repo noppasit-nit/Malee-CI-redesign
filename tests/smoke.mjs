@@ -755,7 +755,228 @@ async function runSuite(browser, width, lang) {
   if (width === 1280 && lang === "en") {
     await mkdir(outDir, { recursive: true });
   }
+
+  await page.click("#tab-posts");
+  await page.evaluate(function () { document.getElementById("reset").click(); });
+  await page.waitForSelector("#new-products .np-card");
+  const productView = await page.evaluate(function () {
+    function bg(sel) {
+      var el = document.querySelector(sel);
+      return el ? getComputedStyle(el).backgroundColor : "";
+    }
+    function edge(sel) {
+      var el = document.querySelector(sel);
+      return el ? getComputedStyle(el).borderTopColor : "";
+    }
+    function ink(sel) {
+      var el = document.querySelector(sel);
+      return el ? getComputedStyle(el).color : "";
+    }
+    var cards = [].slice.call(document.querySelectorAll("#new-products .np-card"));
+    var malee = document.getElementById("np-malee-line");
+    var both = [].slice.call(document.querySelectorAll(".post-card, .cw-top-card")).filter(function (card) {
+      return card.querySelector(".np-pill.launch") && card.querySelector(".np-pill.is-new");
+    }).length;
+    var tagged = [].slice.call(document.querySelectorAll(".post-card, .cw-top-card")).filter(function (card) {
+      var ids = String(card.getAttribute("data-products") || "");
+      var pill = card.querySelector(".np-pill");
+      if (!ids && pill) return true;
+      if (ids && !pill) return true;
+      return false;
+    }).length;
+    var pink = [].slice.call(document.querySelectorAll("#theme-table td, #format-table td")).filter(function (td) {
+      var c = getComputedStyle(td).backgroundColor;
+      return c === "rgb(251, 224, 220)" || c === "rgb(251, 228, 225)" || c === "rgb(221, 241, 225)";
+    }).length;
+    return {
+      hidden: document.getElementById("new-products").hidden,
+      n: cards.length,
+      ids: cards.map(function (card) { return card.getAttribute("data-product-id"); }),
+      days: cards.map(function (card) { return card.getAttribute("data-days"); }),
+      launch: cards.map(function (card) { return card.getAttribute("data-launch"); }),
+      posts: cards.map(function (card) { return card.getAttribute("data-posts"); }),
+      fb: cards.map(function (card) { return card.getAttribute("data-fb"); }),
+      tt: cards.map(function (card) { return card.getAttribute("data-tt"); }),
+      names: cards.map(function (card) { return card.querySelector("strong").textContent; }),
+      malee: malee ? malee.textContent : "",
+      empty: !!document.getElementById("np-empty"),
+      past: (document.getElementById("past-toggle") || {}).textContent || "",
+      launchPills: document.querySelectorAll(".np-pill.launch").length,
+      newPills: document.querySelectorAll(".np-pill.is-new").length,
+      both: both,
+      tagged: tagged,
+      feed: document.querySelectorAll("#content-feed .post-card").length,
+      camps: document.querySelectorAll("#big-campaigns .cc").length,
+      maleeBg: bg("#theme-table td.pin-malee"),
+      otherBg: bg("#theme-table tbody td:not(.pin-malee)"),
+      formatMalee: bg("#format-table td.pin-malee"),
+      formatOther: bg("#format-table tbody td:not(.pin-malee)"),
+      pink: pink,
+      gap: document.querySelectorAll("#theme-table .signal-pill.gap, #format-table .signal-pill.gap").length,
+      launchBg: bg(".np-pill.launch"),
+      launchInk: ink(".np-pill.launch"),
+      newBg: bg(".np-pill.is-new"),
+      newEdge: edge(".np-pill.is-new")
+    };
+  });
+  var maleeLine = lang === "th" ? "มะลิไม่มีสินค้าใหม่ในช่วงนี้" : "Malee has no new product in this period";
+  var pastLabel = lang === "th" ? "ดูสินค้าที่เปิดตัวก่อนหน้า" : "Show past launches";
+  var cocoName = lang === "th" ? "โคโค่แม็ก น้ำมะพร้าว 100% สูตรพลัสแมกนีเซียม" : "Cocomax Plus Magnesium";
+  var gridOk = !productView.hidden && productView.n === 3 && !productView.empty &&
+    productView.ids.join(",") === "cocomax_plus_magnesium,just_squeezed_pineapple_hom_suwan,just_squeezed_pomegranate_tunisia" &&
+    productView.days.join(",") === "75,36,36" &&
+    productView.launch.join(",") === "2026-11-14,2026-10-06,2026-10-06" &&
+    productView.posts.join(",") === "11,12,12" &&
+    productView.fb.join(",") === "9,7,7" &&
+    productView.tt.join(",") === "2,5,5" &&
+    productView.names[0] === cocoName &&
+    productView.malee === maleeLine &&
+    productView.past === pastLabel &&
+    productView.launchPills > 0 && productView.newPills > 0 && productView.both === 0 && productView.tagged === 0 &&
+    productView.launchBg === "rgb(58, 51, 42)" && productView.launchInk === "rgb(255, 255, 255)" &&
+    productView.newBg === "rgb(255, 255, 255)" && productView.newEdge === "rgb(185, 173, 144)";
+  record(tag + " new products grid", gridOk, JSON.stringify({ ids: productView.ids, days: productView.days, posts: productView.posts, names: productView.names, malee: productView.malee, pills: [productView.launchPills, productView.newPills, productView.both, productView.tagged] }));
+  var tableOk = productView.maleeBg === "rgb(245, 242, 234)" && productView.otherBg === "rgb(255, 255, 255)" &&
+    productView.formatMalee === "rgb(245, 242, 234)" && productView.formatOther === "rgb(255, 255, 255)" &&
+    productView.pink === 0 && productView.gap > 0;
+  record(tag + " theme and format rows are white with a shaded Malee column", tableOk, JSON.stringify({ malee: productView.maleeBg, other: productView.otherBg, formatMalee: productView.formatMalee, formatOther: productView.formatOther, pink: productView.pink, gap: productView.gap }));
+
+  if (width <= 800) {
+    await page.click("#filter-summary");
+    await page.waitForSelector(".site-bar.open #product-filter");
+  }
+  await page.click("#product-filter");
+  await page.waitForSelector("#product-menu");
+  const menu = await page.evaluate(function () {
+    var root = document.getElementById("product-menu");
+    var nowBox = root.querySelector("[data-group='now']");
+    var pastBox = root.querySelector("[data-group='past']");
+    var divider = root.querySelector(".np-divider");
+    var now = [].slice.call(root.querySelectorAll("[data-group='now'] input")).map(function (el) { return el.getAttribute("data-product-id"); });
+    var past = [].slice.call(root.querySelectorAll("[data-group='past'] input")).map(function (el) { return el.getAttribute("data-product-id"); });
+    var order = !!(nowBox && divider && pastBox && (nowBox.compareDocumentPosition(divider) & Node.DOCUMENT_POSITION_FOLLOWING) && (divider.compareDocumentPosition(pastBox) & Node.DOCUMENT_POSITION_FOLLOWING));
+    return { now: now, past: past.length, firstPast: past[0] || "", order: order, all: !!root.querySelector("[data-product-all]"), label: document.getElementById("product-filter").textContent };
+  });
+  var menuLabel = lang === "th" ? "สินค้าใหม่" : "New product";
+  record(tag + " new product menu lists new now then past", menu.order && menu.all && menu.now.length === 3 && menu.now[0] === "cocomax_plus_magnesium" && menu.past === 13 && menu.firstPast === "if_fruits_tea_tamarind" && menu.label.indexOf(menuLabel) === 0, JSON.stringify(menu));
+
+  await page.evaluate(function () { document.querySelector("#product-menu input[data-product-id='cocomax_plus_magnesium']").click(); });
+  await page.waitForFunction(function () { return document.querySelectorAll("#content-feed .post-card").length === 11; });
+  const oneProduct = await page.evaluate(function () {
+    var cards = [].slice.call(document.querySelectorAll("#content-feed .post-card"));
+    var bad = cards.filter(function (card) {
+      return String(card.getAttribute("data-products") || "").split(";").indexOf("cocomax_plus_magnesium") === -1;
+    }).length;
+    return {
+      feed: cards.length,
+      bad: bad,
+      camps: document.querySelectorAll("#big-campaigns .cc").length,
+      grid: document.querySelectorAll("#new-products .np-card").length,
+      label: document.getElementById("product-filter").textContent
+    };
+  });
+  record(tag + " one product filters the posts and leaves campaigns", oneProduct.feed === 11 && oneProduct.bad === 0 && oneProduct.camps === productView.camps && oneProduct.camps > 0 && oneProduct.grid === 1 && oneProduct.label.indexOf(cocoName) !== -1, JSON.stringify(oneProduct));
+
+  await page.evaluate(function () { document.querySelector("#product-menu input[data-product-id='just_squeezed_pineapple_hom_suwan']").click(); });
+  await page.waitForFunction(function () { return document.querySelectorAll("#content-feed .post-card").length === 23; });
+  const twoWord = lang === "th" ? "2 สินค้า" : "2 products";
+  const two = await page.evaluate(function () {
+    var dual = [].slice.call(document.querySelectorAll("#content-feed .post-card")).some(function (card) {
+      var ids = String(card.getAttribute("data-products") || "").split(";");
+      return ids.indexOf("just_squeezed_pineapple_hom_suwan") !== -1 && ids.indexOf("just_squeezed_pomegranate_tunisia") !== -1;
+    });
+    return { feed: document.querySelectorAll("#content-feed .post-card").length, dual: dual, label: document.getElementById("product-filter").textContent };
+  });
+  record(tag + " several products match any named one", two.feed === 23 && two.dual && two.label.indexOf(twoWord) !== -1, JSON.stringify(two));
+
+  await page.click("[data-product-all]");
+  await page.waitForFunction(function (n) { return document.querySelectorAll("#content-feed .post-card").length === n; }, {}, productView.feed);
+  const clearedProducts = await page.evaluate(function () {
+    return { feed: document.querySelectorAll("#content-feed .post-card").length, label: document.getElementById("product-filter").textContent, grid: document.querySelectorAll("#new-products .np-card").length };
+  });
+  record(tag + " All clears the product filter", clearedProducts.feed === productView.feed && clearedProducts.grid === 3 && clearedProducts.label.indexOf(menuLabel) === 0, JSON.stringify(clearedProducts));
+
+  if (width <= 800) await page.click("#filters-done");
+  await page.click("#past-toggle");
+  await page.waitForSelector("#past-launches .np-bar");
+  const past = await page.evaluate(function () {
+    var box = document.getElementById("past-launches");
+    var rows = [].slice.call(box.querySelectorAll(".np-time-row"));
+    var first = rows[0];
+    var bar = first ? first.querySelector(".np-bar") : null;
+    var dot = first ? first.querySelector(".np-dot") : null;
+    return {
+      hidden: box.hidden,
+      bars: box.querySelectorAll(".np-bar").length,
+      dots: box.querySelectorAll(".np-dot").length,
+      first: first ? first.getAttribute("data-product-id") : "",
+      color: bar ? getComputedStyle(bar).backgroundColor : "",
+      dot: dot ? getComputedStyle(dot).backgroundColor : ""
+    };
+  });
+  record(tag + " past launches open on a timeline", !past.hidden && past.bars === 13 && past.dots === 13 && past.first === "if_fruits_tea_tamarind" && past.color === "rgb(123, 79, 163)" && past.dot === "rgb(123, 79, 163)", JSON.stringify(past));
+
+  await page.click("#new-products .np-card[data-product-id='cocomax_plus_magnesium'] [data-np$='|all']");
+  await page.waitForSelector("#click-list");
+  const openedPosts = await page.evaluate(function () {
+    var list = document.getElementById("click-list");
+    var head = list ? list.querySelector("h2") : null;
+    return { n: list ? list.querySelectorAll(".post-card").length : 0, title: head ? head.textContent : "" };
+  });
+  record(tag + " a product count opens its posts", openedPosts.n === 11 && openedPosts.title.indexOf("11") !== -1, JSON.stringify(openedPosts));
+  await page.evaluate(function () { document.querySelector("#click-list [data-drill-back]").click(); });
+
+  if (width <= 800) {
+    await page.click("#filter-summary");
+    await page.waitForSelector(".site-bar.open #product-filter");
+  }
+  if (!(await page.$("#product-menu:not([hidden])"))) await page.click("#product-filter");
+  await page.waitForSelector("#product-menu input[data-product-id='if_coconut_milk_new_formula']");
+  await page.evaluate(function () { document.querySelector("#product-menu input[data-product-id='if_coconut_milk_new_formula']").click(); });
+  await page.waitForSelector("#np-empty");
+  const emptyNow = await page.$eval("#np-empty", function (el) { return el.textContent; });
+  var emptyLabel = lang === "th" ? "ยังไม่มีตอนนี้" : "None right now";
+  record(tag + " empty new products line", emptyNow === emptyLabel, emptyNow);
+  await page.evaluate(function () { document.getElementById("reset").click(); });
   await page.close();
+}
+
+async function productShots(browser) {
+  await mkdir("docs/review", { recursive: true });
+  for (const lang of ["en", "th"]) {
+    const page = await browser.newPage();
+    await page.setViewport({ width: 1280, height: 900 });
+    await page.goto(base + "?lang=" + lang + "#posts", { waitUntil: "networkidle0" });
+    await page.waitForSelector("#new-products .np-card");
+    await (await page.$("#new-products")).screenshot({ path: "docs/review/s3r3-grid-" + lang + ".png" });
+    if (lang === "en") {
+      await page.click("#past-toggle");
+      await page.waitForSelector("#past-launches .np-bar");
+      await (await page.$("#past-launches")).screenshot({ path: "docs/review/s3r3-past-en.png" });
+      await page.click("#product-filter");
+      await page.waitForSelector("#product-menu");
+      const menuBox = await page.evaluate(function () {
+        var menu = document.getElementById("product-menu").getBoundingClientRect();
+        var btn = document.getElementById("product-filter").getBoundingClientRect();
+        var top = Math.max(0, Math.min(menu.top, btn.top) - 8);
+        var left = Math.max(0, Math.min(menu.left, btn.left) - 8);
+        var right = Math.min(window.innerWidth, Math.max(menu.right, btn.right) + 8);
+        var bottom = Math.min(window.innerHeight, Math.max(menu.bottom, btn.bottom) + 8);
+        return { x: left, y: top, width: Math.max(1, right - left), height: Math.max(1, bottom - top) };
+      });
+      await page.screenshot({ path: "docs/review/s3r3-dropdown-en.png", clip: menuBox });
+      await page.keyboard.press("Escape");
+      const launch = await page.$(".np-pill.launch");
+      const launchCard = await page.evaluateHandle(function (el) { return el.closest("article"); }, launch);
+      await launchCard.screenshot({ path: "docs/review/s3r3-pill-launch-en.png" });
+      const fresh = await page.$(".np-pill.is-new");
+      const freshCard = await page.evaluateHandle(function (el) { return el.closest("article"); }, fresh);
+      await freshCard.screenshot({ path: "docs/review/s3r3-pill-new-en.png" });
+      await (await page.$("#theme-block")).screenshot({ path: "docs/review/s3r3-themes-en.png" });
+      await (await page.$("#format-block")).screenshot({ path: "docs/review/s3r3-formats-en.png" });
+    }
+    await page.close();
+  }
 }
 
 async function shots(browser) {
@@ -794,6 +1015,7 @@ try {
     for (const lang of ["en", "th"]) await runSuite(browser, width, lang);
   }
   await shots(browser);
+  await productShots(browser);
 } finally {
   await browser.close();
 }

@@ -62,7 +62,10 @@
     filtersOpen: false,
     drillPosts: null,
     drillOverview: null,
-    backNav: null
+    backNav: null,
+    productIds: new Set(),
+    productOpen: false,
+    pastOpen: false
   };
   /* Signal rule, same constants as data/themes/aggregate.py signal_for_row(). */
   var GAP_RATIO_MAX = 0.5;
@@ -393,6 +396,9 @@
     state.types = new Set(state.data.types.map(function (entry) { return entry.id; }));
     if (defaults.include_fan === false) state.types.delete("fan");
     state.channel = "all";
+    state.productIds = new Set();
+    state.productOpen = false;
+    state.pastOpen = false;
     state.priceProduct = "all";
     state.priceCategory = "all";
     state.priceMin = "";
@@ -1242,6 +1248,7 @@
       if (!state.brands.has(item.brand)) return false;
       if (!platformOn(item.channel)) return false;
       if (!state.types.has(item.type)) return false;
+      if (!productMatch(item)) return false;
       return dateIn(item.date, bounds.start, bounds.end);
     });
   }
@@ -2782,11 +2789,12 @@
       : '<span class="cw-missing">' + platformIcon(item.channel, channelName(item.channel)) + "<span>" + esc(t("no_image")) + "</span></span>";
     var cap = item.title || "";
     var open = !!state.openCaps[item.id];
-    return '<article class="cw-card post-card' + (item.brand === "malee" ? " cw-ours" : "") + (img ? "" : " cw-noimg") + '" data-post-id="' + esc(postKey(item)) + '">' +
+    return '<article class="cw-card post-card' + (item.brand === "malee" ? " cw-ours" : "") + (img ? "" : " cw-noimg") + '" data-post-id="' + esc(postKey(item)) + '" data-products="' + esc(productIdsOf(item).join(";")) + '">' +
       '<div class="cw-media">' + media + "</div>" +
       '<div class="cw-body">' +
       '<p class="cw-who">' + (brand.id ? brandLogo(brand) : "") + "<strong>" + esc(brandName(item.brand)) + "</strong></p>" +
       '<p class="cw-meta">' + whenShort(item.date) + " " + platformIcon(item.channel, channelName(item.channel)) + "</p>" +
+      productPill(item) +
       '<p class="cw-cap' + (open ? " open" : "") + '">📝 ' + esc(cap || "–") + "</p>" +
       '<button type="button" class="cw-more text-link" data-more="' + esc(item.id) + '" hidden>' + esc(open ? t("less_bi") : t("more_bi")) + "</button>" +
       metricRow(item) +
@@ -2843,10 +2851,11 @@
     var box = insight
       ? '<button type="button" class="cw-an" data-analysis="' + esc(item.id) + '" aria-expanded="' + (open ? "true" : "false") + '" aria-controls="cw-top-detail"><span class="an-k">' + esc(t("analysis_bi")) + '</span><span class="why-short">' + esc(pack.why_short || pack.why || "") + '</span><span class="an-more">' + esc(open ? t("less_bi") : t("more_bi")) + "</span></button>"
       : '<p class="not-yet">' + esc(t("not_analysed")) + "</p>";
-    return '<article class="cw-top-card" data-post-id="' + esc(postKey(item)) + '">' +
+    return '<article class="cw-top-card" data-post-id="' + esc(postKey(item)) + '" data-products="' + esc(productIdsOf(item).join(";")) + '">' +
       '<div class="cw-media">' + media + '<span class="cw-rank">' + String(rank) + "</span></div>" +
       '<div class="cw-body"><p class="cw-who">' + (brand.id ? brandLogo(brand) : "") + "<strong>" + esc(brandName(item.brand)) + "</strong></p>" +
       '<p class="cw-meta">' + whenShort(item.date) + " " + platformIcon(item.channel, channelName(item.channel)) + "</p>" +
+      productPill(item) +
       '<p class="cw-cap cw-one">' + esc(item.title || "–") + "</p>" +
       '<p class="cw-nums"><span>' + esc(keyLabel) + " " + esc(shown) + "</span></p>" +
       box + "</div></article>";
@@ -2954,6 +2963,8 @@
     if (mark) return '[data-gap-marker="' + mark.replace(/"/g, "") + '"]';
     var bxp = el.getAttribute("data-bxp");
     if (bxp) return '[data-bxp="' + bxp.replace(/"/g, "") + '"]';
+    var np = el.getAttribute("data-np");
+    if (np) return '[data-np="' + np.replace(/"/g, "") + '"]';
     var verdict = el.getAttribute("data-verdict");
     if (verdict) return '[data-verdict="' + verdict.replace(/"/g, "") + '"]';
     var show = el.getAttribute("data-show-theme");
@@ -3225,6 +3236,7 @@
       if (!state.brands.has(item.brand)) return false;
       if (!platformOn(item.channel)) return false;
       if (!state.types.has(item.type)) return false;
+      if (!productMatch(item)) return false;
       if (!dateIn(item.date, bounds.start, bounds.end)) return false;
       return true;
     });
@@ -3557,6 +3569,224 @@
     if (plat !== "facebook" && plat !== "tiktok") return false;
     return !!item.page_column;
   }
+  function tagYes(value) {
+    if (value === true) return true;
+    var text = String(value == null ? "" : value).trim().toLowerCase();
+    return text === "yes" || text === "true";
+  }
+  function splitSemi(value) {
+    return String(value || "").split(";").map(function (part) { return part.trim(); });
+  }
+  function productIdsOf(item) {
+    return splitSemi(item && item.product_id).filter(Boolean);
+  }
+  function productMatch(item) {
+    var picked = state.productIds;
+    if (!picked || !picked.size) return true;
+    var ids = productIdsOf(item);
+    for (var i = 0; i < ids.length; i++) if (picked.has(ids[i])) return true;
+    return false;
+  }
+  function productPill(item) {
+    if (tagYes(item && item.tag_launch)) return '<p class="cw-pills"><span class="np-pill launch">' + esc(t("pill_launch")) + "</span></p>";
+    if (tagYes(item && item.tag_new_product)) return '<p class="cw-pills"><span class="np-pill is-new">' + esc(t("pill_new")) + "</span></p>";
+    return "";
+  }
+  var productCache = { data: null, list: null };
+  function productCatalog() {
+    if (productCache.data === state.data && productCache.list) return productCache.list;
+    var map = {};
+    (state.data.items || []).forEach(function (item) {
+      var ids = splitSemi(item.product_id);
+      var en = splitSemi(item.product_name_en);
+      var th = splitSemi(item.product_name_th);
+      var launch = tagYes(item.tag_launch);
+      var day = String(item.date || "").slice(0, 10);
+      ids.forEach(function (id, index) {
+        if (!id) return;
+        var row = map[id];
+        if (!row) row = map[id] = { id: id, en: "", th: "", brand: "", launch: "" };
+        if (!row.en && en[index]) row.en = en[index];
+        if (!row.th && th[index]) row.th = th[index];
+        if (!row.brand && item.brand) row.brand = item.brand;
+        if (launch && day && (!row.launch || day < row.launch)) row.launch = day;
+      });
+    });
+    var collected = collectedDay();
+    var list = Object.keys(map).map(function (id) {
+      var row = map[id];
+      row.until = row.launch ? addMonths(row.launch, 3) : "";
+      row.now = !!(row.launch && collected && row.launch <= collected && row.until >= collected);
+      row.days = row.now ? daySpan(collected, row.until) - 1 : null;
+      return row;
+    }).filter(function (row) { return row.launch; });
+    list.sort(function (a, b) {
+      if (a.launch !== b.launch) return a.launch < b.launch ? 1 : -1;
+      if (a.id < b.id) return -1;
+      if (a.id > b.id) return 1;
+      return 0;
+    });
+    productCache = { data: state.data, list: list };
+    return list;
+  }
+  function productById(id) {
+    var list = productCatalog();
+    for (var i = 0; i < list.length; i++) if (list[i].id === id) return list[i];
+    return null;
+  }
+  function productName(row) {
+    if (!row) return "";
+    if (state.lang === "th") return row.th || row.en || row.id;
+    return row.en || row.th || row.id;
+  }
+  function productButtonText() {
+    var ids = state.productIds ? Array.from(state.productIds) : [];
+    if (!ids.length) return t("filter_product");
+    if (ids.length === 1) {
+      var row = productById(ids[0]);
+      return row ? productName(row) : ids[0];
+    }
+    return t("n_products").replace("{n}", String(ids.length));
+  }
+  function productPosts(id, platform) {
+    var bounds = contentBounds();
+    return (state.data.items || []).filter(function (item) {
+      if (!countedPost(item)) return false;
+      if (productIdsOf(item).indexOf(id) === -1) return false;
+      if (!state.brands.has(item.brand)) return false;
+      if (!platformOn(item.channel)) return false;
+      if (!state.types.has(item.type)) return false;
+      if (!dateIn(item.date, bounds.start, bounds.end)) return false;
+      if (platform && platform !== "all" && (item.platform || item.channel) !== platform) return false;
+      return true;
+    });
+  }
+  var THEME_MIX = {
+    trends_culture: "#C47B2B",
+    consumer_engagement: "#3D7EA6",
+    branding_storytelling: "#6B5B95",
+    sales_promotion: "#8C6D3F"
+  };
+  function themeMixHtml(posts) {
+    var counts = {};
+    var total = 0;
+    posts.forEach(function (item) {
+      themesOf(item).forEach(function (key) {
+        if (!THEME_MIX[key]) return;
+        counts[key] = (counts[key] || 0) + 1;
+        total += 1;
+      });
+    });
+    if (!total) return "";
+    var bits = [];
+    THEME_ROWS.forEach(function (key) {
+      if (!counts[key]) return;
+      bits.push(rowLabel(key) + " " + counts[key]);
+    });
+    var html = '<div class="np-mix" role="img" aria-label="' + esc(t("np_mix") + ": " + bits.join(", ")) + '">';
+    THEME_ROWS.forEach(function (key) {
+      if (!counts[key]) return;
+      html += '<span style="width:' + ((counts[key] / total) * 100) + "%;background:" + THEME_MIX[key] + '"></span>';
+    });
+    return html + "</div>";
+  }
+  function daysLeftPhrase(n) {
+    var key = state.lang === "en" && Number(n) === 1 ? "np_day_left" : "np_days_left";
+    return t(key).replace("{n}", String(n));
+  }
+  function pastTimelineHtml(rows) {
+    if (!rows.length) return '<p class="empty-line">' + esc(t("np_empty")) + "</p>";
+    var min = rows[0].launch;
+    var max = rows[0].until || rows[0].launch;
+    rows.forEach(function (row) {
+      if (row.launch && row.launch < min) min = row.launch;
+      if (row.until && row.until > max) max = row.until;
+    });
+    var total = daySpan(min, max) - 1;
+    if (total < 1) total = 1;
+    var html = '<div class="np-time" data-from="' + esc(min) + '" data-to="' + esc(max) + '">';
+    html += '<div class="np-scale"><span>' + esc(plainDate(min)) + "</span><span>" + esc(plainDate(max)) + "</span></div>";
+    rows.forEach(function (row) {
+      var brand = (state.data.brands || []).filter(function (entry) { return entry.id === row.brand; })[0];
+      var color = (brand && brand.color) || "#1A1814";
+      var offset = daySpan(min, row.launch) - 1;
+      var dur = daySpan(row.launch, row.until) - 1;
+      if (dur < 1) dur = 1;
+      var left = (offset / total) * 100;
+      var width = (dur / total) * 100;
+      html += '<div class="np-time-row" data-product-id="' + esc(row.id) + '" data-launch="' + esc(row.launch) + '" data-until="' + esc(row.until) + '">';
+      html += '<div class="np-time-name">' + (brand ? brandLogo(brand) : "") + "<strong>" + esc(productName(row)) + "</strong> <span>" + esc(plainDate(row.launch)) + "</span></div>";
+      html += '<div class="np-track"><span class="np-bar" style="left:' + left + "%;width:" + width + "%;background:" + esc(color) + '"><span class="np-dot" style="background:' + esc(color) + '"></span></span></div>';
+      html += "</div>";
+    });
+    return html + "</div>";
+  }
+  function newProductsHtml() {
+    var catalog = productCatalog();
+    var picked = state.productIds && state.productIds.size ? state.productIds : null;
+    function shown(row) {
+      if (!state.brands.has(row.brand)) return false;
+      if (picked && !picked.has(row.id)) return false;
+      return true;
+    }
+    var now = catalog.filter(function (row) { return row.now && shown(row); });
+    var past = catalog.filter(function (row) { return !row.now && shown(row); });
+    var maleeNow = catalog.some(function (row) { return row.now && row.brand === "malee"; });
+    var html = "<h2>" + esc(t("np_title")) + "</h2>";
+    html += '<p class="takeaway">' + esc(t("np_take")) + "</p>";
+    if (state.brands.has("malee") && !maleeNow) html += '<p class="np-malee" id="np-malee-line">' + esc(t("np_malee_none")) + "</p>";
+    if (!now.length) html += '<p class="empty-line" id="np-empty">' + esc(t("np_empty")) + "</p>";
+    else {
+      html += '<div class="np-grid">';
+      now.forEach(function (row) {
+        var posts = productPosts(row.id, "all");
+        var fb = posts.filter(function (item) { return (item.platform || item.channel) === "facebook"; });
+        var tt = posts.filter(function (item) { return (item.platform || item.channel) === "tiktok"; });
+        var brand = (state.data.brands || []).filter(function (entry) { return entry.id === row.brand; })[0];
+        html += '<article class="np-card" data-product-id="' + esc(row.id) + '" data-brand="' + esc(row.brand) + '" data-launch="' + esc(row.launch) + '" data-until="' + esc(row.until) + '" data-days="' + String(row.days) + '" data-posts="' + String(posts.length) + '" data-fb="' + String(fb.length) + '" data-tt="' + String(tt.length) + '" data-new="now" style="border-top-color:' + esc((brand && brand.color) || "#1A1814") + '">';
+        html += '<div class="np-head">' + (brand ? brandLogo(brand) : "") + "<strong>" + esc(productName(row)) + "</strong></div>";
+        html += '<p class="np-date">' + esc(t("np_launched").replace("{date}", plainDate(row.launch))) + "</p>";
+        html += '<p class="np-days">' + esc(daysLeftPhrase(row.days)) + "</p>";
+        html += '<p class="np-count"><button type="button" class="np-num" data-np="' + esc(row.id + "|all") + '">' + esc(groupNum(String(posts.length))) + "</button> " + esc(postsWord(posts.length)) + "</p>";
+        html += themeMixHtml(posts);
+        html += '<p class="np-split"><button type="button" class="np-num" data-np="' + esc(row.id + "|facebook") + '">' + esc(channelName("facebook")) + " " + esc(groupNum(String(fb.length))) + '</button><button type="button" class="np-num" data-np="' + esc(row.id + "|tiktok") + '">' + esc(channelName("tiktok")) + " " + esc(groupNum(String(tt.length))) + "</button></p>";
+        html += "</article>";
+      });
+      html += "</div>";
+    }
+    html += '<p class="np-past-row"><button type="button" id="past-toggle" aria-expanded="' + (state.pastOpen ? "true" : "false") + '" aria-controls="past-launches">' + esc(state.pastOpen ? t("np_past_hide") : t("np_past")) + "</button></p>";
+    html += '<div id="past-launches"' + (state.pastOpen ? "" : " hidden") + ">" + pastTimelineHtml(past) + "</div>";
+    return html;
+  }
+  function renderNewProducts() {
+    var root = document.getElementById("new-products");
+    if (!root) return;
+    root.hidden = false;
+    root.className = "sec";
+    root.innerHTML = newProductsHtml();
+  }
+  function productFilterHtml() {
+    var catalog = productCatalog();
+    var now = catalog.filter(function (row) { return row.now; });
+    var past = catalog.filter(function (row) { return !row.now; });
+    var open = !!state.productOpen;
+    var picked = state.productIds && state.productIds.size;
+    var html = '<div class="fg np-filter"><div class="np-drop">';
+    html += '<button type="button" class="chip' + (picked ? " on" : "") + '" id="product-filter" aria-haspopup="true" aria-expanded="' + (open ? "true" : "false") + '" aria-controls="product-menu">' + esc(productButtonText()) + " ▾</button>";
+    html += '<div id="product-menu" class="np-menu"' + (open ? "" : " hidden") + ' role="group" aria-label="' + esc(t("filter_product")) + '">';
+    html += '<button type="button" class="np-all' + (picked ? "" : " on") + '" data-product-all>' + esc(t("all")) + "</button>";
+    function opts(rows, group) {
+      var body = rows.map(function (row) {
+        var on = state.productIds && state.productIds.has(row.id);
+        return '<label class="np-opt"><input type="checkbox" data-product-id="' + esc(row.id) + '"' + (on ? " checked" : "") + "> <span>" + esc(productName(row)) + "</span></label>";
+      }).join("");
+      return '<div class="np-group" data-group="' + group + '">' + body + "</div>";
+    }
+    html += opts(now, "now");
+    html += '<div class="np-divider" role="separator"></div>';
+    html += opts(past, "past");
+    return html + "</div></div></div>";
+  }
   function themesOf(item) {
     var primary = item.theme4 || "";
     var out = [primary];
@@ -3658,11 +3888,12 @@
         })
       };
     }
-    var rows = rowsInRange(start, end, platform);
+    var rowsAll = rowsInRange(start, end, platform);
+    var rows = rowsAll.filter(productMatch);
     var status = {};
     var partial = {};
     PAGE_COLS.forEach(function (col) {
-      status[col] = columnStatus(col, rows, platform);
+      status[col] = columnStatus(col, rowsAll, platform);
       partial[col] = columnPartial(col, start, platform);
     });
     function pick(item, key) {
@@ -3785,11 +4016,7 @@
   function countCellHtml(kind, row, col, status) {
     var cell = row.cells[col];
     var id = kind + "|" + row.row + "|" + col;
-    var tone = "";
-    if (col === "malee" && status === "ok" && typeof cell.value === "number" && typeof row.rivals_avg === "number") tone = maleeTone(cell.value, row.rivals_avg);
     var cls = col === "malee" ? "pin-malee" : "";
-    if (tone === "above") cls += " cmp-above";
-    if (tone === "below") cls += " cmp-below";
     var inner = typeof cell.value === "number"
       ? '<button type="button" class="gap-num" data-cell="' + esc(id) + '" data-n="' + String(cell.value) + '">' + esc(cellText(cell.value)) + "</button>"
       : esc(cellText(cell.value));
@@ -3874,7 +4101,8 @@
     var bounds = contentBounds();
     var platform = tablePlatform();
     if (platform === "none") return [];
-    var rows = rowsInRange(bounds.start, bounds.end, platform);
+    var rowsAll = rowsInRange(bounds.start, bounds.end, platform);
+    var rows = rowsAll.filter(productMatch);
     function pick(item) {
       if (rowKey === "total") return true;
       if (rowKey === "in_2_themes") return themesOf(item).length === 2;
@@ -3886,7 +4114,7 @@
       if (col === "rivals_avg" || col === "signal") {
         if (item.page_column === "malee") return false;
         if (!state.brands.has(COL_BRAND[item.page_column])) return false;
-        var st = columnStatus(item.page_column, rows, platform).status;
+        var st = columnStatus(item.page_column, rowsAll, platform).status;
         return st === "ok";
       }
       return item.page_column === col;
@@ -3940,6 +4168,7 @@
     if (!state.brands.has(item.brand)) return false;
     if (!platformOn(item.channel)) return false;
     if (!state.types.has(item.type)) return false;
+    if (!productMatch(item)) return false;
     return true;
   }
   function ownedIn(bounds) {
@@ -4158,6 +4387,7 @@
     if (drill) drill.innerHTML = drillHtml("posts");
     placeOuter("top-strip", topStrip(ownedFeed));
     placeOuter("content-feed", feedBlock(ownedFeed));
+    renderNewProducts();
     var praise = document.getElementById("praise-host");
     if (praise) praise.innerHTML = '<details id="praise-wrap"><summary class="toggle" aria-expanded="false">' + esc(t("praise_title") || "Praise") + "</summary>" + praiseHtml() + "</details>";
     fitCaptions();
@@ -4627,7 +4857,8 @@
       var names = ["facebook", "tiktok", "x"].filter(platformOn).map(channelName);
       platBit = names.join(", ") || t("all");
     }
-    return '<span class="cs">📅 ' + esc(dates + (preset ? " · " + preset : "")) + '</span><span class="cs"><span class="ck">' + esc(t("filter_brand")) + "</span> " + esc(brandBit) + '</span><span class="cs"><span class="ck">' + esc(t("filter_platform")) + "</span> " + esc(platBit) + "</span>";
+    var productBit = !state.productIds || !state.productIds.size ? t("all") : productButtonText();
+    return '<span class="cs">📅 ' + esc(dates + (preset ? " · " + preset : "")) + '</span><span class="cs"><span class="ck">' + esc(t("filter_brand")) + "</span> " + esc(brandBit) + '</span><span class="cs"><span class="ck">' + esc(t("filter_platform")) + "</span> " + esc(platBit) + '</span><span class="cs"><span class="ck">' + esc(t("filter_product")) + "</span> " + esc(productBit) + "</span>";
   }
   function renderSiteBar() {
     var pin = document.getElementById("filter-pin");
@@ -4670,6 +4901,7 @@
     html += '<button type="button" class="chip" data-content-platform="instagram" disabled aria-disabled="true">' + esc(channelName("instagram")) + " · " + esc(t("not_collected")) + "</button>";
     var xOn = platformOn("x");
     html += '<button type="button" class="chip' + (xOn ? " on" : "") + '" data-content-platform="x" aria-pressed="' + (xOn ? "true" : "false") + '">' + esc(channelName("x")) + "</button></div>";
+    html += productFilterHtml();
     if (state.filtersOpen) html += '<p class="filter-done-row"><button type="button" id="filters-done">' + esc(t("filters_done")) + "</button></p>";
     html += "</div></div>";
     var note = document.getElementById("date-note");
@@ -4941,6 +5173,8 @@
     state.dateOpen = false;
     state.pickPhase = "";
     state.channel = platform && platform !== "all" ? platform : "all";
+    state.productIds = new Set();
+    state.productOpen = false;
     state.brands = new Set((state.data.brands || []).map(function (brand) { return brand.id; }));
     state.drillPosts = null;
     state.tab = "posts";
@@ -4997,6 +5231,44 @@
     const moverBtn = event.target.closest ? event.target.closest("[data-mover]") : null;
     if (moverBtn) { showMover(moverBtn); return; }
     if (event.target.id === "reset") { resetView(); return; }
+    if (event.target.id === "past-toggle" || (event.target.closest && event.target.closest("#past-toggle"))) {
+      state.pastOpen = !state.pastOpen;
+      state.productOpen = false;
+      keepScroll(function () { renderNewProducts(); renderSiteBar(); });
+      return;
+    }
+    var npBtn = event.target.closest ? event.target.closest("[data-np]") : null;
+    if (npBtn) {
+      state.productOpen = false;
+      var npParts = npBtn.getAttribute("data-np").split("|");
+      var npPlat = npParts[1] || "all";
+      var npPosts = productPosts(npParts[0], npPlat);
+      var npRow = productById(npParts[0]);
+      var npName = npRow ? productName(npRow) : npParts[0];
+      var npWhere = npPlat === "all" ? t("all") : channelName(npPlat);
+      openList("posts", npName + " — " + npPosts.length + " " + postsWord(npPosts.length), npPosts, "", npBtn, { chips: [npName, npWhere] });
+      return;
+    }
+    if (event.target.closest && event.target.closest("#product-filter")) {
+      state.productOpen = !state.productOpen;
+      var productY = window.scrollY;
+      renderSiteBar();
+      window.scrollTo(0, productY);
+      var productAgain = document.getElementById("product-filter");
+      if (productAgain) productAgain.focus();
+      return;
+    }
+    if (event.target.closest && event.target.closest("[data-product-all]")) {
+      state.productIds = new Set();
+      state.productOpen = true;
+      clearTransient();
+      keepScroll(function () { renderSections(); });
+      return;
+    }
+    if (state.productOpen && !(event.target.closest && event.target.closest(".np-drop"))) {
+      state.productOpen = false;
+      renderSiteBar();
+    }
     var rhythmBtn = event.target.closest ? event.target.closest("[data-rhythm-brand]") : null;
     if (rhythmBtn) {
       var rid = rhythmBtn.getAttribute("data-rhythm-brand");
@@ -5303,6 +5575,16 @@
     if (summary) summary.setAttribute("aria-expanded", event.target.open ? "true" : "false");
   }, true);
   document.body.addEventListener("change", function (event) {
+    if (event.target && event.target.hasAttribute && event.target.hasAttribute("data-product-id")) {
+      var productId = event.target.getAttribute("data-product-id");
+      if (!state.productIds) state.productIds = new Set();
+      if (event.target.checked) state.productIds.add(productId);
+      else state.productIds.delete(productId);
+      state.productOpen = true;
+      clearTransient();
+      keepScroll(function () { renderSections(); });
+      return;
+    }
     if (event.target.id === "score-month") {
       state.scoreMonth = event.target.value;
       renderTrends();
@@ -5373,7 +5655,17 @@
     if (event.target.id && event.target.id.indexOf("price-") === 0) renderSections();
   });
   document.addEventListener("keydown", function (event) {
-    if (event.key !== "Escape" || !state.filtersOpen) return;
+    if (event.key !== "Escape") return;
+    if (state.productOpen) {
+      state.productOpen = false;
+      var menuY = window.scrollY;
+      renderSiteBar();
+      window.scrollTo(0, menuY);
+      var productBtn = document.getElementById("product-filter");
+      if (productBtn) productBtn.focus();
+      return;
+    }
+    if (!state.filtersOpen) return;
     var filterY = window.scrollY;
     state.filtersOpen = false;
     renderSiteBar();

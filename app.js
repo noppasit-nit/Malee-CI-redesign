@@ -4491,7 +4491,7 @@
     var allGroups = [["facebook", "Facebook"], ["tiktok", "TikTok"], ["x", "X"], ["instagram", "Instagram"], ["total", t("total_h")]];
     var phone = window.matchMedia("(max-width: 800px)").matches;
     var groups = phone ? allGroups.filter(function (group) { return group[0] === (state.bxpGroup || "facebook"); }) : allGroups;
-    var html = '<div class="box"><h2><span class="em">📊</span>' + esc(t("bxp_title")) + "</h2>";
+    var html = '<div class="sheet"><h2><span class="em">📊</span>' + esc(t("bxp_title")) + "</h2>";
     html += '<p class="takeaway">' + esc(bxpTake(rows)) + "</p>";
     html += '<p><button type="button" class="bxp-csv">' + esc(t("download")) + "</button></p>";
     html += '<div class="bxp-switch" role="group" aria-label="' + esc(t("filter_platform")) + '">';
@@ -4636,7 +4636,6 @@
     var bounds = contentBounds();
     var pinHtml = '<div class="bar-pin-row">';
     pinHtml += '<button type="button" class="filter-summary" id="filter-summary" aria-expanded="' + (state.filtersOpen ? "true" : "false") + '">' + compactLine(bounds) + "</button>";
-    pinHtml += '<button type="button" class="edit-filters" id="edit-filters" aria-expanded="' + (state.filtersOpen ? "true" : "false") + '">' + esc(t("filters_menu")) + " ▾</button>";
     pinHtml += '<button type="button" id="reset">🔄 ' + esc(t("reset")) + "</button>";
     if (state.backNav) pinHtml += '<button type="button" id="back-chip">' + esc(t("back")) + "</button>";
     pinHtml += "</div>";
@@ -4689,6 +4688,23 @@
     }
     if (backdrop) backdrop.hidden = !state.filtersOpen;
     pinOffset();
+    placeFilterOverlay();
+  }
+  function placeFilterOverlay() {
+    var head = document.querySelector(".pin-head");
+    var bar = document.getElementById("site-bar");
+    var backdrop = document.getElementById("filter-backdrop");
+    if (!bar) return;
+    if (!state.filtersOpen || !head) {
+      bar.style.top = "";
+      bar.style.maxHeight = "";
+      if (backdrop) backdrop.style.top = "";
+      return;
+    }
+    var bottom = Math.round(head.getBoundingClientRect().bottom);
+    bar.style.top = bottom + "px";
+    bar.style.maxHeight = "calc(100vh - " + bottom + "px - 12px)";
+    if (backdrop) backdrop.style.top = bottom + "px";
   }
   function closePhoneFilters() {
     if (window.matchMedia && window.matchMedia("(max-width: 800px)").matches) state.filtersOpen = false;
@@ -4998,9 +5014,8 @@
       return;
     }
     var summaryHit = event.target.closest && event.target.closest("#filter-summary");
-    var filtersBtn = event.target.id === "edit-filters";
     var closeFilters = event.target.id === "filters-done" || event.target.id === "filter-backdrop";
-    if (summaryHit || filtersBtn || closeFilters) {
+    if (summaryHit || closeFilters) {
       var filterY = window.scrollY;
       state.filtersOpen = closeFilters ? false : !state.filtersOpen;
       renderSiteBar();
@@ -5366,12 +5381,18 @@
   });
   document.getElementById("tabs").addEventListener("click", function (event) {
     const button = event.target.closest("[data-tab]");
-    if (!button || button.dataset.tab === state.tab) return;
+    if (!button) return;
+    if (button.dataset.tab === state.tab) {
+      window.scrollTo(0, 0);
+      return;
+    }
     state.tab = button.dataset.tab;
     if (history.replaceState) history.replaceState(null, "", "#" + state.tab);
     applyTab();
     window.scrollTo(0, 0);
   });
+  window.addEventListener("scroll", placeFilterOverlay, { passive: true });
+  window.addEventListener("resize", placeFilterOverlay);
   document.getElementById("tabs").addEventListener("keydown", function (event) {
     const order = ["ArrowRight", "ArrowLeft", "Home", "End"];
     if (order.indexOf(event.key) === -1) return;

@@ -337,7 +337,7 @@ async function runSuite(browser, width, lang) {
     return { preset: el.getAttribute("data-preset"), start: el.getAttribute("data-start"), end: el.getAttribute("data-end"), asof: (document.getElementById("data-asof") || {}).textContent || "" };
   });
   record(tag + " default range is 30 days from the collection date", defDates.preset === "last30" && defDates.start === span.last30 && defDates.end === span.end && (defDates.asof.indexOf("Data up to") !== -1 || defDates.asof.indexOf("ข้อมูลถึง") !== -1), JSON.stringify(defDates));
-  if (width <= 800) await page.click("#edit-filters");
+  if (width <= 800) await page.click("#filter-summary");
   await page.waitForSelector("[data-date-preset='last7']");
   const presetBtns = await page.$$eval(".join [data-date-preset]", function (nodes) {
     return nodes.map(function (el) { return el.getAttribute("data-date-preset") + ":" + el.textContent.trim(); });
@@ -623,7 +623,7 @@ async function runSuite(browser, width, lang) {
   record(tag + " the filter bar stays visible while scrolling", stuck.bad.length === 0 && !stuck.jumped, JSON.stringify(stuck));
   await page.evaluate(function () { var reset = document.getElementById("reset"); if (reset) reset.click(); });
   if (width <= 800) {
-    await page.click("#edit-filters");
+    await page.click("#filter-summary");
     const opened = await page.evaluate(function () {
       var head = document.querySelector(".pin-head");
       var chips = document.querySelector(".site-chips");
@@ -644,7 +644,7 @@ async function runSuite(browser, width, lang) {
       };
     });
     record(tag + " open filters do not cover the page", opened.pinH <= 280 && !opened.chipsSticky && opened.cover <= 0.5 && opened.clipped.length === 0 && !opened.cut && opened.scroll, JSON.stringify(opened));
-    await page.click("#edit-filters");
+    await page.click("#filter-summary");
   }
   await page.click("#tab-overview");
   const grey = await page.evaluate(function () {

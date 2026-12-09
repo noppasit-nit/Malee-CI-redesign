@@ -503,7 +503,10 @@ def attach_post_labels(items: list, rows: list | None, warnings: list) -> None:
 
     The file is data/themes/post_labels.csv. data/labels.csv is the sentiment
     file, so this is not read from data/post_labels.csv. The second theme is
-    stored as theme2.
+    stored as theme2. Product columns are copied as stripped strings and are
+    otherwise left as stored: tag_launch, tag_new_product, product_id,
+    product_name_th, product_name_en, tag_evidence_quote. A blank cell stays
+    an empty string. Several products in one cell stay ';'-separated.
 
     Every brand post is joined, including the three X posts. Those three are
     type public on the X row and become brand only when labels.csv is applied,
@@ -537,6 +540,12 @@ def attach_post_labels(items: list, rows: list | None, warnings: list) -> None:
             "caption_source": (row.get("caption_source") or "").strip(),
             "labeled_at": (row.get("labeled_at") or "").strip(),
         }
+        item["tag_launch"] = (row.get("tag_launch") or "").strip()
+        item["tag_new_product"] = (row.get("tag_new_product") or "").strip()
+        item["product_id"] = (row.get("product_id") or "").strip()
+        item["product_name_th"] = (row.get("product_name_th") or "").strip()
+        item["product_name_en"] = (row.get("product_name_en") or "").strip()
+        item["tag_evidence_quote"] = (row.get("tag_evidence_quote") or "").strip()
         if not caption_contains_quote(item.get("title") or "", quote):
             warnings.append("post_labels quote is not in the caption: " + url)
 

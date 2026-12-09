@@ -128,6 +128,57 @@ Worked example, current window (31 Oct - 1 Dec 2026), all platforms:
 
 Note on "partial": every Facebook account has partial coverage (lower bound). I did not treat a lower-bound count above zero as "partial" for this rule; only a cell marked "no data" (a zero from a partial source) or missing blocks the signal. If the user means every Facebook-based count is partial, all combined and Facebook views would be "no data". [Unverified interpretation]
 
+## User rule 9 Dec 2026 10:02: launch and new-product tags
+
+Two yes/no tags sit NEXT TO the themes. They do not replace or change `theme` or `theme2`, and no existing column or value changed (checked cell by cell against `r7/post_labels.csv`).
+
+- **Launch tag (`tag_launch`)**: the caption itself announces a specific, named product as new, with words like ใหม่!, เปิดตัว, new, รสชาติใหม่ or สูตรใหม่. A sale-only post, an award, or a generic "new" that does not name a product is not a launch.
+- **New-product rule**: a product counts as new ONLY if we found at least one launch post for it in our data.
+- **`launch_date`**: the date of the earliest launch post we found for that product on any page or platform. If a free public brand or press-release source gives an EARLIER official date, that date is used and its URL stored (`launch_date_source = "official"`; today this happens once, for Malee COCO Coconut Matcha: press release 21 Jan 2026). Otherwise `launch_date_source = "first_launch_post_found"`. No date is guessed.
+- **New-product tag (`tag_new_product`)**: every post that names the product from `launch_date` up to `launch_date` + 3 calendar months (`new_until`), including sale, sampling and engagement posts, plus teaser posts before `launch_date` that clearly name the product (only one: Cocomax p016, hashtags name Plus Magnesium). Launch posts always get both tags.
+- Each product has its own window. Two products of one brand can be new at the same time.
+- **Product names**: one canonical product with `name_th`, `name_en` and aliases. `name_en` is the brand's own English name wherever one exists (caption, brand website, pack text, Shopee/Lazada, in that order) with its URL; 0 of 15 products use `our_translation`.
+- **Hand check**: every candidate was read by hand. A keyword scan gave 175 candidate posts, many false hits (shop footers, "new year", new pack sizes, new packaging, café menus). If it was unclear whether a post names the product, or whether it is new, it is NOT tagged and is listed in `new_product_review.csv` (post_url, caption quote, question).
+
+Conventions I chose (please confirm):
+1. A post that names a product only in a hashtag gets the new-product tag only, never the launch tag (e.g. Just Squeezed p368). A hashtag that is clearly campaign boilerplate on a post about something else is not tagged (Cocomax p024, IF p178/p181; in the review file).
+2. "มาแล้ว" or "แล้ววันนี้" alone is not a launch word.
+3. Launch posts are tagged even when they fall after `new_until` (Heritea re-announcements p404/p407/p408/p417; Malee COCO Coconut Matcha p062), because the user said launch posts get both tags. `is_new_now` still comes from `new_until`.
+4. A post naming 2 products carries both in the same cell, separated by `;` (5 posts: p382, p398, p399, p401, p431). `tag_evidence_quote` separates the quotes with ` || `.
+5. Just Squeezed by TIPCO is ONE product line (pineapple + pomegranate flavours); most captions name the line, not one flavour.
+6. A new formula or new look that the caption announces with ใหม่/สูตรใหม่ counts (IF Coconut Milk, UnifT, Heritea, Malee Power Plants "เวอร์ชั่นใหม่"). New packaging only (Tipco NFC new box, Unif Fresh new look), new pack sizes and gift sets do not (review file).
+
+ภาษาไทย: แท็ก "เปิดตัว" ใช้เมื่อแคปชั่นประกาศสินค้าที่ระบุชื่อว่าใหม่เท่านั้น และแท็ก "สินค้าใหม่" ใช้กับโพสต์ที่พูดถึงสินค้านั้นภายใน 3 เดือนนับจากวันเปิดตัว โดยไม่เปลี่ยนธีมเดิมของโพสต์
+
+Not tagged yet: products whose launch post falls before our current earliest data (2024-08-08) are not tagged yet, because the user will later extend data collection about 3 months further back; they can be added then.
+
+Reproduce: `python3 apply_tags.py` (adds the 6 columns to `post_labels.csv`, writes `new_products.json`), then `python3 aggregate.py --all-windows`. If `build_labels.py` is ever re-run it rebuilds `post_labels.csv` without these columns, so run `apply_tags.py` after it.
+
+Earlier-date candidates from trade media or reviews were NOT used because they are not brand or press-release sources (Heritea 2024-10-06, Unif100% Apple Aomori 2025-11-12, Cocomax TrueID short 2026-11-04, IF Grass Jelly review 2025-08-18); they are listed in `new_product_review.csv`.
+
+## User rules 9 Dec 2026 10:33
+
+These rules update the 10:02 section above. Where they differ, this section wins. Theme and theme2 and every other existing column are unchanged (checked cell by cell against `r7/post_labels.csv`).
+
+1. **Window is strict.** `tag_new_product` applies only from `launch_date` to `new_until` (launch_date + 3 calendar months). A post after `new_until` gets no tag at all, even if it re-announces the product. The earlier exception "launch posts keep both tags after the window" is removed. Effect: the Heritea re-announcements p404, p407, p408, p417 (2025-02-20 to 2025-06-18) are no longer tagged. **Teaser rule (approved by the user at 10:02; the 10:33 rules did not remove it; corrected 9 Dec 10:36):** a teaser before `launch_date` that clearly names the product gets `tag_new_product = yes` and no launch tag. Cocomax p016 (2026-11-12, product named only in the hashtags #CocomaxPlusMagnesium / #โคโค่แม็กสูตรพลัสแมกนีเซียม) is tagged this way and its review row is closed as "teaser rule". Checked every other product for pre-launch posts: none other clearly names a product (IF Coconut Milk p174 says only "โฉมใหม่", new look, so it stays untagged; Tipco p273, 2026-03-10, is about the Hom Suwan pineapple fruit, not Just Squeezed).
+2. **Only a new flavour or a new formula is a new product.** New packaging, a new look, a new box, a gift set or a new pack size is not new.
+   - IF Coconut Milk: kept, because p175 (2024-09-13) says "สูตรใหม่" (new formula). p174 (2024-09-10) says only "โฉมใหม่" (new look), so it is not tagged. Launch date moved from 2024-09-10 to 2024-09-13. product_id renamed from `if_coconut_milk_new_look` to `if_coconut_milk_new_formula`.
+   - Malee Power Plants: dropped. p261 says "เวอร์ชั่นใหม่" (new version) and no caption says the formula is new.
+   - Heritea ("สูตรใหม่"), UnifT ("ปรับสูตร 3 รสชาติใหม่") and the others say new formula or new flavour, so they stay.
+3. **`tag_launch` = the first post for the product on each channel.** A channel is a page_column plus a platform (for example Cocomax Facebook, Cocomax TikTok). Every later post about the product inside the window has `tag_new_product` only. A launch post also has `tag_new_product = yes`. So a product has at most one launch-tagged post per channel.
+   - Same-day order: TikTok posts are ordered by the time encoded in the TikTok video id (Unif Fresh Delight Kyoho: p373 before p374). For Facebook posts on the same day our data has no time, so the lower post_id is used (Cocomax Facebook: p018 before p019). This tie is in the review file.
+4. **One product per flavour.** Just Squeezed by TIPCO is split into pineapple (Hom Suwan) and pomegranate (Tunisia). UnifT is split into Honey Lemon, Kyoho Grape and Ice Tea Lemon. Unif 100% has Carrot Orange Acerola, Purple Carrot Acai and Apple Aomori. Unif Tea has Yuzu and Aomori Apple. IF Fruits Tea has only the tamarind flavour as a new product, because no post in our data announces the peach flavour as new (review row).
+   - A post that names a specific flavour gets that flavour only. A post that names only the line, with no flavour, gets ALL flavours of the line (`product_id` separated by `;`), because the brand may be promoting the whole line. Just Squeezed line-only posts: p351, p356, p360, p363. IF Fruits Tea line-only posts: p044, p045, p051.
+   - `new_products.json` has `product_line` (plus `product_line_name_th/en`, `flavour_th/en`) so the dashboard can group flavours. `aggregates.json` → `new_products.product_lines` gives a per-line count of unique posts.
+5. **Malee Coco Matcha is not a new product.** The user checked: it is an old product mixed into a matcha drink, so it is a brand post. Removed; review rows p244, p079, p247 closed.
+6. Gift sets are not new (see 2).
+
+Tipco pomegranate rows p112 and p367: the captions say "น้ำทับทิม TIPCO" and do not mention Just Squeezed, so they are closed as "existing TIPCO pomegranate juice" and not tagged.
+
+ภาษาไทย: แท็กสินค้าใหม่ใช้ได้เฉพาะตั้งแต่วันเปิดตัวถึง 3 เดือนหลังจากนั้น และนับเฉพาะรสชาติใหม่หรือสูตรใหม่เท่านั้น ส่วนแท็กเปิดตัวให้เฉพาะโพสต์แรกของแต่ละช่องทาง และแยกสินค้าเป็นรายรสชาติ
+
+Not tagged yet: products whose launch post falls before our current earliest data (2024-08-08) are not tagged yet, because the user will later extend data collection about 3 months further back.
+
 ## Not verified
 - Theme labels have no independent second reader.
 - Facebook coverage is partial for every brand, so Facebook counts are lower bounds and older Cocomax / Tipco HS posts are missing.

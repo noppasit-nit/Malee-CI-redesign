@@ -183822,6 +183822,501 @@
       }
     }
   },
+  "new_products": [
+    {
+      "product_id": "cocomax_plus_magnesium",
+      "product_line": "cocomax_plus_magnesium",
+      "product_line_name_th": "โคโค่แม็ก สูตรพลัสแมกนีเซียม",
+      "product_line_name_en": "Cocomax Plus Magnesium",
+      "flavour_th": "สูตรพลัสแมกนีเซียม",
+      "flavour_en": "Plus Magnesium",
+      "brand": "Cocomax",
+      "page_column": "cocomax",
+      "name_th": "โคโค่แม็ก น้ำมะพร้าว 100% สูตรพลัสแมกนีเซียม",
+      "name_en": "Cocomax Plus Magnesium",
+      "name_en_source": "brand",
+      "name_en_source_url": "https://www.facebook.com/CocomaxThailand/posts/1622000883301578",
+      "name_en_source_note": "English name written by the brand in the caption hashtag #CocomaxPlusMagnesium",
+      "aliases": [
+        "โคโค่แม็ก น้ำมะพร้าว 100% สูตรพลัสแมกนีเซียม",
+        "โคโค่แม็ก สูตรพลัสแมกนีเซียม",
+        "สูตรพลัสแมกนีเซียม",
+        "Cocomax Plus Magnesium",
+        "#CocomaxPlusMagnesium",
+        "#โคโค่แม็กสูตรพลัสแมกนีเซียม"
+      ],
+      "launch_date": "2026-11-14",
+      "launch_date_source": "first_launch_post_found",
+      "launch_date_source_url": "https://www.facebook.com/CocomaxThailand/posts/1622000883301578",
+      "new_until": "2027-02-14",
+      "is_new_now": true,
+      "first_launch_post_url": "https://www.facebook.com/CocomaxThailand/posts/1622000883301578",
+      "launch_post_urls_by_channel": {
+        "cocomax|facebook": "https://www.facebook.com/CocomaxThailand/posts/1622000883301578",
+        "cocomax|tiktok": "https://www.tiktok.com/@cocomaxofficial/video/7708623887772224774"
+      },
+      "new_product_basis": "new formula: \"ใหม่! โคโค่แม็ก ... สูตรพลัสแมกนีเซียม ... แมกนีเซียมมากกว่าเดิม\"",
+      "collected_at": "2026-11-30T16:30:00+07:00"
+    },
+    {
+      "product_id": "if_coconut_milk_new_formula",
+      "product_line": "if_coconut_milk",
+      "product_line_name_th": "อีฟ นมมะพร้าว",
+      "product_line_name_en": "IF Coconut Milk",
+      "flavour_th": "นมมะพร้าว สูตรใหม่",
+      "flavour_en": "Coconut Milk (new formula)",
+      "brand": "IF",
+      "page_column": "if",
+      "name_th": "อีฟ นมมะพร้าว สูตรใหม่",
+      "name_en": "IF Coconut Milk",
+      "name_en_source": "brand",
+      "name_en_source_url": "https://www.tiktok.com/@if_thailand_official/video/7413771886464732424",
+      "name_en_source_note": "English name written by the brand in the caption hashtag #ifcoconutmilk",
+      "aliases": [
+        "อีฟ นมมะพร้าวสูตรใหม่",
+        "อีฟ นมมะพร้าว"
+      ],
+      "launch_date": "2024-09-13",
+      "launch_date_source": "first_launch_post_found",
+      "launch_date_source_url": "https://www.tiktok.com/@if_thailand_official/video/7413771886464732424",
+      "new_until": "2024-12-13",
+      "is_new_now": false,
+      "first_launch_post_url": "https://www.tiktok.com/@if_thailand_official/video/7413771886464732424",
+      "launch_post_urls_by_channel": {
+        "if|tiktok": "https://www.tiktok.com/@if_thailand_official/video/7413771886464732424"
+      },
+      "new_product_basis": "new formula: p175 \"อีฟ นมมะพร้าวสูตรใหม่\". p174 (2024-09-10) says only \"โฉมใหม่\" (new look) so it is not a launch and is not tagged",
+      "collected_at": "2026-12-01T15:52:19+07:00"
+    },
+    {
+      "product_id": "if_grass_jelly_drink",
+      "product_line": "if_grass_jelly_drink",
+      "product_line_name_th": "อีฟ น้ำเฉาก๊วย",
+      "product_line_name_en": "IF Grass Jelly Drink",
+      "flavour_th": "น้ำเฉาก๊วย",
+      "flavour_en": "Grass Jelly Drink",
+      "brand": "IF",
+      "page_column": "if",
+      "name_th": "อีฟ น้ำเฉาก๊วย",
+      "name_en": "IF Grass Jelly Drink",
+      "name_en_source": "brand",
+      "name_en_source_url": "https://taejing.com/product/1549135-%E0%B8%99%E0%B9%89%E0%B8%B3%E0%B9%80%E0%B8%89%E0%B8%B2%E0%B8%81%E0%B9%8A%E0%B8%A7%E0%B8%A2-%E0%B8%95%E0%B8%A3%E0%B8%B2-%E0%B8%AD%E0%B8%B5%E0%B8%9F",
+      "name_en_source_note": "No English in captions or on generalbeverage.co.th. \"Grass Jelly Drink (if Brand)\" is the official Thai FDA registration name (อย. 73-2-01156-6-0044, via taejing.com)",
+      "aliases": [
+        "อีฟ น้ำเฉาก๊วย",
+        "น้ำเฉาก๊วย"
+      ],
+      "launch_date": "2025-08-21",
+      "launch_date_source": "first_launch_post_found",
+      "launch_date_source_url": "https://www.tiktok.com/@if_thailand_official/video/7540979732385369351",
+      "new_until": "2025-11-21",
+      "is_new_now": false,
+      "first_launch_post_url": "https://www.tiktok.com/@if_thailand_official/video/7540979732385369351",
+      "launch_post_urls_by_channel": {
+        "if|tiktok": "https://www.tiktok.com/@if_thailand_official/video/7540979732385369351"
+      },
+      "new_product_basis": "new product/flavour: \"ใหม่‼️ อีฟ น้ำเฉาก๊วย\"",
+      "collected_at": "2026-11-30T15:59:38+07:00"
+    },
+    {
+      "product_id": "if_fruits_tea_tamarind",
+      "product_line": "if_fruits_tea",
+      "product_line_name_th": "อีฟ ฟรุ๊ตที",
+      "product_line_name_en": "IF Fruits Tea",
+      "flavour_th": "ชามะขาม",
+      "flavour_en": "Tamarind",
+      "brand": "IF",
+      "page_column": "if",
+      "name_th": "อีฟ ฟรุ๊ตที ชามะขาม",
+      "name_en": "IF Fruits Tea Tamarind",
+      "name_en_source": "brand",
+      "name_en_source_url": "https://www.facebook.com/ifofficialTH/posts/pfbid02uP1eDCsTf4zmtjd5Nf5xPZkk2naB7XVr7rabo8ZBtjK4H9ij1evShxRqPdPrwKG6l",
+      "name_en_source_note": "Brand hashtag #IFfruitsTea / #IFFruitsTea in captions plus the flavour named in the caption (ชามะขาม); flavour word in English is our translation",
+      "aliases": [
+        "อีฟ ชาผลไม้ รสมะขาม",
+        "อีฟ ฟรุ๊ตที ชามะขาม",
+        "ชามะขาม"
+      ],
+      "launch_date": "2026-08-27",
+      "launch_date_source": "first_launch_post_found",
+      "launch_date_source_url": "https://www.tiktok.com/@if_thailand_official/video/7678634048150834450",
+      "new_until": "2026-11-27",
+      "is_new_now": false,
+      "first_launch_post_url": "https://www.tiktok.com/@if_thailand_official/video/7678634048150834450",
+      "launch_post_urls_by_channel": {
+        "if|tiktok": "https://www.tiktok.com/@if_thailand_official/video/7678634048150834450",
+        "if|facebook": "https://www.facebook.com/ifofficialTH/posts/1463111602587007"
+      },
+      "new_product_basis": "new flavour: \"ใหม่‼️ อีฟ ชาผลไม้ รสมะขาม\" (p231)",
+      "collected_at": "2026-11-30T15:59:38+07:00"
+    },
+    {
+      "product_id": "just_squeezed_pineapple_hom_suwan",
+      "product_line": "just_squeezed_by_tipco",
+      "product_line_name_th": "Just Squeezed by TIPCO",
+      "product_line_name_en": "Just Squeezed by TIPCO",
+      "flavour_th": "น้ำสับปะรดหอมสุวรรณ 100%",
+      "flavour_en": "Hom Suwan Pineapple",
+      "brand": "Tipco",
+      "page_column": "tipco_hs",
+      "name_th": "Just Squeezed by TIPCO น้ำสับปะรดหอมสุวรรณ 100%",
+      "name_en": "Just Squeezed by TIPCO Hom Suwan Pineapple",
+      "name_en_source": "brand",
+      "name_en_source_url": "https://www.minimeinsights.com/2026/10/11/tipco-launches-100-pineapple-and-pomegranate-juices-under-just-squeezed-brand/",
+      "name_en_source_note": "\"Just Squeezed by TIPCO\" is written by TIPCO in the captions; the flavour phrase \"100% Hom Suwan Pineapple Juice\" is from trade press (Mini Me Insights), not the brand itself",
+      "aliases": [
+        "Just Squeezed by TIPCO น้ำสับปะรดหอมสุวรรณ",
+        "น้ำสับปะรดหอมสุวรรณ",
+        "น้องสับปะรด"
+      ],
+      "launch_date": "2026-10-06",
+      "launch_date_source": "first_launch_post_found",
+      "launch_date_source_url": "https://www.tiktok.com/@tipco.online/video/7693378278467374344",
+      "new_until": "2027-01-06",
+      "is_new_now": true,
+      "first_launch_post_url": "https://www.tiktok.com/@tipco.online/video/7693378278467374344",
+      "launch_post_urls_by_channel": {
+        "tipco_hs|tiktok": "https://www.tiktok.com/@tipco.online/video/7693378278467374344",
+        "tipco_hs|facebook": "https://www.facebook.com/Tipco.HealthSociety/posts/1512410307586983"
+      },
+      "new_product_basis": "new product line, launched with 2 flavours (p344 \"เปิดตัว! น้ำผลไม้ใหม่ของคนเมือง\")",
+      "collected_at": "2026-11-30T15:59:38+07:00"
+    },
+    {
+      "product_id": "just_squeezed_pomegranate_tunisia",
+      "product_line": "just_squeezed_by_tipco",
+      "product_line_name_th": "Just Squeezed by TIPCO",
+      "product_line_name_en": "Just Squeezed by TIPCO",
+      "flavour_th": "น้ำทับทิมตูนิเซียผสมน้ำผลไม้รวม 100%",
+      "flavour_en": "Tunisian Pomegranate",
+      "brand": "Tipco",
+      "page_column": "tipco_hs",
+      "name_th": "Just Squeezed by TIPCO น้ำทับทิมตูนิเซียผสมน้ำผลไม้รวม 100%",
+      "name_en": "Just Squeezed by TIPCO Tunisian Pomegranate",
+      "name_en_source": "brand",
+      "name_en_source_url": "https://www.minimeinsights.com/2026/10/11/tipco-launches-100-pineapple-and-pomegranate-juices-under-just-squeezed-brand/",
+      "name_en_source_note": "\"Just Squeezed by TIPCO\" is written by TIPCO in the captions; the flavour phrase \"100% Tunisian Pomegranate Juice\" is from trade press (Mini Me Insights), not the brand itself",
+      "aliases": [
+        "Just Squeezed by TIPCO น้ำทับทิมตูนิเซีย",
+        "น้ำทับทิมตูนิเซีย",
+        "น้องทับทิม"
+      ],
+      "launch_date": "2026-10-06",
+      "launch_date_source": "first_launch_post_found",
+      "launch_date_source_url": "https://www.tiktok.com/@tipco.online/video/7693378278467374344",
+      "new_until": "2027-01-06",
+      "is_new_now": true,
+      "first_launch_post_url": "https://www.tiktok.com/@tipco.online/video/7693378278467374344",
+      "launch_post_urls_by_channel": {
+        "tipco_hs|tiktok": "https://www.tiktok.com/@tipco.online/video/7693378278467374344",
+        "tipco_hs|facebook": "https://www.facebook.com/Tipco.HealthSociety/posts/1512410307586983"
+      },
+      "new_product_basis": "new product line, launched with 2 flavours (p344 \"เปิดตัว! น้ำผลไม้ใหม่ของคนเมือง\")",
+      "collected_at": "2026-11-30T15:59:38+07:00"
+    },
+    {
+      "product_id": "unif_fresh_delight_kyoho",
+      "product_line": "unif_fresh_delight",
+      "product_line_name_th": "ยูนิฟ เฟรช ดีไลท์",
+      "product_line_name_en": "Unif Fresh Delight",
+      "flavour_th": "องุ่นเคียวโฮ",
+      "flavour_en": "Kyoho",
+      "brand": "Unif",
+      "page_column": "unif",
+      "name_th": "ยูนิฟ เฟรช ดีไลท์ รสองุ่นเคียวโฮ",
+      "name_en": "Unif Fresh Delight Kyoho",
+      "name_en_source": "brand",
+      "name_en_source_url": "https://en.uni-president.co.th/17757260/juice",
+      "name_en_source_note": "Brand site en.uni-president.co.th lists \"Unif Fresh Delight 30% Mixed Kyoho with Mixed Vegetable and Fruit juice\"",
+      "aliases": [
+        "ยูนิฟ เฟรช ดีไลท์ รสองุ่นเคียวโฮ",
+        "#UnifFreshDelight Kyoho"
+      ],
+      "launch_date": "2024-09-16",
+      "launch_date_source": "first_launch_post_found",
+      "launch_date_source_url": "https://www.tiktok.com/@MS4wLjABAAAAZkn2PEPazvPiq8DDzksS8BXifB49QmHI3BNjDtfciozS48XnZfVwfyOT5vZsQ5pN/video/7414797716531744018",
+      "new_until": "2024-12-16",
+      "is_new_now": false,
+      "first_launch_post_url": "https://www.tiktok.com/@MS4wLjABAAAAZkn2PEPazvPiq8DDzksS8BXifB49QmHI3BNjDtfciozS48XnZfVwfyOT5vZsQ5pN/video/7414797716531744018",
+      "launch_post_urls_by_channel": {
+        "unif|tiktok": "https://www.tiktok.com/@MS4wLjABAAAAZkn2PEPazvPiq8DDzksS8BXifB49QmHI3BNjDtfciozS48XnZfVwfyOT5vZsQ5pN/video/7414797716531744018"
+      },
+      "new_product_basis": "new flavour: \"ใหม่ ยูนิฟ เฟรช ดีไลท์ รสองุ่นเคียวโฮ\"",
+      "collected_at": "2026-12-01T15:52:19+07:00"
+    },
+    {
+      "product_id": "unif_heritea_osmanthus",
+      "product_line": "unif_heritea",
+      "product_line_name_th": "Heritea",
+      "product_line_name_en": "Heritea",
+      "flavour_th": "สูตรใหม่ กลิ่นดอกหอมหมื่นลี้",
+      "flavour_en": "Osmanthus",
+      "brand": "Unif",
+      "page_column": "unif",
+      "name_th": "Heritea (เฮอริทที) สูตรใหม่ กลิ่นดอกหอมหมื่นลี้",
+      "name_en": "Heritea Chiang-Nan Green Tea with Osmanthus Flavored",
+      "name_en_source": "brand",
+      "name_en_source_url": "https://en.uni-president.co.th/17757261/tea",
+      "name_en_source_note": "Brand site en.uni-president.co.th (Tea page)",
+      "aliases": [
+        "Heritea",
+        "เฮอริทที",
+        "Heritea สูตรใหม่"
+      ],
+      "launch_date": "2024-11-04",
+      "launch_date_source": "first_launch_post_found",
+      "launch_date_source_url": "https://www.tiktok.com/@MS4wLjABAAAAZkn2PEPazvPiq8DDzksS8BXifB49QmHI3BNjDtfciozS48XnZfVwfyOT5vZsQ5pN/video/7433240341899201800",
+      "new_until": "2025-02-04",
+      "is_new_now": false,
+      "first_launch_post_url": "https://www.tiktok.com/@MS4wLjABAAAAZkn2PEPazvPiq8DDzksS8BXifB49QmHI3BNjDtfciozS48XnZfVwfyOT5vZsQ5pN/video/7433240341899201800",
+      "launch_post_urls_by_channel": {
+        "unif|tiktok": "https://www.tiktok.com/@MS4wLjABAAAAZkn2PEPazvPiq8DDzksS8BXifB49QmHI3BNjDtfciozS48XnZfVwfyOT5vZsQ5pN/video/7433240341899201800"
+      },
+      "new_product_basis": "new formula: p378 \"Heritea สูตรใหม่ ... ปรับสูตรใหม่\"",
+      "collected_at": "2026-12-01T15:52:19+07:00"
+    },
+    {
+      "product_id": "unif_t_honey_lemon",
+      "product_line": "unif_t",
+      "product_line_name_th": "ยูนิฟ ที (UnifT)",
+      "product_line_name_en": "UnifT",
+      "flavour_th": "ฮันนี่เลม่อน",
+      "flavour_en": "Honey Lemon",
+      "brand": "Unif",
+      "page_column": "unif",
+      "name_th": "ยูนิฟ ที (UnifT) ฮันนี่เลม่อน (ปรับสูตรใหม่)",
+      "name_en": "UnifT Green Tea Honey Lemon",
+      "name_en_source": "brand",
+      "name_en_source_url": "https://en.uni-president.co.th/17757261/tea",
+      "name_en_source_note": "Brand site en.uni-president.co.th lists \"UnifT Green Tea Honey Lemon\"",
+      "aliases": [
+        "UnifT Honey Lemon",
+        "Unif T Honey Lemon"
+      ],
+      "launch_date": "2024-11-16",
+      "launch_date_source": "first_launch_post_found",
+      "launch_date_source_url": "https://www.tiktok.com/@MS4wLjABAAAAZkn2PEPazvPiq8DDzksS8BXifB49QmHI3BNjDtfciozS48XnZfVwfyOT5vZsQ5pN/video/7437354679094332680",
+      "new_until": "2025-02-16",
+      "is_new_now": false,
+      "first_launch_post_url": "https://www.tiktok.com/@MS4wLjABAAAAZkn2PEPazvPiq8DDzksS8BXifB49QmHI3BNjDtfciozS48XnZfVwfyOT5vZsQ5pN/video/7437354679094332680",
+      "launch_post_urls_by_channel": {
+        "unif|tiktok": "https://www.tiktok.com/@MS4wLjABAAAAZkn2PEPazvPiq8DDzksS8BXifB49QmHI3BNjDtfciozS48XnZfVwfyOT5vZsQ5pN/video/7437354679094332680"
+      },
+      "new_product_basis": "new formula: p381 \"ปรับสูตร 3 รสชาติใหม่!\"",
+      "collected_at": "2026-12-01T15:52:19+07:00"
+    },
+    {
+      "product_id": "unif_t_kyoho_grape",
+      "product_line": "unif_t",
+      "product_line_name_th": "ยูนิฟ ที (UnifT)",
+      "product_line_name_en": "UnifT",
+      "flavour_th": "องุ่นเคียวโฮ",
+      "flavour_en": "Kyoho Grape",
+      "brand": "Unif",
+      "page_column": "unif",
+      "name_th": "ยูนิฟ ที (UnifT) องุ่นเคียวโฮ (ปรับสูตรใหม่)",
+      "name_en": "UnifT Kyoho Grape",
+      "name_en_source": "brand",
+      "name_en_source_url": "https://en.uni-president.co.th/17757261/tea",
+      "name_en_source_note": "Brand site en.uni-president.co.th lists \"UnifT Kyoho Grape\"",
+      "aliases": [
+        "UnifT Kyoho Grape",
+        "Unif T Kyoho Grape"
+      ],
+      "launch_date": "2024-11-16",
+      "launch_date_source": "first_launch_post_found",
+      "launch_date_source_url": "https://www.tiktok.com/@MS4wLjABAAAAZkn2PEPazvPiq8DDzksS8BXifB49QmHI3BNjDtfciozS48XnZfVwfyOT5vZsQ5pN/video/7437354679094332680",
+      "new_until": "2025-02-16",
+      "is_new_now": false,
+      "first_launch_post_url": "https://www.tiktok.com/@MS4wLjABAAAAZkn2PEPazvPiq8DDzksS8BXifB49QmHI3BNjDtfciozS48XnZfVwfyOT5vZsQ5pN/video/7437354679094332680",
+      "launch_post_urls_by_channel": {
+        "unif|tiktok": "https://www.tiktok.com/@MS4wLjABAAAAZkn2PEPazvPiq8DDzksS8BXifB49QmHI3BNjDtfciozS48XnZfVwfyOT5vZsQ5pN/video/7437354679094332680"
+      },
+      "new_product_basis": "new formula: p381 \"ปรับสูตร 3 รสชาติใหม่!\"",
+      "collected_at": "2026-12-01T15:52:19+07:00"
+    },
+    {
+      "product_id": "unif_t_ice_tea_lemon",
+      "product_line": "unif_t",
+      "product_line_name_th": "ยูนิฟ ที (UnifT)",
+      "product_line_name_en": "UnifT",
+      "flavour_th": "ไอซ์ที เลม่อน",
+      "flavour_en": "Ice Tea Lemon",
+      "brand": "Unif",
+      "page_column": "unif",
+      "name_th": "ยูนิฟ ที (UnifT) ไอซ์ที เลม่อน (ปรับสูตรใหม่)",
+      "name_en": "UnifT Decaf 15% Ice Tea Lemon",
+      "name_en_source": "brand",
+      "name_en_source_url": "https://en.uni-president.co.th/17757261/tea",
+      "name_en_source_note": "Brand site en.uni-president.co.th lists \"UnifT Decaf 15% Ice Tea Lemon\"; the caption writes \"UnifT Ice Tea Lemon\"",
+      "aliases": [
+        "UnifT Ice Tea Lemon",
+        "Unif T Ice Tea Lemon"
+      ],
+      "launch_date": "2024-11-16",
+      "launch_date_source": "first_launch_post_found",
+      "launch_date_source_url": "https://www.tiktok.com/@MS4wLjABAAAAZkn2PEPazvPiq8DDzksS8BXifB49QmHI3BNjDtfciozS48XnZfVwfyOT5vZsQ5pN/video/7437354679094332680",
+      "new_until": "2025-02-16",
+      "is_new_now": false,
+      "first_launch_post_url": "https://www.tiktok.com/@MS4wLjABAAAAZkn2PEPazvPiq8DDzksS8BXifB49QmHI3BNjDtfciozS48XnZfVwfyOT5vZsQ5pN/video/7437354679094332680",
+      "launch_post_urls_by_channel": {
+        "unif|tiktok": "https://www.tiktok.com/@MS4wLjABAAAAZkn2PEPazvPiq8DDzksS8BXifB49QmHI3BNjDtfciozS48XnZfVwfyOT5vZsQ5pN/video/7437354679094332680"
+      },
+      "new_product_basis": "new formula: p381 \"ปรับสูตร 3 รสชาติใหม่!\"",
+      "collected_at": "2026-12-01T15:52:19+07:00"
+    },
+    {
+      "product_id": "unif100_carrot_orange_acerola",
+      "product_line": "unif_100",
+      "product_line_name_th": "ยูนิฟ100%",
+      "product_line_name_en": "Unif 100%",
+      "flavour_th": "แครอทส้มผสมอะเซโรล่าเชอร์รี่",
+      "flavour_en": "Carrot & Orange with Acerola Cherry",
+      "brand": "Unif",
+      "page_column": "unif",
+      "name_th": "ยูนิฟ100% รสแครอทส้มผสมอะเซโรล่าเชอร์รี่",
+      "name_en": "Unif 100% Mixed Vegetable and Fruit Juice with Carrot & Orange with Acerola Cherry",
+      "name_en_source": "brand",
+      "name_en_source_url": "https://en.uni-president.co.th/17757260/juice",
+      "name_en_source_note": "Brand site en.uni-president.co.th",
+      "aliases": [
+        "ยูนิฟ100% รสแครอทส้มผสมอะเซโรล่าเชอร์รี่",
+        "รสแครอทผสมส้มและอะเซโรล่าเชอร์รี่"
+      ],
+      "launch_date": "2024-11-18",
+      "launch_date_source": "first_launch_post_found",
+      "launch_date_source_url": "https://www.tiktok.com/@MS4wLjABAAAAZkn2PEPazvPiq8DDzksS8BXifB49QmHI3BNjDtfciozS48XnZfVwfyOT5vZsQ5pN/video/7437391082112994568",
+      "new_until": "2025-02-18",
+      "is_new_now": false,
+      "first_launch_post_url": "https://www.tiktok.com/@MS4wLjABAAAAZkn2PEPazvPiq8DDzksS8BXifB49QmHI3BNjDtfciozS48XnZfVwfyOT5vZsQ5pN/video/7437391082112994568",
+      "launch_post_urls_by_channel": {
+        "unif|tiktok": "https://www.tiktok.com/@MS4wLjABAAAAZkn2PEPazvPiq8DDzksS8BXifB49QmHI3BNjDtfciozS48XnZfVwfyOT5vZsQ5pN/video/7437391082112994568"
+      },
+      "new_product_basis": "new flavour: p382 \"ยูนิฟ100% 2รสชาติใหม่\"",
+      "collected_at": "2026-12-01T15:52:19+07:00"
+    },
+    {
+      "product_id": "unif100_purple_carrot_acai",
+      "product_line": "unif_100",
+      "product_line_name_th": "ยูนิฟ100%",
+      "product_line_name_en": "Unif 100%",
+      "flavour_th": "แครอทม่วงผสมอาซาอีเบอร์รี่",
+      "flavour_en": "Purple Carrot & Acai Berry",
+      "brand": "Unif",
+      "page_column": "unif",
+      "name_th": "ยูนิฟ100% รสแครอทม่วงผสมอาซาอีเบอร์รี่",
+      "name_en": "Unif 100% Mixed Vegetable and Fruit Juice with Purple Carrot & Acai Berry",
+      "name_en_source": "brand",
+      "name_en_source_url": "https://en.uni-president.co.th/17757260/juice",
+      "name_en_source_note": "Brand site en.uni-president.co.th",
+      "aliases": [
+        "ยูนิฟ100% รสแครอทม่วงผสมอาซาอีเบอร์รี่",
+        "รสแครอทม่วงผสมอาซาอีเบอ์รี่"
+      ],
+      "launch_date": "2024-11-18",
+      "launch_date_source": "first_launch_post_found",
+      "launch_date_source_url": "https://www.tiktok.com/@MS4wLjABAAAAZkn2PEPazvPiq8DDzksS8BXifB49QmHI3BNjDtfciozS48XnZfVwfyOT5vZsQ5pN/video/7437391082112994568",
+      "new_until": "2025-02-18",
+      "is_new_now": false,
+      "first_launch_post_url": "https://www.tiktok.com/@MS4wLjABAAAAZkn2PEPazvPiq8DDzksS8BXifB49QmHI3BNjDtfciozS48XnZfVwfyOT5vZsQ5pN/video/7437391082112994568",
+      "launch_post_urls_by_channel": {
+        "unif|tiktok": "https://www.tiktok.com/@MS4wLjABAAAAZkn2PEPazvPiq8DDzksS8BXifB49QmHI3BNjDtfciozS48XnZfVwfyOT5vZsQ5pN/video/7437391082112994568"
+      },
+      "new_product_basis": "new flavour: p382 \"ยูนิฟ100% 2รสชาติใหม่\"",
+      "collected_at": "2026-12-01T15:52:19+07:00"
+    },
+    {
+      "product_id": "unif100_apple_aomori",
+      "product_line": "unif_100",
+      "product_line_name_th": "ยูนิฟ100%",
+      "product_line_name_en": "Unif 100%",
+      "flavour_th": "น้ำแอปเปิ้ลผสมน้ำองุ่นขาว กลิ่นแอปเปิ้ลอาโอโมริ",
+      "flavour_en": "Apple Aomori",
+      "brand": "Unif",
+      "page_column": "unif",
+      "name_th": "ยูนิฟ100% น้ำแอปเปิ้ลผสมน้ำองุ่นขาว กลิ่นแอปเปิ้ลอาโอโมริ",
+      "name_en": "Unif100% Apple Aomori",
+      "name_en_source": "brand",
+      "name_en_source_url": "https://www.facebook.com/ILoveUnif/posts/1571898524982138",
+      "name_en_source_note": "English name written by the brand in the caption of p156 (\"Unif100% Apple Aomori\")",
+      "aliases": [
+        "ยูนิฟ100% น้ำแอปเปิ้ลผสมน้ำองุ่นขาว",
+        "Unif100% Apple Aomori"
+      ],
+      "launch_date": "2025-11-27",
+      "launch_date_source": "first_launch_post_found",
+      "launch_date_source_url": "https://www.tiktok.com/@iloveunif/video/7577336172150557972",
+      "new_until": "2026-02-27",
+      "is_new_now": false,
+      "first_launch_post_url": "https://www.tiktok.com/@iloveunif/video/7577336172150557972",
+      "launch_post_urls_by_channel": {
+        "unif|tiktok": "https://www.tiktok.com/@iloveunif/video/7577336172150557972"
+      },
+      "new_product_basis": "new flavour: p438 \"ใหม่! ยูนิฟ100% น้ำแอปเปิ้ลผสมน้ำองุ่นขาว100% กลิ่นแอปเปิ้ลอาโอโมริ\"",
+      "collected_at": "2026-11-30T15:59:38+07:00"
+    },
+    {
+      "product_id": "unif_tea_yuzu",
+      "product_line": "unif_tea",
+      "product_line_name_th": "ยูนิฟ ที (Unif Tea)",
+      "product_line_name_en": "Unif Tea",
+      "flavour_th": "ยูซุ",
+      "flavour_en": "Yuzu",
+      "brand": "Unif",
+      "page_column": "unif",
+      "name_th": "ยูนิฟ ที ชาดำผสมน้ำส้มยูซุ",
+      "name_en": "Unif Tea Yuzu",
+      "name_en_source": "brand",
+      "name_en_source_url": "https://www.tiktok.com/@MS4wLjABAAAAZkn2PEPazvPiq8DDzksS8BXifB49QmHI3BNjDtfciozS48XnZfVwfyOT5vZsQ5pN/video/7527864511055924487",
+      "name_en_source_note": "English name written by the brand in the caption (\"Unif Tea Yuzu\")",
+      "aliases": [
+        "Unif Tea Yuzu",
+        "Unif Tea ชาดำผสมน้ำส้มยูซุ",
+        "ชาดำผสมน้ำส้มยูซุ"
+      ],
+      "launch_date": "2025-07-17",
+      "launch_date_source": "first_launch_post_found",
+      "launch_date_source_url": "https://www.tiktok.com/@MS4wLjABAAAAZkn2PEPazvPiq8DDzksS8BXifB49QmHI3BNjDtfciozS48XnZfVwfyOT5vZsQ5pN/video/7527864511055924487",
+      "new_until": "2025-10-17",
+      "is_new_now": false,
+      "first_launch_post_url": "https://www.tiktok.com/@MS4wLjABAAAAZkn2PEPazvPiq8DDzksS8BXifB49QmHI3BNjDtfciozS48XnZfVwfyOT5vZsQ5pN/video/7527864511055924487",
+      "launch_post_urls_by_channel": {
+        "unif|tiktok": "https://www.tiktok.com/@MS4wLjABAAAAZkn2PEPazvPiq8DDzksS8BXifB49QmHI3BNjDtfciozS48XnZfVwfyOT5vZsQ5pN/video/7527864511055924487"
+      },
+      "new_product_basis": "new flavour: p420 \"ใหม่! ต้องลอง!! Unif Tea ชาดำผสมน้ำส้มยูซุ\"",
+      "collected_at": "2026-12-01T15:52:19+07:00"
+    },
+    {
+      "product_id": "unif_tea_aomori_apple",
+      "product_line": "unif_tea",
+      "product_line_name_th": "ยูนิฟ ที (Unif Tea)",
+      "product_line_name_en": "Unif Tea",
+      "flavour_th": "แอปเปิ้ลอาโอโมริ",
+      "flavour_en": "Aomori Apple",
+      "brand": "Unif",
+      "page_column": "unif",
+      "name_th": "ยูนิฟ ที ชาดำผสมน้ำแอปเปิ้ล กลิ่นแอปเปิ้ลอาโอโมริ",
+      "name_en": "Unif Tea Aomori Apple",
+      "name_en_source": "brand",
+      "name_en_source_url": "https://www.tiktok.com/@MS4wLjABAAAAZkn2PEPazvPiq8DDzksS8BXifB49QmHI3BNjDtfciozS48XnZfVwfyOT5vZsQ5pN/video/7543909977677647120",
+      "name_en_source_note": "English name written by the brand in the caption (\"Unif Tea Aomori Apple\")",
+      "aliases": [
+        "Unif Tea Aomori Apple",
+        "ชาดำผสมน้ำแอปเปิ้ล กลิ่นแอปเปิ้ลอาโอโมริ"
+      ],
+      "launch_date": "2025-08-13",
+      "launch_date_source": "first_launch_post_found",
+      "launch_date_source_url": "https://www.tiktok.com/@MS4wLjABAAAAZkn2PEPazvPiq8DDzksS8BXifB49QmHI3BNjDtfciozS48XnZfVwfyOT5vZsQ5pN/video/7537953294665239816",
+      "new_until": "2025-11-13",
+      "is_new_now": false,
+      "first_launch_post_url": "https://www.tiktok.com/@MS4wLjABAAAAZkn2PEPazvPiq8DDzksS8BXifB49QmHI3BNjDtfciozS48XnZfVwfyOT5vZsQ5pN/video/7537953294665239816",
+      "launch_post_urls_by_channel": {
+        "unif|tiktok": "https://www.tiktok.com/@MS4wLjABAAAAZkn2PEPazvPiq8DDzksS8BXifB49QmHI3BNjDtfciozS48XnZfVwfyOT5vZsQ5pN/video/7537953294665239816"
+      },
+      "new_product_basis": "new flavour: p422 \"Unif Tea รสชาติใหม่ ... กลิ่นแอปเปิ้ลอาโอโมริ\"",
+      "collected_at": "2026-12-01T15:52:19+07:00"
+    }
+  ],
   "accounts": [
     {
       "brand": "malee",

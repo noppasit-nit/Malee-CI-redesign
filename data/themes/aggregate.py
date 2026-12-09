@@ -160,6 +160,52 @@ def gap_check(rows, s, e, platform='all'):
         res['rows'].append(sig)
     return res
 
+def new_products_section(rows):
+    """User rules 9 Dec 2026 10:02 and 10:33: launch / new-product tags, one product per flavour, grouped by product_line.
+    Counts come only from post_labels.csv rows (in_tables yes/true, Facebook/TikTok). Product facts come from new_products.json."""
+    meta = json.load(open(HERE/'new_products.json', encoding='utf-8'))
+    tagged = [r for r in rows if (r.get('tag_new_product') or '').strip() == 'yes']
+    def pids(r): return [x for x in (r.get('product_id') or '').split(';') if x]
+    def is_launch(r): return (r.get('tag_launch') or '').strip() == 'yes'
+    def cnt(items, keyf):
+        d = {}
+        for r in items:
+            for k in keyf(r): d[k] = d.get(k, 0) + 1
+        return d
+    def summarize(items):
+        return dict(total_tagged_posts=len(items),
+            launch_posts=sum(1 for r in items if is_launch(r)),
+            posts_by_theme={t: cnt(items, themes_of).get(t, 0) for t in THEMES},
+            posts_by_platform={p: cnt(items, lambda r: [r['platform']]).get(p, 0) for p in ('facebook','tiktok')},
+            posts_by_page_column={c: cnt(items, lambda r: [r['page_column']]).get(c, 0) for c in COLS})
+    def post_list(items):
+        return [{'url': r['post_url'], 'post_id': r['post_id'], 'post_date': r['post_date'], 'platform': r['platform'],
+                 'page_column': r['page_column'], 'theme': r['theme'], 'theme2': r['theme2'],
+                 'tag_launch': 'yes' if is_launch(r) else 'no', 'product_ids': pids(r)}
+                for r in sorted(items, key=lambda r: (r['post_date'], r['post_id']))]
+    prods = []
+    for m in meta:
+        pr = [r for r in tagged if m['product_id'] in pids(r)]
+        prods.append(dict(m, **summarize(pr), posts=post_list(pr)))
+    lines = []
+    seen = []
+    for m in meta:
+        if m['product_line'] not in seen: seen.append(m['product_line'])
+    for ln in seen:
+        flav = [m['product_id'] for m in meta if m['product_line'] == ln]
+        pr = [r for r in tagged if set(flav) & set(pids(r))]   # unique posts of the line
+        first = next(m for m in meta if m['product_line'] == ln)
+        lines.append(dict(product_line=ln, product_line_name_th=first['product_line_name_th'], product_line_name_en=first['product_line_name_en'],
+            brand=first['brand'], page_column=first['page_column'], flavour_product_ids=flav,
+            **summarize(pr), posts=post_list(pr)))
+    return {'definition': 'see METHOD.md sections "User rule 9 Dec 2026 10:02: launch and new-product tags" and "User rules 9 Dec 2026 10:33"',
+            'note_themes': 'posts_by_theme counts a post in each of its themes (theme and theme2), same as the theme tables',
+            'note_multi_product_posts': 'a post naming several flavours appears under each flavour product; the per-line counts and unique_tagged_posts count it once',
+            'unique_tagged_posts': len(tagged),
+            'unique_launch_posts': sum(1 for r in tagged if is_launch(r)),
+            'products': prods,
+            'product_lines': lines}
+
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument('--start',default=''); ap.add_argument('--end',default='')
     ap.add_argument('--platform',default='all'); ap.add_argument('--theme-col',default='theme'); ap.add_argument('--all-windows',action='store_true')
@@ -175,6 +221,7 @@ def main():
             'by_platform_optional': {p: build(rows,s,e,p) for p in ('facebook','tiktok')},
             'gap_check': gap_check(rows,s,e,'all'),
             'gap_check_by_platform': {p: gap_check(rows,s,e,p) for p in ('facebook','tiktok')}}
+    out['new_products'] = new_products_section(rows)
     json.dump(out, open(HERE/'aggregates.json','w'), ensure_ascii=False, indent=1)
     print('wrote aggregates.json')
 if __name__=='__main__': main()

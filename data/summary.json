@@ -51,7 +51,7 @@
           "brands": ["cocomax"],
           "label_en": "Labeled items on the Billkin launch",
           "label_th": "รายการที่ติดป้ายของแคมเปญเปิดตัวบิวกิ้น",
-          "count": {"kind": "labeled", "brand": "cocomax", "campaign": "Cocomax Plus Magnesium x Billkin launch"}
+          "count": {"kind": "labeled", "brand": "cocomax", "campaign": "Cocomax Plus Magnesium x Billkin launch", "date_from": "2026-10-31", "date_to": "2026-11-30"}
         },
         {
           "brands": ["cocomax"],
@@ -82,19 +82,19 @@
           "brands": ["if"],
           "label_en": "Labeled fan items for IF",
           "label_th": "รายการแฟนของอีฟที่ติดป้าย",
-          "count": {"kind": "labeled", "brand": "if", "type": "fan"}
+          "count": {"kind": "labeled", "brand": "if", "type": "fan", "date_from": "2026-10-31", "date_to": "2026-11-30"}
         },
         {
           "brands": ["if"],
           "label_en": "Labeled items on the Fruits Tea presenter pairs",
           "label_th": "รายการที่ติดป้ายของคู่พรีเซนเตอร์ฟรุตที",
-          "count": {"kind": "labeled", "brand": "if", "campaign": "IF Fruits Tea x presenter pairs (BounPrem, MilkLove, FirstKhaotung, ViewMim)"}
+          "count": {"kind": "labeled", "brand": "if", "campaign": "IF Fruits Tea x presenter pairs (BounPrem, MilkLove, FirstKhaotung, ViewMim)", "date_from": "2026-10-31", "date_to": "2026-11-30"}
         },
         {
           "brands": ["if"],
           "label_en": "Labeled items on Xiao Zhan",
           "label_th": "รายการที่ติดป้ายของเซียวจ้าน",
-          "count": {"kind": "labeled", "brand": "if", "campaign": "IF x Xiao Zhan (Global Brand Ambassador)"}
+          "count": {"kind": "labeled", "brand": "if", "campaign": "IF x Xiao Zhan (Global Brand Ambassador)", "date_from": "2026-10-31", "date_to": "2026-11-30"}
         },
         {
           "brands": ["if"],
@@ -199,19 +199,19 @@
           "brands": ["malee"],
           "label_en": "Quality-complaint labels",
           "label_th": "ป้ายร้องเรียนคุณภาพ",
-          "count": {"kind": "labeled", "brand": "malee", "sentiment": "negative", "topic": "quality complaint"}
+          "count": {"kind": "labeled", "brand": "malee", "sentiment": "negative", "topic": "quality complaint", "date_from": "2026-10-31", "date_to": "2026-11-30"}
         },
         {
           "brands": ["malee"],
           "label_en": "Negative labels for Malee",
           "label_th": "ป้ายเชิงลบของมาลี",
-          "count": {"kind": "labeled", "brand": "malee", "sentiment": "negative"}
+          "count": {"kind": "labeled", "brand": "malee", "sentiment": "negative", "date_from": "2026-10-31", "date_to": "2026-11-30"}
         },
         {
           "brands": ["malee", "cocomax", "if", "unif", "tipco"],
           "label_en": "Negative labels in the file",
           "label_th": "ป้ายเชิงลบทั้งหมดในไฟล์",
-          "count": {"kind": "labeled", "sentiment": "negative"}
+          "count": {"kind": "labeled", "sentiment": "negative", "date_from": "2026-10-31", "date_to": "2026-11-30"}
         },
         {
           "brands": ["malee"],
@@ -259,7 +259,7 @@
           "brands": ["unif"],
           "label_en": "Labeled fan items for Unif",
           "label_th": "รายการแฟนของยูนิฟที่ติดป้าย",
-          "count": {"kind": "labeled", "brand": "unif", "type": "fan"}
+          "count": {"kind": "labeled", "brand": "unif", "type": "fan", "date_from": "2026-10-31", "date_to": "2026-11-30"}
         },
         {
           "brands": ["unif"],

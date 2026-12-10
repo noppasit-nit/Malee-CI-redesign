@@ -994,17 +994,37 @@ async function runSuite(browser, width, lang) {
     var pom = document.querySelector("#new-products .np-card[data-product-id='just_squeezed_pomegranate_tunisia']");
     var cards = [coco, pine, pom].filter(Boolean);
     var titles = [].slice.call(document.querySelectorAll("#new-products .np-box h3")).map(function (el) { return el.textContent; });
+    function keyList(card) {
+      return String(card.getAttribute("data-post-keys") || "").split(",").filter(Boolean);
+    }
+    function overlap(a, b) {
+      var seen = {};
+      a.forEach(function (id) { seen[id] = true; });
+      var n = 0;
+      b.forEach(function (id) { if (seen[id]) n += 1; });
+      return n;
+    }
     var togetherOk = cards.every(function (card) {
-      var mine = String(card.getAttribute("data-post-keys") || "");
+      var mine = keyList(card);
       var notes = [].slice.call(card.querySelectorAll(".np-together"));
-      var partners = cards.filter(function (other) {
-        return other !== card && other.getAttribute("data-post-keys") === mine && mine.length > 0;
-      });
-      if (notes.length !== partners.length) return false;
-      return partners.every(function (other) {
-        return notes.some(function (note) { return note.getAttribute("data-with") === other.getAttribute("data-product-id"); });
+      var expected = cards.filter(function (other) { return other !== card && overlap(mine, keyList(other)) > 0; });
+      if (notes.length !== expected.length) return false;
+      return expected.every(function (other) {
+        var n = overlap(mine, keyList(other));
+        var theirs = keyList(other);
+        var identical = mine.length === theirs.length && n === mine.length;
+        var note = notes.filter(function (el) { return el.getAttribute("data-with") === other.getAttribute("data-product-id"); })[0];
+        if (!note) return false;
+        var style = getComputedStyle(note);
+        var dateStyle = getComputedStyle(card.querySelector(".np-date"));
+        return note.getAttribute("data-n") === String(n) &&
+          note.getAttribute("data-share") === (identical ? "same" : "some") &&
+          note.textContent.indexOf(String(n)) !== -1 &&
+          style.color === dateStyle.color && style.fontSize === dateStyle.fontSize;
       });
     });
+    var pineNote = pine ? pine.querySelector(".np-together") : null;
+    var pomNote = pom ? pom.querySelector(".np-together") : null;
     var same = document.querySelectorAll("#new-products .np-same").length;
     var marked = window.__npSameContent([
       { platform: "facebook", same_content_group: "group-a" },
@@ -1029,6 +1049,15 @@ async function runSuite(browser, width, lang) {
       titles: titles.slice(0, 2),
       together: document.querySelectorAll("#new-products .np-together").length,
       togetherOk: togetherOk,
+      cocoNotes: coco ? coco.querySelectorAll(".np-together").length : -1,
+      pineShare: pineNote ? pineNote.getAttribute("data-share") : "",
+      pineN: pineNote ? pineNote.getAttribute("data-n") : "",
+      pineWith: pineNote ? pineNote.getAttribute("data-with") : "",
+      pineText: pineNote ? pineNote.textContent : "",
+      pomShare: pomNote ? pomNote.getAttribute("data-share") : "",
+      pomN: pomNote ? pomNote.getAttribute("data-n") : "",
+      pomWith: pomNote ? pomNote.getAttribute("data-with") : "",
+      pomText: pomNote ? pomNote.textContent : "",
       same: same,
       marked: marked,
       unmarked: unmarked,
@@ -1038,7 +1067,13 @@ async function runSuite(browser, width, lang) {
   var themeTitle = lang === "th" ? "ธีม" : "Themes";
   var formatTitle = lang === "th" ? "รูปแบบ" : "Formats";
   record(tag + " product cards list every theme and format", breakdown.stacked && breakdown.icons === 4 && breakdown.flame && breakdown.titles[0] === themeTitle && breakdown.titles[1] === formatTitle && breakdown.themes === "trends_culture:0,consumer_engagement:1,branding_storytelling:8,sales_promotion:2" && breakdown.formats === "video:5,single_photo:6,multi_photo:0,text:0", JSON.stringify(breakdown));
-  record(tag + " shared-post note follows the post sets", breakdown.togetherOk && breakdown.together === 0 && breakdown.pineFormats !== breakdown.pomFormats, JSON.stringify({ together: breakdown.together, pine: breakdown.pineFormats, pom: breakdown.pomFormats }));
+  var pineShared = lang === "th"
+    ? "เปิดตัวพร้อมกับ Just Squeezed by TIPCO น้ำทับทิมตูนิเซียผสมน้ำผลไม้รวม 100% ใช้โพสต์ร่วมกัน 9 โพสต์"
+    : "Launched together with Just Squeezed by TIPCO Tunisian Pomegranate, 9 shared posts";
+  var pomShared = lang === "th"
+    ? "เปิดตัวพร้อมกับ Just Squeezed by TIPCO น้ำสับปะรดหอมสุวรรณ 100% ใช้โพสต์ร่วมกัน 9 โพสต์"
+    : "Launched together with Just Squeezed by TIPCO Hom Suwan Pineapple, 9 shared posts";
+  record(tag + " shared-post note follows the post sets", breakdown.togetherOk && breakdown.cocoNotes === 0 && breakdown.pineShare === "some" && breakdown.pomShare === "some" && breakdown.pineN === "9" && breakdown.pomN === "9" && breakdown.pineWith === "just_squeezed_pomegranate_tunisia" && breakdown.pomWith === "just_squeezed_pineapple_hom_suwan" && breakdown.pineText === pineShared && breakdown.pomText === pomShared, JSON.stringify({ pine: breakdown.pineText, pom: breakdown.pomText, coco: breakdown.cocoNotes }));
   record(tag + " same-content line stays hidden until CI sets same_content_group", breakdown.same === 0 && breakdown.marked === true && breakdown.unmarked === false && breakdown.different === false, JSON.stringify(breakdown));
   await page.evaluate(function () { document.getElementById("reset").click(); });
   await page.close();

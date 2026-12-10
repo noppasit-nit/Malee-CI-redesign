@@ -3724,8 +3724,16 @@
     });
     return html + "</div>";
   }
-  function togetherPhrase(name, n) {
-    var key = state.lang === "en" && Number(n) === 1 ? "np_together_1" : "np_together";
+  function shareCount(left, right) {
+    var seen = {};
+    left.forEach(function (id) { seen[id] = true; });
+    var n = 0;
+    right.forEach(function (id) { if (seen[id]) n += 1; });
+    return n;
+  }
+  function togetherPhrase(name, n, identical) {
+    var one = state.lang === "en" && Number(n) === 1;
+    var key = identical ? (one ? "np_together_1" : "np_together") : (one ? "np_shared_1" : "np_shared");
     return t(key).replace("{name}", name).replace("{n}", groupNum(String(n)));
   }
   function newProductsHtml() {
@@ -3758,9 +3766,10 @@
         now.forEach(function (other) {
           if (other.id === row.id) return;
           var otherKeys = (postsById[other.id] || []).map(postIdentity).filter(Boolean).sort();
-          if (!keys.length || keys.length !== otherKeys.length) return;
-          if (keys.join(",") !== otherKeys.join(",")) return;
-          html += '<p class="np-together" data-with="' + esc(other.id) + '">' + esc(togetherPhrase(productName(other), keys.length)) + "</p>";
+          var shared = shareCount(keys, otherKeys);
+          if (!shared) return;
+          var identical = keys.length === otherKeys.length && shared === keys.length;
+          html += '<p class="np-together" data-with="' + esc(other.id) + '" data-share="' + (identical ? "same" : "some") + '" data-n="' + String(shared) + '">' + esc(togetherPhrase(productName(other), shared, identical)) + "</p>";
         });
         if (sameContentMarked(posts)) html += '<p class="np-same">' + esc(t("np_same")) + "</p>";
         html += '<div class="np-stack">';

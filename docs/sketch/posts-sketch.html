@@ -1,0 +1,95 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Posts tab sketch · Malee's CI</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Sans+Thai:wght@400;500;600&display=swap">
+<style>
+@font-face{font-family:"IBM Plex Sans Thai";font-weight:400;src:url("../fonts/IBMPlexSansThai-400.woff2")}
+@font-face{font-family:"IBM Plex Sans Thai";font-weight:500;src:url("../fonts/IBMPlexSansThai-500.woff2")}
+@font-face{font-family:"IBM Plex Sans Thai";font-weight:600;src:url("../fonts/IBMPlexSansThai-600.woff2")}
+:root{--bg:#F6F4EF;--ink:#1A1814;--mut:#5C564B;--line:#DAD5CA;--card:#FFFFFF;--hair:#E7E3D9;
+--band:#F2E7CD;--bedge:#D9C79B;--bink:#2E2416;--blabel:#5A4A30;--bout:#B9A778;--bsel:#7A6A47;
+--malee:#0072B2;--cocomax:#E69F00;--if:#7B4FA3;--unif:#56B4E9;--tipco:#CC79A7;--ph:#ECEAE4;--phink:#6C665B}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "IBM Plex Sans","IBM Plex Sans Thai",sans-serif;font-variant-numeric:tabular-nums}
+.wrap{width:min(1120px,calc(100% - 32px));margin:0 auto}
+.note{color:var(--mut);font-size:13px;margin:10px 0 0}
+h1{margin:0;font-size:22px;font-weight:600}
+.sub{margin:2px 0 0;color:var(--mut);font-size:13.5px}
+header{background:var(--bg);border-bottom:1px solid var(--line)}
+.top{display:flex;align-items:flex-end;justify-content:space-between;padding:22px 0 0}
+.tabs{display:flex;gap:22px;margin-top:14px}
+.tabs span{padding:8px 0;font-size:14.5px;color:var(--mut);border-bottom:2px solid transparent}
+.tabs .on{color:var(--ink);font-weight:600;border-color:var(--ink)}
+.band{background:var(--band);border-top:1px solid var(--bedge);border-bottom:1px solid var(--bedge);color:var(--bink);padding:12px 0 14px}
+.frow{display:flex;flex-wrap:wrap;align-items:center;gap:8px 28px}
+.fg{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.gl{font-size:13px;font-weight:600;color:var(--blabel);min-width:62px}
+.dates{display:flex;align-items:center;gap:6px}
+.datebox input{font:inherit;font-size:14px;height:36px;padding:0 10px;border:1px solid #BDB09A;border-radius:6px;background:#fff;color:var(--ink);width:150px}
+.seg{display:inline-flex;border:1px solid var(--bout);border-radius:6px;overflow:hidden}
+.seg button{font:inherit;font-size:14px;height:36px;padding:0 12px;border:0;border-left:1px solid var(--bout);background:transparent;color:var(--bink)}
+.seg button:first-child{border-left:0}
+.seg button.on{background:#fff;font-weight:600;box-shadow:inset 0 0 0 1.5px var(--bsel)}
+.chip{font:inherit;font-size:14px;height:34px;padding:0 13px;border-radius:999px;border:1px solid var(--bout);background:transparent;color:var(--bink)}
+.chip.on{background:#fff;border-color:var(--bsel);font-weight:600}
+.asof{font-size:13px;color:var(--blabel)}
+.reset{font:inherit;font-size:14px;background:none;border:0;color:var(--bink);text-decoration:underline;text-underline-offset:3px}
+.compact{background:var(--band);border-bottom:1px solid var(--bedge)}
+.cwrap{display:flex;align-items:center;gap:18px;min-height:48px;font-size:14px;white-space:nowrap;overflow:hidden}
+.ck{color:var(--blabel);font-size:13px}
+main{padding:6px 0 60px}
+.sec{margin-top:32px}
+.box{background:var(--card);border:1px solid var(--hair);border-radius:8px;padding:20px 24px 22px}
+h2{margin:0 0 4px;font-size:19px;font-weight:600}
+.tk{margin:4px 0 14px;color:var(--mut);font-size:14.5px}
+.bcards{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+.bc{background:#fff;border:1px solid var(--hair);border-top:3px solid var(--bc);border-radius:6px;padding:12px 14px}
+.big strong{font-size:26px;font-weight:600}
+.t{border-collapse:collapse;width:100%;font-size:14px}
+.t th,.t td{padding:7px 10px;border-bottom:1px solid var(--hair);text-align:right;white-space:nowrap}
+.t th.l,.t td.l{text-align:left}
+.t td.us,.t th.us{background:#F5F2EA}
+.bn{display:inline-flex;align-items:center;gap:6px}
+.blogo{width:18px;height:18px;border-radius:3px}
+.t.bx .dv{border-left:2px solid #8A8478}
+.t.bx th.grp{text-align:center;background:#FAF8F3}
+.gap{display:inline-block;padding:1px 10px;border-radius:999px;background:#FBE4E1;color:#8A2418;font-weight:600;font-size:13px}
+.camps{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.cc{background:#fff;border:1px solid var(--hair);border-top:3px solid var(--bc);border-radius:6px;padding:14px 16px}
+.kfs{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:10px 0;border-top:1px solid var(--hair);border-bottom:1px solid var(--hair)}
+.kf strong{display:block;font-size:22px}
+.ph-ci{display:inline-block;background:#F1EEE6;border:1px dashed #B5AE9F;border-radius:4px;padding:2px 10px;color:#5C564B}
+.lead{color:var(--mut);font-size:13.5px}
+</style></head><body>
+<header><div class="wrap"><div class="top"><div><h1>Malee's CI</h1><p class="sub">Competitor intelligence · Collected 1 Dec 2026</p></div></div>
+<nav class="tabs"><span>Overview</span><span>Scores</span><span class="on">Posts and campaigns</span><span>Data notes</span></nav></div></header>
+<div class="band"><div class="wrap frow"><div class="fg"><span class="gl">Dates</span><div class="dates"><label class="datebox"><input type="text" value="2 Nov 2026" readonly></label><span>–</span><label class="datebox"><input type="text" value="1 Dec 2026" readonly></label><span class="asof">Data up to 1 Dec 2026</span></div>
+<div class="seg"><button type="button">This week</button><button type="button">7 days</button><button type="button" class="on">30 days</button><button type="button">1 year</button><button type="button">All</button></div></div>
+<button class="reset" type="button">Reset</button></div>
+<div class="wrap frow"><div class="fg"><span class="gl">Brand</span><button class="chip on" type="button">All</button><button class="chip" type="button">Malee</button><button class="chip" type="button">Cocomax</button><button class="chip" type="button">IF</button><button class="chip" type="button">Unif</button><button class="chip" type="button">Tipco</button></div>
+<div class="fg"><span class="gl">Platform</span><button class="chip on" type="button">All</button><button class="chip" type="button">Facebook</button><button class="chip" type="button">TikTok</button></div></div></div>
+<div class="compact"><div class="wrap cwrap"><span>📅 2 Nov 2026 – 1 Dec 2026 · 30 days</span><span><span class="ck">Brand</span> All</span><span><span class="ck">Platform</span> All</span></div></div>
+<main class="wrap">
+<p class="lead">Approved look for the Posts tab. Labels here are English only, as on the site. Numbers are examples. Launch pills, the New products grid, and the New product filter are run 3 and are not in this reference page.</p>
+<section class="sec" id="brands"><h2>🏷️ What each brand posted</h2><p class="tk">A change in a rival’s post count is not better or worse. Only Malee’s own change is coloured.</p>
+<div class="bcards"><article class="bc" style="--bc:#0072B2"><strong>Malee</strong> <span class="us">Us</span><p class="big"><strong>5</strong> posts</p></article>
+<article class="bc" style="--bc:#E69F00"><strong>Cocomax</strong><p class="big"><strong>19</strong> posts</p></article>
+<article class="bc" style="--bc:#7B4FA3"><strong>IF</strong><p class="big"><strong>14</strong> posts</p></article>
+<article class="bc" style="--bc:#56B4E9"><strong>Unif</strong><p class="big"><strong>1</strong> post</p></article>
+<article class="bc" style="--bc:#CC79A7"><strong>Tipco</strong><p class="big"><strong>39</strong> posts</p></article></div></section>
+<section class="sec" id="bxp"><div class="box"><h2>📊 Brand and platform</h2>
+<table class="t bx"><thead><tr><th class="l">Brand</th><th class="grp dv" colspan="3">Facebook</th><th class="grp dv" colspan="3">TikTok</th></tr>
+<tr><th class="l"></th><th class="dv">Followers</th><th>Posts</th><th>Likes/reactions</th><th class="dv">Followers</th><th>Posts</th><th>Views</th></tr></thead>
+<tbody><tr><th class="l us"><span class="bn">Malee <span>Us</span></span></th><td class="us dv">232,443</td><td class="us">5</td><td class="us">289</td><td class="us dv">5,260</td><td class="us">0</td><td class="us">0</td></tr>
+<tr><th class="l"><span class="bn">Cocomax</span></th><td class="dv">45,114</td><td>14</td><td>64,988</td><td class="dv">68</td><td>5</td><td>741,183</td></tr></tbody></table>
+<p class="note">Followers are a snapshot and do not change with the date range. A missing figure is “–”, not zero.</p></div></section>
+<section class="sec"><div class="box"><h2>🧩 Themes</h2><p class="tk">One line under the title. Tipco is two columns. A gap is a word with an arrow.</p><p class="note">📖 What counts here</p></div></section>
+<section class="sec"><div class="box"><h2>🗂️ Formats</h2><p class="tk">Same white box as Themes. Format rows use line icons.</p></div></section>
+<section class="sec"><h2>⭐ Top posts</h2><p class="tk">Facebook row, then TikTok. Five cards on a wide screen.</p></section>
+<section class="sec"><h2>🗒️ Posts in this range</h2><p class="tk">Newest first. A slot for New products follows this section.</p></section>
+<section class="sec" id="new-products" hidden></section>
+<section class="sec"><div class="box"><h2>📈 Posting rhythm</h2><p class="tk">30 days is weekly. 1 year and All are monthly. Under 30 days is one line.</p></div></section>
+<section class="sec"><div class="box"><h2>📣 Ads running</h2><p class="tk">One row per page. Unif 0 is a measured zero. Tipco is two pages.</p></div></section>
+<section class="sec" id="campaigns"><h2>🚀 Big campaigns</h2><p class="tk">Campaign notes · 31 Oct–30 Nov 2026</p><p class="note">These notes do not follow the date filter.</p>
+<div class="camps"><article class="cc" style="--bc:#E69F00"><strong>Cocomax</strong><h3>Cocomax launched a magnesium coconut water with Billkin</h3>
+<div class="kfs"><div class="kf"><strong>28,203</strong><span>Reactions on the Billkin launch post</span></div><div class="kf"><strong>170</strong><span>Labeled items on the Billkin launch</span></div><div class="kf"><strong>15</strong><span>Cocomax official active ads</span></div></div>
+<h4>🎯 For Malee</h4><p class="ph-ci">To be written by CI</p></article></div></section>
+</main></body></html>

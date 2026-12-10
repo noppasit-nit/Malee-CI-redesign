@@ -10,36 +10,41 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700&family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap">
 </head>
 <body>
-  <a class="skip" href="#app">Skip to content</a>
-  <div class="sticky">
-    <header>
-      <div class="wrap">
-        <div class="top">
-          <div class="brand">
-            <h1>Malee's CI</h1>
-            <p class="what" id="what"></p>
-          </div>
-          <div class="tools">
-            <div class="seg" id="score-switch" role="group" aria-label="Sentiment view">
-              <button type="button" data-score-mode="with" data-i18n="score_with" aria-pressed="true"></button>
-              <button type="button" data-score-mode="without" data-i18n="score_without" aria-pressed="false"></button>
-            </div>
-            <div class="seg lang" role="group" aria-label="Language">
-              <button type="button" id="lang-en" lang="en" aria-pressed="true">English</button>
-              <button type="button" id="lang-th" lang="th" aria-pressed="false">ไทย</button>
-            </div>
-          </div>
+  <a class="skip" href="#app" data-i18n="skip_content">Skip to content</a>
+  <header>
+    <div class="wrap">
+      <div class="top">
+        <div class="brand">
+          <h1>Malee's CI</h1>
+          <p class="what" id="what"></p>
         </div>
-        <div class="tabs" id="tabs" role="tablist" aria-label="Sections">
-          <button type="button" role="tab" id="tab-overview" data-tab="overview" aria-controls="panel-overview" data-i18n="tab_overview"></button>
-          <button type="button" role="tab" id="tab-scores" data-tab="scores" aria-controls="panel-scores" data-i18n="tab_scores"></button>
-          <button type="button" role="tab" id="tab-posts" data-tab="posts" aria-controls="panel-posts" data-i18n="tab_posts"></button>
-          <button type="button" role="tab" id="tab-notes" data-tab="notes" aria-controls="panel-notes" data-i18n="tab_notes"></button>
+        <div class="tools">
+          <div class="seg" id="score-switch" role="group" aria-label="Sentiment view">
+            <button type="button" data-score-mode="with" data-i18n="score_with" aria-pressed="true"></button>
+            <button type="button" data-score-mode="without" data-i18n="score_without" aria-pressed="false"></button>
+          </div>
+          <div class="seg lang" role="group" aria-label="Language">
+            <button type="button" id="lang-en" lang="en" aria-pressed="true">English</button>
+            <button type="button" id="lang-th" lang="th" aria-pressed="false">ไทย</button>
+          </div>
         </div>
       </div>
-    </header>
+    </div>
+  </header>
+  <div class="pin-head">
+    <div class="wrap">
+      <div class="tabs" id="tabs" role="tablist" aria-label="Sections">
+        <button type="button" role="tab" id="tab-overview" data-tab="overview" aria-controls="panel-overview" data-i18n="tab_overview"></button>
+        <button type="button" role="tab" id="tab-scores" data-tab="scores" aria-controls="panel-scores" data-i18n="tab_scores"></button>
+        <button type="button" role="tab" id="tab-posts" data-tab="posts" aria-controls="panel-posts" data-i18n="tab_posts"></button>
+        <button type="button" role="tab" id="tab-notes" data-tab="notes" aria-controls="panel-notes" data-i18n="tab_notes"></button>
+      </div>
+      <div id="filter-pin" class="bar-pin"></div>
+    </div>
   </div>
   <div id="site-bar" class="site-bar"></div>
+  <div id="filter-spacer" hidden></div>
+  <div id="filter-backdrop" hidden></div>
   <p id="date-note" class="hint wrap" hidden></p>
   <main id="app" class="wrap">
     <div id="panel-overview" role="tabpanel" aria-labelledby="tab-overview">
@@ -70,13 +75,19 @@
     </div>
     <div id="panel-posts" role="tabpanel" aria-labelledby="tab-posts" hidden>
       <h2 class="panel-title" data-i18n="tab_posts"></h2>
+      <section id="focus-strip"></section>
+      <section id="new-products" class="sheet"></section>
       <section id="bxp"></section>
-      <section id="explorer"></section>
-      <section id="timeline"></section>
+      <section id="theme-block"></section>
+      <section id="format-block"></section>
+      <div id="drill-host"></div>
+      <section id="top-strip"></section>
+      <section id="content-feed"></section>
       <section id="frequency"></section>
-      <section id="top-posts"></section>
       <section id="campaign-notes"></section>
-      <section id="competitor-feed"></section>
+      <div id="praise-host"></div>
+      <section id="explorer" hidden></section>
+      <section id="top-posts" hidden></section>
     </div>
     <div id="panel-notes" role="tabpanel" aria-labelledby="tab-notes" hidden>
       <h2 class="panel-title" data-i18n="tab_notes"></h2>

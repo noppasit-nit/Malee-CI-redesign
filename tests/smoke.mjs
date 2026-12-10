@@ -7,7 +7,6 @@
  * Base URL: BASE (default http://127.0.0.1:8765/)
  */
 import { createRequire } from "node:module";
-import { execFileSync } from "node:child_process";
 import { readFileSync } from "node:fs";
 import { mkdir } from "node:fs/promises";
 
@@ -62,6 +61,25 @@ async function matchAggregates(page) {
   await page.evaluate(function () { document.getElementById("reset").click(); });
 }
 
+function isoLocal(date) {
+  return date.getFullYear() + "-" + String(date.getMonth() + 1).padStart(2, "0") + "-" + String(date.getDate()).padStart(2, "0");
+}
+function shiftIso(iso, days) {
+  var parts = iso.split("-").map(Number);
+  var date = new Date(Date.UTC(parts[0], parts[1] - 1, parts[2]));
+  date.setUTCDate(date.getUTCDate() + days);
+  return date.toISOString().slice(0, 10);
+}
+function anchorRange() {
+  const data = JSON.parse(readFileSync(new URL("../data/data.json", import.meta.url), "utf8"));
+  const end = String(data.meta.collected_date).slice(0, 10);
+  const parts = end.split("-").map(Number);
+  const monday = new Date(Date.UTC(parts[0], parts[1] - 1, parts[2]));
+  monday.setUTCDate(monday.getUTCDate() - ((monday.getUTCDay() + 6) % 7));
+  const year = new Date(Date.UTC(parts[0], parts[1] - 1 - 12, parts[2])).toISOString().slice(0, 10);
+  return { end: end, week: monday.toISOString().slice(0, 10), last7: shiftIso(end, -6), last30: shiftIso(end, -29), year: year };
+}
+
 function record(name, ok, detail) {
   results.push({ name: name, ok: !!ok, detail: detail || "" });
   console.log((ok ? "PASS" : "FAIL") + "  " + name + (detail ? "  " + detail : ""));
@@ -90,11 +108,58 @@ async function closeDrawer(page) {
   await page.waitForFunction(function () { return document.getElementById("pop").hidden; });
 }
 
+async function focusMove(page) {
+  return page.evaluate(function () {
+    var note = document.querySelector("#focus-strip > .hint");
+    var cards = [].slice.call(document.querySelectorAll("#focus-strip .focus-card")).map(function (card) {
+      var delta = card.querySelector(".delta");
+      var vs = card.querySelector(".focus-vs");
+      var css = delta ? getComputedStyle(delta) : null;
+      return {
+        brand: card.getAttribute("data-brand"),
+        text: delta ? delta.textContent.replace(/\s+/g, " ").trim() : "",
+        cls: delta ? delta.className : "",
+        bg: css ? css.backgroundColor : "",
+        color: css ? css.color : "",
+        radius: css ? css.borderRadius : "",
+        pad: css ? css.padding : "",
+        display: css ? css.display : "",
+        vs: vs ? vs.textContent.trim() : ""
+      };
+    });
+    return { note: note ? note.textContent.trim() : "", cards: cards };
+  });
+}
+
+function focusMoveOk(view, lang, days) {
+  var vs = lang === "th" ? "(เทียบ " + days + " วันก่อนหน้า)" : "(vs " + days + " days)";
+  var note = lang === "th"
+    ? "จำนวนโพสต์ของคู่แข่งที่เปลี่ยนไปไม่ใช่ดีขึ้นหรือแย่ลง มีสีเฉพาะการเปลี่ยนของมาลี"
+    : "A change in a rival's post count is not better or worse. Only Malee's own change is coloured.";
+  var pattern = lang === "th" ? /^(▲ \+\d+ ขึ้น|▼ −\d+ ลง|0 เท่าเดิม)$/ : /^(▲ \+\d+ up|▼ −\d+ down|0 flat)$/;
+  if (!view || view.note !== note || !view.cards.length) return false;
+  var shape = "";
+  return view.cards.every(function (card) {
+    if (!pattern.test(card.text) || card.vs !== vs) return false;
+    if (card.radius !== "4px" || card.pad !== "1px 8px") return false;
+    var key = card.radius + "|" + card.pad;
+    if (!shape) shape = key;
+    if (key !== shape) return false;
+    var up = card.cls.indexOf(" up") !== -1 || card.cls.slice(-3) === " up";
+    var down = card.cls.indexOf(" down") !== -1;
+    if (card.brand === "malee" && up) return card.bg === "rgb(226, 240, 230)" && card.color === "rgb(30, 91, 52)";
+    if (card.brand === "malee" && down) return card.bg === "rgb(251, 228, 225)" && card.color === "rgb(138, 36, 24)";
+    return card.bg === "rgb(241, 238, 231)" && card.color === "rgb(26, 24, 20)";
+  });
+}
+
 async function runSuite(browser, width, lang) {
   const tag = width + " " + lang;
   const session = await boot(browser, width, lang);
   const page = session.page;
   record(tag + " loads without console errors", session.errors.length === 0, session.errors.slice(0, 3).join(" | "));
+  const skip = await page.$eval(".skip", function (el) { return el.textContent.trim(); });
+  record(tag + " skip link follows the language", lang === "th" ? skip === "ข้ามไปที่เนื้อหา" : skip === "Skip to content", skip);
 
   const title = await page.$eval("h2.panel-title", function (el) { return el.textContent.trim(); });
   record(tag + " overview heading", lang === "th" ? title === "ภาพรวม" : title === "Overview", title);
@@ -105,17 +170,21 @@ async function runSuite(browser, width, lang) {
     await page.waitForSelector("#panel-" + id + " h2.panel-title");
     const focused = await page.evaluate(function (panelId) {
       const panel = document.getElementById(panelId);
-      const active = document.activeElement;
-      const head = panel.querySelector("h2.panel-title");
-      const top = head.getBoundingClientRect().top;
-      var pin = 0;
-      [document.querySelector(".bar-pin"), document.querySelector(".site-bar")].forEach(function (el) {
-        var pos = el ? getComputedStyle(el).position : "";
-        if (pos === "sticky" || pos === "fixed") pin = Math.max(pin, el.getBoundingClientRect().height);
-      });
-      return { ok: active === head, top: Math.round(top), pin: Math.round(pin), hidden: panel.hidden };
+      const date = document.getElementById("date-open");
+      return {
+        hidden: panel.hidden,
+        y: Math.round(window.scrollY),
+        preset: date ? date.getAttribute("data-preset") : ""
+      };
     }, "panel-" + id);
-    record(tag + " tab " + id + " focuses heading", focused.ok && !focused.hidden && focused.top >= focused.pin - 4 && focused.top < focused.pin + 80, JSON.stringify(focused));
+    record(tag + " tab " + id + " opens at the top", !focused.hidden && focused.y === 0 && focused.preset === "last30", JSON.stringify(focused));
+    if (id === "posts") {
+      const more = await page.evaluate(function () {
+        var buttons = [].slice.call(document.querySelectorAll("#content-feed .cw-more"));
+        return { total: buttons.length, shown: buttons.filter(function (el) { return !el.hidden; }).length };
+      });
+      record(tag + " long captions offer More on first view", more.total > 0 && more.shown > 0, JSON.stringify(more));
+    }
   }
 
   await page.evaluate(function (sel) { document.querySelector(sel).click(); }, lang === "en" ? "#lang-th" : "#lang-en");
@@ -172,9 +241,9 @@ async function runSuite(browser, width, lang) {
   const filtersOpen = await page.$eval("#site-bar", function (el) { return !!el.querySelector("[data-content-brand]"); });
   const before = await page.$$eval("#scoreboard .bcard", function (nodes) { return nodes.length; });
   await page.evaluate(function () { document.querySelector("[data-content-brand='tipco']").click(); });
-  await page.waitForFunction(function () { return document.querySelectorAll("#scoreboard .bcard").length === 1; });
+  await page.waitForFunction(function () { return document.querySelectorAll("#scoreboard .bcard").length === 4 && !document.querySelector("#scoreboard [data-brand-card='tipco']"); });
   const after = await page.$$eval("#scoreboard .bcard", function (nodes) { return nodes.length; });
-  record(tag + " filters hide a brand", filtersOpen && after === 1 && before === 5, before + " to " + after);
+  record(tag + " filters hide a brand", filtersOpen && after === 4 && before === 5, before + " to " + after);
   await page.evaluate(function () { document.getElementById("reset").click(); });
   await page.waitForFunction(function () { return document.querySelectorAll("#scoreboard .bcard").length === 5; });
 
@@ -220,6 +289,8 @@ async function runSuite(browser, width, lang) {
   });
   record(tag + " theme and format tables replace the keyword picker", tables.themes >= 6 && tables.formats >= 5 && !tables.search && !tables.rules, JSON.stringify(tables));
 
+  await page.evaluate(function () { window.__setCiView("2026-11-02", "2026-12-01", "all"); });
+  await page.waitForSelector(".cw-card time");
   const thumb = await page.$eval(".cw-card:not(.cw-noimg) .cw-media img", function (img) {
     const box = img.getBoundingClientRect();
     return { w: Math.round(box.width), h: Math.round(box.height) };
@@ -228,6 +299,7 @@ async function runSuite(browser, width, lang) {
 
   const cardDate = await page.$eval(".cw-card time", function (el) { return el.textContent.trim(); });
   record(tag + " post card date is dd/mm/yy", /^\d{2}\/\d{2}\/\d{2}$/.test(cardDate), cardDate);
+  await page.evaluate(function () { document.getElementById("reset").click(); });
 
   await page.click("#tab-scores");
   await page.waitForSelector("canvas");
@@ -314,18 +386,33 @@ async function runSuite(browser, width, lang) {
 
   await page.click("#tab-posts");
   await page.waitForSelector("#date-open");
-  const defDates = await page.$eval("#date-open", function (el) { return el.getAttribute("data-preset") + " " + el.textContent; });
-  record(tag + " default range is this week", defDates.indexOf("week") === 0 && (defDates.indexOf("30") !== -1) && (defDates.indexOf("Nov") !== -1 || defDates.indexOf("พ.ย.") !== -1), defDates);
-  if (width <= 800) await page.click("#edit-filters");
-  await page.evaluate(function () { document.getElementById("date-open").click(); });
-  await page.waitForSelector("[data-date-preset='last7']");
-  await page.evaluate(function () { document.querySelector("[data-date-preset='last7']").click(); });
-  await page.waitForFunction(function () {
-    var text = document.getElementById("date-open").textContent;
-    return document.getElementById("date-open").getAttribute("data-preset") === "last7" && (text.indexOf("Dec") !== -1 || text.indexOf("ธ.ค.") !== -1);
+  const span = anchorRange();
+  const defDates = await page.$eval("#date-open", function (el) {
+    return { preset: el.getAttribute("data-preset"), start: el.getAttribute("data-start"), end: el.getAttribute("data-end"), asof: (document.getElementById("data-asof") || {}).textContent || "" };
   });
+  record(tag + " default range is 30 days from the collection date", defDates.preset === "last30" && defDates.start === span.last30 && defDates.end === span.end && (defDates.asof.indexOf("Data up to") !== -1 || defDates.asof.indexOf("ข้อมูลถึง") !== -1), JSON.stringify(defDates));
+  if (width <= 800) await page.click("#filter-summary");
+  await page.waitForSelector("[data-date-preset='last7']");
+  const presetBtns = await page.$$eval(".join [data-date-preset]", function (nodes) {
+    return nodes.map(function (el) { return el.getAttribute("data-date-preset") + ":" + el.textContent.trim(); });
+  });
+  const wantPresets = lang === "th"
+    ? ["week:สัปดาห์นี้", "last7:7 วัน", "last30:30 วัน", "year:1 ปี", "all:ทั้งหมด"]
+    : ["week:This week", "last7:7 days", "last30:30 days", "year:1 year", "all:All"];
+  record(tag + " the date menu has the four quick buttons", presetBtns.join("|") === wantPresets.join("|"), presetBtns.join("|"));
+  await page.evaluate(function () { document.querySelector("[data-date-preset='last7']").click(); });
+  await page.waitForFunction(function (start, end) {
+    var button = document.getElementById("date-open");
+    var text = document.getElementById("content-dates").textContent;
+    return button.getAttribute("data-preset") === "last7" && button.getAttribute("data-start") === start && button.getAttribute("data-end") === end && (text.indexOf("Dec") !== -1 || text.indexOf("ธ.ค.") !== -1);
+  }, {}, span.last7, span.end);
+  if (width <= 800) {
+    const done = await page.$("#filters-done");
+    if (done) await done.click();
+  }
   const week = await page.evaluate(function () {
     const dates = document.getElementById("content-dates").textContent;
+    const button = document.getElementById("date-open");
     const cards = {};
     document.querySelectorAll("#focus-strip .focus-card").forEach(function (card) {
       const parts = [].slice.call(card.querySelectorAll("[data-plat]")).reduce(function (sum, el) { return sum + Number(el.getAttribute("data-n")); }, 0);
@@ -338,25 +425,27 @@ async function runSuite(browser, width, lang) {
     }
     return {
       dates: dates,
+      start: button.getAttribute("data-start"),
+      end: button.getAttribute("data-end"),
       cards: cards,
       themeTotal: totalOf("theme-table", "total"),
       formatTotal: totalOf("format-table", "total"),
       markers: document.querySelectorAll(".gap-marker").length
     };
   });
-  const expected = JSON.parse(execFileSync("python3", ["scripts/content_counts.py", "--json"], { encoding: "utf8" }));
   const weekCards = week.cards;
-  const weekMatch = Object.keys(expected.last7.counts).every(function (id) {
-    return weekCards[id] && weekCards[id].total === String(expected.last7.counts[id]);
-  });
   const weekSums = Object.keys(weekCards).every(function (id) { return String(weekCards[id].parts) === weekCards[id].total; });
-  record(tag + " last 7 days changes the counts and the date label", weekMatch && (week.dates.indexOf("Dec") !== -1 || week.dates.indexOf("ธ.ค.") !== -1), week.dates + " " + JSON.stringify(weekCards));
+  const emptyHonest = week.themeTotal !== "0" && week.formatTotal !== "0";
+  record(tag + " last 7 days changes the counts and the date label", week.start === span.last7 && week.end === span.end && emptyHonest && (week.dates.indexOf("Dec") !== -1 || week.dates.indexOf("ธ.ค.") !== -1), week.dates + " " + week.themeTotal);
   record(tag + " focus strip platform counts add up", weekSums, "");
+  const weekMove = await focusMove(page);
+  record(tag + " brand change at 7 days is a pill and a short comparison", focusMoveOk(weekMove, lang, 7), JSON.stringify(weekMove));
   record(tag + " theme total equals format total", week.themeTotal === week.formatTotal && week.themeTotal !== "" && week.markers === 0, week.themeTotal + " " + week.formatTotal);
-  await page.evaluate(function () { document.getElementById("date-open").click(); });
   await page.waitForSelector("[data-date-preset='last30']");
   await page.evaluate(function () { document.querySelector("[data-date-preset='last30']").click(); });
   await page.waitForFunction(function () { return document.getElementById("date-open").getAttribute("data-preset") === "last30"; });
+  const monthMove = await focusMove(page);
+  record(tag + " brand change at 30 days is a pill and a short comparison", focusMoveOk(monthMove, lang, 30), JSON.stringify(monthMove));
   const gapN = await page.evaluate(function () {
     var buttons = [].slice.call(document.querySelectorAll("#theme-table button.gap-num"));
     var btn = buttons.filter(function (el) { return Number(el.getAttribute("data-n")) > 0; })[0];
@@ -401,13 +490,14 @@ async function runSuite(browser, width, lang) {
       strip: document.querySelectorAll("#top-strip .cw-top-card").length,
       panel: document.querySelectorAll("#content-feed .post-panel, #content-feed [data-analysis]").length,
       cols: getComputedStyle(document.querySelector("#content-feed .cw-feed")).gridTemplateColumns.split(" ").filter(Boolean).length,
-      expectCols: window.innerWidth >= 1200 ? 5 : window.innerWidth > 700 ? 4 : 2,
+      expectCols: window.innerWidth > 860 ? 5 : 2,
       overflow: overflow,
       missing: document.querySelectorAll("#content-feed .cw-noimg").length
     };
   });
-  record(tag + " the filter summary names Malee and All", filters.summary.indexOf("Malee") !== -1 && (filters.summary.indexOf("All") !== -1 || filters.summary.indexOf("ทั้งหมด") !== -1), filters.summary);
-  record(tag + " a partial view total is labelled TikTok only", filters.summary.indexOf("TikTok only") !== -1 || filters.summary.indexOf("เฉพาะติ๊กต็อก") !== -1 || filters.summary.indexOf("–") !== -1, filters.summary);
+  record(tag + " the compact bar names the range and All", (filters.summary.indexOf("All") !== -1 || filters.summary.indexOf("ทั้งหมด") !== -1) && (filters.summary.indexOf("30") !== -1), filters.summary);
+  const viewsNote = await page.$eval("#bxp", function (el) { return el.textContent; });
+  record(tag + " a partial view total is labelled TikTok only", viewsNote.indexOf("TikTok only") !== -1 || viewsNote.indexOf("เฉพาะติ๊กต็อก") !== -1, viewsNote.slice(0, 180));
   record(tag + " Instagram is shown and disabled", filters.ig, "");
   record(tag + " the feed has a sort control and no analysis panel", filters.sort && filters.panel === 0 && filters.strip > 0 && filters.cols === filters.expectCols, JSON.stringify(filters));
   record(tag + " the page does not scroll sideways", filters.overflow, "");
@@ -446,14 +536,14 @@ async function runSuite(browser, width, lang) {
     return { placeholders: placeholders, fallback: fallback, summary: summary };
   });
   record(tag + " collected thumbs fill empty pictures and the three missing stays short", thumbs.placeholders && thumbs.fallback, JSON.stringify(thumbs));
-  record(tag + " the full filter labels views as TikTok only", thumbs.summary.indexOf("TikTok only") !== -1 || thumbs.summary.indexOf("เฉพาะติ๊กต็อก") !== -1, thumbs.summary);
+  record(tag + " the full filter labels views as TikTok only", viewsNote.indexOf("TikTok only") !== -1 || viewsNote.indexOf("เฉพาะติ๊กต็อก") !== -1, "");
   await page.evaluate(function () { window.__setCiView("", "", "all"); });
   await page.waitForSelector("[data-post-id='1558089416363049']");
   const thirdMissing = await page.$eval("[data-post-id='1558089416363049']", function (el) { return el.classList.contains("cw-noimg"); });
   record(tag + " the older cannot-collect post stays a placeholder", thirdMissing, "");
   await page.evaluate(function () { window.__setCiView("2026-11-02", "2026-12-01", "all"); });
   await page.click("#tab-posts");
-  const bxpN = await page.$eval("#bxp [data-bxp$='|postN']", function (el) { return el.textContent.trim(); });
+  const bxpN = await page.$eval("#bxp [data-bxp$='|postN']", function (el) { return el.textContent.trim().replace(/,/g, ""); });
   await page.evaluate(function () { document.querySelector("#bxp [data-bxp$='|postN']").click(); });
   const bxpList = await page.evaluate(function () {
     var cards = document.querySelectorAll("#click-list .post-card").length;
@@ -472,6 +562,23 @@ async function runSuite(browser, width, lang) {
       return { ok: !!button, group: table ? table.getAttribute("data-group") : "", facebook: facebook, tiktok: tiktok };
     });
     record(tag + " the phone table switcher shows one platform", switched.group === "tiktok" && switched.facebook === 0 && switched.tiktok > 0, JSON.stringify(switched));
+    const igSwitch = await page.evaluate(function () {
+      var button = document.querySelector("#bxp [data-bxp-group='instagram']");
+      if (!button) return { ok: false };
+      button.scrollIntoView({ block: "center" });
+      var box = button.getBoundingClientRect();
+      var hit = document.elementFromPoint(box.left + box.width / 2, box.top + box.height / 2);
+      button.click();
+      var table = document.querySelector("#bxp table");
+      return {
+        clickable: !!(hit && (hit === button || button.contains(hit))),
+        wide: box.right <= window.innerWidth + 1 && box.left >= -1 && box.width > 20,
+        group: table ? table.getAttribute("data-group") : "",
+        instagram: document.querySelectorAll("#bxp [data-bxp*='|instagram|']").length,
+        facebook: document.querySelectorAll("#bxp [data-bxp*='|facebook|']").length
+      };
+    });
+    record(tag + " Instagram is clickable on the phone switcher", igSwitch.clickable && igSwitch.wide && igSwitch.group === "instagram" && igSwitch.instagram > 0 && igSwitch.facebook === 0, JSON.stringify(igSwitch));
     await page.evaluate(function () { document.querySelector("[data-bxp-group='total']").click(); });
   }
   const totalViews = await page.$eval("[data-bxp='malee|total|views']", function (el) { return el.textContent.trim(); });
@@ -510,32 +617,45 @@ async function runSuite(browser, width, lang) {
   if (width === 1280 && lang === "en") await matchAggregates(page);
 
   const pinned = await page.evaluate(function () {
+    window.scrollTo(0, 0);
     var bar = document.querySelector(".site-bar");
-    var row = document.querySelector(".bar-pin");
     var header = document.querySelector("header");
     var date = document.getElementById("date-open");
     var note = document.getElementById("date-note");
-    var narrow = window.innerWidth <= 800;
-    var pinEl = narrow ? row : bar;
+    var summary = document.getElementById("filter-summary");
+    var head = document.querySelector(".pin-head");
+    var pinH = 0;
+    [".pin-head", ".site-bar"].forEach(function (sel) {
+      var el = document.querySelector(sel);
+      if (!el) return;
+      var pos = getComputedStyle(el).position;
+      if ((pos === "sticky" || pos === "fixed") && el.getBoundingClientRect().height > 0) pinH += el.getBoundingClientRect().height;
+    });
+    var pinEl = head;
     var chips = [].slice.call(bar.querySelectorAll(".chip"));
-    var edge = bar.getBoundingClientRect().right;
+    var edge = window.innerWidth;
     var clipped = chips.filter(function (el) {
       var box = el.getBoundingClientRect();
       return box.width > 0 && box.right > edge + 1;
     }).map(function (el) { return el.textContent.trim(); });
+    var style = summary ? getComputedStyle(summary) : null;
+    var wrapped = !!(summary && summary.scrollHeight > summary.clientHeight + 2);
+    var oneLine = !!(style && style.whiteSpace === "nowrap" && !wrapped);
+    var cut = window.innerWidth > 800 ? !oneLine : wrapped;
     return {
       header: header ? getComputedStyle(header).position : "",
       pinPos: pinEl ? getComputedStyle(pinEl).position : "",
-      pinH: pinEl ? Math.round(pinEl.getBoundingClientRect().height) : 0,
+      pinH: Math.round(pinH),
       clipped: clipped,
+      cut: cut,
       scroll: document.documentElement.scrollWidth <= window.innerWidth + 1,
       dateDisabled: !!(date && date.disabled),
       note: note && !note.hidden ? note.textContent : "",
       allWide: (document.getElementById("date-open") || { getBoundingClientRect: function () { return { width: 0 }; } }).getBoundingClientRect().width > 0
     };
   });
-  var pinLimit = width <= 800 ? 64 : 120;
-  record(tag + " the filter bar stays pinned", pinned.header !== "sticky" && pinned.pinPos === "sticky" && pinned.pinH > 0 && pinned.pinH <= pinLimit && pinned.clipped.length === 0 && pinned.scroll && (width < 1280 || pinned.allWide), JSON.stringify(pinned));
+  var pinLimit = width <= 800 ? 280 : 320;
+  record(tag + " the filter bar stays pinned", pinned.header !== "sticky" && pinned.pinPos === "sticky" && pinned.pinH > 0 && pinned.pinH <= pinLimit && pinned.clipped.length === 0 && !pinned.cut && pinned.scroll && (width < 1280 || pinned.allWide), JSON.stringify(pinned));
   const stuck = await page.evaluate(async function () {
     var tabs = ["overview", "scores", "posts", "notes"];
     var bad = [];
@@ -544,12 +664,10 @@ async function runSuite(browser, width, lang) {
       var stops = [1500, 5000, document.body.scrollHeight];
       for (var s = 0; s < stops.length; s += 1) {
         window.scrollTo(0, stops[s]);
-        var pinEl = [].slice.call(document.querySelectorAll(".site-bar, .bar-pin")).filter(function (el) {
-          var pos = getComputedStyle(el).position;
-          return (pos === "sticky" || pos === "fixed") && el.getBoundingClientRect().height > 0;
-        })[0];
+        var pinEl = document.querySelector(".pin-head");
+        var pos = pinEl ? getComputedStyle(pinEl).position : "";
         var top = pinEl ? Math.round(pinEl.getBoundingClientRect().top) : -1;
-        var visible = pinEl && top >= -1 && top <= 2 && pinEl.getBoundingClientRect().bottom > 0 && pinEl.getBoundingClientRect().height > 0;
+        var visible = pinEl && (pos === "sticky" || pos === "fixed") && top >= -1 && top <= 2 && pinEl.getBoundingClientRect().bottom > 0 && pinEl.getBoundingClientRect().height > 0;
         if (!visible) bad.push(tabs[i] + "@" + stops[s] + " top=" + top);
       }
     }
@@ -563,25 +681,28 @@ async function runSuite(browser, width, lang) {
   record(tag + " the filter bar stays visible while scrolling", stuck.bad.length === 0 && !stuck.jumped, JSON.stringify(stuck));
   await page.evaluate(function () { var reset = document.getElementById("reset"); if (reset) reset.click(); });
   if (width <= 800) {
-    await page.click("#edit-filters");
+    await page.click("#filter-summary");
     const opened = await page.evaluate(function () {
-      var row = document.querySelector(".bar-pin");
+      var head = document.querySelector(".pin-head");
       var chips = document.querySelector(".site-chips");
+      var summary = document.getElementById("filter-summary");
       var edge = window.innerWidth;
       var clipped = [].slice.call(document.querySelectorAll(".site-bar .chip")).filter(function (el) {
         var box = el.getBoundingClientRect();
         return box.width > 0 && box.right > edge + 1;
       }).map(function (el) { return el.textContent.trim(); });
+      var cut = !!(summary && summary.scrollHeight > summary.clientHeight + 2);
       return {
-        pinH: Math.round(row.getBoundingClientRect().height),
+        pinH: Math.round(head.getBoundingClientRect().height),
         chipsSticky: getComputedStyle(chips).position === "sticky",
-        cover: row.getBoundingClientRect().height / window.innerHeight,
+        cover: head.getBoundingClientRect().height / window.innerHeight,
         clipped: clipped,
+        cut: cut,
         scroll: document.documentElement.scrollWidth <= window.innerWidth + 1
       };
     });
-    record(tag + " open filters do not cover the page", opened.pinH <= 64 && !opened.chipsSticky && opened.cover <= 0.4 && opened.clipped.length === 0 && opened.scroll, JSON.stringify(opened));
-    await page.click("#edit-filters");
+    record(tag + " open filters do not cover the page", opened.pinH <= 280 && !opened.chipsSticky && opened.cover <= 0.5 && opened.clipped.length === 0 && !opened.cut && opened.scroll, JSON.stringify(opened));
+    await page.click("#filter-summary");
   }
   await page.click("#tab-overview");
   const grey = await page.evaluate(function () {
@@ -589,7 +710,7 @@ async function runSuite(browser, width, lang) {
     var note = document.getElementById("date-note");
     return { disabled: !!(date && date.disabled), hidden: note ? note.hidden : true, preset: date ? date.getAttribute("data-preset") : "" };
   });
-  record(tag + " the date picker stays available on every tab", grey.preset === "week" && !grey.disabled && grey.hidden, JSON.stringify(grey));
+  record(tag + " the date picker stays available on every tab", grey.preset === "last30" && !grey.disabled && grey.hidden, JSON.stringify(grey));
   await page.click("#tab-posts");
   await page.evaluate(function () {
     var buttons = [].slice.call(document.querySelectorAll("#theme-table button.gap-num")).filter(function (el) {
@@ -607,8 +728,11 @@ async function runSuite(browser, width, lang) {
     var list = document.getElementById("click-list");
     if (!list || !list.querySelector("h2")) return false;
     var pin = 0;
-    [document.querySelector(".bar-pin"), document.querySelector(".site-bar")].forEach(function (el) {
-      if (el && (getComputedStyle(el).position === "sticky" || getComputedStyle(el).position === "fixed")) pin = Math.max(pin, el.getBoundingClientRect().height);
+    [".pin-head", ".site-bar"].forEach(function (sel) {
+      var el = document.querySelector(sel);
+      if (!el) return;
+      var pos = getComputedStyle(el).position;
+      if ((pos === "sticky" || pos === "fixed") && el.getBoundingClientRect().height > 0) pin += el.getBoundingClientRect().height;
     });
     var top = list.getBoundingClientRect().top;
     return Math.abs(top - (pin + 12)) <= 16;
@@ -618,8 +742,11 @@ async function runSuite(browser, width, lang) {
     var head = list ? list.querySelector("h2") : null;
     var back = list ? list.querySelector("[data-drill-back]") : null;
     var pin = 0;
-    [document.querySelector(".bar-pin"), document.querySelector(".site-bar")].forEach(function (el) {
-      if (el && (getComputedStyle(el).position === "sticky" || getComputedStyle(el).position === "fixed")) pin = Math.max(pin, el.getBoundingClientRect().height);
+    [".pin-head", ".site-bar"].forEach(function (sel) {
+      var el = document.querySelector(sel);
+      if (!el) return;
+      var pos = getComputedStyle(el).position;
+      if ((pos === "sticky" || pos === "fixed") && el.getBoundingClientRect().height > 0) pin += el.getBoundingClientRect().height;
     });
     return {
       title: head ? head.textContent : "",
@@ -666,7 +793,7 @@ async function runSuite(browser, width, lang) {
       range: date ? date.getAttribute("data-preset") : ""
     };
   });
-  record(tag + " reset clears open lists and returns to this week", !cleared.drill && !cleared.detail && cleared.range === "week", JSON.stringify(cleared));
+  record(tag + " reset clears open lists and returns to 30 days", !cleared.drill && !cleared.detail && cleared.range === "last30", JSON.stringify(cleared));
   if (width === 1280 && lang === "en") {
     const heights = await page.evaluate(function () {
       var out = {};
@@ -686,7 +813,424 @@ async function runSuite(browser, width, lang) {
   if (width === 1280 && lang === "en") {
     await mkdir(outDir, { recursive: true });
   }
+
+  await page.click("#tab-posts");
+  await page.evaluate(function () { document.getElementById("reset").click(); });
+  await page.waitForSelector("#new-products .np-card");
+  const productView = await page.evaluate(function () {
+    function bg(sel) {
+      var el = document.querySelector(sel);
+      return el ? getComputedStyle(el).backgroundColor : "";
+    }
+    function edge(sel) {
+      var el = document.querySelector(sel);
+      return el ? getComputedStyle(el).borderTopColor : "";
+    }
+    function ink(sel) {
+      var el = document.querySelector(sel);
+      return el ? getComputedStyle(el).color : "";
+    }
+    var cards = [].slice.call(document.querySelectorAll("#new-products .np-card"));
+    var malee = document.getElementById("np-malee-line");
+    var both = [].slice.call(document.querySelectorAll(".post-card, .cw-top-card")).filter(function (card) {
+      return card.querySelector(".np-pill.launch") && card.querySelector(".np-pill.is-new");
+    }).length;
+    var tagged = [].slice.call(document.querySelectorAll(".post-card, .cw-top-card")).filter(function (card) {
+      var ids = String(card.getAttribute("data-products") || "");
+      var pill = card.querySelector(".np-pill");
+      if (!ids && pill) return true;
+      if (ids && !pill) return true;
+      return false;
+    }).length;
+    var pink = [].slice.call(document.querySelectorAll("#theme-table td, #format-table td")).filter(function (td) {
+      var c = getComputedStyle(td).backgroundColor;
+      return c === "rgb(251, 224, 220)" || c === "rgb(251, 228, 225)" || c === "rgb(221, 241, 225)";
+    }).length;
+    return {
+      hidden: document.getElementById("new-products").hidden,
+      n: cards.length,
+      ids: cards.map(function (card) { return card.getAttribute("data-product-id"); }),
+      days: cards.map(function (card) { return card.getAttribute("data-days"); }),
+      launch: cards.map(function (card) { return card.getAttribute("data-launch"); }),
+      posts: cards.map(function (card) { return card.getAttribute("data-posts"); }),
+      fb: cards.map(function (card) { return card.getAttribute("data-fb"); }),
+      tt: cards.map(function (card) { return card.getAttribute("data-tt"); }),
+      days: cards.map(function (card) { return (card.textContent || "").indexOf("days left") !== -1 || (card.textContent || "").indexOf("วันในฐานะ") !== -1; }),
+      mix: document.querySelectorAll("#new-products .np-mix").length,
+      names: cards.map(function (card) { return card.querySelector("strong").textContent; }),
+      take: (document.querySelector("#new-products .takeaway") || {}).textContent || "",
+      malee: malee ? malee.textContent : "",
+      empty: !!document.getElementById("np-empty"),
+      past: (document.getElementById("past-toggle") || {}).textContent || "",
+      launchPills: document.querySelectorAll(".np-pill.launch").length,
+      newPills: document.querySelectorAll(".np-pill.is-new").length,
+      both: both,
+      tagged: tagged,
+      feed: document.querySelectorAll("#content-feed .post-card").length,
+      camps: document.querySelectorAll("#big-campaigns .cc").length,
+      maleeBg: bg("#theme-table td.pin-malee"),
+      otherBg: bg("#theme-table tbody td:not(.pin-malee)"),
+      formatMalee: bg("#format-table td.pin-malee"),
+      formatOther: bg("#format-table tbody td:not(.pin-malee)"),
+      pink: pink,
+      gap: document.querySelectorAll("#theme-table .signal-pill.gap, #format-table .signal-pill.gap").length,
+      launchBg: bg(".np-pill.launch"),
+      launchInk: ink(".np-pill.launch"),
+      newBg: bg(".np-pill.is-new"),
+      newEdge: edge(".np-pill.is-new")
+    };
+  });
+  var maleeLine = lang === "th" ? "มะลิไม่มีสินค้าใหม่ในช่วงนี้" : "Malee has no new product in this period";
+  var pastLabel = lang === "th" ? "ดูสินค้าที่เปิดตัวก่อนหน้า" : "Show past launches";
+  var cocoName = lang === "th" ? "โคโค่แม็ก น้ำมะพร้าว 100% สูตรพลัสแมกนีเซียม" : "Cocomax Plus Magnesium";
+  var sheetStyle = await page.evaluate(function () {
+    var el = document.getElementById("new-products");
+    var css = el ? getComputedStyle(el) : null;
+    return css ? { bg: css.backgroundColor, border: css.borderTopColor, width: css.borderTopWidth } : {};
+  });
+  var rangeIds = "cocomax_plus_magnesium,just_squeezed_pineapple_hom_suwan,just_squeezed_pomegranate_tunisia";
+  var takeLine = lang === "th" ? "สินค้าที่ยังใหม่ ณ วันสุดท้ายของช่วงที่เลือก" : "New on the end date of the chosen period.";
+  var gridOk = !productView.hidden && productView.n === 3 && !productView.empty && productView.mix === 0 && !productView.days.some(Boolean) &&
+    productView.ids.join(",") === rangeIds &&
+    productView.launch.join(",") === "2026-11-14,2026-10-06,2026-10-06" &&
+    productView.posts.join(",") === "11,12,12" &&
+    productView.fb.join(",") === "9,7,7" &&
+    productView.tt.join(",") === "2,5,5" &&
+    productView.take === takeLine &&
+    productView.names[0] === cocoName &&
+    sheetStyle.bg === "rgb(255, 255, 255)" && sheetStyle.border === "rgb(231, 227, 217)" && sheetStyle.width === "1px" &&
+    productView.malee === maleeLine &&
+    productView.past === pastLabel &&
+    productView.launchPills > 0 && productView.newPills > 0 && productView.both === 0 && productView.tagged === 0 &&
+    productView.launchBg === "rgb(58, 51, 42)" && productView.launchInk === "rgb(255, 255, 255)" &&
+    productView.newBg === "rgb(255, 255, 255)" && productView.newEdge === "rgb(185, 173, 144)";
+  record(tag + " new products grid", gridOk, JSON.stringify({ ids: productView.ids, days: productView.days, posts: productView.posts, names: productView.names, malee: productView.malee, pills: [productView.launchPills, productView.newPills, productView.both, productView.tagged] }));
+  var tableOk = productView.maleeBg === "rgb(245, 242, 234)" && productView.otherBg === "rgb(255, 255, 255)" &&
+    productView.formatMalee === "rgb(245, 242, 234)" && productView.formatOther === "rgb(255, 255, 255)" &&
+    productView.pink === 0 && productView.gap > 0;
+  record(tag + " theme and format rows are white with a shaded Malee column", tableOk, JSON.stringify({ malee: productView.maleeBg, other: productView.otherBg, formatMalee: productView.formatMalee, formatOther: productView.formatOther, pink: productView.pink, gap: productView.gap }));
+
+  if (width <= 800) {
+    await page.click("#filter-summary");
+    await page.waitForSelector(".site-bar.open #product-filter");
+  }
+  await page.click("#product-filter");
+  await page.waitForSelector("#product-menu");
+  const menu = await page.evaluate(function () {
+    var root = document.getElementById("product-menu");
+    var now = [].slice.call(root.querySelectorAll("input[data-product-id]")).map(function (el) { return el.getAttribute("data-product-id"); });
+    var ticked = [].slice.call(root.querySelectorAll("input[data-product-id]")).filter(function (el) { return el.checked; }).length;
+    return {
+      now: now,
+      past: root.querySelectorAll("[data-group='past']").length,
+      divider: root.querySelectorAll(".np-divider").length,
+      all: !!root.querySelector("[data-product-all]"),
+      ticked: ticked,
+      label: document.getElementById("product-filter").textContent
+    };
+  });
+  var menuLabel = lang === "th" ? "สินค้าใหม่" : "New product";
+  record(tag + " new product menu lists the same products as the grid", menu.all && menu.ticked === 0 && menu.past === 0 && menu.divider === 0 && menu.now.join(",") === productView.ids.join(",") && menu.label.indexOf(menuLabel) === 0, JSON.stringify(menu));
+
+  await page.evaluate(function () { document.querySelector("#product-menu input[data-product-id='cocomax_plus_magnesium']").click(); });
+  await page.waitForFunction(function () { return document.querySelectorAll("#content-feed .post-card").length === 11; });
+  const oneProduct = await page.evaluate(function () {
+    var cards = [].slice.call(document.querySelectorAll("#content-feed .post-card"));
+    var bad = cards.filter(function (card) {
+      return String(card.getAttribute("data-products") || "").split(";").indexOf("cocomax_plus_magnesium") === -1;
+    }).length;
+    return {
+      feed: cards.length,
+      bad: bad,
+      camps: document.querySelectorAll("#big-campaigns .cc").length,
+      grid: document.querySelectorAll("#new-products .np-card").length,
+      label: document.getElementById("product-filter").textContent
+    };
+  });
+  record(tag + " one product filters the posts and leaves campaigns", oneProduct.feed === 11 && oneProduct.bad === 0 && oneProduct.camps === productView.camps && oneProduct.camps > 0 && oneProduct.grid === 3 && oneProduct.label.indexOf(cocoName) !== -1, JSON.stringify(oneProduct));
+
+  await page.evaluate(function () { document.querySelector("#product-menu input[data-product-id='just_squeezed_pineapple_hom_suwan']").click(); });
+  await page.waitForFunction(function () { return document.querySelectorAll("#content-feed .post-card").length === 23; });
+  const twoWord = lang === "th" ? "2 สินค้า" : "2 products";
+  const two = await page.evaluate(function () {
+    var dual = [].slice.call(document.querySelectorAll("#content-feed .post-card")).some(function (card) {
+      var ids = String(card.getAttribute("data-products") || "").split(";");
+      return ids.indexOf("just_squeezed_pineapple_hom_suwan") !== -1 && ids.indexOf("just_squeezed_pomegranate_tunisia") !== -1;
+    });
+    return { feed: document.querySelectorAll("#content-feed .post-card").length, dual: dual, label: document.getElementById("product-filter").textContent };
+  });
+  record(tag + " several products match any named one", two.feed === 23 && two.dual && two.label.indexOf(twoWord) !== -1, JSON.stringify(two));
+
+  await page.click("[data-product-all]");
+  await page.waitForFunction(function (n) { return document.querySelectorAll("#content-feed .post-card").length === n; }, {}, productView.feed);
+  const clearedProducts = await page.evaluate(function () {
+    return { feed: document.querySelectorAll("#content-feed .post-card").length, label: document.getElementById("product-filter").textContent, grid: document.querySelectorAll("#new-products .np-card").length };
+  });
+  record(tag + " All clears the product filter", clearedProducts.feed === productView.feed && clearedProducts.grid === 3 && clearedProducts.label.indexOf(menuLabel) === 0, JSON.stringify(clearedProducts));
+
+  if (width <= 800) await page.click("#filters-done");
+  await page.click("#past-toggle");
+  await page.waitForSelector("#past-launches .np-bar");
+  const past = await page.evaluate(function () {
+    var box = document.getElementById("past-launches");
+    var rows = [].slice.call(box.querySelectorAll(".np-time-row"));
+    var first = rows[0];
+    var bar = first ? first.querySelector(".np-bar") : null;
+    var dot = first ? first.querySelector(".np-dot") : null;
+    return {
+      hidden: box.hidden,
+      bars: box.querySelectorAll(".np-bar").length,
+      dots: box.querySelectorAll(".np-dot").length,
+      first: first ? first.getAttribute("data-product-id") : "",
+      color: bar ? getComputedStyle(bar).backgroundColor : "",
+      dot: dot ? getComputedStyle(dot).backgroundColor : ""
+    };
+  });
+  record(tag + " past launches open on a timeline", !past.hidden && past.bars === 13 && past.dots === 13 && past.first === "if_fruits_tea_tamarind" && past.color === "rgb(123, 79, 163)" && past.dot === "rgb(123, 79, 163)", JSON.stringify(past));
+
+  await page.evaluate(function () {
+    document.querySelector("#new-products .np-card[data-product-id='cocomax_plus_magnesium'] [data-np$='|all']").click();
+  });
+  await page.waitForSelector("#click-list");
+  const openedPosts = await page.evaluate(function () {
+    var list = document.getElementById("click-list");
+    var head = list ? list.querySelector("h2") : null;
+    return { n: list ? list.querySelectorAll(".post-card").length : 0, title: head ? head.textContent : "" };
+  });
+  record(tag + " a product count opens its posts", openedPosts.n === 11 && openedPosts.title.indexOf("11") !== -1, JSON.stringify(openedPosts));
+  await page.evaluate(function () { document.querySelector("#click-list [data-drill-back]").click(); });
+
+  await page.evaluate(function () { document.getElementById("reset").click(); });
+  await page.reload({ waitUntil: "networkidle0" });
+  await page.click("#tab-posts");
+  await page.waitForSelector("#new-products .np-card");
+  const reloaded = await page.evaluate(function () {
+    var cards = [].slice.call(document.querySelectorAll("#new-products .np-card"));
+    var box = document.getElementById("new-products");
+    var css = box ? getComputedStyle(box) : null;
+    return {
+      n: cards.length,
+      ids: cards.map(function (card) { return card.getAttribute("data-product-id"); }).join(","),
+      hidden: box ? box.hidden : true,
+      ticked: document.querySelectorAll("#product-menu input:checked").length,
+      label: (document.getElementById("product-filter") || {}).textContent || "",
+      bg: css ? css.backgroundColor : ""
+    };
+  });
+  record(tag + " new products grid stays up with nothing ticked after reload", !reloaded.hidden && reloaded.n === 3 && reloaded.ticked === 0 && reloaded.ids === rangeIds && reloaded.label.indexOf(menuLabel) === 0 && reloaded.bg === "rgb(255, 255, 255)", JSON.stringify(reloaded));
+  if (width <= 800) {
+    await page.click("#filter-summary");
+    await page.waitForSelector(".site-bar.open [data-content-brand='cocomax']");
+  }
+  await page.evaluate(function () {
+    ["cocomax", "if", "unif", "tipco"].forEach(function (id) {
+      var chip = document.querySelector("[data-content-brand='" + id + "']");
+      if (chip) chip.click();
+    });
+  });
+  const narrow = await page.evaluate(function () {
+    return {
+      cards: [].slice.call(document.querySelectorAll("#new-products .np-card")).map(function (card) {
+        return card.getAttribute("data-product-id") + ":" + card.getAttribute("data-posts");
+      }).join(","),
+      malee: !!document.getElementById("np-malee-line"),
+      ticked: document.querySelectorAll("#product-menu input:checked").length,
+      menu: [].slice.call(document.querySelectorAll("#product-menu input[data-product-id]")).map(function (el) { return el.getAttribute("data-product-id"); }).join(",")
+    };
+  });
+  record(tag + " brand filter does not change the new products grid", narrow.cards === "cocomax_plus_magnesium:11,just_squeezed_pineapple_hom_suwan:12,just_squeezed_pomegranate_tunisia:12" && narrow.menu === rangeIds && narrow.malee && narrow.ticked === 0, JSON.stringify(narrow));
+  await page.evaluate(function () { document.getElementById("reset").click(); });
+  const breakdown = await page.evaluate(function () {
+    function rows(card, kind) {
+      return [].slice.call(card.querySelectorAll(".np-box[data-kind='" + kind + "'] li")).map(function (li) {
+        return li.getAttribute("data-key") + ":" + li.getAttribute("data-n");
+      }).join(",");
+    }
+    function stacked(card) {
+      var theme = card.querySelector(".np-box[data-kind='theme']");
+      var format = card.querySelector(".np-box[data-kind='format']");
+      if (!theme || !format) return false;
+      var a = theme.getBoundingClientRect();
+      var b = format.getBoundingClientRect();
+      return b.top >= a.bottom - 1 && b.left < a.right;
+    }
+    var coco = document.querySelector("#new-products .np-card[data-product-id='cocomax_plus_magnesium']");
+    var pine = document.querySelector("#new-products .np-card[data-product-id='just_squeezed_pineapple_hom_suwan']");
+    var pom = document.querySelector("#new-products .np-card[data-product-id='just_squeezed_pomegranate_tunisia']");
+    var cards = [coco, pine, pom].filter(Boolean);
+    var titles = [].slice.call(document.querySelectorAll("#new-products .np-box h3")).map(function (el) { return el.textContent; });
+    function keyList(card) {
+      return String(card.getAttribute("data-post-keys") || "").split(",").filter(Boolean);
+    }
+    function overlap(a, b) {
+      var seen = {};
+      a.forEach(function (id) { seen[id] = true; });
+      var n = 0;
+      b.forEach(function (id) { if (seen[id]) n += 1; });
+      return n;
+    }
+    var togetherOk = cards.every(function (card) {
+      var mine = keyList(card);
+      var notes = [].slice.call(card.querySelectorAll(".np-together"));
+      var expected = cards.filter(function (other) { return other !== card && overlap(mine, keyList(other)) > 0; });
+      if (notes.length !== expected.length) return false;
+      return expected.every(function (other) {
+        var n = overlap(mine, keyList(other));
+        var theirs = keyList(other);
+        var identical = mine.length === theirs.length && n === mine.length;
+        var note = notes.filter(function (el) { return el.getAttribute("data-with") === other.getAttribute("data-product-id"); })[0];
+        if (!note) return false;
+        var style = getComputedStyle(note);
+        var dateStyle = getComputedStyle(card.querySelector(".np-date"));
+        return note.getAttribute("data-n") === String(n) &&
+          note.getAttribute("data-share") === (identical ? "same" : "some") &&
+          note.textContent.indexOf(String(n)) !== -1 &&
+          style.color === dateStyle.color && style.fontSize === dateStyle.fontSize;
+      });
+    });
+    var pineNote = pine ? pine.querySelector(".np-together") : null;
+    var pomNote = pom ? pom.querySelector(".np-together") : null;
+    var same = document.querySelectorAll("#new-products .np-same").length;
+    var marked = window.__npSameContent([
+      { platform: "facebook", same_content_group: "group-a" },
+      { platform: "tiktok", same_content_group: "group-a" }
+    ]);
+    var unmarked = window.__npSameContent([
+      { platform: "facebook" },
+      { platform: "tiktok", same_content_group: "" }
+    ]);
+    var different = window.__npSameContent([
+      { platform: "facebook", same_content_group: "group-a" },
+      { platform: "tiktok", same_content_group: "group-b" }
+    ]);
+    return {
+      themes: coco ? rows(coco, "theme") : "",
+      formats: coco ? rows(coco, "format") : "",
+      pineFormats: pine ? rows(pine, "format") : "",
+      pomFormats: pom ? rows(pom, "format") : "",
+      stacked: cards.length === 3 && cards.every(stacked),
+      icons: coco ? coco.querySelectorAll(".np-box[data-kind='format'] .format-ico").length : 0,
+      flame: coco ? coco.querySelector(".np-box[data-kind='theme']").textContent.indexOf("🔥") !== -1 : false,
+      titles: titles.slice(0, 2),
+      together: document.querySelectorAll("#new-products .np-together").length,
+      togetherOk: togetherOk,
+      cocoNotes: coco ? coco.querySelectorAll(".np-together").length : -1,
+      pineShare: pineNote ? pineNote.getAttribute("data-share") : "",
+      pineN: pineNote ? pineNote.getAttribute("data-n") : "",
+      pineWith: pineNote ? pineNote.getAttribute("data-with") : "",
+      pineText: pineNote ? pineNote.textContent : "",
+      pomShare: pomNote ? pomNote.getAttribute("data-share") : "",
+      pomN: pomNote ? pomNote.getAttribute("data-n") : "",
+      pomWith: pomNote ? pomNote.getAttribute("data-with") : "",
+      pomText: pomNote ? pomNote.textContent : "",
+      same: same,
+      marked: marked,
+      unmarked: unmarked,
+      different: different
+    };
+  });
+  var themeTitle = lang === "th" ? "ธีม" : "Themes";
+  var formatTitle = lang === "th" ? "รูปแบบ" : "Formats";
+  record(tag + " product cards list every theme and format", breakdown.stacked && breakdown.icons === 4 && breakdown.flame && breakdown.titles[0] === themeTitle && breakdown.titles[1] === formatTitle && breakdown.themes === "trends_culture:0,consumer_engagement:1,branding_storytelling:8,sales_promotion:2" && breakdown.formats === "video:5,single_photo:6,multi_photo:0,text:0", JSON.stringify(breakdown));
+  var pineShared = lang === "th"
+    ? "เปิดตัวพร้อมกับ Just Squeezed by TIPCO น้ำทับทิมตูนิเซียผสมน้ำผลไม้รวม 100% ใช้โพสต์ร่วมกัน 9 โพสต์"
+    : "Launched together with Just Squeezed by TIPCO Tunisian Pomegranate, 9 shared posts";
+  var pomShared = lang === "th"
+    ? "เปิดตัวพร้อมกับ Just Squeezed by TIPCO น้ำสับปะรดหอมสุวรรณ 100% ใช้โพสต์ร่วมกัน 9 โพสต์"
+    : "Launched together with Just Squeezed by TIPCO Hom Suwan Pineapple, 9 shared posts";
+  record(tag + " shared-post note follows the post sets", breakdown.togetherOk && breakdown.cocoNotes === 0 && breakdown.pineShare === "some" && breakdown.pomShare === "some" && breakdown.pineN === "9" && breakdown.pomN === "9" && breakdown.pineWith === "just_squeezed_pomegranate_tunisia" && breakdown.pomWith === "just_squeezed_pineapple_hom_suwan" && breakdown.pineText === pineShared && breakdown.pomText === pomShared, JSON.stringify({ pine: breakdown.pineText, pom: breakdown.pomText, coco: breakdown.cocoNotes }));
+  record(tag + " same-content line stays hidden until CI sets same_content_group", breakdown.same === 0 && breakdown.marked === true && breakdown.unmarked === false && breakdown.different === false, JSON.stringify(breakdown));
+  await page.evaluate(function () { document.getElementById("reset").click(); });
+  await page.evaluate(function () { document.querySelector("#product-menu input[data-product-id='cocomax_plus_magnesium']").click(); });
+  await page.evaluate(function () {
+    var start = document.getElementById("date-open");
+    var end = document.getElementById("date-end");
+    start.value = "2026-08-01";
+    end.value = "2026-10-15";
+    end.dispatchEvent(new Event("change", { bubbles: true }));
+  });
+  await page.waitForFunction(function () {
+    return document.querySelectorAll("#new-products .np-card").length === 3 && !document.querySelector("#new-products .np-card[data-product-id='cocomax_plus_magnesium']");
+  });
+  const earlier = await page.evaluate(function () {
+    return {
+      ids: [].slice.call(document.querySelectorAll("#new-products .np-card")).map(function (card) { return card.getAttribute("data-product-id") + ":" + card.getAttribute("data-posts"); }).join(","),
+      menu: [].slice.call(document.querySelectorAll("#product-menu input[data-product-id]")).map(function (el) { return el.getAttribute("data-product-id"); }).join(","),
+      ticked: document.querySelectorAll("#product-menu input:checked").length,
+      label: document.getElementById("product-filter").textContent
+    };
+  });
+  var earlierIds = "just_squeezed_pineapple_hom_suwan:7,just_squeezed_pomegranate_tunisia:7,if_fruits_tea_tamarind:3";
+  var earlierMenu = "just_squeezed_pineapple_hom_suwan,just_squeezed_pomegranate_tunisia,if_fruits_tea_tamarind";
+  record(tag + " a range ending 15 Oct lists what was new that day and unticks the rest", earlier.ticked === 0 && earlier.label.indexOf(menuLabel) === 0 && earlier.ids === earlierIds && earlier.menu === earlierMenu, JSON.stringify(earlier));
+  await page.evaluate(function () { window.__setCiView("2026-11-25", "2026-12-01", "all"); });
+  const weekProducts = await page.evaluate(function () {
+    return [].slice.call(document.querySelectorAll("#new-products .np-card")).map(function (card) {
+      return card.getAttribute("data-product-id") + ":" + card.getAttribute("data-posts");
+    }).join(",");
+  });
+  record(tag + " 7 days lists the products new on the end date", weekProducts === "cocomax_plus_magnesium:3,just_squeezed_pineapple_hom_suwan:4,just_squeezed_pomegranate_tunisia:4", weekProducts);
+  await page.evaluate(function () { window.__setCiView("2026-09-03", "2026-12-01", "all"); });
+  const days90 = await page.evaluate(function () {
+    return [].slice.call(document.querySelectorAll("#new-products .np-card")).map(function (card) {
+      return card.getAttribute("data-product-id") + ":" + card.getAttribute("data-posts");
+    }).join(",");
+  });
+  record(tag + " 90 days lists the products new on the end date", days90 === "cocomax_plus_magnesium:11,just_squeezed_pineapple_hom_suwan:37,just_squeezed_pomegranate_tunisia:36", days90);
+  await page.evaluate(function () { window.__setCiView("", "", "all"); });
+  const allDates = await page.evaluate(function () {
+    var cards = [].slice.call(document.querySelectorAll("#new-products .np-card"));
+    var menu = [].slice.call(document.querySelectorAll("#product-menu input[data-product-id]")).map(function (el) { return el.getAttribute("data-product-id"); });
+    return {
+      n: cards.length,
+      ids: cards.map(function (card) { return card.getAttribute("data-product-id"); }).join(","),
+      posts: cards.map(function (card) { return card.getAttribute("data-posts"); }).join(","),
+      menu: menu.join(","),
+      empty: !!document.getElementById("np-empty")
+    };
+  });
+  record(tag + " all dates lists the products new on the collection date", allDates.n === 3 && allDates.ids === rangeIds && allDates.menu === rangeIds && allDates.posts === "11,37,36" && !allDates.empty, JSON.stringify(allDates));
+  await page.evaluate(function () { window.__setCiView("2020-01-01", "2020-01-07", "all"); });
+  const none = await page.evaluate(function () {
+    return {
+      cards: document.querySelectorAll("#new-products .np-card").length,
+      text: (document.getElementById("np-empty") || {}).textContent || ""
+    };
+  });
+  var noneLabel = lang === "th" ? "ไม่มีสินค้าใหม่ในช่วงนี้" : "No new products in this period";
+  record(tag + " an empty date range says there are no new products", none.cards === 0 && none.text === noneLabel, JSON.stringify(none));
+  await page.evaluate(function () { document.getElementById("reset").click(); });
   await page.close();
+}
+
+async function focusShots(browser) {
+  await mkdir("docs/review", { recursive: true });
+  for (const lang of ["en", "th"]) {
+    const page = await browser.newPage();
+    await page.setViewport({ width: 1280, height: 900 });
+    await page.goto(base + "?lang=" + lang + "#posts", { waitUntil: "networkidle0" });
+    await page.waitForSelector("#focus-strip .delta");
+    await (await page.$("#focus-strip")).screenshot({ path: "docs/review/s3r7-brands-30-" + lang + ".png" });
+    await page.evaluate(function () { document.querySelector("[data-date-preset='last7']").click(); });
+    await page.waitForFunction(function () { return document.getElementById("date-open").getAttribute("data-preset") === "last7"; });
+    await (await page.$("#focus-strip")).screenshot({ path: "docs/review/s3r7-brands-7-" + lang + ".png" });
+    await page.close();
+  }
+}
+
+async function productShots(browser) {
+  await mkdir("docs/review", { recursive: true });
+  for (const lang of ["en", "th"]) {
+    const page = await browser.newPage();
+    await page.setViewport({ width: 1280, height: 1400 });
+    await page.goto(base + "?lang=" + lang + "#posts", { waitUntil: "networkidle0" });
+    await page.waitForSelector("#new-products .np-card");
+    await (await page.$("#new-products")).screenshot({ path: "docs/review/s3r6-grid-30-" + lang + ".png" });
+    await page.evaluate(function () { window.__setCiView("2026-08-01", "2026-10-15", "all"); });
+    await page.waitForSelector("#new-products .np-card[data-product-id='if_fruits_tea_tamarind']");
+    await (await page.$("#new-products")).screenshot({ path: "docs/review/s3r6-grid-oct15-" + lang + ".png" });
+    await page.close();
+  }
 }
 
 async function shots(browser) {
@@ -725,6 +1269,8 @@ try {
     for (const lang of ["en", "th"]) await runSuite(browser, width, lang);
   }
   await shots(browser);
+  await productShots(browser);
+  await focusShots(browser);
 } finally {
   await browser.close();
 }

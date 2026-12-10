@@ -742,7 +742,10 @@
     var scoreSwitch = document.getElementById("score-switch");
     if (scoreSwitch) scoreSwitch.hidden = state.tab !== "overview" && state.tab !== "scores";
     renderSiteBar();
-    if (state.tab === "posts") drawRhythm();
+    if (state.tab === "posts") {
+      drawRhythm();
+      fitCaptions();
+    }
     if (state.tab === "scores") {
       drawSentimentCharts();
       drawTrendCharts();
@@ -3653,13 +3656,27 @@
     return (state.data.items || []).filter(function (item) {
       if (!countedPost(item)) return false;
       if (productIdsOf(item).indexOf(id) === -1) return false;
-      if (!state.brands.has(item.brand)) return false;
-      if (!platformOn(item.channel)) return false;
-      if (!state.types.has(item.type)) return false;
       if (!dateIn(item.date, bounds.start, bounds.end)) return false;
       if (platform && platform !== "all" && (item.platform || item.channel) !== platform) return false;
       return true;
     });
+  }
+  function newInRange() {
+    var bounds = contentBounds();
+    var rows = productCatalog().filter(function (row) {
+      if (!row.launch || !row.until) return false;
+      if (bounds.end && row.launch > bounds.end) return false;
+      if (bounds.start && row.until < bounds.start) return false;
+      return productPosts(row.id, "all").length >= 1;
+    });
+    if (state.productIds && state.productIds.size) {
+      var live = {};
+      rows.forEach(function (row) { live[row.id] = true; });
+      Array.from(state.productIds).forEach(function (id) {
+        if (!live[id]) state.productIds.delete(id);
+      });
+    }
+    return rows;
   }
   function postIdentity(item) {
     return String((item && (item.id || item.url)) || "");
@@ -3738,10 +3755,7 @@
   }
   function newProductsHtml() {
     var catalog = productCatalog();
-    // Card membership ignores the filters. shown() used to hide a card when its
-    // brand was off or it was not ticked, so a narrow brand set with nothing
-    // ticked left this section empty after a refresh.
-    var now = catalog.filter(function (row) { return row.now; });
+    var now = newInRange();
     var past = catalog.filter(function (row) { return !row.now; });
     var postsById = {};
     now.forEach(function (row) { postsById[row.id] = productPosts(row.id, "all"); });
@@ -3749,7 +3763,7 @@
     var html = "<h2>" + esc(t("np_title")) + "</h2>";
     html += '<p class="takeaway">' + esc(t("np_take")) + "</p>";
     if (!maleeNow) html += '<p class="np-malee" id="np-malee-line">' + esc(t("np_malee_none")) + "</p>";
-    if (!now.length) html += '<p class="empty-line" id="np-empty">' + esc(t("np_empty")) + "</p>";
+    if (!now.length) html += '<p class="empty-line" id="np-empty">' + esc(t("np_none")) + "</p>";
     else {
       html += '<div class="np-grid">';
       now.forEach(function (row) {
@@ -3791,7 +3805,7 @@
     root.innerHTML = newProductsHtml();
   }
   function productFilterHtml() {
-    var now = productCatalog().filter(function (row) { return row.now; });
+    var now = newInRange();
     var open = !!state.productOpen;
     var picked = state.productIds && state.productIds.size;
     var html = '<div class="fg np-filter"><div class="np-drop">';
@@ -4416,6 +4430,11 @@
   }
   function fitCaptions() {
     document.querySelectorAll(".cw-feed .cw-cap").forEach(function (el) {
+      var node = el;
+      while (node && node !== document.body) {
+        if (node.hidden) return;
+        node = node.parentElement;
+      }
       var button = el.parentElement && el.parentElement.querySelector(".cw-more");
       if (!button) return;
       if (el.classList.contains("open")) { button.hidden = false; return; }
@@ -4985,6 +5004,7 @@
     renderSections();
   }
   function renderSections() {
+    if (state.data) newInRange();
     clearCharts();
     clearTrendCharts();
     clearOverviewCharts();
@@ -5813,7 +5833,7 @@
     root.innerHTML = html;
   }
 
-  window.addEventListener("resize", function () { pinOffset(); });
+  window.addEventListener("resize", function () { pinOffset(); fitCaptions(); });
   window.addEventListener("pageshow", function (event) {
     if (!event.persisted || !state.data) return;
     renderSections();

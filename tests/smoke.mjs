@@ -113,6 +113,8 @@ async function runSuite(browser, width, lang) {
   const session = await boot(browser, width, lang);
   const page = session.page;
   record(tag + " loads without console errors", session.errors.length === 0, session.errors.slice(0, 3).join(" | "));
+  const skip = await page.$eval(".skip", function (el) { return el.textContent.trim(); });
+  record(tag + " skip link follows the language", lang === "th" ? skip === "ข้ามไปที่เนื้อหา" : skip === "Skip to content", skip);
 
   const title = await page.$eval("h2.panel-title", function (el) { return el.textContent.trim(); });
   record(tag + " overview heading", lang === "th" ? title === "ภาพรวม" : title === "Overview", title);
@@ -131,6 +133,13 @@ async function runSuite(browser, width, lang) {
       };
     }, "panel-" + id);
     record(tag + " tab " + id + " opens at the top", !focused.hidden && focused.y === 0 && focused.preset === "last30", JSON.stringify(focused));
+    if (id === "posts") {
+      const more = await page.evaluate(function () {
+        var buttons = [].slice.call(document.querySelectorAll("#content-feed .cw-more"));
+        return { total: buttons.length, shown: buttons.filter(function (el) { return !el.hidden; }).length };
+      });
+      record(tag + " long captions offer More on first view", more.total > 0 && more.shown > 0, JSON.stringify(more));
+    }
   }
 
   await page.evaluate(function (sel) { document.querySelector(sel).click(); }, lang === "en" ? "#lang-th" : "#lang-en");
@@ -829,12 +838,13 @@ async function runSuite(browser, width, lang) {
     var css = el ? getComputedStyle(el) : null;
     return css ? { bg: css.backgroundColor, border: css.borderTopColor, width: css.borderTopWidth } : {};
   });
-  var gridOk = !productView.hidden && productView.n === 3 && !productView.empty && productView.mix === 0 && !productView.days.some(Boolean) &&
-    productView.ids.join(",") === "cocomax_plus_magnesium,just_squeezed_pineapple_hom_suwan,just_squeezed_pomegranate_tunisia" &&
-    productView.launch.join(",") === "2026-11-14,2026-10-06,2026-10-06" &&
-    productView.posts.join(",") === "11,12,12" &&
-    productView.fb.join(",") === "9,7,7" &&
-    productView.tt.join(",") === "2,5,5" &&
+  var rangeIds = "cocomax_plus_magnesium,just_squeezed_pineapple_hom_suwan,just_squeezed_pomegranate_tunisia,if_fruits_tea_tamarind";
+  var gridOk = !productView.hidden && productView.n === 4 && !productView.empty && productView.mix === 0 && !productView.days.some(Boolean) &&
+    productView.ids.join(",") === rangeIds &&
+    productView.launch.join(",") === "2026-11-14,2026-10-06,2026-10-06,2026-08-27" &&
+    productView.posts.join(",") === "11,12,12,1" &&
+    productView.fb.join(",") === "9,7,7,1" &&
+    productView.tt.join(",") === "2,5,5,0" &&
     productView.names[0] === cocoName &&
     sheetStyle.bg === "rgb(255, 255, 255)" && sheetStyle.border === "rgb(231, 227, 217)" && sheetStyle.width === "1px" &&
     productView.malee === maleeLine &&
@@ -868,7 +878,7 @@ async function runSuite(browser, width, lang) {
     };
   });
   var menuLabel = lang === "th" ? "สินค้าใหม่" : "New product";
-  record(tag + " new product menu lists only products still new", menu.all && menu.ticked === 0 && menu.past === 0 && menu.divider === 0 && menu.now.join(",") === "cocomax_plus_magnesium,just_squeezed_pineapple_hom_suwan,just_squeezed_pomegranate_tunisia" && menu.label.indexOf(menuLabel) === 0, JSON.stringify(menu));
+  record(tag + " new product menu lists the same products as the grid", menu.all && menu.ticked === 0 && menu.past === 0 && menu.divider === 0 && menu.now.join(",") === productView.ids.join(",") && menu.label.indexOf(menuLabel) === 0, JSON.stringify(menu));
 
   await page.evaluate(function () { document.querySelector("#product-menu input[data-product-id='cocomax_plus_magnesium']").click(); });
   await page.waitForFunction(function () { return document.querySelectorAll("#content-feed .post-card").length === 11; });
@@ -885,7 +895,7 @@ async function runSuite(browser, width, lang) {
       label: document.getElementById("product-filter").textContent
     };
   });
-  record(tag + " one product filters the posts and leaves campaigns", oneProduct.feed === 11 && oneProduct.bad === 0 && oneProduct.camps === productView.camps && oneProduct.camps > 0 && oneProduct.grid === 3 && oneProduct.label.indexOf(cocoName) !== -1, JSON.stringify(oneProduct));
+  record(tag + " one product filters the posts and leaves campaigns", oneProduct.feed === 11 && oneProduct.bad === 0 && oneProduct.camps === productView.camps && oneProduct.camps > 0 && oneProduct.grid === 4 && oneProduct.label.indexOf(cocoName) !== -1, JSON.stringify(oneProduct));
 
   await page.evaluate(function () { document.querySelector("#product-menu input[data-product-id='just_squeezed_pineapple_hom_suwan']").click(); });
   await page.waitForFunction(function () { return document.querySelectorAll("#content-feed .post-card").length === 23; });
@@ -904,7 +914,7 @@ async function runSuite(browser, width, lang) {
   const clearedProducts = await page.evaluate(function () {
     return { feed: document.querySelectorAll("#content-feed .post-card").length, label: document.getElementById("product-filter").textContent, grid: document.querySelectorAll("#new-products .np-card").length };
   });
-  record(tag + " All clears the product filter", clearedProducts.feed === productView.feed && clearedProducts.grid === 3 && clearedProducts.label.indexOf(menuLabel) === 0, JSON.stringify(clearedProducts));
+  record(tag + " All clears the product filter", clearedProducts.feed === productView.feed && clearedProducts.grid === 4 && clearedProducts.label.indexOf(menuLabel) === 0, JSON.stringify(clearedProducts));
 
   if (width <= 800) await page.click("#filters-done");
   await page.click("#past-toggle");
@@ -955,7 +965,7 @@ async function runSuite(browser, width, lang) {
       bg: css ? css.backgroundColor : ""
     };
   });
-  record(tag + " new products grid stays up with nothing ticked after reload", !reloaded.hidden && reloaded.n === 3 && reloaded.ticked === 0 && reloaded.ids === "cocomax_plus_magnesium,just_squeezed_pineapple_hom_suwan,just_squeezed_pomegranate_tunisia" && reloaded.label.indexOf(menuLabel) === 0 && reloaded.bg === "rgb(255, 255, 255)", JSON.stringify(reloaded));
+  record(tag + " new products grid stays up with nothing ticked after reload", !reloaded.hidden && reloaded.n === 4 && reloaded.ticked === 0 && reloaded.ids === rangeIds && reloaded.label.indexOf(menuLabel) === 0 && reloaded.bg === "rgb(255, 255, 255)", JSON.stringify(reloaded));
   if (width <= 800) {
     await page.click("#filter-summary");
     await page.waitForSelector(".site-bar.open [data-content-brand='cocomax']");
@@ -968,12 +978,15 @@ async function runSuite(browser, width, lang) {
   });
   const narrow = await page.evaluate(function () {
     return {
-      cards: document.querySelectorAll("#new-products .np-card").length,
+      cards: [].slice.call(document.querySelectorAll("#new-products .np-card")).map(function (card) {
+        return card.getAttribute("data-product-id") + ":" + card.getAttribute("data-posts");
+      }).join(","),
       malee: !!document.getElementById("np-malee-line"),
-      ticked: document.querySelectorAll("#product-menu input:checked").length
+      ticked: document.querySelectorAll("#product-menu input:checked").length,
+      menu: [].slice.call(document.querySelectorAll("#product-menu input[data-product-id]")).map(function (el) { return el.getAttribute("data-product-id"); }).join(",")
     };
   });
-  record(tag + " new products grid stays up when the brand filter hides their posts", narrow.cards === 3 && narrow.malee && narrow.ticked === 0, JSON.stringify(narrow));
+  record(tag + " brand filter does not change the new products grid", narrow.cards === "cocomax_plus_magnesium:11,just_squeezed_pineapple_hom_suwan:12,just_squeezed_pomegranate_tunisia:12,if_fruits_tea_tamarind:1" && narrow.menu === rangeIds && narrow.malee && narrow.ticked === 0, JSON.stringify(narrow));
   await page.evaluate(function () { document.getElementById("reset").click(); });
   const breakdown = await page.evaluate(function () {
     function rows(card, kind) {
@@ -1076,6 +1089,49 @@ async function runSuite(browser, width, lang) {
   record(tag + " shared-post note follows the post sets", breakdown.togetherOk && breakdown.cocoNotes === 0 && breakdown.pineShare === "some" && breakdown.pomShare === "some" && breakdown.pineN === "9" && breakdown.pomN === "9" && breakdown.pineWith === "just_squeezed_pomegranate_tunisia" && breakdown.pomWith === "just_squeezed_pineapple_hom_suwan" && breakdown.pineText === pineShared && breakdown.pomText === pomShared, JSON.stringify({ pine: breakdown.pineText, pom: breakdown.pomText, coco: breakdown.cocoNotes }));
   record(tag + " same-content line stays hidden until CI sets same_content_group", breakdown.same === 0 && breakdown.marked === true && breakdown.unmarked === false && breakdown.different === false, JSON.stringify(breakdown));
   await page.evaluate(function () { document.getElementById("reset").click(); });
+  await page.evaluate(function () { document.querySelector("#product-menu input[data-product-id='if_fruits_tea_tamarind']").click(); });
+  await page.evaluate(function () { document.querySelector("[data-date-preset='last7']").click(); });
+  await page.waitForFunction(function () { return document.querySelectorAll("#content-feed .post-card").length === 18; });
+  const weekProducts = await page.evaluate(function () {
+    return {
+      ids: [].slice.call(document.querySelectorAll("#new-products .np-card")).map(function (card) { return card.getAttribute("data-product-id") + ":" + card.getAttribute("data-posts"); }).join(","),
+      menu: [].slice.call(document.querySelectorAll("#product-menu input[data-product-id]")).map(function (el) { return el.getAttribute("data-product-id"); }).join(","),
+      ticked: document.querySelectorAll("#product-menu input:checked").length,
+      label: document.getElementById("product-filter").textContent
+    };
+  });
+  record(tag + " 7 days drops a product that is outside the range and unticks it", weekProducts.ticked === 0 && weekProducts.label.indexOf(menuLabel) === 0 && weekProducts.ids === "cocomax_plus_magnesium:3,just_squeezed_pineapple_hom_suwan:4,just_squeezed_pomegranate_tunisia:4" && weekProducts.menu === "cocomax_plus_magnesium,just_squeezed_pineapple_hom_suwan,just_squeezed_pomegranate_tunisia", JSON.stringify(weekProducts));
+  await page.evaluate(function () { window.__setCiView("2026-09-03", "2026-12-01", "all"); });
+  const days90 = await page.evaluate(function () {
+    return [].slice.call(document.querySelectorAll("#new-products .np-card")).map(function (card) {
+      return card.getAttribute("data-product-id") + ":" + card.getAttribute("data-posts");
+    }).join(",");
+  });
+  record(tag + " 90 days keeps products whose new window overlaps the range", days90 === "cocomax_plus_magnesium:11,just_squeezed_pineapple_hom_suwan:37,just_squeezed_pomegranate_tunisia:36,if_fruits_tea_tamarind:5", days90);
+  await page.evaluate(function () { window.__setCiView("", "", "all"); });
+  const allDates = await page.evaluate(function () {
+    var cards = [].slice.call(document.querySelectorAll("#new-products .np-card"));
+    var menu = [].slice.call(document.querySelectorAll("#product-menu input[data-product-id]")).map(function (el) { return el.getAttribute("data-product-id"); });
+    return {
+      n: cards.length,
+      ids: cards.map(function (card) { return card.getAttribute("data-product-id"); }).join(","),
+      posts: cards.map(function (card) { return card.getAttribute("data-posts"); }).join(","),
+      menu: menu.join(","),
+      empty: !!document.getElementById("np-empty")
+    };
+  });
+  var allIds = "cocomax_plus_magnesium,just_squeezed_pineapple_hom_suwan,just_squeezed_pomegranate_tunisia,if_fruits_tea_tamarind,unif100_apple_aomori,if_grass_jelly_drink,unif_tea_aomori_apple,unif_tea_yuzu,unif100_carrot_orange_acerola,unif100_purple_carrot_acai,unif_t_honey_lemon,unif_t_ice_tea_lemon,unif_t_kyoho_grape,unif_heritea_osmanthus,unif_fresh_delight_kyoho,if_coconut_milk_new_formula";
+  record(tag + " all dates lists every product with a counted post", allDates.n === 16 && allDates.ids === allIds && allDates.menu === allIds && allDates.posts === "11,37,36,6,4,2,5,3,5,5,2,2,2,2,2,1" && !allDates.empty, JSON.stringify(allDates));
+  await page.evaluate(function () { window.__setCiView("2020-01-01", "2020-01-07", "all"); });
+  const none = await page.evaluate(function () {
+    return {
+      cards: document.querySelectorAll("#new-products .np-card").length,
+      text: (document.getElementById("np-empty") || {}).textContent || ""
+    };
+  });
+  var noneLabel = lang === "th" ? "ไม่มีสินค้าใหม่ในช่วงนี้" : "No new products in this period";
+  record(tag + " an empty date range says there are no new products", none.cards === 0 && none.text === noneLabel, JSON.stringify(none));
+  await page.evaluate(function () { document.getElementById("reset").click(); });
   await page.close();
 }
 
@@ -1099,13 +1155,14 @@ async function productShots(browser) {
     await page.setViewport({ width: 1280, height: 1400 });
     await page.goto(base + "?lang=" + lang + "#posts", { waitUntil: "networkidle0" });
     await page.waitForSelector("#new-products .np-card");
-    await (await page.$("#new-products")).screenshot({ path: "docs/review/s3r4-grid-" + lang + ".png" });
+    await (await page.$("#new-products")).screenshot({ path: "docs/review/s3r5-grid-30-" + lang + ".png" });
     await page.evaluate(function () { document.getElementById("product-filter").click(); });
     await page.waitForSelector("#product-menu:not([hidden])");
-    await page.screenshot({ path: "docs/review/s3r4-dropdown-" + lang + ".png", clip: await menuClip(page) });
-    await page.reload({ waitUntil: "networkidle0" });
+    await page.screenshot({ path: "docs/review/s3r5-dropdown-" + lang + ".png", clip: await menuClip(page) });
+    await page.keyboard.press("Escape");
+    await page.evaluate(function () { window.__setCiView("2026-09-03", "2026-12-01", "all"); });
     await page.waitForSelector("#new-products .np-card");
-    await (await page.$("#new-products")).screenshot({ path: "docs/review/s3r4-grid-reload-" + lang + ".png" });
+    await (await page.$("#new-products")).screenshot({ path: "docs/review/s3r5-grid-90-" + lang + ".png" });
     await page.close();
   }
 }

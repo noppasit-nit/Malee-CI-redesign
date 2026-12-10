@@ -3663,10 +3663,11 @@
   }
   function newInRange() {
     var bounds = contentBounds();
+    // All dates has no end, so it is judged on the collection date.
+    var end = bounds.end || collectedDay();
     var rows = productCatalog().filter(function (row) {
-      if (!row.launch || !row.until) return false;
-      if (bounds.end && row.launch > bounds.end) return false;
-      if (bounds.start && row.until < bounds.start) return false;
+      if (!row.launch || !row.until || !end) return false;
+      if (row.launch > end || row.until < end) return false;
       return productPosts(row.id, "all").length >= 1;
     });
     if (state.productIds && state.productIds.size) {

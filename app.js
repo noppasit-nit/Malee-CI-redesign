@@ -4315,7 +4315,7 @@
         var tone = brand.us ? (diff < 0 ? "down" : diff > 0 ? "up" : "flat") : "neutral";
         var arrow = diff < 0 ? "▼ " : diff > 0 ? "▲ " : "";
         var word = diff < 0 ? t("word_down") : diff > 0 ? t("word_up") : t("word_flat");
-        html += '<p><span class="delta ' + tone + '">' + arrow + esc(signedCount(diff)) + " " + esc(word) + "</span> <span class=\"hint\">" + esc(t("focus_vs").replace("{n}", String(prev.n))) + "</span></p>";
+        html += '<p class="focus-move"><span class="delta ' + tone + '">' + arrow + esc(signedCount(diff)) + " " + esc(word) + '</span><span class="focus-vs">' + esc(t("focus_vs").replace("{n}", String(prev.n))) + "</span></p>";
       } else if (prev) {
         html += "<p>" + nodata() + "</p>";
       }

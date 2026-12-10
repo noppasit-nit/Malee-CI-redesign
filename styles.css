@@ -745,9 +745,12 @@ button.filter-summary { display: flex; flex-wrap: wrap; gap: 4px 14px; align-ite
 .focus-card .big strong { font-size: 26px; font-weight: 600; line-height: 1.2; margin-right: 3px; }
 .focus-card .split { display: flex; gap: 14px; color: #5C564B; font-size: 13.5px; margin: 2px 0 6px; }
 .focus-card .split strong { color: #1A1814; font-weight: 600; }
-.focus-card .delta.neutral, .focus-card .delta.flat { background: transparent; color: #1A1814; }
+.focus-card .focus-move { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; }
+.focus-card .delta { display: inline-block; padding: 1px 8px; border-radius: 4px; line-height: 1.6; }
+.focus-card .delta.neutral, .focus-card .delta.flat { background: #F1EEE7; color: #1A1814; }
 .focus-card .delta.down { color: #8A2418; background: #FBE4E1; }
 .focus-card .delta.up { color: #1E5B34; background: #E2F0E6; }
+.focus-card .focus-vs { color: #5C564B; font-size: 12.5px; line-height: 1.6; }
 .count-table thead .bh { display: inline-flex; flex-direction: column; align-items: flex-end; gap: 3px; }
 .count-table thead .bh .brand-logo { width: 16px; height: 16px; border-radius: 3px; margin: 0; }
 .count-table td, .count-table th { border-left-color: #CFC8B8; }

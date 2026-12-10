@@ -108,6 +108,51 @@ async function closeDrawer(page) {
   await page.waitForFunction(function () { return document.getElementById("pop").hidden; });
 }
 
+async function focusMove(page) {
+  return page.evaluate(function () {
+    var note = document.querySelector("#focus-strip > .hint");
+    var cards = [].slice.call(document.querySelectorAll("#focus-strip .focus-card")).map(function (card) {
+      var delta = card.querySelector(".delta");
+      var vs = card.querySelector(".focus-vs");
+      var css = delta ? getComputedStyle(delta) : null;
+      return {
+        brand: card.getAttribute("data-brand"),
+        text: delta ? delta.textContent.replace(/\s+/g, " ").trim() : "",
+        cls: delta ? delta.className : "",
+        bg: css ? css.backgroundColor : "",
+        color: css ? css.color : "",
+        radius: css ? css.borderRadius : "",
+        pad: css ? css.padding : "",
+        display: css ? css.display : "",
+        vs: vs ? vs.textContent.trim() : ""
+      };
+    });
+    return { note: note ? note.textContent.trim() : "", cards: cards };
+  });
+}
+
+function focusMoveOk(view, lang, days) {
+  var vs = lang === "th" ? "(เทียบ " + days + " วันก่อนหน้า)" : "(vs " + days + " days)";
+  var note = lang === "th"
+    ? "จำนวนโพสต์ของคู่แข่งที่เปลี่ยนไปไม่ใช่ดีขึ้นหรือแย่ลง มีสีเฉพาะการเปลี่ยนของมาลี"
+    : "A change in a rival's post count is not better or worse. Only Malee's own change is coloured.";
+  var pattern = lang === "th" ? /^(▲ \+\d+ ขึ้น|▼ −\d+ ลง|0 เท่าเดิม)$/ : /^(▲ \+\d+ up|▼ −\d+ down|0 flat)$/;
+  if (!view || view.note !== note || !view.cards.length) return false;
+  var shape = "";
+  return view.cards.every(function (card) {
+    if (!pattern.test(card.text) || card.vs !== vs) return false;
+    if (card.radius !== "4px" || card.pad !== "1px 8px") return false;
+    var key = card.radius + "|" + card.pad;
+    if (!shape) shape = key;
+    if (key !== shape) return false;
+    var up = card.cls.indexOf(" up") !== -1 || card.cls.slice(-3) === " up";
+    var down = card.cls.indexOf(" down") !== -1;
+    if (card.brand === "malee" && up) return card.bg === "rgb(226, 240, 230)" && card.color === "rgb(30, 91, 52)";
+    if (card.brand === "malee" && down) return card.bg === "rgb(251, 228, 225)" && card.color === "rgb(138, 36, 24)";
+    return card.bg === "rgb(241, 238, 231)" && card.color === "rgb(26, 24, 20)";
+  });
+}
+
 async function runSuite(browser, width, lang) {
   const tag = width + " " + lang;
   const session = await boot(browser, width, lang);
@@ -393,10 +438,14 @@ async function runSuite(browser, width, lang) {
   const emptyHonest = week.themeTotal !== "0" && week.formatTotal !== "0";
   record(tag + " last 7 days changes the counts and the date label", week.start === span.last7 && week.end === span.end && emptyHonest && (week.dates.indexOf("Dec") !== -1 || week.dates.indexOf("ธ.ค.") !== -1), week.dates + " " + week.themeTotal);
   record(tag + " focus strip platform counts add up", weekSums, "");
+  const weekMove = await focusMove(page);
+  record(tag + " brand change at 7 days is a pill and a short comparison", focusMoveOk(weekMove, lang, 7), JSON.stringify(weekMove));
   record(tag + " theme total equals format total", week.themeTotal === week.formatTotal && week.themeTotal !== "" && week.markers === 0, week.themeTotal + " " + week.formatTotal);
   await page.waitForSelector("[data-date-preset='last30']");
   await page.evaluate(function () { document.querySelector("[data-date-preset='last30']").click(); });
   await page.waitForFunction(function () { return document.getElementById("date-open").getAttribute("data-preset") === "last30"; });
+  const monthMove = await focusMove(page);
+  record(tag + " brand change at 30 days is a pill and a short comparison", focusMoveOk(monthMove, lang, 30), JSON.stringify(monthMove));
   const gapN = await page.evaluate(function () {
     var buttons = [].slice.call(document.querySelectorAll("#theme-table button.gap-num"));
     var btn = buttons.filter(function (el) { return Number(el.getAttribute("data-n")) > 0; })[0];
@@ -1154,6 +1203,21 @@ async function runSuite(browser, width, lang) {
   await page.close();
 }
 
+async function focusShots(browser) {
+  await mkdir("docs/review", { recursive: true });
+  for (const lang of ["en", "th"]) {
+    const page = await browser.newPage();
+    await page.setViewport({ width: 1280, height: 900 });
+    await page.goto(base + "?lang=" + lang + "#posts", { waitUntil: "networkidle0" });
+    await page.waitForSelector("#focus-strip .delta");
+    await (await page.$("#focus-strip")).screenshot({ path: "docs/review/s3r7-brands-30-" + lang + ".png" });
+    await page.evaluate(function () { document.querySelector("[data-date-preset='last7']").click(); });
+    await page.waitForFunction(function () { return document.getElementById("date-open").getAttribute("data-preset") === "last7"; });
+    await (await page.$("#focus-strip")).screenshot({ path: "docs/review/s3r7-brands-7-" + lang + ".png" });
+    await page.close();
+  }
+}
+
 async function productShots(browser) {
   await mkdir("docs/review", { recursive: true });
   for (const lang of ["en", "th"]) {
@@ -1206,6 +1270,7 @@ try {
   }
   await shots(browser);
   await productShots(browser);
+  await focusShots(browser);
 } finally {
   await browser.close();
 }

@@ -3661,38 +3661,41 @@
       return true;
     });
   }
-  var THEME_MIX = {
-    trends_culture: "#C47B2B",
-    consumer_engagement: "#3D7EA6",
-    branding_storytelling: "#6B5B95",
-    sales_promotion: "#8C6D3F"
-  };
-  function themeMixHtml(posts) {
-    var counts = {};
-    var total = 0;
-    posts.forEach(function (item) {
-      themesOf(item).forEach(function (key) {
-        if (!THEME_MIX[key]) return;
-        counts[key] = (counts[key] || 0) + 1;
-        total += 1;
-      });
-    });
-    if (!total) return "";
-    var bits = [];
-    THEME_ROWS.forEach(function (key) {
-      if (!counts[key]) return;
-      bits.push(rowLabel(key) + " " + counts[key]);
-    });
-    var html = '<div class="np-mix" role="img" aria-label="' + esc(t("np_mix") + ": " + bits.join(", ")) + '">';
-    THEME_ROWS.forEach(function (key) {
-      if (!counts[key]) return;
-      html += '<span style="width:' + ((counts[key] / total) * 100) + "%;background:" + THEME_MIX[key] + '"></span>';
-    });
-    return html + "</div>";
+  function postIdentity(item) {
+    return String((item && (item.id || item.url)) || "");
   }
-  function daysLeftPhrase(n) {
-    var key = state.lang === "en" && Number(n) === 1 ? "np_day_left" : "np_days_left";
-    return t(key).replace("{n}", String(n));
+  // same_content_group is optional CI data. A non-empty string marks one piece of
+  // content. The same string on a Facebook post and a TikTok post means those two
+  // posts are the same content. Missing or blank means CI has not marked it.
+  function sameContentMarked(posts) {
+    var groups = {};
+    (posts || []).forEach(function (item) {
+      if (!item || item.same_content_group == null) return;
+      var key = String(item.same_content_group).trim();
+      if (!key) return;
+      var plat = item.platform || item.channel;
+      if (plat !== "facebook" && plat !== "tiktok") return;
+      if (!groups[key]) groups[key] = {};
+      groups[key][plat] = true;
+    });
+    return Object.keys(groups).some(function (key) { return groups[key].facebook && groups[key].tiktok; });
+  }
+  window.__npSameContent = sameContentMarked;
+  function countKey(posts, kind, key) {
+    return posts.filter(function (item) {
+      if (kind === "theme") return themesOf(item).indexOf(key) !== -1;
+      return item.format4 === key;
+    }).length;
+  }
+  function breakdownBox(title, kind, posts) {
+    var keys = kind === "theme" ? THEME_ROWS : FORMAT_ROWS;
+    var html = '<div class="np-box" data-kind="' + kind + '"><h3>' + esc(title) + "</h3><ul>";
+    keys.forEach(function (key) {
+      var n = countKey(posts, kind, key);
+      var label = kind === "theme" ? esc(rowFace(key)) : formatName(key);
+      html += '<li data-key="' + esc(key) + '" data-n="' + String(n) + '"><span class="np-lab">' + label + '</span><span class="np-n">' + esc(groupNum(String(n))) + "</span></li>";
+    });
+    return html + "</ul></div>";
   }
   function pastTimelineHtml(rows) {
     if (!rows.length) return '<p class="empty-line">' + esc(t("np_empty")) + "</p>";
@@ -3721,36 +3724,49 @@
     });
     return html + "</div>";
   }
+  function togetherPhrase(name, n) {
+    var key = state.lang === "en" && Number(n) === 1 ? "np_together_1" : "np_together";
+    return t(key).replace("{name}", name).replace("{n}", groupNum(String(n)));
+  }
   function newProductsHtml() {
     var catalog = productCatalog();
-    var picked = state.productIds && state.productIds.size ? state.productIds : null;
-    function shown(row) {
-      if (!state.brands.has(row.brand)) return false;
-      if (picked && !picked.has(row.id)) return false;
-      return true;
-    }
-    var now = catalog.filter(function (row) { return row.now && shown(row); });
-    var past = catalog.filter(function (row) { return !row.now && shown(row); });
-    var maleeNow = catalog.some(function (row) { return row.now && row.brand === "malee"; });
+    // Card membership ignores the filters. shown() used to hide a card when its
+    // brand was off or it was not ticked, so a narrow brand set with nothing
+    // ticked left this section empty after a refresh.
+    var now = catalog.filter(function (row) { return row.now; });
+    var past = catalog.filter(function (row) { return !row.now; });
+    var postsById = {};
+    now.forEach(function (row) { postsById[row.id] = productPosts(row.id, "all"); });
+    var maleeNow = now.some(function (row) { return row.brand === "malee"; });
     var html = "<h2>" + esc(t("np_title")) + "</h2>";
     html += '<p class="takeaway">' + esc(t("np_take")) + "</p>";
-    if (state.brands.has("malee") && !maleeNow) html += '<p class="np-malee" id="np-malee-line">' + esc(t("np_malee_none")) + "</p>";
+    if (!maleeNow) html += '<p class="np-malee" id="np-malee-line">' + esc(t("np_malee_none")) + "</p>";
     if (!now.length) html += '<p class="empty-line" id="np-empty">' + esc(t("np_empty")) + "</p>";
     else {
       html += '<div class="np-grid">';
       now.forEach(function (row) {
-        var posts = productPosts(row.id, "all");
+        var posts = postsById[row.id];
+        var keys = posts.map(postIdentity).filter(Boolean).sort();
         var fb = posts.filter(function (item) { return (item.platform || item.channel) === "facebook"; });
         var tt = posts.filter(function (item) { return (item.platform || item.channel) === "tiktok"; });
         var brand = (state.data.brands || []).filter(function (entry) { return entry.id === row.brand; })[0];
-        html += '<article class="np-card" data-product-id="' + esc(row.id) + '" data-brand="' + esc(row.brand) + '" data-launch="' + esc(row.launch) + '" data-until="' + esc(row.until) + '" data-days="' + String(row.days) + '" data-posts="' + String(posts.length) + '" data-fb="' + String(fb.length) + '" data-tt="' + String(tt.length) + '" data-new="now" style="border-top-color:' + esc((brand && brand.color) || "#1A1814") + '">';
+        html += '<article class="np-card" data-product-id="' + esc(row.id) + '" data-brand="' + esc(row.brand) + '" data-launch="' + esc(row.launch) + '" data-until="' + esc(row.until) + '" data-posts="' + String(posts.length) + '" data-fb="' + String(fb.length) + '" data-tt="' + String(tt.length) + '" data-post-keys="' + esc(keys.join(",")) + '" data-new="now" style="border-top-color:' + esc((brand && brand.color) || "#1A1814") + '">';
         html += '<div class="np-head">' + (brand ? brandLogo(brand) : "") + "<strong>" + esc(productName(row)) + "</strong></div>";
         html += '<p class="np-date">' + esc(t("np_launched").replace("{date}", plainDate(row.launch))) + "</p>";
-        html += '<p class="np-days">' + esc(daysLeftPhrase(row.days)) + "</p>";
         html += '<p class="np-count"><button type="button" class="np-num" data-np="' + esc(row.id + "|all") + '">' + esc(groupNum(String(posts.length))) + "</button> " + esc(postsWord(posts.length)) + "</p>";
-        html += themeMixHtml(posts);
         html += '<p class="np-split"><button type="button" class="np-num" data-np="' + esc(row.id + "|facebook") + '">' + esc(channelName("facebook")) + " " + esc(groupNum(String(fb.length))) + '</button><button type="button" class="np-num" data-np="' + esc(row.id + "|tiktok") + '">' + esc(channelName("tiktok")) + " " + esc(groupNum(String(tt.length))) + "</button></p>";
-        html += "</article>";
+        now.forEach(function (other) {
+          if (other.id === row.id) return;
+          var otherKeys = (postsById[other.id] || []).map(postIdentity).filter(Boolean).sort();
+          if (!keys.length || keys.length !== otherKeys.length) return;
+          if (keys.join(",") !== otherKeys.join(",")) return;
+          html += '<p class="np-together" data-with="' + esc(other.id) + '">' + esc(togetherPhrase(productName(other), keys.length)) + "</p>";
+        });
+        if (sameContentMarked(posts)) html += '<p class="np-same">' + esc(t("np_same")) + "</p>";
+        html += '<div class="np-stack">';
+        html += breakdownBox(t("np_themes"), "theme", posts);
+        html += breakdownBox(t("np_formats"), "format", posts);
+        html += "</div></article>";
       });
       html += "</div>";
     }
@@ -3762,30 +3778,23 @@
     var root = document.getElementById("new-products");
     if (!root) return;
     root.hidden = false;
-    root.className = "sec";
+    root.className = "sheet";
     root.innerHTML = newProductsHtml();
   }
   function productFilterHtml() {
-    var catalog = productCatalog();
-    var now = catalog.filter(function (row) { return row.now; });
-    var past = catalog.filter(function (row) { return !row.now; });
+    var now = productCatalog().filter(function (row) { return row.now; });
     var open = !!state.productOpen;
     var picked = state.productIds && state.productIds.size;
     var html = '<div class="fg np-filter"><div class="np-drop">';
     html += '<button type="button" class="chip' + (picked ? " on" : "") + '" id="product-filter" aria-haspopup="true" aria-expanded="' + (open ? "true" : "false") + '" aria-controls="product-menu">' + esc(productButtonText()) + " ▾</button>";
     html += '<div id="product-menu" class="np-menu"' + (open ? "" : " hidden") + ' role="group" aria-label="' + esc(t("filter_product")) + '">';
     html += '<button type="button" class="np-all' + (picked ? "" : " on") + '" data-product-all>' + esc(t("all")) + "</button>";
-    function opts(rows, group) {
-      var body = rows.map(function (row) {
-        var on = state.productIds && state.productIds.has(row.id);
-        return '<label class="np-opt"><input type="checkbox" data-product-id="' + esc(row.id) + '"' + (on ? " checked" : "") + "> <span>" + esc(productName(row)) + "</span></label>";
-      }).join("");
-      return '<div class="np-group" data-group="' + group + '">' + body + "</div>";
-    }
-    html += opts(now, "now");
-    html += '<div class="np-divider" role="separator"></div>';
-    html += opts(past, "past");
-    return html + "</div></div></div>";
+    html += '<div class="np-group" data-group="now">';
+    now.forEach(function (row) {
+      var on = state.productIds && state.productIds.has(row.id);
+      html += '<label class="np-opt"><input type="checkbox" data-product-id="' + esc(row.id) + '" autocomplete="off"' + (on ? " checked" : "") + "> <span>" + esc(productName(row)) + "</span></label>";
+    });
+    return html + "</div></div></div></div>";
   }
   function themesOf(item) {
     var primary = item.theme4 || "";
@@ -5796,6 +5805,10 @@
   }
 
   window.addEventListener("resize", function () { pinOffset(); });
+  window.addEventListener("pageshow", function (event) {
+    if (!event.persisted || !state.data) return;
+    renderSections();
+  });
 
   init().catch(function () {
     document.getElementById("summary").innerHTML = "<p>" + nodata() + "</p>";

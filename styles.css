@@ -818,18 +818,23 @@ button.filter-summary { display: flex; flex-wrap: wrap; gap: 4px 14px; align-ite
 .ads-table th, .ads-table td { background: #fff; }
 .ads-table tr.ads-us th, .ads-table tr.ads-us td { background: #F5F2EA; }
 .ads-table .bn { display: inline-flex; align-items: center; gap: 6px; }
-.np-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
-.np-card { background: #fff; border: 1px solid #E7E3D9; border-top: 3px solid #1A1814; border-radius: 6px; padding: 12px 14px; min-width: 0; }
+.np-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px 20px; }
+.np-card { background: transparent; border: 0; border-top: 3px solid #1A1814; border-radius: 0; padding: 10px 0 0; min-width: 0; }
 .np-head { display: flex; align-items: flex-start; gap: 8px; }
-.np-head strong, .np-time-name strong, .np-opt span { line-height: 1.6; word-break: keep-all; }
+.np-head strong, .np-time-name strong, .np-opt span, .np-lab { line-height: 1.6; word-break: keep-all; }
 .np-head .brand-logo, .np-time-name .brand-logo { width: 18px; height: 18px; border-radius: 3px; flex: 0 0 auto; margin-top: 3px; }
-.np-date, .np-days { margin: 4px 0; color: #5C564B; font-size: 14px; }
+.np-date, .np-together, .np-same { margin: 4px 0; color: #5C564B; font-size: 14px; }
 .np-count { margin: 6px 0; }
 .np-count .np-num { font-size: 22px; font-weight: 600; }
 .np-num { background: transparent; border: 0; border-bottom: 1px dotted currentColor; padding: 0; font: inherit; font-weight: 600; color: #1A1814; cursor: pointer; min-height: 32px; }
-.np-mix { display: flex; height: 8px; width: 100%; border-radius: 4px; overflow: hidden; background: #F3F1EB; margin: 8px 0; }
-.np-mix span { display: block; height: 100%; }
 .np-split { display: flex; flex-wrap: wrap; gap: 4px 14px; margin: 4px 0 0; }
+.np-stack { display: flex; flex-direction: column; gap: 8px; margin-top: 10px; }
+.np-box { border: 1px solid #E7E3D9; border-radius: 6px; padding: 8px 10px; background: #fff; }
+.np-box h3 { margin: 0 0 6px; font-size: 14px; font-weight: 600; }
+.np-box ul { list-style: none; margin: 0; padding: 0; }
+.np-box li { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 2px 0; }
+.np-lab { display: inline-flex; align-items: center; gap: 6px; min-width: 0; }
+.np-n { font-variant-numeric: tabular-nums; font-weight: 600; }
 .np-malee { margin: 0 0 10px; }
 .np-past-row { margin: 12px 0 0; }
 #past-toggle { background: none; border: 0; padding: 4px 0; font: inherit; color: #2E2416; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; min-height: 44px; }

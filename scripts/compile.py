@@ -532,6 +532,9 @@ def attach_post_labels(items: list, rows: list | None, warnings: list) -> None:
         item["theme2"] = (row.get("theme2") or "").strip()
         item["format4"] = raw_format or FORMAT4.get(item.get("format") or "", "no data")
         item["page_column"] = (row.get("page_column") or "").strip()
+        item["brand_column"] = item["page_column"]
+        item["same_content_group"] = (row.get("same_content_group") or "").strip()
+        item["same_content_group_reason"] = (row.get("same_content_group_reason") or "").strip()
         item["platform"] = (row.get("platform") or "").strip()
         item["in_tables"] = (row.get("in_tables") or "").strip()
         item["theme_evidence"] = {
@@ -690,6 +693,24 @@ def mark_mention_keep(items: list) -> None:
             row["mention_keep"] = True
 
 
+TIPCO_COLUMNS = {
+    "tipco.healthsociety": "tipco_hs",
+    "tipco.online": "tipco_hs",
+    "tipcowellnessherb.official": "tipco_wh",
+}
+
+
+def brand_column(brand: str, handle: str) -> str:
+    """Column key used by aggregates.json page_columns (malee, cocomax, if, unif, tipco_hs, tipco_wh).
+
+    Tipco has two columns, so a Tipco account maps by handle. A Tipco handle with no
+    column in aggregates (X Tipcoonline, Instagram tipco.official) stays an empty string.
+    """
+    if brand != "tipco":
+        return brand
+    return TIPCO_COLUMNS.get((handle or "").strip().lstrip("@").lower(), "")
+
+
 def build_social_accounts(rows: list | None, config: dict) -> list:
     accounts = []
     for row in rows or []:
@@ -722,6 +743,7 @@ def build_social_accounts(rows: list | None, config: dict) -> list:
         accounts.append(
             {
                 "brand": brand,
+                "brand_column": brand_column(brand, row.get("handle") or ""),
                 "channel": platform,
                 "handle": (row.get("handle") or "").strip(),
                 "account_url": account_url,
@@ -761,6 +783,7 @@ def build_accounts(rows: list | None, config: dict) -> list:
         accounts.append(
             {
                 "brand": brand_id(row.get("brand"), config),
+                "brand_column": brand_column(brand_id(row.get("brand"), config), row.get("handle") or ""),
                 "channel": "x",
                 "handle": (row.get("handle") or "").strip(),
                 "profile_url": url,
@@ -1101,6 +1124,14 @@ def matching_items(items: list, query: dict) -> list:
             continue
         if query.get("type") and item.get("type") != query["type"]:
             continue
+        if query.get("brand_column") and item.get("brand_column") != query["brand_column"]:
+            continue
+        if query.get("in_tables") and item.get("in_tables") != query["in_tables"]:
+            continue
+        if query.get("theme") and query["theme"] not in (item.get("theme4"), item.get("theme2")):
+            continue
+        if query.get("product_contains") and query["product_contains"] not in (item.get("product_id") or ""):
+            continue
         label = item.get("label") or {}
         if query.get("sentiment") and label.get("sentiment") != query["sentiment"]:
             continue
@@ -1160,14 +1191,16 @@ def resolve_figures(summary, items, accounts, ad_counts, activities, warnings):
                     "summary figure did not resolve: "
                     + (spec.get("label_en") or move.get("id") or "figure")
                 )
-            figures.append(
-                {
-                    "label_en": spec.get("label_en") or "",
-                    "label_th": spec.get("label_th") or "",
-                    "brands": spec.get("brands") or [],
-                    "metric": metric,
-                }
-            )
+            figure = {
+                "label_en": spec.get("label_en") or "",
+                "label_th": spec.get("label_th") or "",
+                "brands": spec.get("brands") or [],
+                "metric": metric,
+            }
+            if "count" in spec:
+                figure["date_from"] = spec["count"].get("date_from") or ""
+                figure["date_to"] = spec["count"].get("date_to") or ""
+            figures.append(figure)
         evidence = []
         for url in move.get("evidence_urls") or []:
             item = next((entry for entry in items if entry["url"] == url), None)
@@ -1197,6 +1230,9 @@ def resolve_figures(summary, items, accounts, ad_counts, activities, warnings):
                 "so_what_th": move.get("so_what_th") or "",
                 "then_what_en": move.get("then_what_en") or "",
                 "then_what_th": move.get("then_what_th") or "",
+                "for_malee_en": move.get("for_malee_en") or "",
+                "for_malee_th": move.get("for_malee_th") or "",
+                "ai_written": bool(move.get("ai_written")),
                 "figures": figures,
                 "evidence": evidence,
             }

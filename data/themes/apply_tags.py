@@ -4,10 +4,11 @@ Reads post_labels.csv + base.json (captions), (re)writes the 6 tag columns of po
 (tag_launch, tag_new_product, product_id, product_name_th, product_name_en, tag_evidence_quote) and new_products.json.
 Every post id below was checked by hand (see METHOD.md). Existing columns are never touched.
 Run: python3 apply_tags.py [--dry]   (idempotent)"""
-import csv, json, re, sys, calendar, datetime as dt
-D = '/workspace/ci/cmp/themes/'
+import csv, json, re, sys, os, calendar, datetime as dt
+D = os.path.dirname(os.path.abspath(__file__)) + '/'   # data/themes/ in the repo (was /workspace/ci/cmp/themes/)
+DATA = os.path.dirname(os.path.dirname(D.rstrip('/'))) + '/data/'
 NEW_COLS = ['tag_launch','tag_new_product','product_id','product_name_th','product_name_en','tag_evidence_quote']
-COLLECTED = dt.date(2026,12,1)
+COLLECTED = dt.date(2026,12,17)   # meta.collected_date (17 Dec 2026 refresh)
 
 # One entry per FLAVOUR (user rule 10:33 item 4). product_line groups flavours of one line.
 # posts  = post ids that NAME THIS FLAVOUR (hand-checked)
@@ -20,7 +21,8 @@ P = [
   aliases=['โคโค่แม็ก น้ำมะพร้าว 100% สูตรพลัสแมกนีเซียม','โคโค่แม็ก สูตรพลัสแมกนีเซียม','สูตรพลัสแมกนีเซียม','Cocomax Plus Magnesium','#CocomaxPlusMagnesium','#โคโค่แม็กสูตรพลัสแมกนีเซียม'],
   ev=r'สูตรพลัสแมกนีเซียม|พลัสแมกนีเซียม|Plus ?Magnesium',
   basis='new formula: "ใหม่! โคโค่แม็ก ... สูตรพลัสแมกนีเซียม ... แมกนีเซียมมากกว่าเดิม"',
-  posts=['p018','p019','p020','p169','p021','p171','p022','p025','p026','p027'],
+  posts=['p018','p019','p020','p169','p021','p171','p022','p025','p026','p027',
+         'p474','p475','p486','p489'],  # 17 Dec: FB 1 Dec 20:00, FB 2 Dec, FB 4 Dec activity post, TikTok 6 Dec
   teasers=['p016']),  # 2026-11-12 teaser; product named only in hashtags #CocomaxPlusMagnesium / #โคโค่แม็กสูตรพลัสแมกนีเซียม (teaser rule, user OK 10:02)
 
  dict(id='if_coconut_milk_new_formula', line='if_coconut_milk', flavour_th='นมมะพร้าว สูตรใหม่', flavour_en='Coconut Milk (new formula)',
@@ -55,8 +57,9 @@ P = [
   aliases=['Just Squeezed by TIPCO น้ำสับปะรดหอมสุวรรณ','น้ำสับปะรดหอมสุวรรณ','น้องสับปะรด'],
   ev=[r'น้ำสับปะรดหอมสุวรรณ|สับปะรดหอมสุวรรณ|น้องสับปะรด', r'Just ?Squeezed( by| By) ?TIPCO|Just ?Squeezed|จัสท์ สควีซด์|จัสต์ สควีซด์'],
   basis='new product line, launched with 2 flavours (p344 "เปิดตัว! น้ำผลไม้ใหม่ของคนเมือง")',
-  posts=['p344','p090','p345','p346','p347','p091','p349','p092','p350','p093','p352','p094','p095','p353','p354','p096','p097','p355','p100','p358','p101','p102','p359','p104','p108','p364','p111','p113','p368','p115','p116','p370','p117'],
-  line_only=['p351','p356','p360','p363']),
+  posts=['p344','p090','p345','p346','p347','p091','p349','p092','p350','p093','p352','p094','p095','p353','p354','p096','p097','p355','p100','p358','p101','p102','p359','p104','p108','p364','p111','p113','p368','p115','p116','p370','p117',
+         'p478','p479','p481','p482','p514'],  # 17 Dec collection
+  line_only=['p351','p356','p360','p363','p502','p504','p507','p513']),
 
  dict(id='just_squeezed_pomegranate_tunisia', line='just_squeezed_by_tipco', flavour_th='น้ำทับทิมตูนิเซียผสมน้ำผลไม้รวม 100%', flavour_en='Tunisian Pomegranate',
   brand='Tipco', col='tipco_hs',
@@ -66,8 +69,9 @@ P = [
   aliases=['Just Squeezed by TIPCO น้ำทับทิมตูนิเซีย','น้ำทับทิมตูนิเซีย','น้องทับทิม'],
   ev=[r'น้ำทับทิมตูนิเซีย|ทับทิมตูนิเซีย|น้องทับทิม', r'Just ?Squeezed( by| By) ?TIPCO|Just ?Squeezed|จัสท์ สควีซด์|จัสต์ สควีซด์'],
   basis='new product line, launched with 2 flavours (p344 "เปิดตัว! น้ำผลไม้ใหม่ของคนเมือง")',
-  posts=['p344','p090','p345','p346','p348','p091','p349','p092','p350','p093','p352','p094','p095','p353','p354','p096','p097','p355','p098','p100','p358','p101','p107','p108','p364','p110','p111','p366','p115','p116','p370','p117'],
-  line_only=['p351','p356','p360','p363']),
+  posts=['p344','p090','p345','p346','p348','p091','p349','p092','p350','p093','p352','p094','p095','p353','p354','p096','p097','p355','p098','p100','p358','p101','p107','p108','p364','p110','p111','p366','p115','p116','p370','p117',
+         'p478','p479','p490','p491','p514'],  # 17 Dec collection
+  line_only=['p351','p356','p360','p363','p502','p504','p507','p513']),
 
  dict(id='unif_fresh_delight_kyoho', line='unif_fresh_delight', flavour_th='องุ่นเคียวโฮ', flavour_en='Kyoho',
   brand='Unif', col='unif',
@@ -148,8 +152,15 @@ def add_months(d, n):
     return dt.date(y, m, min(d.day, calendar.monthrange(y, m)[1]))
 
 def load():
+    """Captions come from the repo post files (17 Dec 2026: base.json is no longer needed).
+    Facebook: full_caption, else caption_first_200. TikTok: caption. Joined on post_url."""
     rows = list(csv.DictReader(open(D+'post_labels.csv', encoding='utf-8-sig', newline='')))
-    base = {r['id']: r for r in json.load(open(D+'base.json'))}
+    cap = {}
+    for r in csv.DictReader(open(DATA+'fb_posts.csv', encoding='utf-8-sig')):
+        cap[r['post_url']] = r['full_caption'] or r['caption_first_200']
+    for r in csv.DictReader(open(DATA+'tiktok_posts.csv', encoding='utf-8-sig')):
+        cap[r['post_url']] = r['caption']
+    base = {r['post_id']: {'caption': cap.get(r['post_url'], '')} for r in rows}
     return rows, base
 
 def quote(cap, ev):

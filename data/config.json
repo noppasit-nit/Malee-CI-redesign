@@ -1,6 +1,6 @@
 {
   "project": "Malee Group competitor-intelligence dashboard",
-  "collected_date": "2026-12-01",
+  "collected_date": "2026-12-17",
   "timezone": "Asia/Bangkok (UTC+7)",
   "pilot_mode": true,
   "feedback": {
@@ -8,8 +8,8 @@
     "note": "Google Apps Script web-app URL. When this is empty the Is this right? button is not shown. The dashboard POSTs item_url, brand, channel, note, page, and submitted_at. Turn pilot_mode off to remove every pilot control."
   },
   "defaults": {
-    "date_from": "2026-10-31",
-    "date_to": "2026-12-01",
+    "date_from": "2026-11-18",
+    "date_to": "2026-12-17",
     "include_fan": true,
     "include_presenter": true,
     "include_praise": true

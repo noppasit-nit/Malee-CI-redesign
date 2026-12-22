@@ -240,7 +240,10 @@ async function runSuite(browser, width, lang) {
 
   const filtersOpen = await page.$eval("#site-bar", function (el) { return !!el.querySelector("[data-content-brand]"); });
   const before = await page.$$eval("#scoreboard .bcard", function (nodes) { return nodes.length; });
-  await page.evaluate(function () { document.querySelector("[data-content-brand='tipco']").click(); });
+  await page.evaluate(function () {
+    document.querySelector("[data-content-brand='tipco_hs']").click();
+    document.querySelector("[data-content-brand='tipco_wh']").click();
+  });
   await page.waitForFunction(function () { return document.querySelectorAll("#scoreboard .bcard").length === 4 && !document.querySelector("#scoreboard [data-brand-card='tipco']"); });
   const after = await page.$$eval("#scoreboard .bcard", function (nodes) { return nodes.length; });
   record(tag + " filters hide a brand", filtersOpen && after === 4 && before === 5, before + " to " + after);
@@ -681,7 +684,7 @@ async function runSuite(browser, width, lang) {
     document.querySelector("#tab-posts").click();
     window.scrollTo(0, 2000);
     var y = window.scrollY;
-    var chip = document.querySelector("[data-content-brand='tipco']");
+    var chip = document.querySelector("[data-content-brand='tipco_hs']");
     if (chip) chip.click();
     return { bad: bad, jumped: Math.abs(window.scrollY - y) > 80, y: Math.round(y), now: Math.round(window.scrollY) };
   });
@@ -1029,7 +1032,7 @@ async function runSuite(browser, width, lang) {
     await page.waitForSelector(".site-bar.open [data-content-brand='cocomax']");
   }
   await page.evaluate(function () {
-    ["cocomax", "if", "unif", "tipco"].forEach(function (id) {
+    ["cocomax", "if", "unif", "tipco_hs", "tipco_wh"].forEach(function (id) {
       var chip = document.querySelector("[data-content-brand='" + id + "']");
       if (chip) chip.click();
     });

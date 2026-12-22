@@ -701,6 +701,37 @@ TIPCO_COLUMNS = {
 }
 
 
+MONTHS_EN = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
+MONTHS_TH = ["ม.ค.", "ก.พ.", "มี.ค.", "เม.ย.", "พ.ค.", "มิ.ย.", "ก.ค.", "ส.ค.", "ก.ย.", "ต.ค.", "พ.ย.", "ธ.ค."]
+
+
+def _window_labels(start, end) -> tuple:
+    if start.month == end.month and start.year == end.year:
+        en = f"{start.day}–{end.day} {MONTHS_EN[end.month - 1]} {end.year}"
+        th = f"{start.day}–{end.day} {MONTHS_TH[end.month - 1]} {end.year}"
+    else:
+        en = f"{start.day} {MONTHS_EN[start.month - 1]}–{end.day} {MONTHS_EN[end.month - 1]} {end.year}"
+        th = f"{start.day} {MONTHS_TH[start.month - 1]}–{end.day} {MONTHS_TH[end.month - 1]} {end.year}"
+    return en, th
+
+
+def rolling_windows(collected_date: str) -> dict:
+    """meta.windows from collected_date: current = the 30 days ending on collected_date,
+    previous = the 30 days before that. For 2026-12-22: 23 Nov-22 Dec and 24 Oct-22 Nov."""
+    try:
+        end = datetime.strptime(str(collected_date)[:10], "%Y-%m-%d").date()
+    except ValueError:
+        return {"current": {}, "previous": {}}
+    cur_start = end - timedelta(days=29)
+    prev_end = cur_start - timedelta(days=1)
+    prev_start = prev_end - timedelta(days=29)
+    out = {}
+    for key, (a, b) in (("current", (cur_start, end)), ("previous", (prev_start, prev_end))):
+        en, th = _window_labels(a, b)
+        out[key] = {"start": a.isoformat(), "end": b.isoformat(), "label_en": en, "label_th": th}
+    return out
+
+
 def brand_column(brand: str, handle: str) -> str:
     """Column key used by aggregates.json page_columns (malee, cocomax, if, unif, tipco_hs, tipco_wh).
 
@@ -1418,10 +1449,7 @@ def compile_data(data_dir: Path, out_path: Path) -> dict:
             "pilot_mode": as_bool(config.get("pilot_mode")),
             "feedback_url": ((config.get("feedback") or {}).get("url") or "").strip(),
             "defaults": config.get("defaults") or {},
-            "windows": {
-                "current": {"start": "2026-10-31", "end": "2026-12-01", "label_en": "31 Oct–1 Dec 2026", "label_th": "31 ต.ค.–1 ธ.ค. 2026"},
-                "previous": {"start": "2026-10-01", "end": "2026-10-30", "label_en": "1–30 Oct 2026", "label_th": "1–30 ต.ค. 2026"},
-            },
+            "windows": rolling_windows(config.get("collected_date") or ""),
             "checky_file": "checky_results_all.csv" if checky_all is not None else "checky_results.csv",
             "checky_url": "https://github.com/noppasit-nit/Malee-s-CI/blob/main/data/checky_results_all.csv",
             "checky_checked_at": checky_checked or "2026-11-30T16:43:27+07:00",

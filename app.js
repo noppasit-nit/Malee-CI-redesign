@@ -73,18 +73,16 @@
   var GAP_RIVALS_POSTING_MIN = 3;
   var STRONG_RATIO_MIN = 2.0;
   var STRONG_DIFF_MIN = 3;
-  var PAGE_COLS = ["malee", "cocomax", "if", "unif", "tipco_hs", "tipco_wh"];
-  var SIGNAL_RIVALS = ["cocomax", "if", "unif", "tipco_hs", "tipco_wh"];
   var THEME_ROWS = ["trends_culture", "consumer_engagement", "branding_storytelling", "sales_promotion"];
   var FORMAT_ROWS = ["video", "single_photo", "multi_photo", "text"];
-  var COL_BRAND = { malee: "malee", cocomax: "cocomax", if: "if", unif: "unif", tipco_hs: "tipco", tipco_wh: "tipco" };
-  var COL_ACCOUNTS = {
-    malee: ["facebook", "tiktok"],
-    cocomax: ["facebook", "tiktok"],
-    if: ["facebook", "tiktok"],
-    unif: ["facebook", "tiktok"],
-    tipco_hs: ["facebook", "tiktok"],
-    tipco_wh: ["facebook"]
+  var PAGE_COLORS = {
+    malee: "#0072B2",
+    cocomax: "#E69F00",
+    if: "#7B4FA3",
+    unif: "#56B4E9",
+    tipco: "#CC79A7",
+    tipco_hs: "#CC79A7",
+    tipco_wh: "#009E73"
   };
   var PRAISE_TOPICS = [
     ["taste", "topic_taste"],
@@ -266,6 +264,168 @@
     const brand = (state.data.brands || []).find(function (row) { return row.id === id; });
     return brand ? brand.name : id;
   }
+  function i18nHas(key) {
+    return !!(I18N[state.lang] && Object.prototype.hasOwnProperty.call(I18N[state.lang], key))
+      || !!(I18N.en && Object.prototype.hasOwnProperty.call(I18N.en, key));
+  }
+  function pageCols() {
+    var data = state.data || {};
+    var seen = {};
+    var out = [];
+    function add(id) {
+      var key = String(id || "").trim();
+      if (!key || seen[key]) return;
+      seen[key] = true;
+      out.push(key);
+    }
+    var labels = (data.theme_aggregates && data.theme_aggregates.page_columns) || {};
+    Object.keys(labels).forEach(add);
+    (data.items || []).forEach(function (item) { add(item && item.page_column); });
+    (data.accounts || []).forEach(function (row) { add(row && (row.page_column || row.brand_column)); });
+    (data.social_accounts || []).forEach(function (row) { add(row && (row.page_column || row.brand_column)); });
+    if (out.indexOf("malee") > 0) out = ["malee"].concat(out.filter(function (id) { return id !== "malee"; }));
+    else if (out.indexOf("malee") === -1 && (data.brands || []).some(function (brand) { return brand.id === "malee"; })) out.unshift("malee");
+    return out;
+  }
+  function signalRivals() {
+    return pageCols().filter(function (col) { return col !== "malee" && colBrand(col) !== "malee"; });
+  }
+  function colBrand(col) {
+    var found = "";
+    (state.data.items || []).some(function (item) {
+      if (item && item.page_column === col && item.brand) { found = item.brand; return true; }
+      return false;
+    });
+    if (found) return found;
+    (state.data.social_accounts || []).some(function (row) {
+      if (row && (row.page_column === col || row.brand_column === col) && row.brand) { found = row.brand; return true; }
+      return false;
+    });
+    if (found) return found;
+    (state.data.accounts || []).some(function (row) {
+      if (row && (row.page_column === col || row.brand_column === col) && row.brand) { found = row.brand; return true; }
+      return false;
+    });
+    if ((state.data.brands || []).some(function (brand) { return brand.id === col; })) return col;
+    return col;
+  }
+  function brandRecord(id) {
+    return (state.data.brands || []).filter(function (row) { return row.id === id; })[0] || null;
+  }
+  function pageBrand(col) {
+    return brandRecord(colBrand(col));
+  }
+  function pageColor(col) {
+    if (PAGE_COLORS[col]) return PAGE_COLORS[col];
+    var brandId = colBrand(col);
+    if (col === brandId && PAGE_COLORS[brandId]) return PAGE_COLORS[brandId];
+    if (col === brandId && BRAND_COLORS[brandId]) return BRAND_COLORS[brandId];
+    var hash = 0;
+    String(col || "").split("").forEach(function (ch) {
+      hash = ((hash << 5) - hash) + ch.charCodeAt(0);
+      hash |= 0;
+    });
+    var hue = Math.abs(hash) % 360;
+    return "hsl(" + hue + ", 42%, 38%)";
+  }
+  function colLabel(col) {
+    var key = "col_" + col;
+    if (i18nHas(key)) return t(key);
+    var labels = (state.data && state.data.theme_aggregates && state.data.theme_aggregates.page_columns) || {};
+    if (labels[col]) return labels[col];
+    var brand = pageBrand(col);
+    if (brand && brand.name) return brand.name;
+    return String(col || "").replace(/_/g, " ");
+  }
+  function pageLogo(col) {
+    var brand = pageBrand(col);
+    if (!brand) return "";
+    var fake = { id: brand.id, name: colLabel(col), color: pageColor(col) };
+    return brandLogo(fake);
+  }
+  function pageUs(col) {
+    var brand = pageBrand(col);
+    return !!(brand && brand.us);
+  }
+  function colsForBrand(brandId) {
+    return pageCols().filter(function (col) { return colBrand(col) === brandId; });
+  }
+  function brandOn(brandId) {
+    if (state.brands.has(brandId)) return true;
+    var cols = colsForBrand(brandId);
+    if (!cols.length) return false;
+    return cols.some(function (col) { return state.brands.has(col); });
+  }
+  function pageOn(col) {
+    return !!(col && state.brands.has(col));
+  }
+  function adPageCol(row) {
+    if (!row) return "";
+    if (row.page_column) return row.page_column;
+    var page = String(row.page || "").trim();
+    var low = page.toLowerCase();
+    var hit = "";
+    (state.data.social_accounts || []).forEach(function (acct) {
+      if (!acct || (row.brand && acct.brand !== row.brand)) return;
+      var names = [acct.handle, acct.name, acct.page].filter(Boolean).map(function (name) { return String(name).toLowerCase(); });
+      if (low && names.indexOf(low) !== -1) hit = acct.page_column || acct.brand_column || hit;
+    });
+    if (hit) return hit;
+    (state.data.items || []).some(function (item) {
+      if (!item || !item.page_column) return false;
+      if (row.brand && item.brand !== row.brand) return false;
+      if (page && String(item.page || "").toLowerCase() === low) { hit = item.page_column; return true; }
+      return false;
+    });
+    if (hit) return hit;
+    var cols = colsForBrand(row.brand);
+    if (cols.length === 1) return cols[0];
+    var labels = (state.data.theme_aggregates && state.data.theme_aggregates.page_columns) || {};
+    cols.forEach(function (col) {
+      var label = String(labels[col] || col).toLowerCase();
+      if (!low) return;
+      if (label.indexOf(low) !== -1 || low.indexOf(label) !== -1) hit = col;
+      else if (/herb/.test(low) && /herb/.test(label + " " + col)) hit = col;
+      else if (/health|society|juice/.test(low) && /health|society|juice/.test(label + " " + col)) hit = col;
+    });
+    return hit || cols[0] || row.brand || "";
+  }
+  function itemPageCol(item) {
+    if (!item) return "";
+    if (item.page_column) return item.page_column;
+    if (item.brand_column) return item.brand_column;
+    if (item.kind === "ad") return adPageCol(item);
+    return "";
+  }
+  function itemPageOn(item) {
+    var col = itemPageCol(item);
+    if (col) return pageOn(col);
+    if (item && item.brand) return brandOn(item.brand);
+    return true;
+  }
+  function selectedPages() {
+    return pageCols().filter(pageOn).map(function (col) {
+      return { id: col, name: colLabel(col), color: pageColor(col), us: pageUs(col), brand: colBrand(col) };
+    });
+  }
+  function allPagesOn() {
+    var cols = pageCols();
+    return cols.length > 0 && cols.every(pageOn);
+  }
+  function colAccounts(col) {
+    var out = [];
+    function add(channel) {
+      if ((channel === "facebook" || channel === "tiktok") && out.indexOf(channel) === -1) out.push(channel);
+    }
+    (state.data.social_accounts || []).forEach(function (row) {
+      var id = row.page_column || row.brand_column || row.brand;
+      if (id === col) add(row.channel);
+    });
+    (state.data.items || []).forEach(function (item) {
+      if (item && item.page_column === col) add(item.platform || item.channel);
+    });
+    return out;
+  }
   function channelName(id) {
     const channel = (state.data.channels || []).find(function (row) { return row.id === id; });
     if (!channel) return String(id || "").replace(/_/g, " ");
@@ -288,7 +448,7 @@
     return t(map[status] || "no_data");
   }
   function selectedBrands() {
-    return state.data.brands.filter(function (brand) { return state.brands.has(brand.id); });
+    return state.data.brands.filter(function (brand) { return brandOn(brand.id); });
   }
   function platformOn(id) {
     if (state.channel === "all") return true;
@@ -318,7 +478,7 @@
     return true;
   }
   function itemVisible(item) {
-    if (!state.brands.has(item.brand)) return false;
+    if (!itemPageOn(item)) return false;
     if (!platformOn(item.channel)) return false;
     if (!inDates(item.date)) return false;
     if (!state.types.has(item.type)) return false;
@@ -327,7 +487,7 @@
     return true;
   }
   function snapVisible(row) {
-    if (row.brand && !state.brands.has(row.brand)) return false;
+    if (row.brand && !brandOn(row.brand) && !itemPageOn(row)) return false;
     if (row.channel && !platformOn(row.channel)) return false;
     return true;
   }
@@ -348,9 +508,9 @@
   function buildFilters() {
     if (!document.getElementById("filters")) return;
     const data = state.data;
-    const brands = data.brands.map(function (brand) {
-      const checked = state.brands.has(brand.id) ? " checked" : "";
-      return '<label class="chk"><input type="checkbox" name="brand" value="' + esc(brand.id) + '"' + checked + "> <span>" + esc(brand.name) + "</span></label>";
+    const brands = pageCols().map(function (col) {
+      const checked = state.brands.has(col) ? " checked" : "";
+      return '<label class="chk"><input type="checkbox" name="brand" value="' + esc(col) + '"' + checked + "> <span>" + esc(colLabel(col)) + "</span></label>";
     }).join("");
     const channelOptions = ['<option value="all">' + esc(t("all")) + "</option>"].concat(data.channels.map(function (channel) {
       const selected = state.channel === channel.id ? " selected" : "";
@@ -392,7 +552,7 @@
     state.to = defaults.date_to || "";
     state.presenter = true;
     state.praise = true;
-    state.brands = new Set(state.data.brands.map(function (brand) { return brand.id; }));
+    state.brands = new Set(pageCols());
     state.types = new Set(state.data.types.map(function (entry) { return entry.id; }));
     if (defaults.include_fan === false) state.types.delete("fan");
     state.channel = "all";
@@ -574,7 +734,7 @@
   function productPool() {
     return state.data.items.filter(function (item) {
       if (!item.label) return false;
-      if (!state.brands.has(item.brand)) return false;
+      if (!itemPageOn(item)) return false;
       if (!platformOn(item.channel)) return false;
       if (!inDates(item.date)) return false;
       if (item.type === "fan" || item.presenter || item.presenter_only || (item.label && item.label.presenter_only)) return false;
@@ -585,7 +745,7 @@
   function labeledPool(dropFans) {
     return state.data.items.filter(function (item) {
       if (!item.label) return false;
-      if (!state.brands.has(item.brand)) return false;
+      if (!itemPageOn(item)) return false;
       if (!platformOn(item.channel)) return false;
       if (!inDates(item.date)) return false;
       if (!state.types.has(item.type)) return false;
@@ -772,7 +932,7 @@
       if (!item.label) return false;
       const win = (item.label && item.label.window) || item.window || "";
       if (win !== windowName) return false;
-      if (!state.brands.has(item.brand)) return false;
+      if (!itemPageOn(item)) return false;
       if (!platformOn(item.channel)) return false;
       if (!state.types.has(item.type)) return false;
       if (mode === "without") {
@@ -1014,7 +1174,7 @@
     var channelNow = state.channel;
     var brandsNow = state.brands;
     state.channel = "all";
-    state.brands = new Set((state.data.brands || []).map(function (brand) { return brand.id; }));
+    state.brands = new Set(pageCols());
     var models = brandModels();
     state.channel = channelNow;
     state.brands = brandsNow;
@@ -1248,7 +1408,7 @@
     var bounds = contentBounds();
     return (state.data.items || []).filter(function (item) {
       if (!isOwnedPost(item)) return false;
-      if (!state.brands.has(item.brand)) return false;
+      if (!itemPageOn(item)) return false;
       if (!platformOn(item.channel)) return false;
       if (!state.types.has(item.type)) return false;
       if (!productMatch(item)) return false;
@@ -1306,11 +1466,11 @@
     }
     if (rhythmMode(bounds) === "short") return html + '<p class="shortnote">' + esc(t("rhythm_short")) + "</p></section>";
     var off = state.rhythmOff || {};
-    var anyOff = selectedBrands().some(function (brand) { return off[brand.id]; });
+    var anyOff = selectedPages().some(function (page) { return off[page.id]; });
     html += '<div class="legend" id="rhythm-legend">';
-    selectedBrands().forEach(function (brand) {
-      var on = !off[brand.id];
-      html += '<button type="button" class="lg" data-rhythm-brand="' + esc(brand.id) + '" aria-pressed="' + (on ? "true" : "false") + '"><span class="sw" style="background:' + esc(brand.color || "#1A1814") + '"></span>' + esc(brand.name) + "</button>";
+    selectedPages().forEach(function (page) {
+      var on = !off[page.id];
+      html += '<button type="button" class="lg" data-rhythm-brand="' + esc(page.id) + '" aria-pressed="' + (on ? "true" : "false") + '"><span class="sw" style="background:' + esc(page.color || "#1A1814") + '"></span>' + esc(page.name) + "</button>";
     });
     html += '<button type="button" id="rhythm-reset" class="rst"' + (anyOff ? "" : " hidden") + ">" + esc(t("rhythm_reset")) + "</button></div>";
     html += '<div class="cv"><canvas id="rhythm-chart" role="img"></canvas></div>';
@@ -1346,19 +1506,19 @@
       type: "line",
       data: {
         labels: buckets.map(function (bucket) { return bucketFace(bucket, mode); }),
-        datasets: selectedBrands().map(function (brand) {
+        datasets: selectedPages().map(function (page) {
           return {
-            label: brand.name,
-            borderColor: BRAND_COLORS[brand.id] || brand.color || "#1A1814",
+            label: page.name,
+            borderColor: page.color || "#1A1814",
             backgroundColor: "transparent",
             borderWidth: 2,
             pointRadius: 3,
             tension: 0,
-            hidden: !!off[brand.id],
+            hidden: !!off[page.id],
             data: buckets.map(function (bucket) {
               return posts.filter(function (item) {
                 var day = String(item.date || "").slice(0, 10);
-                return item.brand === brand.id && day >= bucket.start && day <= bucket.end;
+                return item.page_column === page.id && day >= bucket.start && day <= bucket.end;
               }).length;
             }),
             segment: {
@@ -1404,8 +1564,9 @@
       var n = official && official.display != null && official.display !== "" ? Number(String(official.display).replace(/,/g, "")) : null;
       if (n == null || !isFinite(n)) return;
       if (row.brand === "malee" && maleeN == null) maleeN = groupNum(String(official.display));
-      var pageLabel = row.page && String(row.page).toLowerCase() !== String(brandName(row.brand)).toLowerCase() ? row.page : "";
-      var name = pageLabel || brandName(row.brand);
+      var col = adPageCol(row);
+      var pageLabel = row.page && String(row.page).toLowerCase() !== String(colLabel(col) || brandName(row.brand)).toLowerCase() ? row.page : "";
+      var name = col ? colLabel(col) : (pageLabel || brandName(row.brand));
       if (!best || n > best.n) best = { n: n, name: name, shown: groupNum(String(official.display)), brand: row.brand };
     });
     if (!best) return t("followers_note");
@@ -1414,7 +1575,8 @@
   }
   function adsRunningHtml() {
     var rows = (state.data.ad_counts || []).filter(function (row) {
-      return !row.brand || state.brands.has(row.brand);
+      var col = adPageCol(row);
+      return !row.brand || (col ? pageOn(col) : brandOn(row.brand));
     });
     var html = '<section class="sheet" id="ads-running"><h2><span class="em">📣</span>' + esc(t("ads_running")) + "</h2>";
     html += '<p class="takeaway">' + esc(platformOn("facebook") && rows.length ? adsTake(rows) : t("ads_not_here")) + "</p>";
@@ -1425,8 +1587,10 @@
     if (!rows.length) return html + "<p>" + nodata() + "</p></section>";
     html += '<div class="table-scroll"><table class="count-table ads-table"><thead><tr><th>' + esc(t("brand")) + "</th><th>" + esc(t("ads_count")) + "</th><th>" + esc(t("note")) + "</th></tr></thead><tbody>";
     rows.forEach(function (row) {
-      var brand = (state.data.brands || []).filter(function (item) { return item.id === row.brand; })[0];
-      var pageLabel = row.page && String(row.page).toLowerCase() !== String(brandName(row.brand)).toLowerCase() ? " · " + row.page : "";
+      var col = adPageCol(row);
+      var brand = pageBrand(col) || (state.data.brands || []).filter(function (item) { return item.id === row.brand; })[0];
+      var shown = col ? colLabel(col) : brandName(row.brand);
+      var pageLabel = row.page && String(row.page).toLowerCase() !== String(shown).toLowerCase() ? " · " + row.page : "";
       var official = row.metrics && row.metrics.official_count;
       var listed = row.metrics && row.metrics.listed_ad_ids;
       var offN = official && official.display != null && official.display !== "" ? Number(String(official.display).replace(/,/g, "")) : null;
@@ -1436,7 +1600,7 @@
       if (row.has_next_page || row.count_complete === false) note = t("ads_partial_page");
       else if (offN === 0) note = t("ads_measured_zero");
       var us = brand && brand.us ? " ads-us" : "";
-      html += '<tr class="' + us.trim() + '"><th><span class="bn">' + (brand ? brandLogo(brand) : "") + "<span>" + esc(brandName(row.brand) + pageLabel) + "</span></span></th><td>" + metric(official) + extra + "</td><td>" + esc(note) + "</td></tr>";
+      html += '<tr class="' + us.trim() + '"><th><span class="bn">' + (col ? pageLogo(col) : (brand ? brandLogo(brand) : "")) + "<span>" + esc(shown + pageLabel) + "</span></span></th><td>" + metric(official) + extra + "</td><td>" + esc(note) + "</td></tr>";
     });
     return html + "</tbody></table></div></section>";
   }
@@ -1469,7 +1633,7 @@
     let rows = state.data.prices || [];
     if (state.data.sections.prices) {
       rows = rows.filter(function (row) {
-        if (row.brand && !state.brands.has(row.brand)) return false;
+        if (row.brand && !brandOn(row.brand)) return false;
         if (row.channel && !platformOn(row.channel)) return false;
         if (!inDates(row.date)) return false;
         if (state.priceProduct !== "all" && row.product !== state.priceProduct) return false;
@@ -1847,7 +2011,9 @@
   }
   function brandLogo(brand) {
     const letter = esc(String(brand.name || "?").slice(0, 1));
-    return '<img class="brand-logo" src="media/logos/' + esc(brand.id) + '.webp" alt="' + esc(brand.name) + '" width="28" height="28" data-fallback="' + letter + '" data-color="' + esc(brand.color || "#0A6B38") + '">';
+    var logoId = brand.logo || brand.id;
+    if (logoId === "tipco_hs" || logoId === "tipco_wh") logoId = "tipco";
+    return '<img class="brand-logo" src="media/logos/' + esc(logoId) + '.webp" alt="' + esc(brand.name) + '" width="28" height="28" data-fallback="' + letter + '" data-color="' + esc(brand.color || "#0A6B38") + '">';
   }
   function focusMonth() {
     const end = (((state.data.meta.windows || {}).current || {}).end) || "2026-12-01";
@@ -2795,7 +2961,7 @@
     return '<article class="cw-card post-card' + (item.brand === "malee" ? " cw-ours" : "") + (img ? "" : " cw-noimg") + '" data-post-id="' + esc(postKey(item)) + '" data-products="' + esc(productIdsOf(item).join(";")) + '">' +
       '<div class="cw-media">' + media + "</div>" +
       '<div class="cw-body">' +
-      '<p class="cw-who">' + (brand.id ? brandLogo(brand) : "") + "<strong>" + esc(brandName(item.brand)) + "</strong></p>" +
+      '<p class="cw-who">' + (item.page_column ? pageLogo(item.page_column) : (brand.id ? brandLogo(brand) : "")) + "<strong>" + esc(item.page_column ? colLabel(item.page_column) : brandName(item.brand)) + "</strong></p>" +
       '<p class="cw-meta">' + whenShort(item.date) + " " + platformIcon(item.channel, channelName(item.channel)) + "</p>" +
       productPill(item) +
       '<p class="cw-cap' + (open ? " open" : "") + '">📝 ' + esc(cap || "–") + "</p>" +
@@ -2856,7 +3022,7 @@
       : '<p class="not-yet">' + esc(t("not_analysed")) + "</p>";
     return '<article class="cw-top-card" data-post-id="' + esc(postKey(item)) + '" data-products="' + esc(productIdsOf(item).join(";")) + '">' +
       '<div class="cw-media">' + media + '<span class="cw-rank">' + String(rank) + "</span></div>" +
-      '<div class="cw-body"><p class="cw-who">' + (brand.id ? brandLogo(brand) : "") + "<strong>" + esc(brandName(item.brand)) + "</strong></p>" +
+      '<div class="cw-body"><p class="cw-who">' + (item.page_column ? pageLogo(item.page_column) : (brand.id ? brandLogo(brand) : "")) + "<strong>" + esc(item.page_column ? colLabel(item.page_column) : brandName(item.brand)) + "</strong></p>" +
       '<p class="cw-meta">' + whenShort(item.date) + " " + platformIcon(item.channel, channelName(item.channel)) + "</p>" +
       productPill(item) +
       '<p class="cw-cap cw-one">' + esc(item.title || "–") + "</p>" +
@@ -2876,7 +3042,7 @@
     var likePeers = peers.map(function (row) { return metricNumber(row, ["likes", "reactions"]); }).filter(function (n) { return n != null; });
     var html = '<div id="cw-top-detail">';
     html += "<h3>" + esc(t("analysis_bi")) + "</h3>";
-    html += "<p><strong>" + esc(brandName(item.brand)) + "</strong> · " + esc(channelName(item.channel)) + " · " + when(item.date) + "</p>";
+    html += "<p><strong>" + esc(item.page_column ? colLabel(item.page_column) : brandName(item.brand)) + "</strong> · " + esc(channelName(item.channel)) + " · " + when(item.date) + "</p>";
     html += '<p class="unverified">' + esc(t("ai_unverified")) + "</p>";
     if (pack.why || pack.why_short) html += "<h3>💡 " + esc(t("why_worked")) + "</h3><p>" + esc(pack.why || pack.why_short) + "</p>";
     if (views != null) html += "<p>" + esc(timesPhrase(views, medianOf(viewPeers), viewPeers.length, t("views"), channelName(item.channel))) + "</p>";
@@ -3051,7 +3217,7 @@
   function snapshotBoxes() {
     var html = "<h2>" + esc(t("snap_title")) + "</h2><div class=\"snap-grid\">";
     (state.data.coverage || []).forEach(function (row) {
-      if (row.brand && !state.brands.has(row.brand)) return;
+      if (row.brand && !brandOn(row.brand)) return;
       if (row.channel && !platformOn(row.channel)) return;
       var brand = (state.data.brands || []).find(function (item) { return item.id === row.brand; });
       var social = (state.data.social_accounts || []).find(function (item) { return item.brand === row.brand && item.channel === row.channel; });
@@ -3176,7 +3342,7 @@
       return;
     }
     const rows = state.data.coverage.filter(function (row) {
-      if (row.brand && !state.brands.has(row.brand)) return false;
+      if (row.brand && !brandOn(row.brand)) return false;
       if (row.channel && !platformOn(row.channel)) return false;
       return true;
     });
@@ -3208,7 +3374,7 @@
         (row.evidence_url ? '<a href="' + esc(row.evidence_url) + '" target="_blank" rel="noopener">' + esc(t("open_source")) + "</a>" : "") + "</td></tr>";
     });
     const prevRows = (state.data.coverage_previous || []).filter(function (row) {
-      if (row.brand && row.brand !== "all" && !state.brands.has(row.brand)) return false;
+      if (row.brand && row.brand !== "all" && !brandOn(row.brand)) return false;
       if (row.channel && !platformOn(row.channel)) return false;
       return true;
     });
@@ -3236,7 +3402,7 @@
     var bounds = contentBounds();
     return state.data.items.filter(function (item) {
       if (!countedPost(item)) return false;
-      if (!state.brands.has(item.brand)) return false;
+      if (!itemPageOn(item)) return false;
       if (!platformOn(item.channel)) return false;
       if (!state.types.has(item.type)) return false;
       if (!productMatch(item)) return false;
@@ -3543,7 +3709,9 @@
     var month = MONTHS[state.lang][Number(parts[1]) - 1] || "";
     var year = Number(parts[0]);
     if (state.lang === "th") year += 543;
-    return Number(parts[2]) + " " + month + " " + year;
+    var day = String(Number(parts[2]));
+    if (day.length < 2) day = "0" + day;
+    return day + " " + month + " " + year;
   }
   function pickerLabel(start, end) {
     function one(iso) { return oneDate(iso); }
@@ -3835,7 +4003,7 @@
     });
   }
   function columnStatus(col, rows, platform) {
-    var accounts = (COL_ACCOUNTS[col] || []).filter(function (acct) { return platform === "all" || platform === acct; });
+    var accounts = colAccounts(col).filter(function (acct) { return platform === "all" || platform === acct; });
     if (!accounts.length) return { status: "not_applicable", note: "no account of this page on this platform" };
     var n = rows.filter(function (item) { return item.page_column === col; }).length;
     var partial = accounts.indexOf("facebook") !== -1;
@@ -3849,9 +4017,15 @@
       var match = String(row.note || "").match(/reaches back only to (\d{4}-\d{2}-\d{2})/);
       if (!match) return;
       var col = "";
-      if (row.handle === "Tipco.HealthSociety") col = "tipco_hs";
-      else if (row.handle === "TipcoWellnessHerb.Official") col = "tipco_wh";
-      else if (COL_ACCOUNTS[row.brand]) col = row.brand;
+      (state.data.social_accounts || []).some(function (acct) {
+        if (acct.handle === row.handle && (acct.page_column || acct.brand_column)) {
+          col = acct.page_column || acct.brand_column;
+          return true;
+        }
+        return false;
+      });
+      if (!col && row.brand && colsForBrand(row.brand).length === 1) col = colsForBrand(row.brand)[0];
+      if (!col && row.brand && pageCols().indexOf(row.brand) !== -1) col = row.brand;
       if (col) floors[col] = match[1];
     });
     return floors;
@@ -3864,7 +4038,7 @@
     return start < floor;
   }
   function shownCols() {
-    return PAGE_COLS.filter(function (col) { return state.brands.has(COL_BRAND[col]); });
+    return pageCols().filter(pageOn);
   }
   function avgOfVals(vals) {
     var nums = vals.filter(function (v) { return typeof v === "number"; });
@@ -3875,7 +4049,7 @@
   }
   function signalForRow(malee, rivals, maleeStatus, rivalStatus) {
     var vals = {};
-    SIGNAL_RIVALS.forEach(function (col) {
+    signalRivals().forEach(function (col) {
       if (rivalStatus[col] === "not_applicable" || rivalStatus[col] === "hidden") return;
       vals[col] = rivals[col];
     });
@@ -3925,7 +4099,7 @@
     var rows = rowsAll.filter(productMatch);
     var status = {};
     var partial = {};
-    PAGE_COLS.forEach(function (col) {
+    pageCols().forEach(function (col) {
       status[col] = columnStatus(col, rowsAll, platform);
       partial[col] = columnPartial(col, start, platform);
     });
@@ -3944,10 +4118,10 @@
     function add(key) {
       var cells = {};
       cols.forEach(function (col) { cells[col] = cell(col, key); });
-      var rivalVals = SIGNAL_RIVALS.filter(function (col) { return cols.indexOf(col) !== -1; }).map(function (col) { return cells[col].value; });
+      var rivalVals = signalRivals().filter(function (col) { return cols.indexOf(col) !== -1; }).map(function (col) { return cells[col].value; });
       var rivalStatus = {};
       var rivalCounts = {};
-      SIGNAL_RIVALS.forEach(function (col) {
+      signalRivals().forEach(function (col) {
         if (cols.indexOf(col) === -1) { rivalStatus[col] = "hidden"; rivalCounts[col] = null; return; }
         rivalStatus[col] = status[col].status;
         rivalCounts[col] = cells[col].value === "no data" || cells[col].value === "n/a" ? null : cells[col].value;
@@ -3977,14 +4151,8 @@
     }
     return "";
   }
-  function colLabel(col) {
-    if (col === "tipco_hs") return t("col_tipco_hs");
-    if (col === "tipco_wh") return t("col_tipco_wh");
-    return brandName(COL_BRAND[col]);
-  }
   function colHead(col) {
-    var brand = (state.data.brands || []).filter(function (row) { return row.id === COL_BRAND[col]; })[0];
-    return '<span class="bh">' + (brand ? brandLogo(brand) : "") + "<span>" + esc(colLabel(col)) + "</span></span>";
+    return '<span class="bh">' + pageLogo(col) + "<span>" + esc(colLabel(col)) + "</span></span>";
   }
   function photoCard(x, y, w, h, back) {
     var sky = back || "#3D8FD6";
@@ -4146,7 +4314,7 @@
       if (!pick(item)) return false;
       if (col === "rivals_avg" || col === "signal") {
         if (item.page_column === "malee") return false;
-        if (!state.brands.has(COL_BRAND[item.page_column])) return false;
+        if (!pageOn(item.page_column)) return false;
         var st = columnStatus(item.page_column, rowsAll, platform).status;
         return st === "ok";
       }
@@ -4198,7 +4366,7 @@
     return countedPost(item);
   }
   function passContentFilters(item) {
-    if (!state.brands.has(item.brand)) return false;
+    if (!itemPageOn(item)) return false;
     if (!platformOn(item.channel)) return false;
     if (!state.types.has(item.type)) return false;
     if (!productMatch(item)) return false;
@@ -4213,6 +4381,17 @@
     return (state.data.coverage || []).some(function (row) {
       return row.brand === brandId && row.channel === "facebook" && row.status === "partial";
     });
+  }
+  function fbPartialCol(col) {
+    var handles = (state.data.social_accounts || []).filter(function (row) {
+      return (row.page_column || row.brand_column || row.brand) === col && row.channel === "facebook";
+    }).map(function (row) { return row.handle; });
+    if (handles.length) {
+      return (state.data.coverage_previous || []).some(function (row) {
+        return row.channel === "facebook" && row.status === "partial" && handles.indexOf(row.handle) !== -1;
+      });
+    }
+    return fbPartial(colBrand(col));
   }
   function signedCount(n) {
     if (n > 0) return "+" + String(n);
@@ -4278,8 +4457,8 @@
     return label + " " + countBit + " · " + likeText + " " + t("likes") + " · " + viewsPhrase(posts);
   }
   function selectedBrandChip() {
-    var ids = (state.data.brands || []).map(function (brand) { return brand.id; });
-    var on = ids.filter(function (id) { return state.brands.has(id); });
+    var ids = pageCols();
+    var on = ids.filter(pageOn);
     if (on.length === ids.length) return "all";
     if (on.length === 1) return on[0];
     return "";
@@ -4294,25 +4473,26 @@
     html += '<p class="hint">' + esc(t("focus_change_note")) + "</p>";
     html += '<div class="focus-row">';
     var rangeEmpty = rangeOutsideCollection(bounds.start, bounds.end);
-    state.data.brands.forEach(function (brand) {
-      var mine = posts.filter(function (item) { return item.brand === brand.id; });
+    pageCols().forEach(function (col) {
+      var mine = posts.filter(function (item) { return item.page_column === col; });
       var fb = mine.filter(function (item) { return item.channel === "facebook"; }).length;
       var tt = mine.filter(function (item) { return item.channel === "tiktok"; }).length;
-      html += '<article class="focus-card" data-brand="' + esc(brand.id) + '" data-total="' + String(mine.length) + '" style="border-top-color:' + esc(brand.color || "#1A1814") + '">';
-      html += '<div class="bhead">' + brandLogo(brand) + "<strong>" + esc(brand.name) + "</strong>" + (brand.us ? '<span class="us-tag">' + esc(t("us")) + "</span>" : "") + "</div>";
+      var us = pageUs(col);
+      html += '<article class="focus-card" data-brand="' + esc(col) + '" data-total="' + String(mine.length) + '" style="border-top-color:' + esc(pageColor(col)) + '">';
+      html += '<div class="bhead">' + pageLogo(col) + "<strong>" + esc(colLabel(col)) + "</strong>" + (us ? '<span class="us-tag">' + esc(t("us")) + "</span>" : "") + "</div>";
       if (rangeEmpty) {
         html += "<p>" + nodata() + "</p>";
       } else if (!mine.length) {
         html += "<p>" + esc(t("focus_zero")) + "</p>";
-        if (fbPartial(brand.id)) html += '<p class="hint">' + esc(t("focus_partial")) + "</p>";
+        if (fbPartialCol(col)) html += '<p class="hint">' + esc(t("focus_partial")) + "</p>";
       } else {
         html += '<p class="big"><strong>' + groupNum(String(mine.length)) + "</strong> " + esc(postsWord(mine.length)) + "</p>";
       }
       if (!rangeEmpty) html += '<p class="split"><span data-plat="facebook" data-n="' + String(fb) + '">' + esc(channelName("facebook")) + " <strong>" + groupNum(String(fb)) + '</strong></span><span data-plat="tiktok" data-n="' + String(tt) + '">' + esc(channelName("tiktok")) + " <strong>" + groupNum(String(tt)) + "</strong></span></p>";
       if (prev && prevKnown) {
-        var before = prevPosts.filter(function (item) { return item.brand === brand.id; }).length;
+        var before = prevPosts.filter(function (item) { return item.page_column === col; }).length;
         var diff = mine.length - before;
-        var tone = brand.us ? (diff < 0 ? "down" : diff > 0 ? "up" : "flat") : "neutral";
+        var tone = us ? (diff < 0 ? "down" : diff > 0 ? "up" : "flat") : "neutral";
         var arrow = diff < 0 ? "▼ " : diff > 0 ? "▲ " : "";
         var word = diff < 0 ? t("word_down") : diff > 0 ? t("word_up") : t("word_flat");
         html += '<p class="focus-move"><span class="delta ' + tone + '">' + arrow + esc(signedCount(diff)) + " " + esc(word) + '</span><span class="focus-vs">' + esc(t("focus_vs").replace("{n}", String(prev.n))) + "</span></p>";
@@ -4378,7 +4558,7 @@
   }
   function praiseHtml() {
     var rows = state.data.items.filter(function (item) {
-      return item.label && (item.label.window || item.window) === "current" && state.brands.has(item.brand);
+      return item.label && (item.label.window || item.window) === "current" && itemPageOn(item);
     });
     var posGroups = {};
     var negGroups = {};
@@ -4497,9 +4677,9 @@
     const root = document.getElementById("legend");
     if (!root) return;
     let html = '<ul class="legend">';
-    state.data.brands.forEach(function (brand) {
-      html += "<li>" + brandLogo(brand) + '<i class="sw" style="background:' + esc(brand.color) + '"></i><span>' + esc(brand.name) + "</span>" +
-        (brand.us ? '<span class="us-tag">' + esc(t("us")) + "</span>" : "") + "</li>";
+    pageCols().forEach(function (col) {
+      html += "<li>" + pageLogo(col) + '<i class="sw" style="background:' + esc(pageColor(col)) + '"></i><span>' + esc(colLabel(col)) + "</span>" +
+        (pageUs(col) ? '<span class="us-tag">' + esc(t("us")) + "</span>" : "") + "</li>";
     });
     html += '</ul><p class="legend-note"><span class="delta up">▲ + ' + esc(t("word_up")) + '</span><span class="delta down">▼ − ' + esc(t("word_down")) + "</span><span>" + esc(t("legend_status")) + "</span></p>";
     root.innerHTML = html;
@@ -4517,7 +4697,7 @@
   function renderFilterBadge() {
     const defaults = (state.data.meta || {}).defaults || {};
     let n = 0;
-    if (state.brands.size !== state.data.brands.length) n += 1;
+    if (!allPagesOn()) n += 1;
     if (state.channel !== "all") n += 1;
     if ((state.from || "") !== (defaults.date_from || "") || (state.to || "") !== (defaults.date_to || "")) n += 1;
     if (state.types.size !== state.data.types.length) n += 1;
@@ -4646,10 +4826,24 @@
     }
     root.innerHTML = html;
   }
-  function followerSnap(brand, channel) {
+  function accountPageCol(row) {
+    if (!row) return "";
+    return row.page_column || row.brand_column || "";
+  }
+  function followerSnap(col, channel) {
     var rows = channel === "x"
-      ? (state.data.accounts || []).filter(function (row) { return row.brand === brand && row.channel === "x"; })
-      : (state.data.social_accounts || []).filter(function (row) { return row.brand === brand && row.channel === channel; });
+      ? (state.data.accounts || []).filter(function (row) {
+        if (row.channel !== "x") return false;
+        var id = accountPageCol(row);
+        if (id) return id === col;
+        return row.brand === col || (row.brand === colBrand(col) && colsForBrand(row.brand).length === 1);
+      })
+      : (state.data.social_accounts || []).filter(function (row) {
+        if (row.channel !== channel) return false;
+        var id = accountPageCol(row);
+        if (id) return id === col;
+        return row.brand === col || (row.brand === colBrand(col) && colsForBrand(row.brand).length === 1);
+      });
     if (!rows.length) return null;
     var sum = 0;
     var any = false;
@@ -4659,11 +4853,16 @@
     });
     return any ? sum : null;
   }
-  function platformPosts(brand, channel) {
+  function platformPosts(col, channel) {
     if (channel === "instagram") return [];
     var bounds = contentBounds();
     return state.data.items.filter(function (item) {
-      if (item.brand !== brand) return false;
+      var itemCol = item.page_column || item.brand_column || "";
+      if (itemCol) {
+        if (itemCol !== col) return false;
+      } else if (!(item.brand === colBrand(col) && colsForBrand(item.brand).length === 1)) {
+        return false;
+      }
       if (!dateIn(item.date, bounds.start, bounds.end) || !passContentFilters(item)) return false;
       if (channel === "facebook" || channel === "tiktok") return countedPost(item) && (item.platform || item.channel) === channel;
       if (item.kind !== "post" || item.channel !== channel) return false;
@@ -4689,10 +4888,8 @@
     return Math.round((sum / posts.length) * 10) / 10;
   }
   function bxpRows() {
-    var order = ["malee", "cocomax", "if", "unif", "tipco"];
-    return order.map(function (id) {
-      var brand = (state.data.brands || []).filter(function (row) { return row.id === id; })[0];
-      if (!brand) return null;
+    return pageCols().filter(pageOn).map(function (id) {
+      var brand = { id: id, name: colLabel(id), us: pageUs(id), color: pageColor(id), logo: colBrand(id) };
       var cells = {};
       ["facebook", "tiktok", "x"].forEach(function (channel) {
         var posts = platformPosts(id, channel);
@@ -4716,7 +4913,7 @@
         avg: avgOf(all)
       };
       return { brand: brand, cells: cells };
-    }).filter(Boolean);
+    });
   }
   function bxpTake(rows) {
     function best(channel, field) {
@@ -4818,7 +5015,7 @@
   }
   function accountStatusHtml() {
     var rows = (state.data.coverage || []).filter(function (row) {
-      if (row.brand && !state.brands.has(row.brand)) return false;
+      if (row.brand && !brandOn(row.brand)) return false;
       if (row.channel && !platformOn(row.channel)) return false;
       return true;
     });
@@ -4887,9 +5084,9 @@
     var presetMap = { week: "preset_week", last7: "preset_last7", last30: "preset_last30", year: "preset_year", all: "preset_all" };
     var preset = presetMap[state.datePreset] ? t(presetMap[state.datePreset]) : "";
     var dateBit = "📅 " + dates + (preset ? " · " + preset : "");
-    var ids = (state.data.brands || []).map(function (brand) { return brand.id; });
-    var on = ids.filter(function (id) { return state.brands.has(id); });
-    var brandBit = on.length === ids.length ? t("all") : on.map(brandName).join(", ");
+    var ids = pageCols();
+    var on = ids.filter(pageOn);
+    var brandBit = on.length === ids.length ? t("all") : on.map(colLabel).join(", ");
     var platBit = t("all");
     if (state.channel !== "all") {
       var names = ["facebook", "tiktok", "x"].filter(platformOn).map(channelName);
@@ -4903,18 +5100,18 @@
     var root = document.getElementById("site-bar");
     if (!root || !pin) return;
     var bounds = contentBounds();
+    var shownDates = state.datePreset === "all" ? collectedSpan() : bounds;
     var pinHtml = '<div class="bar-pin-row">';
     pinHtml += '<button type="button" class="filter-summary" id="filter-summary" aria-expanded="' + (state.filtersOpen ? "true" : "false") + '">' + compactLine(bounds) + "</button>";
     pinHtml += '<button type="button" id="reset">🔄 ' + esc(t("reset")) + "</button>";
     if (state.backNav) pinHtml += '<button type="button" id="back-chip">' + esc(t("back")) + "</button>";
     pinHtml += "</div>";
     pin.innerHTML = pinHtml;
-    var allBrands = (state.data.brands || []).map(function (brand) { return brand.id; });
-    var brandsAll = allBrands.every(function (id) { return state.brands.has(id); });
+    var brandsAll = allPagesOn();
     var html = '<div class="site-chips"><div class="wrap filter-band">';
     html += '<div class="fg dates" role="group" aria-label="' + esc(t("filter_date")) + '"><span class="fg-k">📅 ' + esc(t("filter_date")) + "</span>";
-    html += '<label class="date-box"><span class="sr">' + esc(t("from")) + '</span><input id="date-open" class="dv" type="date" data-preset="' + esc(state.datePreset || "custom") + '" data-start="' + esc(bounds.start || "") + '" data-end="' + esc(bounds.end || "") + '" value="' + esc(bounds.start || "") + '"><span class="dtxt" aria-hidden="true">' + esc(oneDate(bounds.start)) + "</span></label>";
-    html += '<label class="date-box"><span class="sr">' + esc(t("to")) + '</span><input id="date-end" class="dv" type="date" value="' + esc(bounds.end || "") + '"><span class="dtxt" aria-hidden="true">' + esc(oneDate(bounds.end)) + "</span></label>";
+    html += '<label class="date-box"><span class="sr">' + esc(t("from")) + '</span><input id="date-open" class="dv" type="date" data-preset="' + esc(state.datePreset || "custom") + '" data-start="' + esc(shownDates.start || "") + '" data-end="' + esc(shownDates.end || "") + '" value="' + esc(shownDates.start || "") + '"><span class="dtxt" aria-hidden="true">' + esc(oneDate(shownDates.start)) + "</span></label>";
+    html += '<label class="date-box"><span class="sr">' + esc(t("to")) + '</span><input id="date-end" class="dv" type="date" value="' + esc(shownDates.end || "") + '"><span class="dtxt" aria-hidden="true">' + esc(oneDate(shownDates.end)) + "</span></label>";
     html += '<span class="data-asof" id="data-asof">' + esc(t("data_asof").replace("{date}", plainDate(collectedDay()))) + "</span>";
     html += '<div class="join" role="group">';
     [["week", "preset_week"], ["last7", "preset_last7"], ["last30", "preset_last30"], ["year", "preset_year"], ["all", "preset_all"]].forEach(function (pair) {
@@ -4925,9 +5122,9 @@
     html += '<span id="content-dates" hidden>' + esc(pickerLabel(bounds.start, bounds.end)) + "</span></div>";
     html += '<div class="fg" role="group" aria-label="' + esc(t("filter_brand")) + '"><span class="fg-k">🏷️ ' + esc(t("filter_brand")) + "</span>";
     html += '<button type="button" class="chip' + (brandsAll ? " on" : "") + '" data-content-brand="all" aria-pressed="' + (brandsAll ? "true" : "false") + '">' + esc(t("all")) + "</button>";
-    (state.data.brands || []).forEach(function (brand) {
-      var on = state.brands.has(brand.id);
-      html += '<button type="button" class="chip' + (on ? " on" : "") + '" data-content-brand="' + esc(brand.id) + '" aria-pressed="' + (on ? "true" : "false") + '">' + esc(brandName(brand.id)) + "</button>";
+    pageCols().forEach(function (col) {
+      var on = pageOn(col);
+      html += '<button type="button" class="chip' + (on ? " on" : "") + '" data-content-brand="' + esc(col) + '" aria-pressed="' + (on ? "true" : "false") + '">' + esc(colLabel(col)) + "</button>";
     });
     html += "</div>";
     html += '<div class="fg" role="group" aria-label="' + esc(t("filter_platform")) + '"><span class="fg-k">📱 ' + esc(t("filter_platform")) + "</span>";
@@ -5214,7 +5411,7 @@
     state.channel = platform && platform !== "all" ? platform : "all";
     state.productIds = new Set();
     state.productOpen = false;
-    state.brands = new Set((state.data.brands || []).map(function (brand) { return brand.id; }));
+    state.brands = new Set(pageCols());
     state.drillPosts = null;
     state.tab = "posts";
     renderSections();
@@ -5419,10 +5616,20 @@
       openList("posts", rowLabel(numParts[1]) + " · " + numName + " — " + numPosts.length + " " + postsWord(numPosts.length) + " · " + pickerLabel(numBounds.start, numBounds.end), numPosts, "", numBtn, { chips: numChips });
       return;
     }
+    const focusCard = event.target.closest ? event.target.closest("#focus-strip .focus-card") : null;
+    if (focusCard && !(event.target.closest("a") || event.target.closest("button"))) {
+      var focusCol = focusCard.getAttribute("data-brand");
+      if (focusCol) {
+        state.brands = new Set([focusCol]);
+        clearTransient();
+        keepScroll(function () { renderSections(); });
+        return;
+      }
+    }
     const brandChip = event.target.closest ? event.target.closest("[data-content-brand]") : null;
     if (brandChip) {
       var brandId = brandChip.getAttribute("data-content-brand");
-      var ids = (state.data.brands || []).map(function (brand) { return brand.id; });
+      var ids = pageCols();
       if (brandId === "all") state.brands = new Set(ids);
       else if (state.brands.has(brandId)) state.brands.delete(brandId);
       else state.brands.add(brandId);
@@ -5486,7 +5693,7 @@
       var cell = row && row.cells[bits[1]];
       var posts = bits[2] === "fol" || !cell ? [] : cell.posts;
       var note = bits[2] === "fol" ? t("not_post_based") + " " + t("followers_note") : "";
-      openList("posts", brandName(bits[0]) + " · " + bits[1] + " — " + posts.length + " " + postsWord(posts.length) + " · " + rangePhrase(contentBounds().start, contentBounds().end), posts, note, bxpNum);
+      openList("posts", colLabel(bits[0]) + " · " + (channelName(bits[1]) || bits[1]) + " — " + posts.length + " " + postsWord(posts.length) + " · " + rangePhrase(contentBounds().start, contentBounds().end), posts, note, bxpNum);
       return;
     }
     const bxpGroup = event.target.closest ? event.target.closest("[data-bxp-group]") : null;

@@ -696,6 +696,7 @@ def mark_mention_keep(items: list) -> None:
 TIPCO_COLUMNS = {
     "tipco.healthsociety": "tipco_hs",
     "tipco.online": "tipco_hs",
+    "tipcoonline": "tipco_hs",
     "tipcowellnessherb.official": "tipco_wh",
 }
 
@@ -703,8 +704,9 @@ TIPCO_COLUMNS = {
 def brand_column(brand: str, handle: str) -> str:
     """Column key used by aggregates.json page_columns (malee, cocomax, if, unif, tipco_hs, tipco_wh).
 
-    Tipco has two columns, so a Tipco account maps by handle. A Tipco handle with no
-    column in aggregates (X Tipcoonline, Instagram tipco.official) stays an empty string.
+    Tipco has two columns, so a Tipco account maps by handle. X Tipcoonline maps to
+    tipco_hs with Tipco.HealthSociety and tipco.online. Instagram tipco.official stays
+    an empty string until that account is checked.
     """
     if brand != "tipco":
         return brand

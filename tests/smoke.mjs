@@ -890,30 +890,31 @@ async function runSuite(browser, width, lang) {
   var maleeLine = lang === "th" ? "มะลิไม่มีสินค้าใหม่ในช่วงนี้" : "Malee has no new product in this period";
   var pastLabel = lang === "th" ? "ดูสินค้าที่เปิดตัวก่อนหน้า" : "Show past launches";
   var cocoName = lang === "th" ? "โคโค่แม็ก น้ำมะพร้าว 100% สูตรพลัสแมกนีเซียม" : "Cocomax Plus Magnesium";
+  var sparkName = lang === "th" ? "Cocomax Sparkling น้ำมะพร้าวซ่า" : "Cocomax Sparkling";
   var sheetStyle = await page.evaluate(function () {
     var el = document.getElementById("new-products");
     var css = el ? getComputedStyle(el) : null;
     return css ? { bg: css.backgroundColor, border: css.borderTopColor, width: css.borderTopWidth } : {};
   });
-  var rangeIds = "cocomax_plus_magnesium,just_squeezed_pineapple_hom_suwan,just_squeezed_pomegranate_tunisia";
+  var rangeIds = "cocomax_sparkling,cocomax_plus_magnesium,just_squeezed_pineapple_hom_suwan,just_squeezed_pomegranate_tunisia";
   var takeLine = lang === "th" ? "สินค้าที่ยังใหม่ ณ วันสุดท้ายของช่วงที่เลือก" : "New on the end date of the chosen period.";
-  var gridOk = !productView.hidden && productView.n === 3 && !productView.empty && productView.mix === 0 && !productView.days.some(Boolean) &&
+  var gridOk = !productView.hidden && productView.n === 4 && !productView.empty && productView.mix === 0 && !productView.days.some(Boolean) &&
     productView.ids.join(",") === rangeIds &&
-    productView.launch.join(",") === "2026-11-14,2026-10-06,2026-10-06" &&
-    productView.posts.join(",") === "10,16,16" &&
-    productView.fb.join(",") === "8,11,11" &&
-    productView.tt.join(",") === "2,5,5" &&
+    productView.launch.join(",") === "2026-12-11,2026-11-14,2026-10-06,2026-10-06" &&
+    productView.posts.join(",") === "11,9,17,15" &&
+    productView.fb.join(",") === "0,8,11,10" &&
+    productView.tt.join(",") === "11,1,6,5" &&
     productView.take === takeLine &&
-    productView.names[0] === cocoName &&
+    productView.names[0] === sparkName &&
     sheetStyle.bg === "rgb(255, 255, 255)" && sheetStyle.border === "rgb(231, 227, 217)" && sheetStyle.width === "1px" &&
     productView.malee === maleeLine &&
     productView.past === pastLabel &&
-    productView.launchPills === 0 && productView.newPills > 0 && productView.both === 0 && productView.tagged === 0 &&
+    productView.launchPills === 1 && productView.newPills > 0 && productView.both === 0 && productView.tagged === 0 &&
     productView.newBg === "rgb(255, 255, 255)" && productView.newEdge === "rgb(185, 173, 144)";
   record(tag + " new products grid", gridOk, JSON.stringify({ ids: productView.ids, days: productView.days, posts: productView.posts, names: productView.names, malee: productView.malee, pills: [productView.launchPills, productView.newPills, productView.both, productView.tagged] }));
   var tableOk = productView.maleeBg === "rgb(245, 242, 234)" && productView.otherBg === "rgb(255, 255, 255)" &&
     productView.formatMalee === "rgb(245, 242, 234)" && productView.formatOther === "rgb(255, 255, 255)" &&
-    productView.pink === 0 && productView.gap > 0;
+    productView.pink === 0 && productView.gap === 0;
   record(tag + " theme and format rows are white with a shaded Malee column", tableOk, JSON.stringify({ malee: productView.maleeBg, other: productView.otherBg, formatMalee: productView.formatMalee, formatOther: productView.formatOther, pink: productView.pink, gap: productView.gap }));
 
   if (width <= 800) {
@@ -939,7 +940,7 @@ async function runSuite(browser, width, lang) {
   record(tag + " new product menu lists the same products as the grid", menu.all && menu.ticked === 0 && menu.past === 0 && menu.divider === 0 && menu.now.join(",") === productView.ids.join(",") && menu.label.indexOf(menuLabel) === 0, JSON.stringify(menu));
 
   await page.evaluate(function () { document.querySelector("#product-menu input[data-product-id='cocomax_plus_magnesium']").click(); });
-  await page.waitForFunction(function () { return document.querySelectorAll("#content-feed .post-card").length === 10; });
+  await page.waitForFunction(function () { return document.querySelectorAll("#content-feed .post-card").length === 9; });
   const oneProduct = await page.evaluate(function () {
     var cards = [].slice.call(document.querySelectorAll("#content-feed .post-card"));
     var bad = cards.filter(function (card) {
@@ -953,7 +954,7 @@ async function runSuite(browser, width, lang) {
       label: document.getElementById("product-filter").textContent
     };
   });
-  record(tag + " one product filters the posts and leaves campaigns", oneProduct.feed === 10 && oneProduct.bad === 0 && oneProduct.camps === productView.camps && oneProduct.camps > 0 && oneProduct.grid === 3 && oneProduct.label.indexOf(cocoName) !== -1, JSON.stringify(oneProduct));
+  record(tag + " one product filters the posts and leaves campaigns", oneProduct.feed === 9 && oneProduct.bad === 0 && oneProduct.camps === productView.camps && oneProduct.camps > 0 && oneProduct.grid === 4 && oneProduct.label.indexOf(cocoName) !== -1, JSON.stringify(oneProduct));
 
   await page.evaluate(function () { document.querySelector("#product-menu input[data-product-id='just_squeezed_pineapple_hom_suwan']").click(); });
   await page.waitForFunction(function () { return document.querySelectorAll("#content-feed .post-card").length === 26; });
@@ -972,7 +973,7 @@ async function runSuite(browser, width, lang) {
   const clearedProducts = await page.evaluate(function () {
     return { feed: document.querySelectorAll("#content-feed .post-card").length, label: document.getElementById("product-filter").textContent, grid: document.querySelectorAll("#new-products .np-card").length };
   });
-  record(tag + " All clears the product filter", clearedProducts.feed === productView.feed && clearedProducts.grid === 3 && clearedProducts.label.indexOf(menuLabel) === 0, JSON.stringify(clearedProducts));
+  record(tag + " All clears the product filter", clearedProducts.feed === productView.feed && clearedProducts.grid === 4 && clearedProducts.label.indexOf(menuLabel) === 0, JSON.stringify(clearedProducts));
 
   if (width <= 800) await page.click("#filters-done");
   await page.click("#past-toggle");
@@ -1003,7 +1004,7 @@ async function runSuite(browser, width, lang) {
     var head = list ? list.querySelector("h2") : null;
     return { n: list ? list.querySelectorAll(".post-card").length : 0, title: head ? head.textContent : "" };
   });
-  record(tag + " a product count opens its posts", openedPosts.n === 10 && openedPosts.title.indexOf("10") !== -1, JSON.stringify(openedPosts));
+  record(tag + " a product count opens its posts", openedPosts.n === 9 && openedPosts.title.indexOf("9") !== -1, JSON.stringify(openedPosts));
   await page.evaluate(function () { document.querySelector("#click-list [data-drill-back]").click(); });
 
   await page.evaluate(function () { document.getElementById("reset").click(); });
@@ -1023,7 +1024,7 @@ async function runSuite(browser, width, lang) {
       bg: css ? css.backgroundColor : ""
     };
   });
-  record(tag + " new products grid stays up with nothing ticked after reload", !reloaded.hidden && reloaded.n === 3 && reloaded.ticked === 0 && reloaded.ids === rangeIds && reloaded.label.indexOf(menuLabel) === 0 && reloaded.bg === "rgb(255, 255, 255)", JSON.stringify(reloaded));
+  record(tag + " new products grid stays up with nothing ticked after reload", !reloaded.hidden && reloaded.n === 4 && reloaded.ticked === 0 && reloaded.ids === rangeIds && reloaded.label.indexOf(menuLabel) === 0 && reloaded.bg === "rgb(255, 255, 255)", JSON.stringify(reloaded));
   if (width <= 800) {
     await page.click("#filter-summary");
     await page.waitForSelector(".site-bar.open [data-content-brand='cocomax']");
@@ -1044,7 +1045,7 @@ async function runSuite(browser, width, lang) {
       menu: [].slice.call(document.querySelectorAll("#product-menu input[data-product-id]")).map(function (el) { return el.getAttribute("data-product-id"); }).join(",")
     };
   });
-  record(tag + " brand filter does not change the new products grid", narrow.cards === "cocomax_plus_magnesium:10,just_squeezed_pineapple_hom_suwan:16,just_squeezed_pomegranate_tunisia:16" && narrow.menu === rangeIds && narrow.malee && narrow.ticked === 0, JSON.stringify(narrow));
+  record(tag + " brand filter does not change the new products grid", narrow.cards === "cocomax_sparkling:11,cocomax_plus_magnesium:9,just_squeezed_pineapple_hom_suwan:17,just_squeezed_pomegranate_tunisia:15" && narrow.menu === rangeIds && narrow.malee && narrow.ticked === 0, JSON.stringify(narrow));
   await page.evaluate(function () { document.getElementById("reset").click(); });
   const breakdown = await page.evaluate(function () {
     function rows(card, kind) {
@@ -1137,14 +1138,14 @@ async function runSuite(browser, width, lang) {
   });
   var themeTitle = lang === "th" ? "ธีม" : "Themes";
   var formatTitle = lang === "th" ? "รูปแบบ" : "Formats";
-  record(tag + " product cards list every theme and format", breakdown.stacked && breakdown.icons === 4 && breakdown.flame && breakdown.titles[0] === themeTitle && breakdown.titles[1] === formatTitle && breakdown.themes === "trends_culture:0,consumer_engagement:0,branding_storytelling:8,sales_promotion:2" && breakdown.formats === "video:5,single_photo:5,multi_photo:0,text:0", JSON.stringify(breakdown));
+  record(tag + " product cards list every theme and format", breakdown.stacked && breakdown.icons === 4 && breakdown.flame && breakdown.titles[0] === themeTitle && breakdown.titles[1] === formatTitle && breakdown.themes === "trends_culture:0,consumer_engagement:0,branding_storytelling:7,sales_promotion:2" && breakdown.formats === "video:4,single_photo:5,multi_photo:0,text:0", JSON.stringify(breakdown));
   var pineShared = lang === "th"
-    ? "เปิดตัวพร้อมกับ Just Squeezed by TIPCO น้ำทับทิมตูนิเซียผสมน้ำผลไม้รวม 100% ใช้โพสต์ร่วมกัน 12 โพสต์"
-    : "Launched together with Just Squeezed by TIPCO Tunisian Pomegranate, 12 shared posts";
+    ? "เปิดตัวพร้อมกับ Just Squeezed by TIPCO น้ำทับทิมตูนิเซียผสมน้ำผลไม้รวม 100% ใช้โพสต์ร่วมกัน 13 โพสต์"
+    : "Launched together with Just Squeezed by TIPCO Tunisian Pomegranate, 13 shared posts";
   var pomShared = lang === "th"
-    ? "เปิดตัวพร้อมกับ Just Squeezed by TIPCO น้ำสับปะรดหอมสุวรรณ 100% ใช้โพสต์ร่วมกัน 12 โพสต์"
-    : "Launched together with Just Squeezed by TIPCO Hom Suwan Pineapple, 12 shared posts";
-  record(tag + " shared-post note follows the post sets", breakdown.togetherOk && breakdown.cocoNotes === 0 && breakdown.pineShare === "some" && breakdown.pomShare === "some" && breakdown.pineN === "12" && breakdown.pomN === "12" && breakdown.pineWith === "just_squeezed_pomegranate_tunisia" && breakdown.pomWith === "just_squeezed_pineapple_hom_suwan" && breakdown.pineText === pineShared && breakdown.pomText === pomShared, JSON.stringify({ pine: breakdown.pineText, pom: breakdown.pomText, coco: breakdown.cocoNotes }));
+    ? "เปิดตัวพร้อมกับ Just Squeezed by TIPCO น้ำสับปะรดหอมสุวรรณ 100% ใช้โพสต์ร่วมกัน 13 โพสต์"
+    : "Launched together with Just Squeezed by TIPCO Hom Suwan Pineapple, 13 shared posts";
+  record(tag + " shared-post note follows the post sets", breakdown.togetherOk && breakdown.cocoNotes === 0 && breakdown.pineShare === "some" && breakdown.pomShare === "some" && breakdown.pineN === "13" && breakdown.pomN === "13" && breakdown.pineWith === "just_squeezed_pomegranate_tunisia" && breakdown.pomWith === "just_squeezed_pineapple_hom_suwan" && breakdown.pineText === pineShared && breakdown.pomText === pomShared, JSON.stringify({ pine: breakdown.pineText, pom: breakdown.pomText, coco: breakdown.cocoNotes }));
   record(tag + " same-content line shows when CI sets same_content_group", breakdown.same === 3 && breakdown.marked === true && breakdown.unmarked === false && breakdown.different === false, JSON.stringify(breakdown));
   await page.evaluate(function () { document.getElementById("reset").click(); });
   await page.evaluate(function () { document.querySelector("#product-menu input[data-product-id='cocomax_plus_magnesium']").click(); });
@@ -1195,7 +1196,7 @@ async function runSuite(browser, width, lang) {
       empty: !!document.getElementById("np-empty")
     };
   });
-  record(tag + " all dates lists the products new on the collection date", allDates.n === 3 && allDates.ids === rangeIds && allDates.menu === rangeIds && allDates.posts === "15,46,45" && !allDates.empty, JSON.stringify(allDates));
+  record(tag + " all dates lists the products new on the collection date", allDates.n === 4 && allDates.ids === rangeIds && allDates.menu === rangeIds && allDates.posts === "11,16,48,47" && !allDates.empty, JSON.stringify(allDates));
   await page.evaluate(function () { window.__setCiView("2020-01-01", "2020-01-07", "all"); });
   const none = await page.evaluate(function () {
     return {

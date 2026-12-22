@@ -8,7 +8,7 @@ import csv, json, re, sys, os, calendar, datetime as dt
 D = os.path.dirname(os.path.abspath(__file__)) + '/'   # data/themes/ in the repo (was /workspace/ci/cmp/themes/)
 DATA = os.path.dirname(os.path.dirname(D.rstrip('/'))) + '/data/'
 NEW_COLS = ['tag_launch','tag_new_product','product_id','product_name_th','product_name_en','tag_evidence_quote']
-COLLECTED = dt.date(2026,12,17)   # meta.collected_date (17 Dec 2026 refresh)
+COLLECTED = dt.date(2026,12,22)   # meta.collected_date (22 Dec 2026 refresh)
 
 # One entry per FLAVOUR (user rule 10:33 item 4). product_line groups flavours of one line.
 # posts  = post ids that NAME THIS FLAVOUR (hand-checked)
@@ -22,8 +22,21 @@ P = [
   ev=r'สูตรพลัสแมกนีเซียม|พลัสแมกนีเซียม|Plus ?Magnesium',
   basis='new formula: "ใหม่! โคโค่แม็ก ... สูตรพลัสแมกนีเซียม ... แมกนีเซียมมากกว่าเดิม"',
   posts=['p018','p019','p020','p169','p021','p171','p022','p025','p026','p027',
-         'p474','p475','p486','p489'],  # 17 Dec: FB 1 Dec 20:00, FB 2 Dec, FB 4 Dec activity post, TikTok 6 Dec
+         'p474','p475','p486','p489','p529'],  # 17 Dec + 22 Dec FB reel 20 Dec Plus Magnesium
   teasers=['p016']),  # 2026-11-12 teaser; product named only in hashtags #CocomaxPlusMagnesium / #โคโค่แม็กสูตรพลัสแมกนีเซียม (teaser rule, user OK 10:02)
+
+ dict(id='cocomax_sparkling', line='cocomax_sparkling', flavour_th='น้ำมะพร้าวซ่า', flavour_en='Sparkling',
+  brand='Cocomax', col='cocomax',
+  th='Cocomax Sparkling น้ำมะพร้าวซ่า', en='Cocomax Sparkling',
+  en_src='brand', en_url='https://www.facebook.com/CocomaxThailand/posts/1578382404330093/',
+  en_note='English name written by the brand in the launch caption and hashtag #CocomaxSparkling',
+  aliases=['Cocomax Sparkling','Cocomax Sparkling Coconut Water','#CocomaxSparkling','น้ำมะพร้าวซ่า'],
+  ev=r'Cocomax Sparkling|COCOMAXSparkling|#CocomaxSparkling|น้ำมะพร้าวซ่า',
+  basis='new product: Facebook launch post 2026-10-06 "วันนี้ถึงเวลาแล้วที่ Cocomax Sparkling Coconut Water"',
+  posts=['p499','p503','p506','p512','p518','p522','p524','p525','p526','p531','p536'],
+  launch_date='2026-10-06', new_until='2027-01-06',
+  launch_date_source='first_launch_post_found',
+  first_launch_post_url='https://www.facebook.com/CocomaxThailand/posts/1578382404330093/'),
 
  dict(id='if_coconut_milk_new_formula', line='if_coconut_milk', flavour_th='นมมะพร้าว สูตรใหม่', flavour_en='Coconut Milk (new formula)',
   brand='IF', col='if',
@@ -59,7 +72,7 @@ P = [
   basis='new product line, launched with 2 flavours (p344 "เปิดตัว! น้ำผลไม้ใหม่ของคนเมือง")',
   posts=['p344','p090','p345','p346','p347','p091','p349','p092','p350','p093','p352','p094','p095','p353','p354','p096','p097','p355','p100','p358','p101','p102','p359','p104','p108','p364','p111','p113','p368','p115','p116','p370','p117',
          'p478','p479','p481','p482','p514'],  # 17 Dec collection
-  line_only=['p351','p356','p360','p363','p502','p504','p507','p513']),
+  line_only=['p351','p356','p360','p363','p502','p504','p507','p513','p528','p530']),
 
  dict(id='just_squeezed_pomegranate_tunisia', line='just_squeezed_by_tipco', flavour_th='น้ำทับทิมตูนิเซียผสมน้ำผลไม้รวม 100%', flavour_en='Tunisian Pomegranate',
   brand='Tipco', col='tipco_hs',
@@ -71,7 +84,7 @@ P = [
   basis='new product line, launched with 2 flavours (p344 "เปิดตัว! น้ำผลไม้ใหม่ของคนเมือง")',
   posts=['p344','p090','p345','p346','p348','p091','p349','p092','p350','p093','p352','p094','p095','p353','p354','p096','p097','p355','p098','p100','p358','p101','p107','p108','p364','p110','p111','p366','p115','p116','p370','p117',
          'p478','p479','p490','p491','p514'],  # 17 Dec collection
-  line_only=['p351','p356','p360','p363','p502','p504','p507','p513']),
+  line_only=['p351','p356','p360','p363','p502','p504','p507','p513','p528','p530']),
 
  dict(id='unif_fresh_delight_kyoho', line='unif_fresh_delight', flavour_th='องุ่นเคียวโฮ', flavour_en='Kyoho',
   brand='Unif', col='unif',
@@ -135,6 +148,7 @@ P = [
 
 LINES = {  # product_line id -> display names
  'cocomax_plus_magnesium': ('โคโค่แม็ก สูตรพลัสแมกนีเซียม','Cocomax Plus Magnesium'),
+ 'cocomax_sparkling': ('Cocomax Sparkling น้ำมะพร้าวซ่า','Cocomax Sparkling'),
  'if_coconut_milk': ('อีฟ นมมะพร้าว','IF Coconut Milk'),
  'if_grass_jelly_drink': ('อีฟ น้ำเฉาก๊วย','IF Grass Jelly Drink'),
  'if_fruits_tea': ('อีฟ ฟรุ๊ตที','IF Fruits Tea'),
@@ -195,8 +209,9 @@ def main(dry=False):
     for p in P:
         posts = list(dict.fromkeys(p['posts']))
         first = sorted((byid[i] for i in posts), key=lambda r: order_key(r, base))[0]
-        ld = dt.date.fromisoformat(first['post_date'])
-        info[p['id']] = dict(p=p, launch=ld, until=add_months(ld, 3), first=first)
+        ld = dt.date.fromisoformat(p['launch_date']) if p.get('launch_date') else dt.date.fromisoformat(first['post_date'])
+        until = dt.date.fromisoformat(p['new_until']) if p.get('new_until') else add_months(ld, 3)
+        info[p['id']] = dict(p=p, launch=ld, until=until, first=first)
     # post -> list of product ids
     assign = {}
     dropped_outside = []
@@ -246,12 +261,13 @@ def main(dry=False):
         inf = info[p['id']]
         en_url = p.get('en_url') or byid[p['en_url_post']]['post_url']
         lposts = sorted((byid[i] for i in launch_posts[p['id']]), key=lambda r: order_key(r, base))
+        launch_url = p.get('first_launch_post_url') or inf['first']['post_url']
         prods.append(dict(product_id=p['id'], product_line=p['line'], product_line_name_th=LINES[p['line']][0], product_line_name_en=LINES[p['line']][1],
             flavour_th=p['flavour_th'], flavour_en=p['flavour_en'], brand=p['brand'], page_column=p['col'],
             name_th=p['th'], name_en=p['en'], name_en_source=p['en_src'], name_en_source_url=en_url, name_en_source_note=p['en_note'],
-            aliases=p['aliases'], launch_date=inf['launch'].isoformat(), launch_date_source='first_launch_post_found',
-            launch_date_source_url=inf['first']['post_url'], new_until=inf['until'].isoformat(),
-            is_new_now=(inf['launch'] <= COLLECTED <= inf['until']), first_launch_post_url=inf['first']['post_url'],
+            aliases=p['aliases'], launch_date=inf['launch'].isoformat(), launch_date_source=p.get('launch_date_source') or 'first_launch_post_found',
+            launch_date_source_url=launch_url, new_until=inf['until'].isoformat(),
+            is_new_now=(inf['launch'] <= COLLECTED <= inf['until']), first_launch_post_url=launch_url,
             launch_post_urls_by_channel={f"{r['page_column']}|{r['platform']}": r['post_url'] for r in lposts},
             new_product_basis=p['basis'], collected_at=inf['first']['collected_at']))
     if dry:

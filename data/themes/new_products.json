@@ -35,6 +35,38 @@
     "collected_at": "2026-11-30T16:30:00+07:00"
   },
   {
+    "product_id": "cocomax_sparkling",
+    "product_line": "cocomax_sparkling",
+    "product_line_name_th": "Cocomax Sparkling น้ำมะพร้าวซ่า",
+    "product_line_name_en": "Cocomax Sparkling",
+    "flavour_th": "น้ำมะพร้าวซ่า",
+    "flavour_en": "Sparkling",
+    "brand": "Cocomax",
+    "page_column": "cocomax",
+    "name_th": "Cocomax Sparkling น้ำมะพร้าวซ่า",
+    "name_en": "Cocomax Sparkling",
+    "name_en_source": "brand",
+    "name_en_source_url": "https://www.facebook.com/CocomaxThailand/posts/1578382404330093/",
+    "name_en_source_note": "English name written by the brand in the launch caption and hashtag #CocomaxSparkling",
+    "aliases": [
+      "Cocomax Sparkling",
+      "Cocomax Sparkling Coconut Water",
+      "#CocomaxSparkling",
+      "น้ำมะพร้าวซ่า"
+    ],
+    "launch_date": "2026-10-06",
+    "launch_date_source": "first_launch_post_found",
+    "launch_date_source_url": "https://www.facebook.com/CocomaxThailand/posts/1578382404330093/",
+    "new_until": "2027-01-06",
+    "is_new_now": true,
+    "first_launch_post_url": "https://www.facebook.com/CocomaxThailand/posts/1578382404330093/",
+    "launch_post_urls_by_channel": {
+      "cocomax|tiktok": "https://www.tiktok.com/@cocomaxofficial/video/7718033371624000786"
+    },
+    "new_product_basis": "new product: Facebook launch post 2026-10-06 \"วันนี้ถึงเวลาแล้วที่ Cocomax Sparkling Coconut Water\"",
+    "collected_at": "2026-12-17T15:03:40+07:00"
+  },
+  {
     "product_id": "if_coconut_milk_new_formula",
     "product_line": "if_coconut_milk",
     "product_line_name_th": "อีฟ นมมะพร้าว",

@@ -33,7 +33,7 @@ P = [
   aliases=['Cocomax Sparkling','Cocomax Sparkling Coconut Water','#CocomaxSparkling','น้ำมะพร้าวซ่า'],
   ev=r'Cocomax Sparkling|COCOMAXSparkling|#CocomaxSparkling|น้ำมะพร้าวซ่า',
   basis='new product: Facebook launch post 2026-10-06 "วันนี้ถึงเวลาแล้วที่ Cocomax Sparkling Coconut Water"',
-  posts=['p499','p503','p506','p512','p518','p522','p524','p525','p526','p531','p536'],
+  posts=['p578','p499','p503','p506','p512','p518','p522','p524','p525','p526','p531','p536'],
   launch_date='2026-10-06', new_until='2027-01-06',
   launch_date_source='first_launch_post_found',
   first_launch_post_url='https://www.facebook.com/CocomaxThailand/posts/1578382404330093/'),

@@ -14,8 +14,20 @@ COLS = ['malee','cocomax','if','unif','tipco_hs','tipco_wh']
 NAMES = {'malee':'Malee','cocomax':'Cocomax','if':'IF','unif':'Unif','tipco_hs':'Tipco juice (Health Society FB + TikTok tipco.online)','tipco_wh':'Tipco Wellness Herb'}
 RIVALS = COLS[1:]
 BRAND_OF = {'malee':'malee','cocomax':'cocomax','if':'if','unif':'unif','tipco_hs':'tipco','tipco_wh':'tipco'}
-# accounts whose Facebook coverage is partial (source: data/coverage.csv, all five brands partial on Facebook)
-PARTIAL_PLATFORMS = {'facebook'}
+# Facebook coverage comes from data/coverage.csv. A brand is partial unless its facebook row is complete.
+def facebook_partial_brands():
+    path = HERE.parent / 'coverage.csv'
+    brands = set()
+    if not path.is_file():
+        return {'malee', 'cocomax', 'if', 'unif', 'tipco'}
+    with open(path, encoding='utf-8-sig') as fh:
+        for row in csv.DictReader(fh):
+            if (row.get('channel') or '').strip().lower() != 'facebook':
+                continue
+            if (row.get('status') or '').strip().lower() != 'complete':
+                brands.add((row.get('brand') or '').strip().lower())
+    return brands
+FB_PARTIAL_BRANDS = facebook_partial_brands()
 THEMES = ['trends_culture','consumer_engagement','branding_storytelling','sales_promotion']
 FORMATS = ['video','single_photo','multi_photo','text']
 WINDOWS = {  # collected_date = 2026-12-22 (current/previous_window keep the meta.windows meaning)
@@ -41,7 +53,7 @@ def column_status(col, rows_in, platform):
     use = [a for a in accts if platform in ('all', a)]
     if not use: return 'not_applicable', 'no account of this page on this platform'
     n = sum(1 for r in rows_in if r['page_column'] == col)
-    partial = any(a in PARTIAL_PLATFORMS for a in use)
+    partial = 'facebook' in use and BRAND_OF[col] in FB_PARTIAL_BRANDS
     if n == 0 and partial: return 'no_data', 'zero posts collected and Facebook coverage is partial, so zero cannot be told from a missed post'
     return 'ok', ('Facebook coverage partial: counts are a lower bound' if partial else '')
 def themes_of(r):

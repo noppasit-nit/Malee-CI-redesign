@@ -190286,27 +190286,27 @@
             "column_status": {
               "malee": {
                 "status": "ok",
-                "note": "Facebook coverage partial: counts are a lower bound"
+                "note": ""
               },
               "cocomax": {
                 "status": "ok",
-                "note": "Facebook coverage partial: counts are a lower bound"
+                "note": ""
               },
               "if": {
                 "status": "ok",
-                "note": "Facebook coverage partial: counts are a lower bound"
+                "note": ""
               },
               "unif": {
                 "status": "ok",
-                "note": "Facebook coverage partial: counts are a lower bound"
+                "note": ""
               },
               "tipco_hs": {
                 "status": "ok",
-                "note": "Facebook coverage partial: counts are a lower bound"
+                "note": ""
               },
               "tipco_wh": {
                 "status": "ok",
-                "note": "Facebook coverage partial: counts are a lower bound"
+                "note": ""
               }
             },
             "rivals_avg_pages": [
@@ -190663,27 +190663,27 @@
             "column_status": {
               "malee": {
                 "status": "ok",
-                "note": "Facebook coverage partial: counts are a lower bound"
+                "note": ""
               },
               "cocomax": {
                 "status": "ok",
-                "note": "Facebook coverage partial: counts are a lower bound"
+                "note": ""
               },
               "if": {
                 "status": "ok",
-                "note": "Facebook coverage partial: counts are a lower bound"
+                "note": ""
               },
               "unif": {
                 "status": "ok",
-                "note": "Facebook coverage partial: counts are a lower bound"
+                "note": ""
               },
               "tipco_hs": {
                 "status": "ok",
-                "note": "Facebook coverage partial: counts are a lower bound"
+                "note": ""
               },
               "tipco_wh": {
                 "status": "ok",
-                "note": "Facebook coverage partial: counts are a lower bound"
+                "note": ""
               }
             },
             "rivals_avg_pages": [
@@ -191116,27 +191116,27 @@
             "column_status": {
               "malee": {
                 "status": "ok",
-                "note": "Facebook coverage partial: counts are a lower bound"
+                "note": ""
               },
               "cocomax": {
                 "status": "ok",
-                "note": "Facebook coverage partial: counts are a lower bound"
+                "note": ""
               },
               "if": {
                 "status": "ok",
-                "note": "Facebook coverage partial: counts are a lower bound"
+                "note": ""
               },
               "unif": {
                 "status": "ok",
-                "note": "Facebook coverage partial: counts are a lower bound"
+                "note": ""
               },
               "tipco_hs": {
                 "status": "ok",
-                "note": "Facebook coverage partial: counts are a lower bound"
+                "note": ""
               },
               "tipco_wh": {
                 "status": "ok",
-                "note": "Facebook coverage partial: counts are a lower bound"
+                "note": ""
               }
             },
             "rivals_avg_pages": [
@@ -191468,27 +191468,27 @@
             "column_status": {
               "malee": {
                 "status": "ok",
-                "note": "Facebook coverage partial: counts are a lower bound"
+                "note": ""
               },
               "cocomax": {
                 "status": "ok",
-                "note": "Facebook coverage partial: counts are a lower bound"
+                "note": ""
               },
               "if": {
                 "status": "ok",
-                "note": "Facebook coverage partial: counts are a lower bound"
+                "note": ""
               },
               "unif": {
                 "status": "ok",
-                "note": "Facebook coverage partial: counts are a lower bound"
+                "note": ""
               },
               "tipco_hs": {
                 "status": "ok",
-                "note": "Facebook coverage partial: counts are a lower bound"
+                "note": ""
               },
               "tipco_wh": {
                 "status": "ok",
-                "note": "Facebook coverage partial: counts are a lower bound"
+                "note": ""
               }
             },
             "rivals_avg_pages": [
@@ -191903,32 +191903,33 @@
             "column_status": {
               "malee": {
                 "status": "ok",
-                "note": "Facebook coverage partial: counts are a lower bound"
+                "note": ""
               },
               "cocomax": {
                 "status": "ok",
-                "note": "Facebook coverage partial: counts are a lower bound"
+                "note": ""
               },
               "if": {
                 "status": "ok",
-                "note": "Facebook coverage partial: counts are a lower bound"
+                "note": ""
               },
               "unif": {
-                "status": "no_data",
-                "note": "zero posts collected and Facebook coverage is partial, so zero cannot be told from a missed post"
+                "status": "ok",
+                "note": ""
               },
               "tipco_hs": {
                 "status": "ok",
-                "note": "Facebook coverage partial: counts are a lower bound"
+                "note": ""
               },
               "tipco_wh": {
                 "status": "ok",
-                "note": "Facebook coverage partial: counts are a lower bound"
+                "note": ""
               }
             },
             "rivals_avg_pages": [
               "cocomax",
               "if",
+              "unif",
               "tipco_hs",
               "tipco_wh"
             ],
@@ -191979,7 +191980,7 @@
                     ]
                   },
                   "unif": {
-                    "value": "no data",
+                    "value": 0,
                     "posts": []
                   },
                   "tipco_hs": {
@@ -192007,7 +192008,7 @@
                     ]
                   }
                 },
-                "rivals_avg": 10.5
+                "rivals_avg": 8.4
               },
               {
                 "row": "single_photo",
@@ -192047,7 +192048,7 @@
                     ]
                   },
                   "unif": {
-                    "value": "no data",
+                    "value": 0,
                     "posts": []
                   },
                   "tipco_hs": {
@@ -192076,7 +192077,7 @@
                     ]
                   }
                 },
-                "rivals_avg": 7.5
+                "rivals_avg": 6.0
               },
               {
                 "row": "multi_photo",
@@ -192099,7 +192100,7 @@
                     ]
                   },
                   "unif": {
-                    "value": "no data",
+                    "value": 0,
                     "posts": []
                   },
                   "tipco_hs": {
@@ -192122,7 +192123,7 @@
                     "posts": []
                   }
                 },
-                "rivals_avg": 2.8
+                "rivals_avg": 2.2
               },
               {
                 "row": "text",
@@ -192140,7 +192141,7 @@
                     "posts": []
                   },
                   "unif": {
-                    "value": "no data",
+                    "value": 0,
                     "posts": []
                   },
                   "tipco_hs": {
@@ -192223,7 +192224,7 @@
                     ]
                   },
                   "unif": {
-                    "value": "no data",
+                    "value": 0,
                     "posts": []
                   },
                   "tipco_hs": {
@@ -192276,7 +192277,7 @@
                     ]
                   }
                 },
-                "rivals_avg": 20.8
+                "rivals_avg": 16.6
               }
             ]
           },
@@ -192292,32 +192293,33 @@
             "column_status": {
               "malee": {
                 "status": "ok",
-                "note": "Facebook coverage partial: counts are a lower bound"
+                "note": ""
               },
               "cocomax": {
                 "status": "ok",
-                "note": "Facebook coverage partial: counts are a lower bound"
+                "note": ""
               },
               "if": {
                 "status": "ok",
-                "note": "Facebook coverage partial: counts are a lower bound"
+                "note": ""
               },
               "unif": {
-                "status": "no_data",
-                "note": "zero posts collected and Facebook coverage is partial, so zero cannot be told from a missed post"
+                "status": "ok",
+                "note": ""
               },
               "tipco_hs": {
                 "status": "ok",
-                "note": "Facebook coverage partial: counts are a lower bound"
+                "note": ""
               },
               "tipco_wh": {
                 "status": "ok",
-                "note": "Facebook coverage partial: counts are a lower bound"
+                "note": ""
               }
             },
             "rivals_avg_pages": [
               "cocomax",
               "if",
+              "unif",
               "tipco_hs",
               "tipco_wh"
             ],
@@ -192346,7 +192348,7 @@
                     ]
                   },
                   "unif": {
-                    "value": "no data",
+                    "value": 0,
                     "posts": []
                   },
                   "tipco_hs": {
@@ -192362,7 +192364,7 @@
                     "posts": []
                   }
                 },
-                "rivals_avg": 1.8
+                "rivals_avg": 1.4
               },
               {
                 "row": "consumer_engagement",
@@ -192395,7 +192397,7 @@
                     ]
                   },
                   "unif": {
-                    "value": "no data",
+                    "value": 0,
                     "posts": []
                   },
                   "tipco_hs": {
@@ -192412,7 +192414,7 @@
                     "posts": []
                   }
                 },
-                "rivals_avg": 3.5
+                "rivals_avg": 2.8
               },
               {
                 "row": "branding_storytelling",
@@ -192459,7 +192461,7 @@
                     ]
                   },
                   "unif": {
-                    "value": "no data",
+                    "value": 0,
                     "posts": []
                   },
                   "tipco_hs": {
@@ -192496,7 +192498,7 @@
                     ]
                   }
                 },
-                "rivals_avg": 12.0
+                "rivals_avg": 9.6
               },
               {
                 "row": "sales_promotion",
@@ -192527,7 +192529,7 @@
                     ]
                   },
                   "unif": {
-                    "value": "no data",
+                    "value": 0,
                     "posts": []
                   },
                   "tipco_hs": {
@@ -192551,7 +192553,7 @@
                     "posts": []
                   }
                 },
-                "rivals_avg": 4.5
+                "rivals_avg": 3.6
               },
               {
                 "row": "no_caption",
@@ -192569,7 +192571,7 @@
                     "posts": []
                   },
                   "unif": {
-                    "value": "no data",
+                    "value": 0,
                     "posts": []
                   },
                   "tipco_hs": {
@@ -192652,7 +192654,7 @@
                     ]
                   },
                   "unif": {
-                    "value": "no data",
+                    "value": 0,
                     "posts": []
                   },
                   "tipco_hs": {
@@ -192705,7 +192707,7 @@
                     ]
                   }
                 },
-                "rivals_avg": 20.8
+                "rivals_avg": 16.6
               },
               {
                 "row": "in_2_themes",
@@ -192729,7 +192731,7 @@
                     ]
                   },
                   "unif": {
-                    "value": "no data",
+                    "value": 0,
                     "posts": []
                   },
                   "tipco_hs": {
@@ -192744,7 +192746,7 @@
                     "posts": []
                   }
                 },
-                "rivals_avg": 1.0
+                "rivals_avg": 0.8
               }
             ]
           }
@@ -192772,27 +192774,27 @@
             "column_status": {
               "malee": {
                 "status": "ok",
-                "note": "Facebook coverage partial: counts are a lower bound"
+                "note": ""
               },
               "cocomax": {
                 "status": "ok",
-                "note": "Facebook coverage partial: counts are a lower bound"
+                "note": ""
               },
               "if": {
                 "status": "ok",
-                "note": "Facebook coverage partial: counts are a lower bound"
+                "note": ""
               },
               "unif": {
                 "status": "ok",
-                "note": "Facebook coverage partial: counts are a lower bound"
+                "note": ""
               },
               "tipco_hs": {
                 "status": "ok",
-                "note": "Facebook coverage partial: counts are a lower bound"
+                "note": ""
               },
               "tipco_wh": {
                 "status": "ok",
-                "note": "Facebook coverage partial: counts are a lower bound"
+                "note": ""
               }
             },
             "rivals_avg_pages": [
@@ -193134,27 +193136,27 @@
             "column_status": {
               "malee": {
                 "status": "ok",
-                "note": "Facebook coverage partial: counts are a lower bound"
+                "note": ""
               },
               "cocomax": {
                 "status": "ok",
-                "note": "Facebook coverage partial: counts are a lower bound"
+                "note": ""
               },
               "if": {
                 "status": "ok",
-                "note": "Facebook coverage partial: counts are a lower bound"
+                "note": ""
               },
               "unif": {
                 "status": "ok",
-                "note": "Facebook coverage partial: counts are a lower bound"
+                "note": ""
               },
               "tipco_hs": {
                 "status": "ok",
-                "note": "Facebook coverage partial: counts are a lower bound"
+                "note": ""
               },
               "tipco_wh": {
                 "status": "ok",
-                "note": "Facebook coverage partial: counts are a lower bound"
+                "note": ""
               }
             },
             "rivals_avg_pages": [
@@ -193567,31 +193569,33 @@
             "column_status": {
               "malee": {
                 "status": "ok",
-                "note": "Facebook coverage partial: counts are a lower bound"
+                "note": ""
               },
               "cocomax": {
                 "status": "ok",
-                "note": "Facebook coverage partial: counts are a lower bound"
+                "note": ""
               },
               "if": {
-                "status": "no_data",
-                "note": "zero posts collected and Facebook coverage is partial, so zero cannot be told from a missed post"
+                "status": "ok",
+                "note": ""
               },
               "unif": {
-                "status": "no_data",
-                "note": "zero posts collected and Facebook coverage is partial, so zero cannot be told from a missed post"
+                "status": "ok",
+                "note": ""
               },
               "tipco_hs": {
                 "status": "ok",
-                "note": "Facebook coverage partial: counts are a lower bound"
+                "note": ""
               },
               "tipco_wh": {
                 "status": "ok",
-                "note": "Facebook coverage partial: counts are a lower bound"
+                "note": ""
               }
             },
             "rivals_avg_pages": [
               "cocomax",
+              "if",
+              "unif",
               "tipco_hs",
               "tipco_wh"
             ],
@@ -193618,11 +193622,11 @@
                     ]
                   },
                   "if": {
-                    "value": "no data",
+                    "value": 0,
                     "posts": []
                   },
                   "unif": {
-                    "value": "no data",
+                    "value": 0,
                     "posts": []
                   },
                   "tipco_hs": {
@@ -193636,7 +193640,7 @@
                     ]
                   }
                 },
-                "rivals_avg": 3.3
+                "rivals_avg": 2.0
               },
               {
                 "row": "single_photo",
@@ -193652,11 +193656,11 @@
                     "posts": []
                   },
                   "if": {
-                    "value": "no data",
+                    "value": 0,
                     "posts": []
                   },
                   "unif": {
-                    "value": "no data",
+                    "value": 0,
                     "posts": []
                   },
                   "tipco_hs": {
@@ -193672,7 +193676,7 @@
                     "posts": []
                   }
                 },
-                "rivals_avg": 1.0
+                "rivals_avg": 0.6
               },
               {
                 "row": "multi_photo",
@@ -193689,11 +193693,11 @@
                     "posts": []
                   },
                   "if": {
-                    "value": "no data",
+                    "value": 0,
                     "posts": []
                   },
                   "unif": {
-                    "value": "no data",
+                    "value": 0,
                     "posts": []
                   },
                   "tipco_hs": {
@@ -193708,7 +193712,7 @@
                     "posts": []
                   }
                 },
-                "rivals_avg": 0.7
+                "rivals_avg": 0.4
               },
               {
                 "row": "text",
@@ -193722,11 +193726,11 @@
                     "posts": []
                   },
                   "if": {
-                    "value": "no data",
+                    "value": 0,
                     "posts": []
                   },
                   "unif": {
-                    "value": "no data",
+                    "value": 0,
                     "posts": []
                   },
                   "tipco_hs": {
@@ -193766,11 +193770,11 @@
                     ]
                   },
                   "if": {
-                    "value": "no data",
+                    "value": 0,
                     "posts": []
                   },
                   "unif": {
-                    "value": "no data",
+                    "value": 0,
                     "posts": []
                   },
                   "tipco_hs": {
@@ -193790,7 +193794,7 @@
                     ]
                   }
                 },
-                "rivals_avg": 5.0
+                "rivals_avg": 3.0
               }
             ]
           },
@@ -193806,31 +193810,33 @@
             "column_status": {
               "malee": {
                 "status": "ok",
-                "note": "Facebook coverage partial: counts are a lower bound"
+                "note": ""
               },
               "cocomax": {
                 "status": "ok",
-                "note": "Facebook coverage partial: counts are a lower bound"
+                "note": ""
               },
               "if": {
-                "status": "no_data",
-                "note": "zero posts collected and Facebook coverage is partial, so zero cannot be told from a missed post"
+                "status": "ok",
+                "note": ""
               },
               "unif": {
-                "status": "no_data",
-                "note": "zero posts collected and Facebook coverage is partial, so zero cannot be told from a missed post"
+                "status": "ok",
+                "note": ""
               },
               "tipco_hs": {
                 "status": "ok",
-                "note": "Facebook coverage partial: counts are a lower bound"
+                "note": ""
               },
               "tipco_wh": {
                 "status": "ok",
-                "note": "Facebook coverage partial: counts are a lower bound"
+                "note": ""
               }
             },
             "rivals_avg_pages": [
               "cocomax",
+              "if",
+              "unif",
               "tipco_hs",
               "tipco_wh"
             ],
@@ -193851,11 +193857,11 @@
                     ]
                   },
                   "if": {
-                    "value": "no data",
+                    "value": 0,
                     "posts": []
                   },
                   "unif": {
-                    "value": "no data",
+                    "value": 0,
                     "posts": []
                   },
                   "tipco_hs": {
@@ -193871,7 +193877,7 @@
                     "posts": []
                   }
                 },
-                "rivals_avg": 1.3
+                "rivals_avg": 0.8
               },
               {
                 "row": "consumer_engagement",
@@ -193891,11 +193897,11 @@
                     ]
                   },
                   "if": {
-                    "value": "no data",
+                    "value": 0,
                     "posts": []
                   },
                   "unif": {
-                    "value": "no data",
+                    "value": 0,
                     "posts": []
                   },
                   "tipco_hs": {
@@ -193907,7 +193913,7 @@
                     "posts": []
                   }
                 },
-                "rivals_avg": 1.0
+                "rivals_avg": 0.6
               },
               {
                 "row": "branding_storytelling",
@@ -193930,11 +193936,11 @@
                     ]
                   },
                   "if": {
-                    "value": "no data",
+                    "value": 0,
                     "posts": []
                   },
                   "unif": {
-                    "value": "no data",
+                    "value": 0,
                     "posts": []
                   },
                   "tipco_hs": {
@@ -193951,7 +193957,7 @@
                     ]
                   }
                 },
-                "rivals_avg": 3.0
+                "rivals_avg": 1.8
               },
               {
                 "row": "sales_promotion",
@@ -193967,11 +193973,11 @@
                     "posts": []
                   },
                   "if": {
-                    "value": "no data",
+                    "value": 0,
                     "posts": []
                   },
                   "unif": {
-                    "value": "no data",
+                    "value": 0,
                     "posts": []
                   },
                   "tipco_hs": {
@@ -193986,7 +193992,7 @@
                     "posts": []
                   }
                 },
-                "rivals_avg": 0.7
+                "rivals_avg": 0.4
               },
               {
                 "row": "no_caption",
@@ -194000,11 +194006,11 @@
                     "posts": []
                   },
                   "if": {
-                    "value": "no data",
+                    "value": 0,
                     "posts": []
                   },
                   "unif": {
-                    "value": "no data",
+                    "value": 0,
                     "posts": []
                   },
                   "tipco_hs": {
@@ -194044,11 +194050,11 @@
                     ]
                   },
                   "if": {
-                    "value": "no data",
+                    "value": 0,
                     "posts": []
                   },
                   "unif": {
-                    "value": "no data",
+                    "value": 0,
                     "posts": []
                   },
                   "tipco_hs": {
@@ -194068,7 +194074,7 @@
                     ]
                   }
                 },
-                "rivals_avg": 5.0
+                "rivals_avg": 3.0
               },
               {
                 "row": "in_2_themes",
@@ -194086,11 +194092,11 @@
                     ]
                   },
                   "if": {
-                    "value": "no data",
+                    "value": 0,
                     "posts": []
                   },
                   "unif": {
-                    "value": "no data",
+                    "value": 0,
                     "posts": []
                   },
                   "tipco_hs": {
@@ -194105,7 +194111,7 @@
                     "posts": []
                   }
                 },
-                "rivals_avg": 1.0
+                "rivals_avg": 0.6
               }
             ]
           }
@@ -194133,33 +194139,35 @@
             "column_status": {
               "malee": {
                 "status": "ok",
-                "note": "Facebook coverage partial: counts are a lower bound"
+                "note": ""
               },
               "cocomax": {
                 "status": "ok",
-                "note": "Facebook coverage partial: counts are a lower bound"
+                "note": ""
               },
               "if": {
                 "status": "ok",
-                "note": "Facebook coverage partial: counts are a lower bound"
+                "note": ""
               },
               "unif": {
-                "status": "no_data",
-                "note": "zero posts collected and Facebook coverage is partial, so zero cannot be told from a missed post"
+                "status": "ok",
+                "note": ""
               },
               "tipco_hs": {
                 "status": "ok",
-                "note": "Facebook coverage partial: counts are a lower bound"
+                "note": ""
               },
               "tipco_wh": {
-                "status": "no_data",
-                "note": "zero posts collected and Facebook coverage is partial, so zero cannot be told from a missed post"
+                "status": "ok",
+                "note": ""
               }
             },
             "rivals_avg_pages": [
               "cocomax",
               "if",
-              "tipco_hs"
+              "unif",
+              "tipco_hs",
+              "tipco_wh"
             ],
             "rows": [
               {
@@ -194192,7 +194200,7 @@
                     "posts": []
                   },
                   "unif": {
-                    "value": "no data",
+                    "value": 0,
                     "posts": []
                   },
                   "tipco_hs": {
@@ -194205,11 +194213,11 @@
                     ]
                   },
                   "tipco_wh": {
-                    "value": "no data",
+                    "value": 0,
                     "posts": []
                   }
                 },
-                "rivals_avg": 5.7
+                "rivals_avg": 3.4
               },
               {
                 "row": "single_photo",
@@ -194233,7 +194241,7 @@
                     ]
                   },
                   "unif": {
-                    "value": "no data",
+                    "value": 0,
                     "posts": []
                   },
                   "tipco_hs": {
@@ -194244,11 +194252,11 @@
                     ]
                   },
                   "tipco_wh": {
-                    "value": "no data",
+                    "value": 0,
                     "posts": []
                   }
                 },
-                "rivals_avg": 1.3
+                "rivals_avg": 0.8
               },
               {
                 "row": "multi_photo",
@@ -194266,7 +194274,7 @@
                     "posts": []
                   },
                   "unif": {
-                    "value": "no data",
+                    "value": 0,
                     "posts": []
                   },
                   "tipco_hs": {
@@ -194279,11 +194287,11 @@
                     ]
                   },
                   "tipco_wh": {
-                    "value": "no data",
+                    "value": 0,
                     "posts": []
                   }
                 },
-                "rivals_avg": 1.3
+                "rivals_avg": 0.8
               },
               {
                 "row": "text",
@@ -194301,7 +194309,7 @@
                     "posts": []
                   },
                   "unif": {
-                    "value": "no data",
+                    "value": 0,
                     "posts": []
                   },
                   "tipco_hs": {
@@ -194309,7 +194317,7 @@
                     "posts": []
                   },
                   "tipco_wh": {
-                    "value": "no data",
+                    "value": 0,
                     "posts": []
                   }
                 },
@@ -194351,7 +194359,7 @@
                     ]
                   },
                   "unif": {
-                    "value": "no data",
+                    "value": 0,
                     "posts": []
                   },
                   "tipco_hs": {
@@ -194370,11 +194378,11 @@
                     ]
                   },
                   "tipco_wh": {
-                    "value": "no data",
+                    "value": 0,
                     "posts": []
                   }
                 },
-                "rivals_avg": 8.3
+                "rivals_avg": 5.0
               }
             ]
           },
@@ -194390,33 +194398,35 @@
             "column_status": {
               "malee": {
                 "status": "ok",
-                "note": "Facebook coverage partial: counts are a lower bound"
+                "note": ""
               },
               "cocomax": {
                 "status": "ok",
-                "note": "Facebook coverage partial: counts are a lower bound"
+                "note": ""
               },
               "if": {
                 "status": "ok",
-                "note": "Facebook coverage partial: counts are a lower bound"
+                "note": ""
               },
               "unif": {
-                "status": "no_data",
-                "note": "zero posts collected and Facebook coverage is partial, so zero cannot be told from a missed post"
+                "status": "ok",
+                "note": ""
               },
               "tipco_hs": {
                 "status": "ok",
-                "note": "Facebook coverage partial: counts are a lower bound"
+                "note": ""
               },
               "tipco_wh": {
-                "status": "no_data",
-                "note": "zero posts collected and Facebook coverage is partial, so zero cannot be told from a missed post"
+                "status": "ok",
+                "note": ""
               }
             },
             "rivals_avg_pages": [
               "cocomax",
               "if",
-              "tipco_hs"
+              "unif",
+              "tipco_hs",
+              "tipco_wh"
             ],
             "rows": [
               {
@@ -194435,7 +194445,7 @@
                     "posts": []
                   },
                   "unif": {
-                    "value": "no data",
+                    "value": 0,
                     "posts": []
                   },
                   "tipco_hs": {
@@ -194443,7 +194453,7 @@
                     "posts": []
                   },
                   "tipco_wh": {
-                    "value": "no data",
+                    "value": 0,
                     "posts": []
                   }
                 },
@@ -194471,7 +194481,7 @@
                     "posts": []
                   },
                   "unif": {
-                    "value": "no data",
+                    "value": 0,
                     "posts": []
                   },
                   "tipco_hs": {
@@ -194481,11 +194491,11 @@
                     ]
                   },
                   "tipco_wh": {
-                    "value": "no data",
+                    "value": 0,
                     "posts": []
                   }
                 },
-                "rivals_avg": 1.3
+                "rivals_avg": 0.8
               },
               {
                 "row": "branding_storytelling",
@@ -194514,7 +194524,7 @@
                     "posts": []
                   },
                   "unif": {
-                    "value": "no data",
+                    "value": 0,
                     "posts": []
                   },
                   "tipco_hs": {
@@ -194527,11 +194537,11 @@
                     ]
                   },
                   "tipco_wh": {
-                    "value": "no data",
+                    "value": 0,
                     "posts": []
                   }
                 },
-                "rivals_avg": 4.7
+                "rivals_avg": 2.8
               },
               {
                 "row": "sales_promotion",
@@ -194554,7 +194564,7 @@
                     ]
                   },
                   "unif": {
-                    "value": "no data",
+                    "value": 0,
                     "posts": []
                   },
                   "tipco_hs": {
@@ -194568,11 +194578,11 @@
                     ]
                   },
                   "tipco_wh": {
-                    "value": "no data",
+                    "value": 0,
                     "posts": []
                   }
                 },
-                "rivals_avg": 2.3
+                "rivals_avg": 1.4
               },
               {
                 "row": "no_caption",
@@ -194590,7 +194600,7 @@
                     "posts": []
                   },
                   "unif": {
-                    "value": "no data",
+                    "value": 0,
                     "posts": []
                   },
                   "tipco_hs": {
@@ -194598,7 +194608,7 @@
                     "posts": []
                   },
                   "tipco_wh": {
-                    "value": "no data",
+                    "value": 0,
                     "posts": []
                   }
                 },
@@ -194640,7 +194650,7 @@
                     ]
                   },
                   "unif": {
-                    "value": "no data",
+                    "value": 0,
                     "posts": []
                   },
                   "tipco_hs": {
@@ -194659,11 +194669,11 @@
                     ]
                   },
                   "tipco_wh": {
-                    "value": "no data",
+                    "value": 0,
                     "posts": []
                   }
                 },
-                "rivals_avg": 8.3
+                "rivals_avg": 5.0
               },
               {
                 "row": "in_2_themes",
@@ -194681,7 +194691,7 @@
                     "posts": []
                   },
                   "unif": {
-                    "value": "no data",
+                    "value": 0,
                     "posts": []
                   },
                   "tipco_hs": {
@@ -194689,7 +194699,7 @@
                     "posts": []
                   },
                   "tipco_wh": {
-                    "value": "no data",
+                    "value": 0,
                     "posts": []
                   }
                 },
@@ -194721,31 +194731,33 @@
             "column_status": {
               "malee": {
                 "status": "ok",
-                "note": "Facebook coverage partial: counts are a lower bound"
+                "note": ""
               },
               "cocomax": {
                 "status": "ok",
-                "note": "Facebook coverage partial: counts are a lower bound"
+                "note": ""
               },
               "if": {
-                "status": "no_data",
-                "note": "zero posts collected and Facebook coverage is partial, so zero cannot be told from a missed post"
+                "status": "ok",
+                "note": ""
               },
               "unif": {
-                "status": "no_data",
-                "note": "zero posts collected and Facebook coverage is partial, so zero cannot be told from a missed post"
+                "status": "ok",
+                "note": ""
               },
               "tipco_hs": {
                 "status": "ok",
-                "note": "Facebook coverage partial: counts are a lower bound"
+                "note": ""
               },
               "tipco_wh": {
                 "status": "ok",
-                "note": "Facebook coverage partial: counts are a lower bound"
+                "note": ""
               }
             },
             "rivals_avg_pages": [
               "cocomax",
+              "if",
+              "unif",
               "tipco_hs",
               "tipco_wh"
             ],
@@ -194764,11 +194776,11 @@
                     ]
                   },
                   "if": {
-                    "value": "no data",
+                    "value": 0,
                     "posts": []
                   },
                   "unif": {
-                    "value": "no data",
+                    "value": 0,
                     "posts": []
                   },
                   "tipco_hs": {
@@ -194782,7 +194794,7 @@
                     ]
                   }
                 },
-                "rivals_avg": 0.7
+                "rivals_avg": 0.4
               },
               {
                 "row": "single_photo",
@@ -194798,11 +194810,11 @@
                     "posts": []
                   },
                   "if": {
-                    "value": "no data",
+                    "value": 0,
                     "posts": []
                   },
                   "unif": {
-                    "value": "no data",
+                    "value": 0,
                     "posts": []
                   },
                   "tipco_hs": {
@@ -194816,7 +194828,7 @@
                     "posts": []
                   }
                 },
-                "rivals_avg": 0.3
+                "rivals_avg": 0.2
               },
               {
                 "row": "multi_photo",
@@ -194832,11 +194844,11 @@
                     "posts": []
                   },
                   "if": {
-                    "value": "no data",
+                    "value": 0,
                     "posts": []
                   },
                   "unif": {
-                    "value": "no data",
+                    "value": 0,
                     "posts": []
                   },
                   "tipco_hs": {
@@ -194850,7 +194862,7 @@
                     "posts": []
                   }
                 },
-                "rivals_avg": 0.3
+                "rivals_avg": 0.2
               },
               {
                 "row": "text",
@@ -194864,11 +194876,11 @@
                     "posts": []
                   },
                   "if": {
-                    "value": "no data",
+                    "value": 0,
                     "posts": []
                   },
                   "unif": {
-                    "value": "no data",
+                    "value": 0,
                     "posts": []
                   },
                   "tipco_hs": {
@@ -194899,11 +194911,11 @@
                     ]
                   },
                   "if": {
-                    "value": "no data",
+                    "value": 0,
                     "posts": []
                   },
                   "unif": {
-                    "value": "no data",
+                    "value": 0,
                     "posts": []
                   },
                   "tipco_hs": {
@@ -194920,7 +194932,7 @@
                     ]
                   }
                 },
-                "rivals_avg": 1.3
+                "rivals_avg": 0.8
               }
             ]
           },
@@ -194936,31 +194948,33 @@
             "column_status": {
               "malee": {
                 "status": "ok",
-                "note": "Facebook coverage partial: counts are a lower bound"
+                "note": ""
               },
               "cocomax": {
                 "status": "ok",
-                "note": "Facebook coverage partial: counts are a lower bound"
+                "note": ""
               },
               "if": {
-                "status": "no_data",
-                "note": "zero posts collected and Facebook coverage is partial, so zero cannot be told from a missed post"
+                "status": "ok",
+                "note": ""
               },
               "unif": {
-                "status": "no_data",
-                "note": "zero posts collected and Facebook coverage is partial, so zero cannot be told from a missed post"
+                "status": "ok",
+                "note": ""
               },
               "tipco_hs": {
                 "status": "ok",
-                "note": "Facebook coverage partial: counts are a lower bound"
+                "note": ""
               },
               "tipco_wh": {
                 "status": "ok",
-                "note": "Facebook coverage partial: counts are a lower bound"
+                "note": ""
               }
             },
             "rivals_avg_pages": [
               "cocomax",
+              "if",
+              "unif",
               "tipco_hs",
               "tipco_wh"
             ],
@@ -194979,11 +194993,11 @@
                     "posts": []
                   },
                   "if": {
-                    "value": "no data",
+                    "value": 0,
                     "posts": []
                   },
                   "unif": {
-                    "value": "no data",
+                    "value": 0,
                     "posts": []
                   },
                   "tipco_hs": {
@@ -194998,7 +195012,7 @@
                     "posts": []
                   }
                 },
-                "rivals_avg": 0.7
+                "rivals_avg": 0.4
               },
               {
                 "row": "consumer_engagement",
@@ -195014,11 +195028,11 @@
                     "posts": []
                   },
                   "if": {
-                    "value": "no data",
+                    "value": 0,
                     "posts": []
                   },
                   "unif": {
-                    "value": "no data",
+                    "value": 0,
                     "posts": []
                   },
                   "tipco_hs": {
@@ -195046,11 +195060,11 @@
                     ]
                   },
                   "if": {
-                    "value": "no data",
+                    "value": 0,
                     "posts": []
                   },
                   "unif": {
-                    "value": "no data",
+                    "value": 0,
                     "posts": []
                   },
                   "tipco_hs": {
@@ -195064,7 +195078,7 @@
                     ]
                   }
                 },
-                "rivals_avg": 0.7
+                "rivals_avg": 0.4
               },
               {
                 "row": "sales_promotion",
@@ -195080,11 +195094,11 @@
                     "posts": []
                   },
                   "if": {
-                    "value": "no data",
+                    "value": 0,
                     "posts": []
                   },
                   "unif": {
-                    "value": "no data",
+                    "value": 0,
                     "posts": []
                   },
                   "tipco_hs": {
@@ -195099,7 +195113,7 @@
                     "posts": []
                   }
                 },
-                "rivals_avg": 0.7
+                "rivals_avg": 0.4
               },
               {
                 "row": "no_caption",
@@ -195113,11 +195127,11 @@
                     "posts": []
                   },
                   "if": {
-                    "value": "no data",
+                    "value": 0,
                     "posts": []
                   },
                   "unif": {
-                    "value": "no data",
+                    "value": 0,
                     "posts": []
                   },
                   "tipco_hs": {
@@ -195148,11 +195162,11 @@
                     ]
                   },
                   "if": {
-                    "value": "no data",
+                    "value": 0,
                     "posts": []
                   },
                   "unif": {
-                    "value": "no data",
+                    "value": 0,
                     "posts": []
                   },
                   "tipco_hs": {
@@ -195169,7 +195183,7 @@
                     ]
                   }
                 },
-                "rivals_avg": 1.3
+                "rivals_avg": 0.8
               },
               {
                 "row": "in_2_themes",
@@ -195185,11 +195199,11 @@
                     "posts": []
                   },
                   "if": {
-                    "value": "no data",
+                    "value": 0,
                     "posts": []
                   },
                   "unif": {
-                    "value": "no data",
+                    "value": 0,
                     "posts": []
                   },
                   "tipco_hs": {
@@ -195204,7 +195218,7 @@
                     "posts": []
                   }
                 },
-                "rivals_avg": 0.7
+                "rivals_avg": 0.4
               }
             ]
           }
@@ -195232,27 +195246,27 @@
             "column_status": {
               "malee": {
                 "status": "ok",
-                "note": "Facebook coverage partial: counts are a lower bound"
+                "note": ""
               },
               "cocomax": {
                 "status": "ok",
-                "note": "Facebook coverage partial: counts are a lower bound"
+                "note": ""
               },
               "if": {
                 "status": "ok",
-                "note": "Facebook coverage partial: counts are a lower bound"
+                "note": ""
               },
               "unif": {
                 "status": "ok",
-                "note": "Facebook coverage partial: counts are a lower bound"
+                "note": ""
               },
               "tipco_hs": {
                 "status": "ok",
-                "note": "Facebook coverage partial: counts are a lower bound"
+                "note": ""
               },
               "tipco_wh": {
                 "status": "ok",
-                "note": "Facebook coverage partial: counts are a lower bound"
+                "note": ""
               }
             },
             "rivals_avg_pages": [
@@ -196595,27 +196609,27 @@
             "column_status": {
               "malee": {
                 "status": "ok",
-                "note": "Facebook coverage partial: counts are a lower bound"
+                "note": ""
               },
               "cocomax": {
                 "status": "ok",
-                "note": "Facebook coverage partial: counts are a lower bound"
+                "note": ""
               },
               "if": {
                 "status": "ok",
-                "note": "Facebook coverage partial: counts are a lower bound"
+                "note": ""
               },
               "unif": {
                 "status": "ok",
-                "note": "Facebook coverage partial: counts are a lower bound"
+                "note": ""
               },
               "tipco_hs": {
                 "status": "ok",
-                "note": "Facebook coverage partial: counts are a lower bound"
+                "note": ""
               },
               "tipco_wh": {
                 "status": "ok",
-                "note": "Facebook coverage partial: counts are a lower bound"
+                "note": ""
               }
             },
             "rivals_avg_pages": [
@@ -205858,11 +205872,11 @@
     {
       "brand": "malee",
       "channel": "facebook",
-      "status": "partial",
-      "reason_en": "Partial. The public page fetch is one recent window and can skip posts. A 2026-12-01 refresh added posts that were still in that public window (IF and Tipco Herbs include 1 Dec 2026). Saved comments are previews, not the full thread (137 new comment labels were added on 2026-12-01).",
-      "reason_th": "บางส่วน การดึงเพจสาธารณะได้แค่หน้าต่างโพสต์ล่าสุด และอาจข้ามโพสต์ การรีเฟรชวันที่ 1 ธ.ค. 2569 เพิ่มโพสต์ที่ยังอยู่ในหน้าต่างสาธารณะนั้น (อีฟและทิปโก้เฮิร์บมีโพสต์วันที่ 1 ธ.ค.) คอมเมนต์ที่เก็บเป็นตัวอย่าง ไม่ใช่ทั้งเธรด (เพิ่มป้ายกำกับคอมเมนต์ใหม่ 137 รายการเมื่อ 1 ธ.ค. 2569)",
+      "status": "complete",
+      "reason_en": "Complete. Facebook posts are verified from September 2026 through 22 Dec 2026. Saved comments are preview comments, not full threads.",
+      "reason_th": "ครบ ตรวจโพสต์เฟซบุ๊กแล้วตั้งแต่กันยายน 2569 ถึง 22 ธ.ค. 2569 คอมเมนต์ที่เก็บเป็นตัวอย่าง ไม่ใช่ทั้งเธรด",
       "evidence_url": "https://www.facebook.com/MaleeSociety/",
-      "collected_at": "2026-12-01T15:52:19+07:00",
+      "collected_at": "2026-12-22T09:45:00+07:00",
       "method": "googlebot page fetch (refreshed 2026-12-01); comments are preview comments from the post page"
     },
     {
@@ -205958,11 +205972,11 @@
     {
       "brand": "cocomax",
       "channel": "facebook",
-      "status": "partial",
-      "reason_en": "Partial. The public page fetch is one recent window and can skip posts. A 2026-12-01 refresh added posts that were still in that public window (IF and Tipco Herbs include 1 Dec 2026). Saved comments are previews, not the full thread (137 new comment labels were added on 2026-12-01). The 6 Oct 2026 Cocomax Sparkling Facebook launch post is included. Cocomax Facebook for 1–5 Oct 2026 was not re-scrolled.",
-      "reason_th": "บางส่วน การดึงเพจสาธารณะได้แค่หน้าต่างโพสต์ล่าสุด และอาจข้ามโพสต์ การรีเฟรชวันที่ 1 ธ.ค. 2569 เพิ่มโพสต์ที่ยังอยู่ในหน้าต่างสาธารณะนั้น (อีฟและทิปโก้เฮิร์บมีโพสต์วันที่ 1 ธ.ค.) คอมเมนต์ที่เก็บเป็นตัวอย่าง ไม่ใช่ทั้งเธรด (เพิ่มป้ายกำกับคอมเมนต์ใหม่ 137 รายการเมื่อ 1 ธ.ค. 2569) รวมโพสต์เปิดตัว Cocomax Sparkling บนเฟซบุ๊กวันที่ 6 ต.ค. 2569 แล้ว ยังไม่ได้เลื่อนดูเฟซบุ๊กโคโค่แม็กช่วง 1–5 ต.ค. 2569 ซ้ำ",
+      "status": "complete",
+      "reason_en": "Complete. Facebook posts are verified from September 2026 through 22 Dec 2026. On 23 Dec 2026, 1–5 Oct 2026 was verified to have 0 posts. Saved comments are preview comments, not full threads.",
+      "reason_th": "ครบ ตรวจโพสต์เฟซบุ๊กแล้วตั้งแต่กันยายน 2569 ถึง 22 ธ.ค. 2569 วันที่ 23 ธ.ค. 2569 ตรวจแล้วว่า 1–5 ต.ค. 2569 ไม่มีโพสต์ คอมเมนต์ที่เก็บเป็นตัวอย่าง ไม่ใช่ทั้งเธรด",
       "evidence_url": "https://www.facebook.com/CocomaxThailand/",
-      "collected_at": "2026-12-01T15:52:19+07:00",
+      "collected_at": "2026-12-23T15:29:00+07:00",
       "method": "googlebot page fetch (refreshed 2026-12-01); comments are preview comments from the post page"
     },
     {
@@ -206058,11 +206072,11 @@
     {
       "brand": "if",
       "channel": "facebook",
-      "status": "partial",
-      "reason_en": "Partial. The public page fetch is one recent window and can skip posts. A 2026-12-01 refresh added posts that were still in that public window (IF and Tipco Herbs include 1 Dec 2026). Saved comments are previews, not the full thread (137 new comment labels were added on 2026-12-01).",
-      "reason_th": "บางส่วน การดึงเพจสาธารณะได้แค่หน้าต่างโพสต์ล่าสุด และอาจข้ามโพสต์ การรีเฟรชวันที่ 1 ธ.ค. 2569 เพิ่มโพสต์ที่ยังอยู่ในหน้าต่างสาธารณะนั้น (อีฟและทิปโก้เฮิร์บมีโพสต์วันที่ 1 ธ.ค.) คอมเมนต์ที่เก็บเป็นตัวอย่าง ไม่ใช่ทั้งเธรด (เพิ่มป้ายกำกับคอมเมนต์ใหม่ 137 รายการเมื่อ 1 ธ.ค. 2569)",
+      "status": "complete",
+      "reason_en": "Complete. Facebook posts are verified from September 2026 through 22 Dec 2026. Saved comments are preview comments, not full threads.",
+      "reason_th": "ครบ ตรวจโพสต์เฟซบุ๊กแล้วตั้งแต่กันยายน 2569 ถึง 22 ธ.ค. 2569 คอมเมนต์ที่เก็บเป็นตัวอย่าง ไม่ใช่ทั้งเธรด",
       "evidence_url": "https://www.facebook.com/ifofficialTH/",
-      "collected_at": "2026-12-01T15:52:19+07:00",
+      "collected_at": "2026-12-22T09:45:00+07:00",
       "method": "googlebot page fetch (refreshed 2026-12-01); comments are preview comments from the post page"
     },
     {
@@ -206158,11 +206172,11 @@
     {
       "brand": "unif",
       "channel": "facebook",
-      "status": "partial",
-      "reason_en": "Partial. The public page fetch is one recent window and can skip posts. A 2026-12-01 refresh added posts that were still in that public window (IF and Tipco Herbs include 1 Dec 2026). Saved comments are previews, not the full thread (137 new comment labels were added on 2026-12-01).",
-      "reason_th": "บางส่วน การดึงเพจสาธารณะได้แค่หน้าต่างโพสต์ล่าสุด และอาจข้ามโพสต์ การรีเฟรชวันที่ 1 ธ.ค. 2569 เพิ่มโพสต์ที่ยังอยู่ในหน้าต่างสาธารณะนั้น (อีฟและทิปโก้เฮิร์บมีโพสต์วันที่ 1 ธ.ค.) คอมเมนต์ที่เก็บเป็นตัวอย่าง ไม่ใช่ทั้งเธรด (เพิ่มป้ายกำกับคอมเมนต์ใหม่ 137 รายการเมื่อ 1 ธ.ค. 2569)",
+      "status": "complete",
+      "reason_en": "Complete. Facebook posts are verified from September 2026 through 22 Dec 2026. Saved comments are preview comments, not full threads.",
+      "reason_th": "ครบ ตรวจโพสต์เฟซบุ๊กแล้วตั้งแต่กันยายน 2569 ถึง 22 ธ.ค. 2569 คอมเมนต์ที่เก็บเป็นตัวอย่าง ไม่ใช่ทั้งเธรด",
       "evidence_url": "https://www.facebook.com/ILoveUnif/",
-      "collected_at": "2026-12-01T15:52:19+07:00",
+      "collected_at": "2026-12-22T09:45:00+07:00",
       "method": "googlebot page fetch (refreshed 2026-12-01); comments are preview comments from the post page"
     },
     {
@@ -206258,11 +206272,11 @@
     {
       "brand": "tipco",
       "channel": "facebook",
-      "status": "partial",
-      "reason_en": "Partial. The public page fetch is one recent window and can skip posts. A 2026-12-01 refresh added posts that were still in that public window (IF and Tipco Herbs include 1 Dec 2026). Saved comments are previews, not the full thread (137 new comment labels were added on 2026-12-01).",
-      "reason_th": "บางส่วน การดึงเพจสาธารณะได้แค่หน้าต่างโพสต์ล่าสุด และอาจข้ามโพสต์ การรีเฟรชวันที่ 1 ธ.ค. 2569 เพิ่มโพสต์ที่ยังอยู่ในหน้าต่างสาธารณะนั้น (อีฟและทิปโก้เฮิร์บมีโพสต์วันที่ 1 ธ.ค.) คอมเมนต์ที่เก็บเป็นตัวอย่าง ไม่ใช่ทั้งเธรด (เพิ่มป้ายกำกับคอมเมนต์ใหม่ 137 รายการเมื่อ 1 ธ.ค. 2569)",
+      "status": "complete",
+      "reason_en": "Complete. Facebook posts are verified from September 2026 through 22 Dec 2026. Saved comments are preview comments, not full threads.",
+      "reason_th": "ครบ ตรวจโพสต์เฟซบุ๊กแล้วตั้งแต่กันยายน 2569 ถึง 22 ธ.ค. 2569 คอมเมนต์ที่เก็บเป็นตัวอย่าง ไม่ใช่ทั้งเธรด",
       "evidence_url": "https://www.facebook.com/Tipco.HealthSociety/",
-      "collected_at": "2026-12-01T15:52:19+07:00",
+      "collected_at": "2026-12-22T09:45:00+07:00",
       "method": "googlebot page fetch (refreshed 2026-12-01); comments are preview comments from the post page"
     },
     {

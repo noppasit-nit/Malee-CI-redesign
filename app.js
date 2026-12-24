@@ -4002,11 +4002,18 @@
       return dateIn(item.date, start, end);
     });
   }
+  function facebookCoveragePartial(col) {
+    var brandId = colBrand(col);
+    var row = (state.data.coverage || []).filter(function (item) {
+      return item.brand === brandId && item.channel === "facebook";
+    })[0];
+    return !row || row.status !== "complete";
+  }
   function columnStatus(col, rows, platform) {
     var accounts = colAccounts(col).filter(function (acct) { return platform === "all" || platform === acct; });
     if (!accounts.length) return { status: "not_applicable", note: "no account of this page on this platform" };
     var n = rows.filter(function (item) { return item.page_column === col; }).length;
-    var partial = accounts.indexOf("facebook") !== -1;
+    var partial = accounts.indexOf("facebook") !== -1 && facebookCoveragePartial(col);
     if (n === 0 && partial) return { status: "no_data", note: "zero posts collected and Facebook coverage is partial, so zero cannot be told from a missed post" };
     return { status: "ok", note: partial ? "Facebook coverage partial: counts are a lower bound" : "" };
   }

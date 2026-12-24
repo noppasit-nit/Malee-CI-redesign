@@ -918,7 +918,7 @@ async function runSuite(browser, width, lang) {
   record(tag + " new products grid", gridOk, JSON.stringify({ ids: productView.ids, days: productView.days, posts: productView.posts, names: productView.names, malee: productView.malee, pills: [productView.launchPills, productView.newPills, productView.both, productView.tagged] }));
   var tableOk = productView.maleeBg === "rgb(245, 242, 234)" && productView.otherBg === "rgb(255, 255, 255)" &&
     productView.formatMalee === "rgb(245, 242, 234)" && productView.formatOther === "rgb(255, 255, 255)" &&
-    productView.pink === 0 && productView.gap === 0;
+    productView.pink === 0 && productView.gap === 4;
   record(tag + " theme and format rows are white with a shaded Malee column", tableOk, JSON.stringify({ malee: productView.maleeBg, other: productView.otherBg, formatMalee: productView.formatMalee, formatOther: productView.formatOther, pink: productView.pink, gap: productView.gap }));
 
   if (width <= 800) {

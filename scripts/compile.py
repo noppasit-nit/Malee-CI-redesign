@@ -717,7 +717,7 @@ def _window_labels(start, end) -> tuple:
 
 def rolling_windows(collected_date: str) -> dict:
     """meta.windows from collected_date: current = the 30 days ending on collected_date,
-    previous = the 30 days before that. For 2026-12-22: 23 Nov-22 Dec and 24 Oct-22 Nov."""
+    previous = the 30 days before that. For 2026-12-29: 30 Nov-29 Dec and 31 Oct-29 Nov."""
     try:
         end = datetime.strptime(str(collected_date)[:10], "%Y-%m-%d").date()
     except ValueError:

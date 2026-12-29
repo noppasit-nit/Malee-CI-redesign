@@ -1,358 +1,290 @@
 {
   "window": {
-    "start": "2026-11-23",
-    "end": "2026-12-22",
+    "start": "2026-11-30",
+    "end": "2026-12-29",
     "label_en": "Last 30 days (Facebook and TikTok brand posts)",
     "label_th": "30 วันล่าสุด (โพสต์ของแบรนด์บนเฟซบุ๊กและติ๊กต็อก)"
   },
   "moves": [
     {
-      "id": "cocomax-tiktok-sparkling",
-      "date": "2026-12-21",
-      "brands": [
-        "cocomax"
-      ],
-      "channels": [
-        "tiktok",
-        "facebook"
-      ],
-      "title_en": "Cocomax keeps a near-daily TikTok rhythm, now led by Sparkling",
-      "title_th": "โคโค่แม็กยังโพสต์ติ๊กต็อกเกือบทุกวัน และหันไปดันสปาร์กลิ้ง",
-      "so_what_en": "Cocomax posted 24 TikTok videos in the last 30 days, up from 5 in the 30 days before. From 17 to 21 Dec it posted one Cocomax Sparkling video each day. Across December we count 11 Sparkling videos. On 20 Dec it also posted a Facebook reel for Plus Magnesium. Most Sparkling views are still small. The highest stored TikTok view count in this window is a 13 Dec workout video, collected on 17 Dec.",
-      "so_what_th": "โคโค่แม็กโพสต์ติ๊กต็อก 24 คลิปใน 30 วันล่าสุด จาก 5 คลิปใน 30 วันก่อนหน้า ช่วง 17–21 ธ.ค. โพสต์คลิป Cocomax Sparkling วันละคลิป ทั้งเดือนธันวาคมนับได้ 11 คลิปสปาร์กลิ้ง วันที่ 20 ธ.ค. ยังโพสต์รีลเฟซบุ๊กสูตรพลัสแมกนีเซียม ยอดวิวคลิปสปาร์กลิ้งส่วนใหญ่ยังน้อย คลิปที่มียอดวิวสูงสุดในช่วงนี้คือคลิปออกกำลังกายวันที่ 13 ธ.ค. ซึ่งเก็บตัวเลขเมื่อ 17 ธ.ค.",
-      "then_what_en": "Watch whether the daily Sparkling series continues after 21 Dec and whether views rise. Compare with Malee TikTok, which has not posted since July.",
-      "then_what_th": "ติดตามว่าซีรีส์สปาร์กลิ้งรายวันยังไปต่อหลัง 21 ธ.ค. หรือไม่ และยอดวิวเพิ่มขึ้นหรือไม่ เทียบกับติ๊กต็อกของมาลีที่ไม่มีโพสต์ตั้งแต่เดือนกรกฎาคม",
-      "for_malee_en": "Malee TikTok is still the gap. A short weekly coconut-water series would at least put Malee back in the same feed Cocomax is filling every day.",
-      "for_malee_th": "ติ๊กต็อกยังเป็นจุดที่มาลีขาด คลิปน้ำมะพร้าวสั้นๆ รายสัปดาห์อย่างน้อยจะพามาลีกลับเข้าฟีดที่โคโค่แม็กกำลังโพสต์ทุกวัน",
+      "id": "tipco-wh-week-burst",
+      "date": "2026-12-28",
+      "brands": ["tipco"],
+      "channels": ["facebook"],
+      "title_en": "Tipco Wellness Herb posted 12 Facebook times in one week",
+      "title_th": "ทิปโก้ เวลเนส เฮิร์บโพสต์เฟซบุ๊ก 12 ครั้งในหนึ่งสัปดาห์",
+      "so_what_en": "From 22 to 29 Dec, Tipco Wellness Herb posted 12 Facebook posts. In the 30 days from 30 Nov to 29 Dec the page posted 20 times. The week mixed SEØN and Fahmint posts, including the 26 Dec “NOW LAUNCHING — SEØN x Tipco Herbs FAHMINT” song campaign, with Black & White Club episodes and Christmas notes. Fahmint is not tagged as a new product.",
+      "so_what_th": "ช่วง 22–29 ธ.ค. ทิปโก้ เวลเนส เฮิร์บโพสต์เฟซบุ๊ก 12 ครั้ง ใน 30 วันตั้งแต่ 30 พ.ย. ถึง 29 ธ.ค. เพจโพสต์ 20 ครั้ง สัปดาห์นี้มีทั้งโพสต์ SEØN กับ Fahmint รวมถึงโพสต์วันที่ 26 ธ.ค. ที่เขียนว่า NOW LAUNCHING — SEØN x Tipco Herbs FAHMINT ซึ่งเป็นแคมเปญเพลง และมีตอน Black & White Club กับโพสต์คริสต์มาส Fahmint ไม่ได้ติดแท็กสินค้าใหม่",
+      "then_what_en": "Watch whether the herbs page keeps this weekly pace after the SEØN launch week, and whether Black & White Club continues.",
+      "then_what_th": "ติดตามว่าเพจสมุนไพรยังโพสต์ถี่แบบนี้หลังสัปดาห์เปิดตัวเพลงของ SEØN หรือไม่ และรายการ Black & White Club ยังไปต่อหรือไม่",
+      "for_malee_en": "Malee Facebook posted 11 times in the same 30 days. A rival herbs page that can post 12 times in one week is a reminder to keep Malee’s own weekly rhythm visible.",
+      "for_malee_th": "เฟซบุ๊กของมาลีโพสต์ 11 ครั้งใน 30 วันเดียวกัน เพจสมุนไพรของคู่แข่งที่โพสต์ได้ 12 ครั้งในหนึ่งสัปดาห์ เป็นเครื่องเตือนให้มาลีรักษาจังหวะรายสัปดาห์ของตัวเองให้เห็นชัด",
       "ai_written": true,
       "evidence_urls": [
-        "https://www.tiktok.com/@cocomaxofficial/video/7720164784288582919",
-        "https://www.tiktok.com/@cocomaxofficial/video/7721722142622010642",
-        "https://www.facebook.com/reel/29298808489788598/",
-        "https://www.tiktok.com/@cocomaxofficial/video/7718035439210204423"
+        "https://www.facebook.com/TipcoWellnessHerb.Official/posts/1201220569079445",
+        "https://www.facebook.com/TipcoWellnessHerb.Official/posts/1198792019322300",
+        "https://www.facebook.com/TipcoWellnessHerb.Official/posts/1199896842545151",
+        "https://www.facebook.com/TipcoWellnessHerb.Official/posts/1203123258889176"
       ],
       "figures": [
         {
-          "brands": [
-            "cocomax"
-          ],
-          "label_en": "Cocomax TikTok posts, 23 Nov–22 Dec",
-          "label_th": "โพสต์ติ๊กต็อกโคโค่แม็ก 23 พ.ย.–22 ธ.ค.",
+          "brands": ["tipco"],
+          "label_en": "Tipco Wellness Herb Facebook posts, 22–29 Dec",
+          "label_th": "โพสต์เฟซบุ๊กทิปโก้ เวลเนส เฮิร์บ 22–29 ธ.ค.",
+          "count": {
+            "kind": "post",
+            "type": "brand",
+            "in_tables": "yes",
+            "brand": "tipco",
+            "brand_column": "tipco_wh",
+            "channel": "facebook",
+            "date_from": "2026-12-22",
+            "date_to": "2026-12-29"
+          }
+        },
+        {
+          "brands": ["tipco"],
+          "label_en": "Tipco Wellness Herb Facebook posts, 30 Nov–29 Dec",
+          "label_th": "โพสต์เฟซบุ๊กทิปโก้ เวลเนส เฮิร์บ 30 พ.ย.–29 ธ.ค.",
+          "count": {
+            "kind": "post",
+            "type": "brand",
+            "in_tables": "yes",
+            "brand": "tipco",
+            "brand_column": "tipco_wh",
+            "channel": "facebook",
+            "date_from": "2026-11-30",
+            "date_to": "2026-12-29"
+          }
+        },
+        {
+          "brands": ["malee"],
+          "label_en": "Malee Facebook posts, 30 Nov–29 Dec",
+          "label_th": "โพสต์เฟซบุ๊กมาลี 30 พ.ย.–29 ธ.ค.",
+          "count": {
+            "kind": "post",
+            "type": "brand",
+            "in_tables": "yes",
+            "brand": "malee",
+            "channel": "facebook",
+            "date_from": "2026-11-30",
+            "date_to": "2026-12-29"
+          }
+        }
+      ]
+    },
+    {
+      "id": "cocomax-sparkling-daily",
+      "date": "2026-12-28",
+      "brands": ["cocomax"],
+      "channels": ["tiktok"],
+      "title_en": "Cocomax kept a daily Sparkling TikTok from 22 to 28 Dec",
+      "title_th": "โคโค่แม็กยังโพสต์ติ๊กต็อกสปาร์กลิ้งทุกวัน ตั้งแต่ 22 ถึง 28 ธ.ค.",
+      "so_what_en": "Cocomax posted 7 TikTok videos from 22 to 28 Dec, one each day, and every one is tagged Cocomax Sparkling. Views collected on 29 Dec run from 77 to 130. In the 30 days from 30 Nov to 29 Dec, Cocomax posted 31 TikTok videos, up from 5 in the 30 days before.",
+      "so_what_th": "โคโค่แม็กโพสต์ติ๊กต็อก 7 คลิปช่วง 22–28 ธ.ค. วันละคลิป และทุกคลิปติดแท็ก Cocomax Sparkling ยอดวิวที่เก็บเมื่อ 29 ธ.ค. อยู่ระหว่าง 77 ถึง 130 ใน 30 วันตั้งแต่ 30 พ.ย. ถึง 29 ธ.ค. โคโค่แม็กโพสต์ติ๊กต็อก 31 คลิป จาก 5 คลิปใน 30 วันก่อนหน้า",
+      "then_what_en": "Watch whether the daily Sparkling series continues after 28 Dec and whether views stay in this low range.",
+      "then_what_th": "ติดตามว่าซีรีส์สปาร์กลิ้งรายวันยังไปต่อหลัง 28 ธ.ค. หรือไม่ และยอดวิวยังอยู่ในช่วงต่ำนี้หรือไม่",
+      "for_malee_en": "Malee TikTok has not posted since 15 Jul 2026. Cocomax is filling that feed every day, even while each new video is still under 150 views.",
+      "for_malee_th": "ติ๊กต็อกของมาลีไม่มีโพสต์ตั้งแต่ 15 ก.ค. 2569 โคโค่แม็กกำลังลงคลิปในฟีดนั้นทุกวัน แม้แต่ละคลิปใหม่ยังมียอดวิวไม่ถึง 150",
+      "ai_written": true,
+      "evidence_urls": [
+        "https://www.tiktok.com/@cocomaxofficial/video/7721722502191369490",
+        "https://www.tiktok.com/@cocomaxofficial/video/7722778805533674759",
+        "https://www.tiktok.com/@cocomaxofficial/video/7723138141380545810",
+        "https://www.tiktok.com/@cocomaxofficial/video/7723139269371481352"
+      ],
+      "figures": [
+        {
+          "brands": ["cocomax"],
+          "label_en": "Cocomax TikTok posts, 22–28 Dec",
+          "label_th": "โพสต์ติ๊กต็อกโคโค่แม็ก 22–28 ธ.ค.",
           "count": {
             "kind": "post",
             "type": "brand",
             "in_tables": "yes",
             "brand": "cocomax",
-            "date_from": "2026-11-23",
-            "date_to": "2026-12-22",
-            "channel": "tiktok"
+            "channel": "tiktok",
+            "date_from": "2026-12-22",
+            "date_to": "2026-12-28"
           }
         },
         {
-          "brands": [
-            "cocomax"
-          ],
-          "label_en": "Cocomax TikTok posts, 24 Oct–22 Nov (the 30 days before)",
-          "label_th": "โพสต์ติ๊กต็อกโคโค่แม็ก 24 ต.ค.–22 พ.ย. (30 วันก่อนหน้า)",
+          "brands": ["cocomax"],
+          "label_en": "Cocomax TikTok posts, 30 Nov–29 Dec",
+          "label_th": "โพสต์ติ๊กต็อกโคโค่แม็ก 30 พ.ย.–29 ธ.ค.",
           "count": {
             "kind": "post",
             "type": "brand",
             "in_tables": "yes",
             "brand": "cocomax",
-            "date_from": "2026-10-24",
-            "date_to": "2026-11-22",
-            "channel": "tiktok"
+            "channel": "tiktok",
+            "date_from": "2026-11-30",
+            "date_to": "2026-12-29"
           }
         },
         {
-          "brands": [
-            "cocomax"
-          ],
-          "label_en": "Cocomax posts tagged Cocomax Sparkling, 23 Nov–22 Dec",
-          "label_th": "โพสต์โคโค่แม็กที่ติดแท็ก Cocomax Sparkling 23 พ.ย.–22 ธ.ค.",
+          "brands": ["cocomax"],
+          "label_en": "Cocomax TikTok posts, 31 Oct–29 Nov",
+          "label_th": "โพสต์ติ๊กต็อกโคโค่แม็ก 31 ต.ค.–29 พ.ย.",
           "count": {
             "kind": "post",
             "type": "brand",
             "in_tables": "yes",
             "brand": "cocomax",
-            "date_from": "2026-11-23",
-            "date_to": "2026-12-22",
-            "product_contains": "cocomax_sparkling"
+            "channel": "tiktok",
+            "date_from": "2026-10-31",
+            "date_to": "2026-11-29"
           }
         },
         {
-          "brands": [
-            "cocomax"
-          ],
-          "label_en": "Views on the top stored TikTok video in this window (13 Dec)",
-          "label_th": "วิวคลิปติ๊กต็อกที่เก็บไว้สูงสุดในช่วงนี้ (13 ธ.ค.)",
+          "brands": ["cocomax"],
+          "label_en": "Views on the 24 Dec Sparkling TikTok, collected 29 Dec",
+          "label_th": "วิวคลิปสปาร์กลิ้ง 24 ธ.ค. เก็บเมื่อ 29 ธ.ค.",
           "pick": {
-            "url": "https://www.tiktok.com/@cocomaxofficial/video/7718035439210204423",
+            "url": "https://www.tiktok.com/@cocomaxofficial/video/7722778805533674759",
+            "metric": "views"
+          }
+        },
+        {
+          "brands": ["cocomax"],
+          "label_en": "Views on the 26 Dec Sparkling TikTok, collected 29 Dec",
+          "label_th": "วิวคลิปสปาร์กลิ้ง 26 ธ.ค. เก็บเมื่อ 29 ธ.ค.",
+          "pick": {
+            "url": "https://www.tiktok.com/@cocomaxofficial/video/7723138141380545810",
             "metric": "views"
           }
         }
       ]
     },
     {
-      "id": "tipco-just-squeezed-loyalty",
-      "date": "2026-12-21",
-      "brands": [
-        "tipco"
-      ],
-      "channels": [
-        "facebook",
-        "tiktok"
-      ],
-      "title_en": "Tipco mirrors Just Squeezed and a year-end Society gift onto TikTok",
-      "title_th": "ทิปโก้โพสต์จัสท์ สควีซด์และของขวัญสิ้นปีชุดเดียวกันทั้งเฟซบุ๊กและติ๊กต็อก",
-      "so_what_en": "Tipco juice pages posted 30 times in the last 30 days. 19 of those posts name Just Squeezed. On 20 Dec Tipco Health Society posted the same Just Squeezed creative on Facebook and TikTok at 10:00. On 21 Dec it did the same for a Tipco Society New Year Gift Set 2027, redeemed with 100 points. Tipco Wellness Herb also posted a 21 Dec reel tying Fahmint Refresher Mouth Spray to new NEXT XL artist SEØN.",
-      "so_what_th": "เพจน้ำผลไม้ทิปโก้โพสต์ 30 ครั้งใน 30 วันล่าสุด ในจำนวนนี้ 19 โพสต์พูดถึงจัสท์ สควีซด์ วันที่ 20 ธ.ค. ทิปโก้ เฮลท์ โซไซตี้โพสต์ครีเอทีฟจัสท์ สควีซด์ชุดเดียวกันทั้งเฟซบุ๊กและติ๊กต็อกตอน 10:00 น. วันที่ 21 ธ.ค. ทำแบบเดียวกันกับเซ็ตของขวัญปีใหม่ 2027 ที่ใช้ 100 คะแนนแลก ทิปโก้ เวลเนส เฮิร์บยังโพสต์รีลวันที่ 21 ธ.ค. ผูก Fahmint Refresher Mouth Spray กับศิลปินใหม่ SEØN จาก NEXT XL",
-      "then_what_en": "Check whether the 100-point gift set is still listed after the year-end window, and whether Fahmint stays tied to the SEØN campaign.",
-      "then_what_th": "เช็คว่าเซ็ตของขวัญ 100 คะแนนยังเปิดแลกหลังช่วงสิ้นปีหรือไม่ และ Fahmint ยังผูกกับแคมเปญ SEØN ต่อหรือไม่",
-      "for_malee_en": "Tipco is running juice and herbs as two tracks, and it copies the same juice creative onto TikTok the same hour. Malee should decide whether its Facebook posts also need a TikTok twin.",
-      "for_malee_th": "ทิปโก้เดินน้ำผลไม้กับสมุนไพรเป็นสองทาง และคัดลอกครีเอทีฟน้ำผลไม้ชุดเดียวกันขึ้นติ๊กต็อกในชั่วโมงเดียวกัน มาลีควรตัดสินใจว่าโพสต์เฟซบุ๊กต้องมีคู่บนติ๊กต็อกด้วยหรือไม่",
+      "id": "if-christmas-peach-reach",
+      "date": "2026-12-24",
+      "brands": ["if"],
+      "channels": ["facebook", "tiktok"],
+      "title_en": "IF Christmas and peach-tamarind posts drew the week’s biggest reach",
+      "title_th": "โพสต์คริสต์มาสและพีช-มะขามของอีฟได้การเข้าถึงสูงสุดในสัปดาห์นี้",
+      "so_what_en": "On 23 Dec IF posted the same Christmas DIY Coconut Caramel Crunch video on Facebook and TikTok. The TikTok had 100,800 views when collected on 29 Dec, and the Facebook post had 2,593 reactions. On 24 Dec the peach and tamarind hat video had 28,700 TikTok views and 3,969 Facebook reactions. IF posted 7 Facebook posts and 2 TikTok videos in the 30 days from 30 Nov to 29 Dec.",
+      "so_what_th": "วันที่ 23 ธ.ค. อีฟโพสต์คลิป DIY เมนูคริสต์มาส Coconut Caramel Crunch ชุดเดียวกันทั้งเฟซบุ๊กและติ๊กต็อก คลิปติ๊กต็อกมียอดวิว 100,800 เมื่อเก็บเมื่อ 29 ธ.ค. และโพสต์เฟซบุ๊กมี 2,593 รีแอคชัน วันที่ 24 ธ.ค. คลิปหมวกพีชกับมะขามมียอดวิวติ๊กต็อก 28,700 และเฟซบุ๊กมี 3,969 รีแอคชัน ใน 30 วันตั้งแต่ 30 พ.ย. ถึง 29 ธ.ค. อีฟโพสต์เฟซบุ๊ก 7 ครั้งและติ๊กต็อก 2 คลิป",
+      "then_what_en": "Watch whether IF posts another paired Facebook and TikTok video after 24 Dec, and whether the hat giveaway stays open.",
+      "then_what_th": "ติดตามว่าอีฟยังโพสต์คลิปคู่กันทั้งเฟซบุ๊กและติ๊กต็อกหลัง 24 ธ.ค. หรือไม่ และกิจกรรมแจกหมวกยังเปิดอยู่หรือไม่",
+      "for_malee_en": "Malee’s Christmas Facebook posts stayed in the tens of reactions. IF showed that one paired video can still travel on both channels in the same week.",
+      "for_malee_th": "โพสต์คริสต์มาสบนเฟซบุ๊กของมาลียังอยู่ที่หลักสิบรีแอคชัน อีฟแสดงให้เห็นว่าคลิปคู่กันหนึ่งชิ้นยังไปได้ทั้งสองช่องทางในสัปดาห์เดียวกัน",
       "ai_written": true,
       "evidence_urls": [
-        "https://www.facebook.com/Tipco.HealthSociety/posts/1589715179856495/",
-        "https://www.tiktok.com/@tipco.online/photo/7720652127068032308",
-        "https://www.facebook.com/Tipco.HealthSociety/posts/1590832116411468/",
-        "https://www.tiktok.com/@tipco.online/photo/7721583967245208833",
-        "https://www.facebook.com/reel/2191766744772499/"
+        "https://www.facebook.com/ifofficialTH/posts/1571481761749990",
+        "https://www.tiktok.com/@if_thailand_official/video/7722335735914843410",
+        "https://www.facebook.com/ifofficialTH/posts/1572660534965446",
+        "https://www.tiktok.com/@if_thailand_official/video/7722761706253913351"
       ],
       "figures": [
         {
-          "brands": [
-            "tipco"
-          ],
-          "label_en": "Tipco juice posts naming Just Squeezed, FB + TikTok",
-          "label_th": "โพสต์น้ำผลไม้ทิปโก้ที่พูดถึงจัสท์ สควีซด์ เฟซบุ๊ก+ติ๊กต็อก",
-          "count": {
-            "kind": "post",
-            "type": "brand",
-            "in_tables": "yes",
-            "brand": "tipco",
-            "date_from": "2026-11-23",
-            "date_to": "2026-12-22",
-            "brand_column": "tipco_hs",
-            "product_contains": "just_squeezed"
-          }
-        },
-        {
-          "brands": [
-            "tipco"
-          ],
-          "label_en": "All Tipco juice posts, FB + TikTok",
-          "label_th": "โพสต์น้ำผลไม้ทิปโก้ทั้งหมด เฟซบุ๊ก+ติ๊กต็อก",
-          "count": {
-            "kind": "post",
-            "type": "brand",
-            "in_tables": "yes",
-            "brand": "tipco",
-            "date_from": "2026-11-23",
-            "date_to": "2026-12-22",
-            "brand_column": "tipco_hs"
-          }
-        },
-        {
-          "brands": [
-            "tipco"
-          ],
-          "label_en": "Reactions on the 20 Dec Just Squeezed Facebook post",
-          "label_th": "ปฏิกิริยาบนโพสต์จัสท์ สควีซด์ 20 ธ.ค. (เฟซบุ๊ก)",
+          "brands": ["if"],
+          "label_en": "Views on the 23 Dec IF Christmas TikTok, collected 29 Dec",
+          "label_th": "วิวติ๊กต็อกคริสต์มาสของอีฟ 23 ธ.ค. เก็บเมื่อ 29 ธ.ค.",
           "pick": {
-            "url": "https://www.facebook.com/Tipco.HealthSociety/posts/1589715179856495/",
+            "url": "https://www.tiktok.com/@if_thailand_official/video/7722335735914843410",
+            "metric": "views"
+          }
+        },
+        {
+          "brands": ["if"],
+          "label_en": "Reactions on the 24 Dec IF hat Facebook post",
+          "label_th": "รีแอคชันบนโพสต์เฟซบุ๊กแจกหมวกของอีฟ 24 ธ.ค.",
+          "pick": {
+            "url": "https://www.facebook.com/ifofficialTH/posts/1572660534965446",
             "metric": "reactions"
           }
-        }
-      ]
-    },
-    {
-      "id": "malee-facebook-week",
-      "date": "2026-12-22",
-      "brands": [
-        "malee"
-      ],
-      "channels": [
-        "facebook",
-        "tiktok"
-      ],
-      "title_en": "Malee posted on Facebook three days in a row, TikTok still quiet",
-      "title_th": "มาลีโพสต์เฟซบุ๊กติดกันสามวัน แต่ติ๊กต็อกยังเงียบ",
-      "so_what_en": "Malee posted 6 Facebook posts in the last 30 days, the same count as the 30 days before, and nothing on TikTok (last TikTok post was in July). This week it posted three days in a row: Bangsaen 21 with Malee COCO LIPOSOS on 20 Dec, a 7-Eleven 2-for-59-baht deal on 21 Dec, and Malee Wrapped 2026 on 22 Dec. The Bangsaen album drew 55 reactions and 7 comments. Facebook coverage is partial, so Facebook counts are a lower bound.",
-      "so_what_th": "มาลีโพสต์เฟซบุ๊ก 6 โพสต์ใน 30 วันล่าสุด เท่ากับ 30 วันก่อนหน้า และไม่มีโพสต์ติ๊กต็อก (โพสต์ติ๊กต็อกล่าสุดคือเดือนกรกฎาคม) สัปดาห์นี้โพสต์ติดกันสามวัน คือบางแสน 21 กับมาลี โคโค่ ไลโปซอส วันที่ 20 ธ.ค. โปร 7-Eleven 2 กล่อง 59 บาท วันที่ 21 ธ.ค. และ Malee Wrapped 2026 วันที่ 22 ธ.ค. อัลบั้มบางแสนได้ 55 ปฏิกิริยาและ 7 คอมเมนต์ ข้อมูลเฟซบุ๊กเก็บได้ไม่ครบ ตัวเลขเฟซบุ๊กจึงเป็นค่าขั้นต่ำ",
-      "then_what_en": "Keep the three-day Facebook rhythm into the last week of December, and decide whether the same three stories should also go to TikTok.",
-      "then_what_th": "รักษาจังหวะเฟซบุ๊กแบบนี้ต่อในสัปดาห์สุดท้ายของธันวาคม และตัดสินใจว่าสามเรื่องเดียวกันควรขึ้นติ๊กต็อกด้วยหรือไม่",
-      "for_malee_en": "The Facebook gap narrowed this week. The remaining gap is TikTok, where Cocomax is posting almost every day and Malee has been silent since July.",
-      "for_malee_th": "ช่องว่างเฟซบุ๊กแคบลงในสัปดาห์นี้ จุดที่ยังขาดคือติ๊กต็อก ซึ่งโคโค่แม็กโพสต์เกือบทุกวัน และมาลีเงียบมาตั้งแต่เดือนกรกฎาคม",
-      "ai_written": true,
-      "evidence_urls": [
-        "https://www.facebook.com/MaleeSociety/posts/1578970844266264/",
-        "https://www.facebook.com/MaleeSociety/posts/1580090470820968/",
-        "https://www.facebook.com/MaleeSociety/posts/1580223410807674/"
-      ],
-      "figures": [
-        {
-          "brands": [
-            "malee"
-          ],
-          "label_en": "Malee Facebook posts, 23 Nov–22 Dec",
-          "label_th": "โพสต์เฟซบุ๊กมาลี 23 พ.ย.–22 ธ.ค.",
-          "count": {
-            "kind": "post",
-            "type": "brand",
-            "in_tables": "yes",
-            "brand": "malee",
-            "date_from": "2026-11-23",
-            "date_to": "2026-12-22",
-            "channel": "facebook"
-          }
         },
         {
-          "brands": [
-            "malee"
-          ],
-          "label_en": "Malee Facebook posts, 24 Oct–22 Nov (the 30 days before)",
-          "label_th": "โพสต์เฟซบุ๊กมาลี 24 ต.ค.–22 พ.ย. (30 วันก่อนหน้า)",
-          "count": {
-            "kind": "post",
-            "type": "brand",
-            "in_tables": "yes",
-            "brand": "malee",
-            "date_from": "2026-10-24",
-            "date_to": "2026-11-22",
-            "channel": "facebook"
-          }
-        },
-        {
-          "brands": [
-            "malee"
-          ],
-          "label_en": "Malee Facebook posts, 16–22 Dec",
-          "label_th": "โพสต์เฟซบุ๊กมาลี 16–22 ธ.ค.",
-          "count": {
-            "kind": "post",
-            "type": "brand",
-            "in_tables": "yes",
-            "brand": "malee",
-            "date_from": "2026-12-16",
-            "date_to": "2026-12-22",
-            "channel": "facebook"
-          }
-        },
-        {
-          "brands": [
-            "malee"
-          ],
-          "label_en": "Reactions on the Bangsaen 21 album (20 Dec)",
-          "label_th": "ปฏิกิริยาบนอัลบั้มบางแสน 21 (20 ธ.ค.)",
-          "pick": {
-            "url": "https://www.facebook.com/MaleeSociety/posts/1578970844266264/",
-            "metric": "reactions"
-          }
-        }
-      ]
-    },
-    {
-      "id": "if-engagement",
-      "date": "2026-12-15",
-      "brands": [
-        "if"
-      ],
-      "channels": [
-        "facebook"
-      ],
-      "title_en": "IF stayed quiet this week, but earlier giveaway posts still lead comments",
-      "title_th": "อีฟเงียบในสัปดาห์นี้ แต่โพสต์แจกของก่อนหน้ายังได้คอมเมนต์นำ",
-      "so_what_en": "IF posted 9 Facebook posts in the last 30 days and none from 16 to 22 Dec. Its last post, on 15 Dec, was a winter Fruits Tea hat giveaway that asked fans to attach a 499-baht receipt. The 4 Dec weather giveaway still has the most comments of any IF Facebook post in this period, at 540 comments. IF TikTok was quiet in this period.",
-      "so_what_th": "อีฟโพสต์เฟซบุ๊ก 9 โพสต์ใน 30 วันล่าสุด และไม่มีโพสต์ช่วง 16–22 ธ.ค. โพสต์ล่าสุดวันที่ 15 ธ.ค. เป็นการแจกหมวกฟรุ๊ตทีหน้าหนาว โดยให้แนบใบเสร็จยอด 499 บาท โพสต์แจกของเรื่องอากาศวันที่ 4 ธ.ค. ยังได้คอมเมนต์มากที่สุดในบรรดาโพสต์เฟซบุ๊กของอีฟช่วงนี้ คือ 540 คอมเมนต์ ส่วนติ๊กต็อกของอีฟเงียบในช่วงนี้",
-      "then_what_en": "Note which IF giveaway format still holds comments after the post goes quiet, and test one similar low-cost post on Malee's page.",
-      "then_what_th": "จดว่ารูปแบบแจกของของอีฟแบบไหนยังได้คอมเมนต์หลังเพจเงียบ แล้วลองทำโพสต์คล้ายกันแบบต้นทุนต่ำบนเพจมาลี",
-      "for_malee_en": "A simple comment-to-win post can keep pulling comments after the brand stops posting. Malee can try one in the last week of December and compare comments with its recent posts.",
-      "for_malee_th": "โพสต์ชวนคอมเมนต์ลุ้นรางวัลแบบง่ายยังดึงคอมเมนต์ได้หลังแบรนด์หยุดโพสต์ มาลีอาจลองหนึ่งโพสต์ในสัปดาห์สุดท้ายของธันวาคม แล้วเทียบคอมเมนต์กับโพสต์ล่าสุด",
-      "ai_written": true,
-      "evidence_urls": [
-        "https://www.facebook.com/ifofficialTH/posts/1550534147178085",
-        "https://www.facebook.com/ifofficialTH/posts/1562995452598621"
-      ],
-      "figures": [
-        {
-          "brands": [
-            "if"
-          ],
-          "label_en": "IF Facebook posts, 23 Nov–22 Dec",
-          "label_th": "โพสต์เฟซบุ๊กอีฟ 23 พ.ย.–22 ธ.ค.",
+          "brands": ["if"],
+          "label_en": "IF Facebook posts, 30 Nov–29 Dec",
+          "label_th": "โพสต์เฟซบุ๊กอีฟ 30 พ.ย.–29 ธ.ค.",
           "count": {
             "kind": "post",
             "type": "brand",
             "in_tables": "yes",
             "brand": "if",
-            "date_from": "2026-11-23",
-            "date_to": "2026-12-22",
-            "channel": "facebook"
+            "channel": "facebook",
+            "date_from": "2026-11-30",
+            "date_to": "2026-12-29"
           }
         },
         {
-          "brands": [
-            "if"
-          ],
-          "label_en": "IF Facebook posts asking fans to join (engagement theme)",
-          "label_th": "โพสต์เฟซบุ๊กอีฟที่ชวนแฟนร่วมกิจกรรม (ธีมมีส่วนร่วม)",
+          "brands": ["if"],
+          "label_en": "IF TikTok posts, 30 Nov–29 Dec",
+          "label_th": "โพสต์ติ๊กต็อกอีฟ 30 พ.ย.–29 ธ.ค.",
           "count": {
             "kind": "post",
             "type": "brand",
             "in_tables": "yes",
             "brand": "if",
-            "date_from": "2026-11-23",
-            "date_to": "2026-12-22",
-            "theme": "consumer_engagement",
-            "channel": "facebook"
-          }
-        },
-        {
-          "brands": [
-            "if"
-          ],
-          "label_en": "Comments on the 4 Dec giveaway post",
-          "label_th": "คอมเมนต์บนโพสต์แจกของ 4 ธ.ค.",
-          "pick": {
-            "url": "https://www.facebook.com/ifofficialTH/posts/1550534147178085",
-            "metric": "comments"
+            "channel": "tiktok",
+            "date_from": "2026-11-30",
+            "date_to": "2026-12-29"
           }
         }
       ]
     },
     {
-      "id": "unif-quiet",
-      "date": "2026-11-22",
-      "brands": [
-        "unif"
-      ],
-      "channels": [
-        "facebook",
-        "tiktok"
-      ],
-      "title_en": "Unif stayed quiet on its own pages",
-      "title_th": "ยูนิฟยังเงียบบนเพจของตัวเอง",
-      "so_what_en": "We found no Unif Facebook post and no Unif TikTok post in the last 30 days. The last Facebook post we have is a 22 Nov collaboration, which now sits just before this window. The last TikTok post is still 11 Sep. Facebook coverage is partial, so a missed Facebook post is possible.",
-      "so_what_th": "ใน 30 วันล่าสุดเราไม่พบโพสต์เฟซบุ๊กและติ๊กต็อกของยูนิฟ โพสต์เฟซบุ๊กล่าสุดที่เรามีคือคอลแลบวันที่ 22 พ.ย. ซึ่งอยู่นอกช่วงนี้แล้ว โพสต์ติ๊กต็อกล่าสุดยังเป็นวันที่ 11 ก.ย. ข้อมูลเฟซบุ๊กเก็บได้ไม่ครบ จึงอาจมีโพสต์เฟซบุ๊กที่หลุดไป",
-      "then_what_en": "Check Unif on Shopee and Lazada next run. Its activity may have moved to marketplaces.",
-      "then_what_th": "รอบหน้าเช็คยูนิฟบน Shopee และ Lazada กิจกรรมอาจย้ายไปที่มาร์เก็ตเพลส",
-      "for_malee_en": "A quiet rival leaves space in the feed. This is a good time for Malee to keep the Facebook rhythm it started this week.",
-      "for_malee_th": "คู่แข่งที่เงียบทำให้มีพื้นที่ในฟีด เป็นจังหวะดีที่มาลีจะรักษาจังหวะเฟซบุ๊กที่เริ่มไว้ในสัปดาห์นี้",
+      "id": "unif-malee-tiktok-quiet",
+      "date": "2026-12-29",
+      "brands": ["unif", "malee"],
+      "channels": ["facebook", "tiktok"],
+      "title_en": "Unif stayed silent, and Malee TikTok is still quiet",
+      "title_th": "ยูนิฟยังเงียบ และติ๊กต็อกของมาลียังไม่มีโพสต์",
+      "so_what_en": "Unif had 0 Facebook posts and 0 TikTok posts from 30 Nov to 29 Dec. The latest Unif Facebook post is still 22 Nov, and the latest Unif TikTok is still 11 Sep. Malee TikTok’s latest public video is still 15 Jul 2026. Malee Facebook did post 11 times in these 30 days.",
+      "so_what_th": "ยูนิฟไม่มีโพสต์เฟซบุ๊กและติ๊กต็อกตั้งแต่ 30 พ.ย. ถึง 29 ธ.ค. โพสต์เฟซบุ๊กล่าสุดของยูนิฟยังเป็นวันที่ 22 พ.ย. และติ๊กต็อกล่าสุดยังเป็นวันที่ 11 ก.ย. คลิปสาธารณะล่าสุดของติ๊กต็อกมาลียังเป็นวันที่ 15 ก.ค. 2569 ส่วนเฟซบุ๊กของมาลีโพสต์ 11 ครั้งใน 30 วันนี้",
+      "then_what_en": "Check again next week whether Unif returns on Facebook or TikTok. Malee TikTok still has no new public video after July.",
+      "then_what_th": "สัปดาห์หน้าเช็คอีกครั้งว่ายูนิฟกลับมาโพสต์เฟซบุ๊กหรือติ๊กต็อกหรือยัง ติ๊กต็อกของมาลียังไม่มีคลิปสาธารณะใหม่หลังเดือนกรกฎาคม",
+      "for_malee_en": "Malee already has a Facebook rhythm this month. The open gap is TikTok, where both Malee and Unif have been quiet for months.",
+      "for_malee_th": "เดือนนี้มาลีมีจังหวะเฟซบุ๊กแล้ว จุดที่ยังว่างคือติ๊กต็อก ซึ่งทั้งมาลีและยูนิฟเงียบมาหลายเดือน",
       "ai_written": true,
       "evidence_urls": [
-        "https://www.facebook.com/ILoveUnif/posts/1653883550116968"
+        "https://www.facebook.com/ILoveUnif/posts/1653883550116968",
+        "https://www.tiktok.com/@iloveunif/video/7684225346308295954",
+        "https://www.tiktok.com/@malee_onlinestore/video/7662603247068122386",
+        "https://www.facebook.com/MaleeSociety/posts/1583701953793153"
       ],
       "figures": [
         {
-          "brands": [
-            "unif"
-          ],
-          "label_en": "Reactions on the last Unif Facebook post we have (22 Nov)",
-          "label_th": "ปฏิกิริยาบนโพสต์เฟซบุ๊กยูนิฟล่าสุดที่เรามี (22 พ.ย.)",
+          "brands": ["unif"],
+          "label_en": "Reactions on the last Unif Facebook post (22 Nov)",
+          "label_th": "รีแอคชันบนโพสต์เฟซบุ๊กยูนิฟล่าสุด (22 พ.ย.)",
           "pick": {
             "url": "https://www.facebook.com/ILoveUnif/posts/1653883550116968",
             "metric": "reactions"
+          }
+        },
+        {
+          "brands": ["unif"],
+          "label_en": "Views on the last Unif TikTok (11 Sep), collected 29 Dec",
+          "label_th": "วิวติ๊กต็อกยูนิฟล่าสุด (11 ก.ย.) เก็บเมื่อ 29 ธ.ค.",
+          "pick": {
+            "url": "https://www.tiktok.com/@iloveunif/video/7684225346308295954",
+            "metric": "views"
+          }
+        },
+        {
+          "brands": ["malee"],
+          "label_en": "Views on the last Malee TikTok (15 Jul), collected 29 Dec",
+          "label_th": "วิวติ๊กต็อกมาลีล่าสุด (15 ก.ค.) เก็บเมื่อ 29 ธ.ค.",
+          "pick": {
+            "url": "https://www.tiktok.com/@malee_onlinestore/video/7662603247068122386",
+            "metric": "views"
+          }
+        },
+        {
+          "brands": ["malee"],
+          "label_en": "Malee Facebook posts, 30 Nov–29 Dec",
+          "label_th": "โพสต์เฟซบุ๊กมาลี 30 พ.ย.–29 ธ.ค.",
+          "count": {
+            "kind": "post",
+            "type": "brand",
+            "in_tables": "yes",
+            "brand": "malee",
+            "channel": "facebook",
+            "date_from": "2026-11-30",
+            "date_to": "2026-12-29"
           }
         }
       ]

@@ -8,7 +8,7 @@ import csv, json, re, sys, os, calendar, datetime as dt
 D = os.path.dirname(os.path.abspath(__file__)) + '/'   # data/themes/ in the repo (was /workspace/ci/cmp/themes/)
 DATA = os.path.dirname(os.path.dirname(D.rstrip('/'))) + '/data/'
 NEW_COLS = ['tag_launch','tag_new_product','product_id','product_name_th','product_name_en','tag_evidence_quote']
-COLLECTED = dt.date(2026,12,22)   # meta.collected_date (22 Dec 2026 refresh)
+COLLECTED = dt.date(2026,12,29)   # meta.collected_date (29 Dec 2026 refresh)
 
 # One entry per FLAVOUR (user rule 10:33 item 4). product_line groups flavours of one line.
 # posts  = post ids that NAME THIS FLAVOUR (hand-checked)
@@ -22,7 +22,8 @@ P = [
   ev=r'สูตรพลัสแมกนีเซียม|พลัสแมกนีเซียม|Plus ?Magnesium',
   basis='new formula: "ใหม่! โคโค่แม็ก ... สูตรพลัสแมกนีเซียม ... แมกนีเซียมมากกว่าเดิม"',
   posts=['p018','p019','p020','p169','p021','p171','p022','p025','p026','p027',
-         'p474','p475','p486','p489','p529'],  # 17 Dec + 22 Dec FB reel 20 Dec Plus Magnesium
+         'p474','p475','p486','p489','p529',
+         'p585','p586','p587','p588','p589'],  # 29 Dec refresh: Plus Magnesium FB 22-29 Dec
   teasers=['p016']),  # 2026-11-12 teaser; product named only in hashtags #CocomaxPlusMagnesium / #โคโค่แม็กสูตรพลัสแมกนีเซียม (teaser rule, user OK 10:02)
 
  dict(id='cocomax_sparkling', line='cocomax_sparkling', flavour_th='น้ำมะพร้าวซ่า', flavour_en='Sparkling',
@@ -33,7 +34,8 @@ P = [
   aliases=['Cocomax Sparkling','Cocomax Sparkling Coconut Water','#CocomaxSparkling','น้ำมะพร้าวซ่า'],
   ev=r'Cocomax Sparkling|COCOMAXSparkling|#CocomaxSparkling|น้ำมะพร้าวซ่า',
   basis='new product: Facebook launch post 2026-10-06 "วันนี้ถึงเวลาแล้วที่ Cocomax Sparkling Coconut Water"',
-  posts=['p578','p499','p503','p506','p512','p518','p522','p524','p525','p526','p531','p536'],
+  posts=['p578','p499','p503','p506','p512','p518','p522','p524','p525','p526','p531','p536',
+         'p610','p611','p612','p613','p614','p615','p616'],  # 22-28 Dec Sparkling TikToks
   launch_date='2026-10-06', new_until='2027-01-06',
   launch_date_source='first_launch_post_found',
   first_launch_post_url='https://www.facebook.com/CocomaxThailand/posts/1578382404330093/'),
@@ -60,7 +62,7 @@ P = [
   en_note='Brand hashtag #IFfruitsTea / #IFFruitsTea in captions plus the flavour named in the caption (ชามะขาม); flavour word in English is our translation',
   aliases=['อีฟ ชาผลไม้ รสมะขาม','อีฟ ฟรุ๊ตที ชามะขาม','ชามะขาม'], ev=[r'อีฟ ฟรุ๊ตที ชามะขาม|อีฟ ชาผลไม้ รสมะขาม', r'อีฟ ฟรุ๊ตที|อีฟ ชาผลไม้'],
   basis='new flavour: "ใหม่‼️ อีฟ ชาผลไม้ รสมะขาม" (p231)',
-  posts=['p231','p032','p033'], line_only=['p044','p045','p051']),
+  posts=['p231','p032','p033','p698'], line_only=['p044','p045','p051']),  # p698 = 27 Aug 2026 FB launch twin of p231
 
  dict(id='just_squeezed_pineapple_hom_suwan', line='just_squeezed_by_tipco', flavour_th='น้ำสับปะรดหอมสุวรรณ 100%', flavour_en='Hom Suwan Pineapple',
   brand='Tipco', col='tipco_hs',
@@ -71,8 +73,10 @@ P = [
   ev=[r'น้ำสับปะรดหอมสุวรรณ|สับปะรดหอมสุวรรณ|น้องสับปะรด', r'Just ?Squeezed( by| By) ?TIPCO|Just ?Squeezed|จัสท์ สควีซด์|จัสต์ สควีซด์'],
   basis='new product line, launched with 2 flavours (p344 "เปิดตัว! น้ำผลไม้ใหม่ของคนเมือง")',
   posts=['p344','p090','p345','p346','p347','p091','p349','p092','p350','p093','p352','p094','p095','p353','p354','p096','p097','p355','p100','p358','p101','p102','p359','p104','p108','p364','p111','p113','p368','p115','p116','p370','p117',
-         'p478','p479','p481','p482','p514'],  # 17 Dec collection
-  line_only=['p351','p356','p360','p363','p502','p504','p507','p513','p528','p530']),
+         'p478','p479','p481','p482','p514',
+         'p595','p597','p622'],  # 29 Dec refresh: posts that name Hom Suwan pineapple
+  line_only=['p351','p356','p360','p363','p502','p504','p507','p513','p528','p530',
+             'p593','p619','p621']),
 
  dict(id='just_squeezed_pomegranate_tunisia', line='just_squeezed_by_tipco', flavour_th='น้ำทับทิมตูนิเซียผสมน้ำผลไม้รวม 100%', flavour_en='Tunisian Pomegranate',
   brand='Tipco', col='tipco_hs',
@@ -83,8 +87,10 @@ P = [
   ev=[r'น้ำทับทิมตูนิเซีย|ทับทิมตูนิเซีย|น้องทับทิม', r'Just ?Squeezed( by| By) ?TIPCO|Just ?Squeezed|จัสท์ สควีซด์|จัสต์ สควีซด์'],
   basis='new product line, launched with 2 flavours (p344 "เปิดตัว! น้ำผลไม้ใหม่ของคนเมือง")',
   posts=['p344','p090','p345','p346','p348','p091','p349','p092','p350','p093','p352','p094','p095','p353','p354','p096','p097','p355','p098','p100','p358','p101','p107','p108','p364','p110','p111','p366','p115','p116','p370','p117',
-         'p478','p479','p490','p491','p514'],  # 17 Dec collection
-  line_only=['p351','p356','p360','p363','p502','p504','p507','p513','p528','p530']),
+         'p478','p479','p490','p491','p514',
+         'p595','p597','p622'],  # 29 Dec refresh: posts that name Tunisian pomegranate
+  line_only=['p351','p356','p360','p363','p502','p504','p507','p513','p528','p530',
+             'p593','p619','p621']),
 
  dict(id='unif_fresh_delight_kyoho', line='unif_fresh_delight', flavour_th='องุ่นเคียวโฮ', flavour_en='Kyoho',
   brand='Unif', col='unif',

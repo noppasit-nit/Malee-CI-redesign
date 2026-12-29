@@ -30,14 +30,14 @@ def facebook_partial_brands():
 FB_PARTIAL_BRANDS = facebook_partial_brands()
 THEMES = ['trends_culture','consumer_engagement','branding_storytelling','sales_promotion']
 FORMATS = ['video','single_photo','multi_photo','text']
-WINDOWS = {  # collected_date = 2026-12-22 (current/previous_window keep the meta.windows meaning)
+WINDOWS = {  # collected_date = 2026-12-29 (current/previous_window keep the meta.windows meaning)
  'current_window':  ('2026-10-31','2026-12-01','meta.windows.current'),
  'previous_window': ('2026-10-01','2026-10-30','meta.windows.previous'),
- 'last_30d':        ('2026-11-23','2026-12-22','app default range (30 days ending on collected date)'),
- 'previous_30d':    ('2026-10-24','2026-11-22','the 30 days before last_30d'),
- 'last_7d':         ('2026-12-16','2026-12-22','app range 7 days'),
- 'previous_7d':     ('2026-12-09','2026-12-15','the 7 days before last_7d'),
- 'this_calendar_week': ('2026-12-21','2026-12-22','Mon 21 Dec to collected date (partial week)'),
+ 'last_30d':        ('2026-11-30','2026-12-29','app default range (30 days ending on collected date)'),
+ 'previous_30d':    ('2026-10-31','2026-11-29','the 30 days before last_30d'),
+ 'last_7d':         ('2026-12-23','2026-12-29','app range 7 days'),
+ 'previous_7d':     ('2026-12-16','2026-12-22','the 7 days before last_7d'),
+ 'this_calendar_week': ('2026-12-28','2026-12-29','Mon 28 Dec to collected date (partial week)'),
  'all_dates':       ('',''  ,'no date limit'),
 }
 def load(path=HERE/'post_labels.csv'):
@@ -224,7 +224,7 @@ def main():
     a = ap.parse_args(); rows = load()
     if not a.all_windows:
         print(json.dumps(build(rows,a.start,a.end,a.platform,a.theme_col),ensure_ascii=False,indent=1)); return
-    out = {'generated_from':'post_labels.csv','collected_date':'2026-12-22','timezone':'Asia/Bangkok',
+    out = {'generated_from':'post_labels.csv','collected_date':'2026-12-29','timezone':'Asia/Bangkok',
            'page_columns':NAMES,'rivals':RIVALS,'method':'see METHOD.md',
            'windows':{}}
     for k,(s,e,why) in WINDOWS.items():
